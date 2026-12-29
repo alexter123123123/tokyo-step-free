@@ -3,7 +3,8 @@ import { createServer } from "node:http"; import { readFile } from "node:fs/prom
 const { chromium } = createRequire(process.env.PW ?? "/home/user/touristmaps/package.json")("playwright");
 const root = new URL("../app/", import.meta.url), TY = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 const srv = createServer(async (q, r) => { let p = new URL(q.url, "http://x").pathname; if (p.endsWith("/")) p += "index.html"; try { const b = await readFile(new URL("." + p, root)); r.writeHead(200, { "content-type": TY[extname(p)] ?? "application/octet-stream" }); r.end(b); } catch { r.writeHead(404); r.end(); } });
-await new Promise((k) => srv.listen(0, k)); const U = `http://localhost:${srv.address().port}/`, shots = process.argv[2];
+await new Promise((k) => srv.listen(0, k)); const U = process.env.SITE ?? `http://localhost:${srv.address().port}/`  // SITE=https://... tests the live site
+ , shots = process.argv[2];
 const b = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}); let bad = 0; const fail = (m) => { bad++; console.log("FAIL", m); };
 for (const [tag, w, h, lang, dates] of [["phone", 360, 780, "en", ["2027-01-26", "2027-01-25", "2027-03-02"]], ["ja", 390, 844, "ja", ["2027-01-25"]], ["desktop", 1280, 900, "en", ["2027-01-25"]]]) {
   const pg = await b.newPage({ viewport: { width: w, height: h } }); pg.on("pageerror", (e) => fail(`${tag} ${e.message}`)); pg.on("response", (r) => r.status() >= 400 && fail(`${tag} ${r.status()} ${r.url()}`));
