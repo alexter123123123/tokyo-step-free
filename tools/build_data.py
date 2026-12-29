@@ -159,14 +159,20 @@ for sid, slug in IDS.items():
                 if not (steps and steps[-1]["k"] == "gate"):
                     steps.append({"k": "gate"})
             elif steps and steps[-1]["k"] == "walk":
-                steps[-1]["m"] += L
+                steps[-1]["m"] += L; steps[-1]["to"] = lb
             else:
-                steps.append({"k": "walk", "m": L})
+                steps.append({"k": "walk", "m": L, "from": la, "to": lb})
+        # One lift (Aoyama-itchome exit 2) has the same floor at both ends and a 0.8 m "walk" that jumps to the other floor: the lift makes that jump.
+        for a, b in zip(steps, steps[1:]):
+            if a["k"] == "lift" and a["from"] == a["to"] and b["k"] == "walk":
+                a["to"] = b["from"] = b["to"]
+            elif b["k"] == "lift" and b["from"] == b["to"] and a["k"] == "walk":
+                b["from"] = a["to"] = a["from"]
         steps = [s for s in steps if not (s["k"] == "walk" and s["m"] < 3) and not (s["k"] == "lift" and s["from"] == s["to"])]
         mins = sum(s["m"] / WALK if s["k"] == "walk" else LIFT_MIN + 1 if s["k"] == "lift" else GATE_MIN for s in steps)
         for s in steps:
             if s["k"] == "walk":
-                s["m"] = int(round(s["m"] / 5) * 5) or 5
+                s["m"] = int(round(s["m"] / 5) * 5) or 5; s.pop("from"); s.pop("to")
         return {"min": math.ceil(mins), "steps": steps}
 
     ent = [i for i in stops if stops[i]["location_type"] == "2" and top(i) == sid]
