@@ -62,3 +62,10 @@ test("a place's single closed dates are respected", () => {
   const shut = { ...day, date: "2027-01-26", places: day.places.map((p) => (p.id === "tower" ? { ...p, closedDates: ["2027-01-26"] } : p)) };
   assert.deepEqual(planDay(data, tt, shut).out.map((o) => [o.place.id, o.why]), [["tower", "closed-day"]]);
 });
+test("nobody is left waiting for hours: every start time, all demo dates, all ready days", () => {
+  const pl = J("places"), by = new Map(pl.places.map((p) => [p.id, p]));
+  for (const date of ["2027-01-19", "2027-01-22", "2027-01-25", "2027-01-26"]) for (let h = 8 * 60; h <= 13 * 60; h += 30) for (const d of pl.days) {
+    const p = planDay(data, tt, { date, start: clock(h), home: "tochomae", places: d.places.map((i) => by.get(i)) });
+    for (const l of [...p.stops.map((s) => s.leg), p.back].filter(Boolean)) assert.ok(l.waited <= 60, `${date} ${clock(h)} ${d.id} waits ${l.waited}`);
+  }
+});

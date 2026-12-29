@@ -78,6 +78,9 @@ function rides(trains, A, B, ready, data, date) {
   return found.sort((x, y) => cost(x) - cost(y) || y.dep - x.dep);
 }
 
+/** The level where a way meets the outside: below 0 it starts in an underground passage, and how to get there from the street isn't in the data. */
+export const startLevel = (w) => { const l = Object.values(w.in)[0].steps.find((s) => s.k === "lift"); return l ? l.from : 0; };
+const BELOW = 60;  // such an entrance is used only when no street-level one is open
 const entrances = (data, slug) => Object.entries(data.paths[slug].ways);
 /** From the street at A to the street at B, leaving at t or later. Waits out a closed lift, and says which one. */
 export function leg(data, trains, date, A, B, t) {
@@ -87,12 +90,12 @@ export function leg(data, trains, date, A, B, t) {
     for (const [e, w] of entrances(data, A)) for (const [p, way] of Object.entries(w.in)) {
       const c = blocks(data, A, date, way, now, now + way.min);
       if (c) { if (!late || c.b < late.b) late = { ...c, at: A }; continue; }
-      if (!start[p] || way.min < start[p].way.min) start[p] = { e, way };
+      const rank = way.min + (startLevel(w) < 0 ? BELOW : 0); if (!start[p] || rank < start[p].rank) start[p] = { e, way, rank };
     }
     if (!Object.keys(start).length) { if (!late) return null; hit.push(late); now = late.b; continue; }
     let wall = null;
     for (const r of rides(trains, A, B, (p) => (start[p] ? now + start[p].way.min + 1 : Infinity), data, date).slice(0, 12)) {
-      const outs = entrances(data, B).map(([e, w]) => ({ e, way: w.out[r.out] })).filter((o) => o.way).sort((x, y) => x.way.min - y.way.min);
+      const outs = entrances(data, B).map(([e, w]) => ({ e, way: w.out[r.out], low: startLevel(w) < 0 ? BELOW : 0 })).filter((o) => o.way).sort((x, y) => x.way.min + x.low - y.way.min - y.low);
       const ok = outs.find((o) => { const c = blocks(data, B, date, o.way, r.arr, r.arr + o.way.min); if (c && (!wall || c.b < wall.b)) wall = { ...c, at: B, arr: r.arr }; return !c; });
       if (ok) {  // no waiting on a platform: leave the street just in time for this train, if the lifts are open then too
         const just = r.dep - start[r.platform].way.min - 1; if (just > now && !blocks(data, A, date, start[r.platform].way, just, r.dep)) now = just;
@@ -116,12 +119,13 @@ export function hoursOn(place, date) {
   const h = place.hours[weekday(date)]; return !h || h === "closed" ? null : h;
 }
 
+const MAX_WAIT = 60;  // never leave someone at a station for longer than this until a lift is back: another order, or one place less
 /** One order of places -> a timed day, or null when it can't be done. */
 function simulate(data, trains, date, home, start, order) {
   let t = start, at = home, lunch = false, wait = 0; const stops = [], hit = [];
   for (const { place, station } of order) {
     let l = null;
-    if (station.id !== at) { l = leg(data, trains, date, at, station.id, t); if (!l) return null; wait += l.waited; hit.push(...l.hit.map((c) => ({ ...c, place: place.id }))); t = l.end; }
+    if (station.id !== at) { l = leg(data, trains, date, at, station.id, t); if (!l || l.waited > MAX_WAIT) return null; wait += l.waited; hit.push(...l.hit.map((c) => ({ ...c, place: place.id }))); t = l.end; }
     const walk = station.walkMin + (l ? 0 : stops.at(-1)?.station.walkMin ?? 0); t += walk;
     if (!lunch && t >= 12 * 60 + 30 && stops.length) { lunch = true; stops.at(-1).lunch = t; t += LUNCH; }
     const h = hoursOn(place, date); if (!h) return null;
@@ -134,7 +138,7 @@ function simulate(data, trains, date, home, start, order) {
     t += station.walkMin; stops.at(-1).back = t;
   }
   const back = at === home ? null : leg(data, trains, date, at, home, t);
-  if (at !== home && !back) return null;
+  if (at !== home && (!back || back.waited > MAX_WAIT)) return null;
   if (back) { wait += back.waited; hit.push(...back.hit.map((c) => ({ ...c, place: "home" }))); }
   const far = order.reduce((s, x) => s + x.station.walkMin - x.place.stations[0].walkMin, 0);
   return { stops, back, end: back ? back.end : t, cost: (back ? back.end : t) + wait * 1.2 + far * 2, hit };

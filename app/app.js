@@ -1,6 +1,6 @@
 // The page: reads the form, asks planner.js for a day, writes it out. All data is loaded once; nothing is sent anywhere.
 import { T } from "./i18n.js";
-import { planDay, explain, stationState, closedLifts, leg, dayTrains, clock, mins, unlisted } from "./planner.js";
+import { planDay, explain, stationState, closedLifts, leg, dayTrains, clock, mins, unlisted, startLevel } from "./planner.js";
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -34,7 +34,7 @@ function fill() {
   $("#ready").innerHTML = days.map((d) => `<label class="card"><input type="radio" name="day" value="${d.id}"><span><b>${esc(name(d))}</b><small>${d.places.map((id) => esc(name(byId.get(id)))).join(", ")}</small></span></label>`).join("");
   const groups = Object.keys(data.paths).map((s) => [s, places.filter((p) => p.stations[0].id === s)]).filter(([, l]) => l.length);
   $("#places").innerHTML = groups.map(([s, l]) => `<h3>${esc(sName(s))}</h3><div class="cards">${l.map((p) => `<label class="card"><input type="checkbox" name="place" value="${p.id}"><span><b>${esc(name(p))}</b><small>${esc(lang === "ja" ? p.whyJa ?? "" : p.why)} ${t.acc[p.access.status]}.</small></span></label>`).join("")}</div>`).join("");
-  const first = keep ?? { date: qs.get("date") ?? firstDate(), start: qs.get("start") ?? "09:30", home: qs.get("home") ?? "shinjuku-nishiguchi", who: "wheel", ids: qs.get("places")?.split(",").filter((x) => byId.has(x)), day: qs.get("places") ? null : days[0].id };
+  const first = keep ?? { date: qs.get("date") ?? firstDate(), start: qs.get("start") ?? "09:30", home: qs.get("home") ?? "tochomae", who: "wheel", ids: qs.get("places")?.split(",").filter((x) => byId.has(x)), day: qs.get("places") ? null : days[0].id };
   f.date.min = pl.from; f.date.max = pl.to;
   f.date.value = first.date; f.start.value = first.start; f.home.value = first.home; f.who.value = first.who; if (!f.home.value) f.home.selectedIndex = 0; if (!f.start.value) f.start.value = "09:30";
   if (first.day) f.day.value = first.day; else { $$("[name=place]").forEach((c) => (c.checked = first.ids.includes(c.value))); $("#own").open = true; }
@@ -59,11 +59,12 @@ const steps = (way) => `<ol class="path">${way.steps.map((s) => s.k === "lift" ?
 const lifts = (way) => way.steps.filter((x) => x.k === "lift").length;
 const EXIT = { "中之橋口": "Nakanohashi" };  // named exits; the others are numbers and letters
 const exit = (e) => esc(lang === "ja" ? e : EXIT[e] ?? e);
-const inside = (h, way) => `<details class="way"><summary><span>${h}<small>${t.lifts(lifts(way))}, ${t.path_min(way.min)}</small></span></summary>${steps(way)}</details>`;
-const ride = (l) => `${inside(t.in_h(esc(sName(l.from)), exit(l.in.entrance)), l.in.way)}
+const low = (slug, e) => (startLevel(data.paths[slug].ways[e]) < 0 ? `<p class="box unknown">${t.below(exit(e))}</p>` : "");
+const inside = (h, way) => `<details class="way"><summary><span>${h}<small>${t.lifts(lifts(way))}, ${t.path_min(way.min)}</small></span></summary>${steps(way)}<p class="note">${t.slope}</p></details>`;
+const ride = (l) => `${low(l.from, l.in.entrance)}${inside(t.in_h(esc(sName(l.from)), exit(l.in.entrance)), l.in.way)}
   <p class="t">${l.change ? t.train(clock(l.dep), clock(l.change.arr), l.platform) : t.train(clock(l.dep), clock(l.arr), l.platform)}</p>
   ${l.change ? `${l.change.way.steps.length ? inside(t.change(clock(l.change.arr), l.change.to), l.change.way) : `<p>${t.change(clock(l.change.arr), l.change.to)}</p>`}<p class="t">${t.train(clock(l.change.dep), clock(l.arr), l.change.to)}</p>` : ""}
-  ${inside(t.out_h2(esc(sName(l.to)), exit(l.out.entrance)), l.out.way)}`;
+  ${inside(t.out_h2(esc(sName(l.to)), exit(l.out.entrance)), l.out.way)}${low(l.to, l.out.entrance)}`;
 const priceText = (p) => (p.priceAdultYen === 0 ? t.free : p.priceAdultYen ? t.yen(p.priceAdultYen) : "");
 function lastTrain(date, from, home) { const tr = dayTrains(tt, date); for (let m = 24 * 60 + 30; m > 17 * 60; m -= 5) { const l = leg(data, tr, date, from, home, m); if (l && l.leave === m) { let b = l; for (let k = m + 1; k < m + 5; k++) { const x = leg(data, tr, date, from, home, k); if (x && x.leave === k) b = x; } return b; } } return null; }
 
