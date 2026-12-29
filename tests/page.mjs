@@ -24,7 +24,7 @@ for (const f of ["about.html", "about-ja.html"]) {
   if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fail(`${f} scrolls sideways`);
   if (shots) await pg.screenshot({ path: `${shots}/${f}.png` });
   const links = await pg.$$eval("a", (l) => l.map((x) => x.href).filter((x) => x.startsWith(location.origin)));
-  for (const h of links) { const r = await pg.request.get(h); if (!r.ok()) fail(`${f} dead link ${h}`); }
+  for (const h of links) { const ok = await pg.evaluate((u) => fetch(u).then((r) => r.ok), h); if (!ok) fail(`${f} dead link ${h}`); }
   await pg.close();
 }
 await b.close(); srv.close(); console.log(bad ? `${bad} problems` : "page ok"); process.exit(bad ? 1 : 0);
