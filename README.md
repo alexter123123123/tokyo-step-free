@@ -19,8 +19,10 @@ The official PDFs come out before the spreadsheet. Save the four files as `data/
 
 ## Data
 Bureau of Transportation, Tokyo Metropolitan Government / Association for Open Data of Public Transportation, CC BY 4.0, changed by us.
+Exception: the January 2027 lift dates (`data/lifts/2027-01.csv`, `data/lift-list.csv`, and what is built from them) were read from the schedules on
+Toei's website before the open data file was out. They are not covered by CC BY 4.0.
 
-The code is under the MIT licence (`LICENSE`). The data in `data/`, `app/data/` and `app/feed/` is not: it stays under CC BY 4.0 with the
+The code is under the MIT licence (`LICENSE`). The data in `data/`, `app/data/` and `app/feed/` is not: apart from that exception it stays under CC BY 4.0 with the
 credit above. The typeface, Atkinson Hyperlegible Next (Braille Institute), is under the SIL Open Font License 1.1.
 
 Not an official service. Questions: hello@tokyostepfree.com

@@ -18,7 +18,8 @@ test("states: missing data is never shown as step-free", () => {
 test("both lifts at Daimon closed 23 Dec: blocked inside the hours, free outside them", () => {
   const w = st.paths.daimon.ways.B4.out["4"];
   assert.ok(blocks(data, "daimon", "2026-12-23", w, mins("12:00"), mins("12:09")));
-  assert.equal(blocks(data, "daimon", "2026-12-23", w, mins("16:00"), mins("16:09")), null);
+  assert.equal(blocks(data, "daimon", "2026-12-23", w, mins("16:30"), mins("16:39")), null);
+  assert.ok(blocks(data, "daimon", "2026-12-23", w, mins("16:05"), mins("16:14")), "an inspection can run over: half an hour of margin");
   assert.equal(blocks(data, "daimon", "2026-12-23", w, mins("09:40"), mins("09:49")), null);
   assert.ok(blocks(data, "daimon", "2026-12-23", w, mins("09:55"), mins("10:04")), "still inside when the lift closes");
 });

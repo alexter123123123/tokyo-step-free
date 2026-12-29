@@ -8,12 +8,13 @@ const DOW = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 export const weekday = (date) => DOW[new Date(`${date}T00:00:00Z`).getUTCDay()];
 const LUNCH = 60, CHANGE_SLACK = 2, LIMIT = 22 * 60;
 
+const OVERRUN = 30;  // Toei warns that an inspection can run past its hours: no plan uses the lift in the first half hour after
 /** Which lifts are closed on the date at one station: [{lift, from, to, refs}]; refs = null when we can't say which lift it is. */
 export function closedLifts(data, slug, date) {
   const st = data.paths[slug];
   return data.closures.filter((c) => c.code === st.code && c.date === date).map((c) => {
     const refs = st.lifts.filter((l) => l.official.includes(c.key)).map((l) => l.ref);
-    return { ...c, a: mins(c.from), b: mins(c.to), refs: refs.length ? refs : null };
+    return { ...c, a: mins(c.from), b: mins(c.to) + OVERRUN, refs: refs.length ? refs : null };
   });
 }
 
