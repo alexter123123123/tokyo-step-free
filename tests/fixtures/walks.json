@@ -1,0 +1,10 @@
+{ "note": "Made-up routes in the shape of app/data/walks.json, for the engine tests only. Never show these to anyone.",
+  "places": {
+    "tmg-observatories": { "routes": { "shinjuku-nishiguchi": { "m": 1050, "min": 18, "sure": "two-sources" } } },
+    "tokyo-tower": { "routes": { "daimon": { "m": 1100, "min": 19, "sure": "conflict" }, "akabanebashi": { "m": 700, "min": 12, "over5": 115, "over8": 35, "sure": "map-only" } } }
+  },
+  "between": {
+    "shiba-park|zojoji": { "m": 510, "min": 9, "sure": "two-sources" },
+    "shinjuku-gyoen|takashimaya-shinjuku": { "m": 900, "min": 16, "sure": "map-only" },
+    "daimon|akabanebashi": { "m": 1200, "min": 21, "sure": "two-sources" }
+  } }

@@ -1,0 +1,19 @@
+[ {
+  "errorMessage" : {
+    "messageId" : null,
+    "gtfsRtFeedIterationModel" : null,
+    "validationRule" : {
+      "errorId" : "W008",
+      "severity" : "WARNING",
+      "title" : "Header timestamp is older than 65 seconds",
+      "errorDescription" : "The data in a GTFS-realtime feed should always be less than one minute old",
+      "occurrenceSuffix" : "old which is greater than the recommended age of 65 seconds"
+    },
+    "errorDetails" : null
+  },
+  "occurrenceList" : [ {
+    "occurrenceId" : 0,
+    "messageLogModel" : null,
+    "prefix" : "header.timestamp is 1 min 15 sec"
+  } ]
+} ]

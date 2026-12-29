@@ -18,10 +18,18 @@ for f in sys.argv[2:]:
             continue
         p = {**p, **extra["places"].get(p["id"], {})}
         p["access"] = {**p["access"], "status": extra["status"].get(p["id"], p["access"]["status"])}
+        if p["id"] in extra["limits"]:  # the reason in a few words, shown before anyone picks the place
+            p["access"]["limit"], p["access"]["limitJa"] = extra["limits"][p["id"]]
+        elif p["access"]["status"] != "step-free":
+            bad.append((p["id"], "no short reason in", "limits"))
         facts = {e["fact"] for e in p["evidence"]}
         for e in p["evidence"]:
             if not any(norm(e["quote"]) in t for t in texts):
                 bad.append((p["id"], "quote not on the page", e["quote"][:80]))
+        for o, k in ((p, "why"), (p, "closedNote"), (p["access"], "note")):  # US English; a "wheelchair lift" is a different machine
+            if o.get(k):
+                o[k] = re.sub(r"(?<!wheelchair )\b([Ll])ift(s?)\b", lambda m: ("E" if m[1] == "L" else "e") + "levator" + m[2], o[k])
+                o[k] = re.sub(r"\b([Aa]) (?=elevator)", r"\1n ", o[k]).replace("kerbs", "curbs").replace("service centre", "service center")
         for need, has in (("access", p["access"]["status"] != "not-checked"), ("hours", p["hours"]), ("price", p["priceAdultYen"] is not None), ("toilet", p["toilet"])):
             if has and need not in facts:
                 bad.append((p["id"], "no quote for", need))
@@ -44,5 +52,6 @@ for b in bad:
     print("PROBLEM", *b)
 if bad:
     sys.exit(f"{len(bad)} problems, nothing written")
-(ROOT / "app/data/places.json").write_text(json.dumps({"from": "2027-01-01", "to": "2027-03-31", "places": out, "days": extra["days"]}, ensure_ascii=False, indent=1) + "\n")
+old = json.loads((ROOT / "app/data/places.json").read_text()).get("pictures", {})  # made by build_photos.py
+(ROOT / "app/data/places.json").write_text(json.dumps({"from": "2027-01-01", "to": "2027-12-31", "checkedTo": "2027-03-31", "places": out, "days": extra["days"], "pictures": old}, ensure_ascii=False, indent=1) + "\n")
 print(len(out), "places,", len(extra["days"]), "ready days")

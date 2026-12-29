@@ -1,6 +1,7 @@
 {
  "from": "2027-01-01",
- "to": "2027-03-31",
+ "to": "2027-12-31",
+ "checkedTo": "2027-03-31",
  "places": [
   {
    "id": "tokyo-tower",
@@ -40,7 +41,7 @@
    "whyJa": "赤い東京タワーの高さ150mの展望台から街を眺める。",
    "access": {
     "status": "step-free",
-    "note": "Staff guide you step-free from the entrance to the Main Deck lift, which stops at 2F. Ask staff for 1F. Top Deck access not confirmed.",
+    "note": "Staff guide you step-free from the entrance to the Main Deck elevator, which stops at 2F. Ask staff for 1F. Top Deck access not confirmed.",
     "noteJa": "入口からメインデッキのエレベーターまで係員がバリアフリーで案内。到着は2階、1階へは係員に申し出を。トップデッキは未確認。",
     "url": "https://en.tokyotower.co.jp/access/barrierfree/"
    },
@@ -86,9 +87,11 @@
    "whyJa": "東京タワーのそばにある大きな本堂にお参りする。",
    "access": {
     "status": "partly",
-    "note": "Lift inside the main hall; ask staff. The front has flights of 18 and 25 steps, and the site does not name a step-free entrance.",
+    "note": "Elevator inside the main hall; ask staff. The front has flights of 18 and 25 steps, and the site does not name a step-free entrance.",
     "noteJa": "本堂内にエレベーターあり、車いすの貸し出しも係員へ。正面は18段と25段の階段で、段差のない入口は公式サイトに記載なし。",
-    "url": "https://www.zojoji.or.jp/faq/"
+    "url": "https://www.zojoji.or.jp/faq/",
+    "limit": "Stairs at the front, elevator inside: ask staff",
+    "limitJa": "正面は階段。本堂内のエレベーターは係員へ"
    },
    "toilet": null,
    "url": "https://www.zojoji.or.jp/",
@@ -124,7 +127,7 @@
     "sun": "00:00-24:00"
    },
    "lastEntry": null,
-   "closedNote": "Park always open; the service centre and sports facilities close over New Year.",
+   "closedNote": "Park always open; the service center and sports facilities close over New Year.",
    "closedNoteJa": "公園は常時開園。サービスセンターと運動施設は年末年始休み。",
    "closedDates": [],
    "priceAdultYen": 0,
@@ -134,7 +137,9 @@
     "status": "partly",
     "note": "Follow the official barrier-free map. It marks steps at several points, slopes of 8% or more, and stone paving where a helper is advised.",
     "noteJa": "公式マップのバリアフリールートを利用。数か所に段差、8%以上の勾配、介助者の同行を勧める石畳の区間あり。",
-    "url": "https://www.tokyo-park.or.jp/park/siba/facility/index.html"
+    "url": "https://www.tokyo-park.or.jp/park/siba/facility/index.html",
+    "limit": "Some steps, steep paths and rough paving",
+    "limitJa": "一部に段差、急な勾配、石畳あり"
    },
    "toilet": true,
    "url": "https://www.tokyo-park.or.jp/park/siba/index.html",
@@ -178,7 +183,9 @@
     "status": "partly",
     "note": "Use the wheelchair route on the official map. It marks some steps, steeper slopes and puddles after rain. Nakajima teahouse is not on the route.",
     "noteJa": "公式マップの車いす通行可ルートを利用。一部に段差、急な勾配、雨天時の水たまりあり。中島の御茶屋はルート外。",
-    "url": "https://www.tokyo-park.or.jp/park/hama-rikyu/assets/files/hama_bf.pdf"
+    "url": "https://www.tokyo-park.or.jp/park/hama-rikyu/assets/files/hama_bf.pdf",
+    "limit": "A marked wheelchair route, some steps and steep parts",
+    "limitJa": "車いすルートあり。一部に段差と急な勾配"
    },
    "toilet": true,
    "url": "https://www.tokyo-park.or.jp/park/hama-rikyu/index.html",
@@ -222,7 +229,9 @@
     "status": "partly",
     "note": "Wheelchairs can visit on the outer route shown on the official map. The pond islands and causeway are not on it. One loan wheelchair.",
     "noteJa": "車いすで観覧可。公式マップの外周ルートを利用。池の島と西湖の堤はルート外。貸出用車いすは1台。",
-    "url": "https://www.tokyo-park.or.jp/park/kyu-shiba-rikyu/faq/index.html"
+    "url": "https://www.tokyo-park.or.jp/park/kyu-shiba-rikyu/faq/index.html",
+    "limit": "The outer path only, not the pond islands",
+    "limitJa": "外周の園路のみ。池の島へは行けません"
    },
    "toilet": true,
    "url": "https://www.tokyo-park.or.jp/park/kyu-shiba-rikyu/index.html",
@@ -257,9 +266,11 @@
    "whyJa": "老舗の飲食店やカフェ、小さな店が並ぶ商店街を歩く。",
    "access": {
     "status": "not-checked",
-    "note": "The official site gives no information on steps, kerbs, shop entrances or accessible toilets.",
+    "note": "The official site gives no information on steps, curbs, shop entrances or accessible toilets.",
     "noteJa": "公式サイトに、段差、店舗の入口、車いす対応トイレの情報がない。",
-    "url": null
+    "url": null,
+    "limit": "The official site says nothing about steps",
+    "limitJa": "公式サイトに段差の情報なし"
    },
    "toilet": null,
    "url": "https://www.azabujuban.or.jp/",
@@ -305,7 +316,9 @@
     "status": "not-checked",
     "note": "Barrier-free routes are only on the digital map, which was not checked. Manual and electric wheelchairs on loan at Tower Plaza B1.",
     "noteJa": "バリアフリールートはデジタルマップでのみ案内され、内容は未確認。タワープラザB1で手動・電動車いすを貸出。",
-    "url": "https://www.azabudai-hills.com/information/index.html"
+    "url": "https://www.azabudai-hills.com/information/index.html",
+    "limit": "We haven't checked its step-free map",
+    "limitJa": "バリアフリーマップの内容は未確認"
    },
    "toilet": true,
    "url": "https://www.azabudai-hills.com/en/",
@@ -357,9 +370,11 @@
    "whyJa": "動くデジタルアートが広がる暗い空間を歩く。",
    "access": {
     "status": "partly",
-    "note": "Enter by lift. Some artworks are off limits to wheelchairs, and you may wait. Electric chairs must keep to 2 km/h or be swapped.",
-    "noteJa": "エレベーターで入場可。車いすで体験できない作品があり、入場待ちの場合も。時速2km以下に保てない電動車いすは乗り換え。",
-    "url": "https://www.teamlab.art/e/tokyo/"
+    "note": "Enter by elevator. Some artworks are off limits to wheelchairs, and you may wait. Electric chairs must keep to 2 km/h or be swapped.",
+    "noteJa": "エレベーターで入場可。車いすで体験できない作品があり、入場をお待ちいただく場合があります。時速2km以下に保てない電動車いすは乗り換え。",
+    "url": "https://www.teamlab.art/e/tokyo/",
+    "limit": "Elevator in, but some artworks are off limits",
+    "limitJa": "エレベーターで入場。一部の作品は体験不可"
    },
    "toilet": null,
    "url": "https://www.teamlab.art/e/tokyo/",
@@ -413,11 +428,24 @@
     "status": "partly",
     "note": "Wheelchairs can be used inside, with a wheelchair lift. The Wave UFO work has stairs and bars wheelchairs. Joystick chairs allowed, handlebar scooters not.",
     "noteJa": "館内は車いす利用可、対応エレベーターあり。作品「Wave UFO」は階段のため車いす不可。ハンドル型電動車いすは入館不可。",
-    "url": "https://art-view.roppongihills.com/jp/info/services/"
+    "url": "https://art-view.roppongihills.com/jp/info/services/",
+    "limit": "Wheelchair lift inside, but one artwork has stairs",
+    "limitJa": "館内にエレベーターあり。階段の作品が1点"
    },
    "toilet": true,
    "url": "https://www.mori.art.museum/en/",
-   "checked": "2026-12-29"
+   "checked": "2026-12-29",
+   "unsureDates": [
+    "2027-04",
+    "2027-05",
+    "2027-06",
+    "2027-07",
+    "2027-08",
+    "2027-09",
+    "2027-10",
+    "2027-11",
+    "2027-12"
+   ]
   },
   {
    "id": "tokyo-city-view",
@@ -465,7 +493,9 @@
     "status": "partly",
     "note": "Wheelchairs can be used on the indoor 52F deck, with a wheelchair lift. The rooftop Sky Deck has steps, bars wheelchairs and is currently closed.",
     "noteJa": "52階の屋内展望台は車いす利用可、対応エレベーターあり。屋上スカイデッキは段差があり車いす不可、現在は閉鎖中。",
-    "url": "https://art-view.roppongihills.com/jp/info/services/"
+    "url": "https://art-view.roppongihills.com/jp/info/services/",
+    "limit": "The indoor deck, not the rooftop",
+    "limitJa": "屋内展望台のみ。屋上は不可"
    },
    "toilet": true,
    "url": "https://tcv.roppongihills.com/en/",
@@ -516,7 +546,7 @@
    "whyJa": "ガラス張りの大きな美術館で、企画展や公募展を見る。",
    "access": {
     "status": "step-free",
-    "note": "Nogizaka Station exit 6 connects directly by lift. From Roppongi (Oedo line), use the exit 7 lift. Museum lifts take wheelchairs; 15 loan chairs.",
+    "note": "Nogizaka Station exit 6 connects directly by elevator. From Roppongi (Oedo line), use the exit 7 elevator. Museum elevators take wheelchairs; 15 loan chairs.",
     "noteJa": "乃木坂駅6番出口からエレベーターで直結。大江戸線六本木駅は7番出口のエレベーターを利用。館内エレベーターは車いす対応、貸出15台。",
     "url": "https://www.nact.jp/english/information/barrierfree/"
    },
@@ -561,7 +591,7 @@
    "whyJa": "大きな複合施設でショップやカフェを巡る。",
    "access": {
     "status": "step-free",
-    "note": "Use the Oedo line passage to B2F; the Hibiya line passage has stairs. Inside is almost all barrier-free, with a lift for the 3F step.",
+    "note": "Use the Oedo line passage to B2F; the Hibiya line passage has stairs. Inside is almost all barrier-free, with an elevator for the 3F step.",
     "noteJa": "大江戸線六本木駅から地下2階に直結。日比谷線からの通路は階段あり。館内はほとんどバリアフリー、3階の段差には昇降機。",
     "url": "https://www.tokyo-midtown.com/jp/service/hcp/"
    },
@@ -608,8 +638,10 @@
    "access": {
     "status": "not-checked",
     "note": "The official pages checked say nothing about steps, ramps or wheelchair access. Ask first: 03-3478-3001.",
-    "noteJa": "確認した公式ページに、段差、スロープ、車いすでの参拝の記載がない。事前に要確認：03-3478-3001。",
-    "url": null
+    "noteJa": "確認した公式ページに、段差、スロープ、車いすでの参拝の記載がない。事前にお問い合わせください：03-3478-3001。",
+    "url": null,
+    "limit": "The official site says nothing about steps",
+    "limitJa": "公式サイトに段差の情報なし"
    },
    "toilet": null,
    "url": "https://nogijinja.or.jp/english/",
@@ -664,9 +696,11 @@
    "whyJa": "国賓を迎える迎賓館の、華やかな広間を見学する。",
    "access": {
     "status": "partly",
-    "note": "Use the separate ramped entrance; the main one has 16 steps. Lift inside, ask staff. Main garden is gravel. Japanese-style annex bars wheelchairs.",
+    "note": "Use the separate ramped entrance; the main one has 16 steps. Elevator inside, ask staff. Main garden is gravel. Japanese-style annex bars wheelchairs.",
     "noteJa": "本館正面は16段の階段。車いすはスロープのある別の入口へ。館内エレベーターは係員に依頼。主庭は砂利、和風別館は車いす不可。",
-    "url": "https://www.geihinkan.go.jp/en/akasaka/visit/barrier_free/"
+    "url": "https://www.geihinkan.go.jp/en/akasaka/visit/barrier_free/",
+    "limit": "Ramped side entrance, gravel in the garden",
+    "limitJa": "スロープのある別の入口。庭は砂利"
    },
    "toilet": true,
    "url": "https://www.geihinkan.go.jp/en/akasaka/",
@@ -677,7 +711,16 @@
     "2027-01-23",
     "2027-01-24",
     "2027-01-25",
-    "2027-03"
+    "2027-03",
+    "2027-04",
+    "2027-05",
+    "2027-06",
+    "2027-07",
+    "2027-08",
+    "2027-09",
+    "2027-10",
+    "2027-11",
+    "2027-12"
    ]
   },
   {
@@ -721,9 +764,11 @@
    "whyJa": "国立競技場の近くで、体験型のオリンピック展示を見る。",
    "access": {
     "status": "not-checked",
-    "note": "The site says you can visit in a wheelchair and lends one, but gives no lift or step-free route to the 2F exhibition.",
+    "note": "The site says you can visit in a wheelchair and lends one, but gives no elevator or step-free route to the 2F exhibition.",
     "noteJa": "車いすでの観覧は可能、貸出1台と記載。ただし2階展示へのエレベーターや段差のない経路の記載がない。",
-    "url": "https://japan-olympicmuseum.jp/jp/faq/"
+    "url": "https://japan-olympicmuseum.jp/jp/faq/",
+    "limit": "No word on an elevator to the exhibition",
+    "limitJa": "展示室へのエレベーターの記載なし"
    },
    "toilet": null,
    "url": "https://japan-olympicmuseum.jp/en/",
@@ -792,7 +837,7 @@
    "whyJa": "スタジアム5階にある1周850mの遊歩道を歩き、東京の街を眺めます。",
    "access": {
     "status": "step-free",
-    "note": "Use lift N2 near Gate A; the other ways up are stairs. Part of the loop has building works. No loan wheelchairs.",
+    "note": "Use elevator N2 near Gate A; the other ways up are stairs. Part of the loop has building works. No loan wheelchairs.",
     "noteJa": "Aゲート付近のN2エレベーターを利用。ほかの出入口は階段。ルートの一部は工事中。車いすの貸出なし。",
     "url": "https://jns-e.com/faq/"
    },
@@ -801,7 +846,16 @@
    "checked": "2026-12-29",
    "unsureDates": [
     "2027-02",
-    "2027-03"
+    "2027-03",
+    "2027-04",
+    "2027-05",
+    "2027-06",
+    "2027-07",
+    "2027-08",
+    "2027-09",
+    "2027-10",
+    "2027-11",
+    "2027-12"
    ]
   },
   {
@@ -850,8 +904,10 @@
    "access": {
     "status": "partly",
     "note": "Formal and Japanese gardens have gravel; some paths have slopes or steps. Get the UD map. From Sendagaya take the flat route. Free loan wheelchairs.",
-    "noteJa": "整形式庭園と日本庭園は砂利。坂や段差のある園路あり。UDマップを確認。千駄ヶ谷駅からは平坦なルートを。車椅子の無料貸出あり。",
-    "url": "https://policies.env.go.jp/national-garden/shinjukugyoen/guide/ud/"
+    "noteJa": "整形式庭園と日本庭園は砂利。坂や段差のある園路あり。UDマップを確認。千駄ヶ谷駅からは平坦なルートを。車いすの無料貸出あり。",
+    "url": "https://policies.env.go.jp/national-garden/shinjukugyoen/guide/ud/",
+    "limit": "Some gravel, slopes and steps",
+    "limitJa": "一部に砂利、坂、段差あり"
    },
    "toilet": true,
    "url": "https://policies.env.go.jp/national-garden/shinjukugyoen/english/",
@@ -898,7 +954,9 @@
     "status": "partly",
     "note": "Approach paths are gravel. Main shrine is 10 minutes or more from the entrance. Wheelchairs at the entrance. Shrine steps are not described.",
     "noteJa": "参道は玉砂利。入口から御社殿まで10分以上。入口に車いすあり。御社殿の段差についての案内は見つかりません。",
-    "url": "https://www.meijijingu.or.jp/en/access/"
+    "url": "https://www.meijijingu.or.jp/en/access/",
+    "limit": "Long gravel paths, shrine steps not described",
+    "limitJa": "長い砂利道。御社殿の段差は記載なし"
    },
    "toilet": null,
    "url": "https://www.meijijingu.or.jp/en/",
@@ -945,8 +1003,8 @@
    "whyJa": "食品売場やレストランもある大きな百貨店で買い物ができます。",
    "access": {
     "status": "step-free",
-    "note": "The store calls the building barrier-free. From JR New South Gate, its wheelchair route leads to the 2F JR entrance. Priority lifts; loan wheelchairs.",
-    "noteJa": "公式にバリアフリーの建物と案内。JR新南改札からの車椅子ルートは2階JR口へ。優先エレベーターと車いす貸出あり。",
+    "note": "The store calls the building barrier-free. From JR New South Gate, its wheelchair route leads to the 2F JR entrance. Priority elevators; loan wheelchairs.",
+    "noteJa": "公式にバリアフリーの建物と案内。JR新南改札からの車いすルートは2階JR口へ。優先エレベーターと車いす貸出あり。",
     "url": "https://www.takashimaya.co.jp/shinjuku/wheelchair/index.html"
    },
    "toilet": true,
@@ -994,9 +1052,11 @@
    "whyJa": "タワー2階のフードホールで食事やお酒を楽しめます。",
    "access": {
     "status": "not-checked",
-    "note": "Multipurpose toilet on 2F, for customers only. The site does not describe a step-free entrance or lifts to the hall.",
+    "note": "Multipurpose toilet on 2F, for customers only. The site does not describe a step-free entrance or elevators to the hall.",
     "noteJa": "2階に多目的トイレあり（利用客のみ）。段差のない入口やエレベーターの案内は見つかりません。",
-    "url": "https://www.tokyu-kabukicho-tower.jp/faq/"
+    "url": "https://www.tokyu-kabukicho-tower.jp/faq/",
+    "limit": "No word on a step-free entrance",
+    "limitJa": "段差のない入口の記載なし"
    },
    "toilet": true,
    "url": "https://www.tokyu-kabukicho-tower.jp/",
@@ -1043,7 +1103,7 @@
    "whyJa": "都庁舎の45階から東京の街を見渡せます。",
    "access": {
     "status": "step-free",
-    "note": "Take the observatory lift from 1F of Building No. 1. Ask guards for the barrier-free route between 1F and 2F. Loan wheelchairs, manual and electric.",
+    "note": "Take the observatory elevator from 1F of Building No. 1. Ask guards for the barrier-free route between 1F and 2F. Loan wheelchairs, manual and electric.",
     "noteJa": "第一本庁舎1階から展望室専用エレベーターへ。1階と2階の間のバリアフリールートは警備員に確認。手動・電動車いすの貸出あり。",
     "url": "https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai"
    },
@@ -1082,8 +1142,10 @@
    "access": {
     "status": "not-checked",
     "note": "Official wheelchair route runs from Tochomae exit A4 to the park entrance by SHUKNOVA. Paths inside are not described. Some areas have wood chips.",
-    "noteJa": "都庁前駅A4出口からSHUKNOVA横の入口まで公式の車椅子ルートあり。園内の園路は案内なし。一部はウッドチップ。",
-    "url": "https://shinjukuchuo-park.jp/wp-content/uploads/2023/10/a7530e9fb5dba8bb92b1407bb59c5465-1.pdf"
+    "noteJa": "都庁前駅A4出口からSHUKNOVA横の入口まで公式の車いすルートあり。園内の園路は案内なし。一部はウッドチップ。",
+    "url": "https://shinjukuchuo-park.jp/wp-content/uploads/2023/10/a7530e9fb5dba8bb92b1407bb59c5465-1.pdf",
+    "limit": "Step-free to the park, paths inside not described",
+    "limitJa": "公園の入口まで段差なし。園内は記載なし"
    },
    "toilet": true,
    "url": "https://shinjukuchuo-park.jp/",
@@ -1154,7 +1216,7 @@
    "access": {
     "status": "step-free",
     "note": "The whole building, galleries included, is barrier-free. Site has a route map from Shinjuku Station. Loan wheelchairs at reception. Toilets on 2F and 5F.",
-    "noteJa": "展示室を含め全館バリアフリー。新宿駅からのバリアフリールート図あり。車椅子は受付で貸出。車椅子用トイレは2階と5階。",
+    "noteJa": "展示室を含め全館バリアフリー。新宿駅からのバリアフリールート図あり。車いすは受付で貸出。車いす用トイレは2階と5階。",
     "url": "https://www.sompo-museum.org/information/visit/"
    },
    "toilet": true,
@@ -1163,6 +1225,17 @@
    "openDates": [
     "2027-01-11",
     "2027-03-22"
+   ],
+   "unsureDates": [
+    "2027-04",
+    "2027-05",
+    "2027-06",
+    "2027-07",
+    "2027-08",
+    "2027-09",
+    "2027-10",
+    "2027-11",
+    "2027-12"
    ]
   },
   {
@@ -1207,7 +1280,9 @@
     "status": "not-checked",
     "note": "Loan wheelchairs at the 1F front desk; multipurpose toilets on some floors. The site does not say the entrances are step-free.",
     "noteJa": "1階正面案内所で車いす貸出。多機能トイレのある階あり。入口に段差がないかは案内なし。",
-    "url": "https://www.keionet.com/info/shinjuku/service/"
+    "url": "https://www.keionet.com/info/shinjuku/service/",
+    "limit": "No word on a step-free entrance",
+    "limitJa": "段差のない入口の記載なし"
    },
    "toilet": true,
    "url": "https://www.keionet.com/info/shinjuku/",
@@ -1256,7 +1331,9 @@
     "status": "not-checked",
     "note": "No official word on a step-free entrance. Inside, wheelchair lifts serve 3F and B1 halls of the Global Gallery: call staff by intercom.",
     "noteJa": "段差のない入口の案内は見つかりません。地球館3階と地下1階の展示室に車いす用リフトあり。インターホンで係員を呼びます。",
-    "url": "https://www.kahaku.go.jp/english/riyou/kannai-guide/accessibility.html"
+    "url": "https://www.kahaku.go.jp/english/riyou/kannai-guide/accessibility.html",
+    "limit": "No word on a step-free entrance",
+    "limitJa": "段差のない入口の記載なし"
    },
    "toilet": true,
    "url": "https://www.kahaku.go.jp/english/",
@@ -1306,9 +1383,11 @@
    "whyJa": "橋でつながる東園と西園で動物を見られます。",
    "access": {
     "status": "partly",
-    "note": "Wheelchair users can reach every area, but some slopes are steep. Use the Aesop Bridge lift between East and West Gardens. Free loan wheelchairs.",
+    "note": "Wheelchair users can reach every area, but some slopes are steep. Use the Aesop Bridge elevator between East and West Gardens. Free loan wheelchairs.",
     "noteJa": "車いすで行けない場所はないが、急な坂あり。東園と西園の間はいそっぷ橋のエレベーターを利用。車いすの無料貸出あり。",
-    "url": "https://www.tokyo-zoo.net/en/ueno/visitor-info/accessibility/index.html"
+    "url": "https://www.tokyo-zoo.net/en/ueno/visitor-info/accessibility/index.html",
+    "limit": "You can reach every area, but some slopes are steep",
+    "limitJa": "すべてのエリアに行けますが、急な坂あり"
    },
    "toilet": true,
    "url": "https://www.tokyo-zoo.net/en/ueno/",
@@ -1353,7 +1432,7 @@
    "access": {
     "status": "step-free",
     "note": "Smooth, almost level path all round the pond, and a deck for close views. Accessible toilet near Shitamachi Museum. No loan wheelchairs.",
-    "noteJa": "池のまわりはなめらかでほぼ平らな道。デッキから間近に池を見られます。下町風俗資料館近くに車いす対応トイレ。車いす貸出なし。",
+    "noteJa": "池のまわりはなめらかでほぼ平らな道。デッキから間近に池を見られます。したまちミュージアム（旧・下町風俗資料館）近くに車いす対応トイレ。車いす貸出なし。",
     "url": "https://www.sangyo-rodo1.metro.tokyo.lg.jp/tourism/accessible/en/course16_03.html"
    },
    "toilet": true,
@@ -1388,7 +1467,9 @@
     "status": "partly",
     "note": "The street is flat but can be very crowded, above all on weekends and holidays. Access differs by shop. No public toilets.",
     "noteJa": "通りは平らですが、週末や祝日はとても混みます。店内の対応は店ごとに異なります。公衆トイレなし。",
-    "url": "https://www.sangyo-rodo1.metro.tokyo.lg.jp/tourism/accessible/en/course16_03.html"
+    "url": "https://www.sangyo-rodo1.metro.tokyo.lg.jp/tourism/accessible/en/course16_03.html",
+    "limit": "Flat street, very crowded, shops differ",
+    "limitJa": "通りは平ら。混雑し、店ごとに対応が違います"
    },
    "toilet": null,
    "url": "https://www.ameyoko.net/",
@@ -1430,7 +1511,9 @@
     "status": "partly",
     "note": "Use the stair-free Kasuga-dori entrance. It is on a hill; coming from Hongo avoids the steepest part. Main hall steps are not described.",
     "noteJa": "春日通り側から階段なしで境内へ。坂の上にあり、本郷側から来ると急な坂を避けられます。本殿の段差についての案内なし。",
-    "url": "https://www.yushimatenjin.or.jp/en/access/"
+    "url": "https://www.yushimatenjin.or.jp/en/access/",
+    "limit": "A stair-free entrance, on a hill",
+    "limitJa": "階段のない入口あり。坂の上です"
    },
    "toilet": true,
    "url": "https://www.yushimatenjin.or.jp/en/",
@@ -1473,8 +1556,10 @@
    "access": {
     "status": "partly",
     "note": "Call ahead for the ramp at the 7 entrance steps. Upper floor not reachable. Japanese house: 18 cm step, needs lifting. Gravel off route.",
-    "noteJa": "玄関は階段7段、スロープは事前連絡を。洋館2階は不可。和館へは約18cmの段差で車いすを持ち上げる必要あり。ルート外は大きい砂利。",
-    "url": "https://www.tokyo-park.or.jp/park/kyu-iwasaki-tei/assets/%E8%BB%8A%E3%81%84%E3%81%99%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%94%A8202609%E6%94%B9%E8%A8%82%E7%89%88.pdf"
+    "noteJa": "玄関は階段7段、スロープの利用は事前にご連絡ください。洋館2階は不可。和館へは約18cmの段差で車いすを持ち上げる必要あり。ルート外は大きい砂利。",
+    "url": "https://www.tokyo-park.or.jp/park/kyu-iwasaki-tei/assets/%E8%BB%8A%E3%81%84%E3%81%99%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%94%A8202609%E6%94%B9%E8%A8%82%E7%89%88.pdf",
+    "limit": "7 steps at the door: call ahead for the ramp",
+    "limitJa": "入口に7段。スロープは事前に電話を"
    },
    "toilet": true,
    "url": "https://www.tokyo-park.or.jp/park/kyu-iwasaki-tei/",
@@ -1494,21 +1579,20 @@
   },
   {
    "id": "ueno",
-   "name": "Ueno at an easy pace",
-   "ja": "ゆっくり上野",
+   "name": "Ueno: a pond, a zoo and a market",
+   "ja": "上野の池と動物園と市場",
    "places": [
     "shinobazu-pond-ueno-park",
-    "kyu-iwasaki-tei-gardens",
+    "ueno-zoo",
     "ameyoko"
    ]
   },
   {
    "id": "art",
-   "name": "Art in Roppongi",
-   "ja": "六本木でアート",
+   "name": "Art and shops in Roppongi",
+   "ja": "六本木でアートと買い物",
    "places": [
     "national-art-center-tokyo",
-    "mori-art-museum",
     "tokyo-midtown"
    ]
   },
@@ -1522,5 +1606,268 @@
     "takashimaya-shinjuku"
    ]
   }
- ]
+ ],
+ "pictures": {
+  "akasaka-palace": {
+   "c": "#7d868a",
+   "alt": "The front of Akasaka Palace at the end of a wide drive",
+   "altJa": "広い前庭の先に見える迎賓館赤坂離宮",
+   "by": "Eterna Media",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/akaka-palace-in-tokyo-on-cloudy-day-35560656/"
+  },
+  "ameyoko": {
+   "c": "#927b71",
+   "alt": "Ameyoko market street, full of people and signs",
+   "altJa": "人と看板でいっぱいのアメ横",
+   "by": "Iban Lopez Luna",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/bustling-street-market-in-tokyo-s-ameyoko-district-37416718/"
+  },
+  "azabu-juban-shopping-street": {
+   "c": "#857c7f",
+   "alt": "Paved shopping street at dusk with lit shop fronts and parked bicycles",
+   "altJa": "明かりがともる店が並ぶ、夕暮れの石畳の商店街",
+   "by": "kcomiida",
+   "lic": "CC BY-SA 3.0",
+   "url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E9%BA%BB%E5%B8%83%E5%8D%81%E7%95%AA%E5%95%86%E5%BA%97%E8%A1%97_-_panoramio.jpg"
+  },
+  "azabudai-hills": {
+   "c": "#727d82",
+   "alt": "The curved roof and the main tower of Azabudai Hills",
+   "altJa": "麻布台ヒルズの曲線の屋根と高層ビル",
+   "by": "Halil Fatih Çetin",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/futuristic-hill-roof-of-azabudai-hills-mori-building-in-tokyo-27164603/"
+  },
+  "hamarikyu-gardens": {
+   "c": "#6a6c5a",
+   "alt": "Hamarikyu Gardens from above, with tall buildings behind",
+   "altJa": "上から見た浜離宮恩賜庭園と高層ビル",
+   "by": "Moussa Idrissi",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/stunning-urban-park-view-in-tokyo-31349212/"
+  },
+  "kabukicho-tower-food-hall": {
+   "c": "#8a93a8",
+   "alt": "Glass tower with a crown like white waves rising over Shinjuku",
+   "altJa": "新宿の街にそびえる、白い波のような頂部のガラスの塔",
+   "by": "Kakidai",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tokyu_Kabukicho_Tower_1.jpg"
+  },
+  "keio-department-store": {
+   "c": "#8ea5c3",
+   "alt": "Long side of the department store under a clear blue sky",
+   "altJa": "青空の下に横長に続く百貨店の外壁",
+   "by": "MaedaAkihiko",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Shinjuku_Keio-Department-store.jpg"
+  },
+  "kyu-iwasaki-tei-gardens": {
+   "c": "#8c8978",
+   "alt": "Cream Western-style mansion with two-storey verandas on a lawn",
+   "altJa": "芝生の庭に立つ、二階建てベランダのあるクリーム色の洋館",
+   "by": "OSTEONARIUM",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%97%A7%E5%B2%A9%E5%B4%8E%E9%82%B8%E5%BA%AD%E5%9C%92_%E5%8D%97%E5%81%B4.jpg"
+  },
+  "kyu-shiba-rikyu-gardens": {
+   "c": "#798b89",
+   "alt": "Garden pond with pines and rocks, city towers reflected in the water",
+   "altJa": "松と石組みに囲まれた池と、水面に映る高層ビル",
+   "by": "Yoshio Kohara",
+   "lic": "CC BY 3.0",
+   "url": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%97%A7%E8%8A%9D%E9%9B%A2%E5%AE%AE%E6%81%A9%E8%B3%9C%E5%BA%AD%E5%9C%92_-_panoramio_(13)_(2014-11-14_12.25_by_Yoshio_Kohara).jpg"
+  },
+  "meiji-jingu": {
+   "c": "#686c52",
+   "alt": "A wooden torii gate at Meiji Jingu among green trees",
+   "altJa": "緑に囲まれた明治神宮の鳥居",
+   "by": "Vinny Anugraha",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/majestic-torii-gate-at-meiji-shrine-entrance-33250722/"
+  },
+  "mori-art-museum": {
+   "c": "#608396",
+   "alt": "Roppongi Hills Mori Tower from below",
+   "altJa": "見上げた六本木ヒルズ森タワー",
+   "by": "ON VIXION",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/roppongi-hills-mori-tower-in-tokyo-in-japan-19020775/"
+  },
+  "national-art-center-tokyo": {
+   "c": "#707d80",
+   "alt": "The wavy glass front of the National Art Center, Tokyo",
+   "altJa": "国立新美術館の波打つガラスの外観",
+   "by": "Muharrem Alper",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/modern-architecture-of-nact-in-tokyo-japan-35173045/"
+  },
+  "national-museum-nature-science": {
+   "c": "#838c9d",
+   "alt": "Brick and stone museum building with a flag, under a clear blue sky",
+   "altJa": "青空の下に立つ、れんがと石造りの博物館の建物",
+   "by": "Dick Thomas Johnson",
+   "lic": "CC BY 2.0",
+   "url": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Nature_and_Science,_Tokyo_-_Feb_5,_2023_(1).jpg"
+  },
+  "national-stadium-sora-no-mori": {
+   "c": "#585c56",
+   "alt": "The National Stadium with a black taxi passing",
+   "altJa": "国立競技場と、前を走る黒いタクシー",
+   "by": "Iban Lopez Luna",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/tokyo-national-stadium-with-passing-black-taxi-37849756/"
+  },
+  "nogi-shrine": {
+   "c": "#7b7f76",
+   "alt": "Low wooden shrine hall with a wide brown roof among green trees",
+   "altJa": "緑の木々に囲まれた、大きな茶色の屋根の拝殿",
+   "by": "Rs1421",
+   "lic": "CC BY-SA 3.0",
+   "url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nogi-Shrine-Tokyo-01.jpg"
+  },
+  "shiba-park": {
+   "c": "#7197a4",
+   "alt": "Tokyo Tower seen between green trees",
+   "altJa": "緑の木々の間に見える東京タワー",
+   "by": "Brian Zhang",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/tokyo-tower-framed-by-lush-greenery-on-a-sunny-day-32132887/"
+  },
+  "shinjuku-central-park": {
+   "c": "#8d93ac",
+   "alt": "Pink cherry blossom in front of tall orange hotel towers and blue sky",
+   "altJa": "青空と高層ホテルを背景に咲く、公園の桜",
+   "by": "くろふね",
+   "lic": "CC BY 3.0",
+   "url": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%96%B0%E5%AE%BF%E4%B8%AD%E5%A4%AE%E5%85%AC%E5%9C%92_-_panoramio_(7).jpg"
+  },
+  "shinjuku-gyoen": {
+   "c": "#587b99",
+   "alt": "Trees and towers mirrored in a pond at Shinjuku Gyoen",
+   "altJa": "新宿御苑の池に映る木々と高層ビル",
+   "by": "Dilip Kumar Ghosh",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/tokyo-skyline-reflected-in-shinjuku-gyoen-pond-28405153/"
+  },
+  "shinobazu-pond-ueno-park": {
+   "c": "#737868",
+   "alt": "Boats on Shinobazu Pond with towers behind",
+   "altJa": "不忍池のボートと高層ビル",
+   "by": "Nizar F",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/scenic-view-of-tokyo-skyline-and-boats-on-pond-34546162/"
+  },
+  "sompo-museum-of-art": {
+   "c": "#666d7a",
+   "alt": "Pale museum building with a curved wall among Shinjuku's skyscrapers",
+   "altJa": "新宿の高層ビルの間に立つ、曲線の壁の白い美術館",
+   "by": "Asanagi",
+   "lic": "CC0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Sompo_Museum_of_Art_2024-01-25.jpg"
+  },
+  "takashimaya-shinjuku": {
+   "c": "#9a9fa4",
+   "alt": "Long department store building with a glass top above the railway tracks",
+   "altJa": "線路沿いに建つ、上部がガラス張りの大きな百貨店",
+   "by": "MaedaAkihiko",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Takashimaya-Times-Square.jpg"
+  },
+  "teamlab-borderless": {
+   "c": "#506571",
+   "alt": "The Azabudai Hills towers, home of the museum, and Tokyo Tower",
+   "altJa": "美術館のある麻布台ヒルズの高層ビルと東京タワー",
+   "by": "Thibeau Viaene",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/skyscrapers-in-tokyo-in-japan-20343295/"
+  },
+  "tmg-observatories": {
+   "c": "#857f74",
+   "alt": "The twin towers of the Tokyo Metropolitan Government Building",
+   "altJa": "東京都庁の二つの塔",
+   "by": "Bensu Günay",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/tokyo-metropolitan-government-building-skyscrapers-35074673/"
+  },
+  "tokyo-city-view": {
+   "c": "#837f73",
+   "alt": "Tokyo from above with Tokyo Tower in the middle",
+   "altJa": "上から見た東京の街と東京タワー",
+   "by": "Shakur Muller",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/tokyo-tower-at-dawn-18846368/"
+  },
+  "tokyo-midtown": {
+   "c": "#61615e",
+   "alt": "Autumn trees in a plaza between glass towers and a steel canopy",
+   "altJa": "ガラスの高層ビルと大屋根に囲まれた広場の紅葉",
+   "by": "Syced",
+   "lic": "CC0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:November_2023,_autumn_colors_and_Roppongi_Midtown.jpg"
+  },
+  "tokyo-tower": {
+   "c": "#7387a9",
+   "alt": "Tokyo Tower, red and white, against a blue sky",
+   "altJa": "青空と赤白の東京タワー",
+   "by": "王 奕鈞",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/iconic-tokyo-tower-under-clear-blue-sky-35100437/"
+  },
+  "ueno-zoo": {
+   "c": "#5c6758",
+   "alt": "Shoebill, a tall blue-grey bird with a huge beak, standing in long grass",
+   "altJa": "草の中に立つ、大きなくちばしの青灰色の鳥ハシビロコウ",
+   "by": "Souka Kinmei",
+   "lic": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Shoebill(Ueno).jpg"
+  },
+  "yushima-tenjin": {
+   "c": "#616871",
+   "alt": "Shrine hall with curved roofs and gold details lit up under a dusky blue sky",
+   "altJa": "薄明の青空の下、明かりに輝く曲線の屋根と金の飾りの社殿",
+   "by": "Manish Prabhune",
+   "lic": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Yushima_Tenjin_Shrine,_Tokyo.jpg"
+  },
+  "zojoji": {
+   "c": "#4e6885",
+   "alt": "The main hall roof of Zojoji temple with Tokyo Tower behind it",
+   "altJa": "増上寺の大殿の屋根と、後ろに立つ東京タワー",
+   "by": "Travel with Lenses",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/zojoji-temple-with-tokyo-tower-in-background-30972483/"
+  }
+ }
 }

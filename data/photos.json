@@ -1,0 +1,466 @@
+[
+ {
+  "id": "tokyo-tower",
+  "file_page": "https://www.pexels.com/photo/iconic-tokyo-tower-under-clear-blue-sky-35100437/",
+  "title": "Stunning view of Tokyo Tower in Japan against a bright blue sky, capturing its unique architecture.",
+  "author": "王 奕鈞",
+  "author_url": "https://www.pexels.com/@107469371",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "date_taken": null,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "Tokyo Tower, red and white, against a blue sky",
+  "alt_ja": "青空と赤白の東京タワー"
+ },
+ {
+  "id": "zojoji",
+  "file_page": "https://www.pexels.com/photo/zojoji-temple-with-tokyo-tower-in-background-30972483/",
+  "title": "Zojoji Temple in Tokyo with the iconic Tokyo Tower and city skyline.",
+  "author": "Travel with Lenses",
+  "author_url": "https://www.pexels.com/@travel-with-lenses-734723610",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "date_taken": null,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "The main hall roof of Zojoji temple with Tokyo Tower behind it",
+  "alt_ja": "増上寺の大殿の屋根と、後ろに立つ東京タワー"
+ },
+ {
+  "id": "shiba-park",
+  "file_page": "https://www.pexels.com/photo/tokyo-tower-framed-by-lush-greenery-on-a-sunny-day-32132887/",
+  "title": "A stunning view of Tokyo Tower surrounded by vibrant green trees under a clear blue sky.",
+  "author": "Brian Zhang",
+  "author_url": "https://www.pexels.com/@buzybee",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "date_taken": null,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "Tokyo Tower seen between green trees",
+  "alt_ja": "緑の木々の間に見える東京タワー"
+ },
+ {
+  "id": "hamarikyu-gardens",
+  "file_page": "https://www.pexels.com/photo/stunning-urban-park-view-in-tokyo-31349212/",
+  "title": "Aerial view of Hamarikyu Gardens and skyscrapers in Tokyo, blending nature and urban life.",
+  "author": "Moussa Idrissi",
+  "author_url": "https://www.pexels.com/@mographe",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "date_taken": null,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "Hamarikyu Gardens from above, with tall buildings behind",
+  "alt_ja": "上から見た浜離宮恩賜庭園と高層ビル"
+ },
+ {
+  "id": "azabudai-hills",
+  "file_page": "https://www.pexels.com/photo/futuristic-hill-roof-of-azabudai-hills-mori-building-in-tokyo-27164603/",
+  "title": "Stunning view of modern skyscraper and unique architecture in Minato City, Tokyo, Japan.",
+  "author": "Halil Fatih Çetin",
+  "author_url": "https://www.pexels.com/@halil-fatih-cetin-460308764",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "date_taken": null,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "The curved roof and the main tower of Azabudai Hills",
+  "alt_ja": "麻布台ヒルズの曲線の屋根と高層ビル"
+ },
+ {
+  "id": "teamlab-borderless",
+  "file_page": "https://www.pexels.com/photo/skyscrapers-in-tokyo-in-japan-20343295/",
+  "title": "A bright cityscape view capturing Tokyo Tower and surrounding modern buildings under a clear blue sky.",
+  "author": "Thibeau Viaene",
+  "author_url": "https://www.pexels.com/@thibeau-viaene-646194552",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "date_taken": null,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "The Azabudai Hills towers, home of the museum, and Tokyo Tower",
+  "alt_ja": "美術館のある麻布台ヒルズの高層ビルと東京タワー"
+ },
+ {
+  "id": "mori-art-museum",
+  "file_page": "https://www.pexels.com/photo/roppongi-hills-mori-tower-in-tokyo-in-japan-19020775/",
+  "title": "Dramatic low angle view of Roppongi Hills Mori Tower against a clear blue sky in Tokyo, Japan.",
+  "author": "ON VIXION",
+  "author_url": "https://www.pexels.com/@on-vixion-232224433",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "date_taken": null,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "Roppongi Hills Mori Tower from below",
+  "alt_ja": "見上げた六本木ヒルズ森タワー"
+ },
+ {
+  "id": "tokyo-city-view",
+  "file_page": "https://www.pexels.com/photo/tokyo-tower-at-dawn-18846368/",
+  "title": "A breathtaking aerial view of Tokyo at dawn, showcasing the iconic Tokyo Tower amidst a bustling cityscape.",
+  "author": "Shakur Muller",
+  "author_url": "https://www.pexels.com/@shak",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "date_taken": null,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "Tokyo from above with Tokyo Tower in the middle",
+  "alt_ja": "上から見た東京の街と東京タワー"
+ },
+ {
+  "id": "national-art-center-tokyo",
+  "file_page": "https://www.pexels.com/photo/modern-architecture-of-nact-in-tokyo-japan-35173045/",
+  "title": "Elegant modern architecture of the National Art Center, Tokyo, in bright daylight.",
+  "author": "Muharrem Alper",
+  "author_url": "https://www.pexels.com/@muharrem-alper-428087426",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "date_taken": null,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "The wavy glass front of the National Art Center, Tokyo",
+  "alt_ja": "国立新美術館の波打つガラスの外観"
+ },
+ {
+  "id": "akasaka-palace",
+  "file_page": "https://www.pexels.com/photo/akaka-palace-in-tokyo-on-cloudy-day-35560656/",
+  "title": "Front view of Akaka Palace, Tokyo with overcast skies.",
+  "author": "Eterna Media",
+  "author_url": "https://www.pexels.com/@eterna",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "date_taken": null,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "The front of Akasaka Palace at the end of a wide drive",
+  "alt_ja": "広い前庭の先に見える迎賓館赤坂離宮"
+ },
+ {
+  "id": "national-stadium-sora-no-mori",
+  "file_page": "https://www.pexels.com/photo/tokyo-national-stadium-with-passing-black-taxi-37849756/",
+  "title": "Tokyo's National Stadium facade with a black taxi crossing the street under clear skies.",
+  "author": "Iban Lopez Luna",
+  "author_url": "https://www.pexels.com/@iban-lopez-luna-2159602676",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "date_taken": null,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "The National Stadium with a black taxi passing",
+  "alt_ja": "国立競技場と、前を走る黒いタクシー"
+ },
+ {
+  "id": "shinjuku-gyoen",
+  "file_page": "https://www.pexels.com/photo/tokyo-skyline-reflected-in-shinjuku-gyoen-pond-28405153/",
+  "title": "View of Tokyo's skyline and Shinjuku Gyoen park with reflections in the pond under clear skies.",
+  "author": "Dilip Kumar Ghosh",
+  "author_url": "https://www.pexels.com/@dilipghosh",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "date_taken": null,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "Trees and towers mirrored in a pond at Shinjuku Gyoen",
+  "alt_ja": "新宿御苑の池に映る木々と高層ビル"
+ },
+ {
+  "id": "meiji-jingu",
+  "file_page": "https://www.pexels.com/photo/majestic-torii-gate-at-meiji-shrine-entrance-33250722/",
+  "title": "A serene view of the iconic torii gate at the entrance of Meiji Shrine in Tokyo, Japan.",
+  "author": "Vinny Anugraha",
+  "author_url": "https://www.pexels.com/@vinnyanugraha",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "date_taken": null,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "A wooden torii gate at Meiji Jingu among green trees",
+  "alt_ja": "緑に囲まれた明治神宮の鳥居"
+ },
+ {
+  "id": "tmg-observatories",
+  "file_page": "https://www.pexels.com/photo/tokyo-metropolitan-government-building-skyscrapers-35074673/",
+  "title": "Tokyo Metropolitan Government Building towers against a clear blue sky.",
+  "author": "Bensu Günay",
+  "author_url": "https://www.pexels.com/@bensu-gunay-2156535090",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "date_taken": null,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "The twin towers of the Tokyo Metropolitan Government Building",
+  "alt_ja": "東京都庁の二つの塔"
+ },
+ {
+  "id": "shinobazu-pond-ueno-park",
+  "file_page": "https://www.pexels.com/photo/scenic-view-of-tokyo-skyline-and-boats-on-pond-34546162/",
+  "title": "Peaceful scene of boats on a pond with Tokyo skyline in the background.",
+  "author": "Nizar F",
+  "author_url": "https://www.pexels.com/@rfniza",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "date_taken": null,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "Boats on Shinobazu Pond with towers behind",
+  "alt_ja": "不忍池のボートと高層ビル"
+ },
+ {
+  "id": "ameyoko",
+  "file_page": "https://www.pexels.com/photo/bustling-street-market-in-tokyo-s-ameyoko-district-37416718/",
+  "title": "Vibrant street market scene in Ameyoko, Tokyo with colorful signs and bustling crowds.",
+  "author": "Iban Lopez Luna",
+  "author_url": "https://www.pexels.com/@iban-lopez-luna-2159602676",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "date_taken": null,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "Ameyoko market street, full of people and signs",
+  "alt_ja": "人と看板でいっぱいのアメ横"
+ },
+ {
+  "id": "kyu-shiba-rikyu-gardens",
+  "file_page": "https://commons.wikimedia.org/wiki/File:%E6%97%A7%E8%8A%9D%E9%9B%A2%E5%AE%AE%E6%81%A9%E8%B3%9C%E5%BA%AD%E5%9C%92_-_panoramio_(13)_(2014-11-14_12.25_by_Yoshio_Kohara).jpg",
+  "title": "旧芝離宮恩賜庭園 - panoramio (13) (2014-11-14 12.25 by Yoshio Kohara).jpg",
+  "author": "Yoshio Kohara",
+  "author_url": "https://web.archive.org/web/20161102085940/http://www.panoramio.com/user/1146018?with_photo_id=116588729",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "date_taken": "14 November 2014",
+  "focus": [
+   0.45,
+   0.55
+  ],
+  "alt_en": "Garden pond with pines and rocks, city towers reflected in the water",
+  "alt_ja": "松と石組みに囲まれた池と、水面に映る高層ビル"
+ },
+ {
+  "id": "azabu-juban-shopping-street",
+  "file_page": "https://commons.wikimedia.org/wiki/File:%E9%BA%BB%E5%B8%83%E5%8D%81%E7%95%AA%E5%95%86%E5%BA%97%E8%A1%97_-_panoramio.jpg",
+  "title": "麻布十番商店街 - panoramio.jpg",
+  "author": "kcomiida",
+  "author_url": "https://web.archive.org/web/20161017130919/http://www.panoramio.com/user/1088526?with_photo_id=45626682",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "date_taken": "12 December 2010",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "Paved shopping street at dusk with lit shop fronts and parked bicycles",
+  "alt_ja": "明かりがともる店が並ぶ、夕暮れの石畳の商店街"
+ },
+ {
+  "id": "tokyo-midtown",
+  "file_page": "https://commons.wikimedia.org/wiki/File:November_2023,_autumn_colors_and_Roppongi_Midtown.jpg",
+  "title": "November 2023, autumn colors and Roppongi Midtown.jpg",
+  "author": "Syced",
+  "author_url": "https://commons.wikimedia.org/wiki/User:Syced",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "date_taken": "29 November 2023, 13:28",
+  "focus": [
+   0.5,
+   0.6
+  ],
+  "alt_en": "Autumn trees in a plaza between glass towers and a steel canopy",
+  "alt_ja": "ガラスの高層ビルと大屋根に囲まれた広場の紅葉"
+ },
+ {
+  "id": "nogi-shrine",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Nogi-Shrine-Tokyo-01.jpg",
+  "title": "Nogi-Shrine-Tokyo-01.jpg",
+  "author": "Rs1421",
+  "author_url": null,
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "date_taken": "2011-09",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "Low wooden shrine hall with a wide brown roof among green trees",
+  "alt_ja": "緑の木々に囲まれた、大きな茶色の屋根の拝殿"
+ },
+ {
+  "id": "takashimaya-shinjuku",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Takashimaya-Times-Square.jpg",
+  "title": "Takashimaya-Times-Square.jpg",
+  "author": "MaedaAkihiko",
+  "author_url": "https://commons.wikimedia.org/wiki/User:MaedaAkihiko",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "date_taken": "2023-04-16",
+  "focus": [
+   0.5,
+   0.45
+  ],
+  "alt_en": "Long department store building with a glass top above the railway tracks",
+  "alt_ja": "線路沿いに建つ、上部がガラス張りの大きな百貨店"
+ },
+ {
+  "id": "kabukicho-tower-food-hall",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Tokyu_Kabukicho_Tower_1.jpg",
+  "title": "Tokyu Kabukicho Tower 1.jpg",
+  "author": "Kakidai",
+  "author_url": "https://commons.wikimedia.org/wiki/User:Kakidai",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "date_taken": "2024-10",
+  "focus": [
+   0.52,
+   0.5
+  ],
+  "alt_en": "Glass tower with a crown like white waves rising over Shinjuku",
+  "alt_ja": "新宿の街にそびえる、白い波のような頂部のガラスの塔"
+ },
+ {
+  "id": "shinjuku-central-park",
+  "file_page": "https://commons.wikimedia.org/wiki/File:%E6%96%B0%E5%AE%BF%E4%B8%AD%E5%A4%AE%E5%85%AC%E5%9C%92_-_panoramio_(7).jpg",
+  "title": "新宿中央公園 - panoramio (7).jpg",
+  "author": "くろふね",
+  "author_url": "https://web.archive.org/web/20161031104054/http://www.panoramio.com/user/1474640?with_photo_id=129220834",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "date_taken": "2016-03-31",
+  "focus": [
+   0.45,
+   0.5
+  ],
+  "alt_en": "Pink cherry blossom in front of tall orange hotel towers and blue sky",
+  "alt_ja": "青空と高層ホテルを背景に咲く、公園の桜"
+ },
+ {
+  "id": "sompo-museum-of-art",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Sompo_Museum_of_Art_2024-01-25.jpg",
+  "title": "Sompo Museum of Art 2024-01-25.jpg",
+  "author": "Asanagi",
+  "author_url": "https://commons.wikimedia.org/wiki/User:Asanagi",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "date_taken": "2024-01-25 12:21:07",
+  "focus": [
+   0.45,
+   0.5
+  ],
+  "alt_en": "Pale museum building with a curved wall among Shinjuku's skyscrapers",
+  "alt_ja": "新宿の高層ビルの間に立つ、曲線の壁の白い美術館"
+ },
+ {
+  "id": "keio-department-store",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Shinjuku_Keio-Department-store.jpg",
+  "title": "Shinjuku Keio-Department-store.jpg",
+  "author": "MaedaAkihiko",
+  "author_url": "https://commons.wikimedia.org/wiki/User:MaedaAkihiko",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "date_taken": "2023-07-12",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "Long side of the department store under a clear blue sky",
+  "alt_ja": "青空の下に横長に続く百貨店の外壁"
+ },
+ {
+  "id": "national-museum-nature-science",
+  "file_page": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Nature_and_Science,_Tokyo_-_Feb_5,_2023_(1).jpg",
+  "title": "National Museum of Nature and Science, Tokyo - Feb 5, 2023 (1).jpg",
+  "author": "Dick Thomas Johnson",
+  "author_url": null,
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "date_taken": "2023-02-05",
+  "focus": [
+   0.6,
+   0.5
+  ],
+  "alt_en": "Brick and stone museum building with a flag, under a clear blue sky",
+  "alt_ja": "青空の下に立つ、れんがと石造りの博物館の建物"
+ },
+ {
+  "id": "ueno-zoo",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Shoebill(Ueno).jpg",
+  "title": "Shoebill(Ueno).jpg",
+  "author": "Souka Kinmei",
+  "author_url": null,
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "date_taken": "2026-11-11",
+  "focus": [
+   0.38,
+   0.5
+  ],
+  "alt_en": "Shoebill, a tall blue-grey bird with a huge beak, standing in long grass",
+  "alt_ja": "草の中に立つ、大きなくちばしの青灰色の鳥ハシビロコウ"
+ },
+ {
+  "id": "yushima-tenjin",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Yushima_Tenjin_Shrine,_Tokyo.jpg",
+  "title": "Yushima Tenjin Shrine, Tokyo.jpg",
+  "author": "Manish Prabhune",
+  "author_url": null,
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "date_taken": "15 February 2008",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "Shrine hall with curved roofs and gold details lit up under a dusky blue sky",
+  "alt_ja": "薄明の青空の下、明かりに輝く曲線の屋根と金の飾りの社殿"
+ },
+ {
+  "id": "kyu-iwasaki-tei-gardens",
+  "file_page": "https://commons.wikimedia.org/wiki/File:%E6%97%A7%E5%B2%A9%E5%B4%8E%E9%82%B8%E5%BA%AD%E5%9C%92_%E5%8D%97%E5%81%B4.jpg",
+  "title": "旧岩崎邸庭園 南側.jpg",
+  "author": "OSTEONARIUM",
+  "author_url": null,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "date_taken": "2025-11-08",
+  "focus": [
+   0.45,
+   0.5
+  ],
+  "alt_en": "Cream Western-style mansion with two-storey verandas on a lawn",
+  "alt_ja": "芝生の庭に立つ、二階建てベランダのあるクリーム色の洋館"
+ }
+]

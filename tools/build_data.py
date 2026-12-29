@@ -34,6 +34,7 @@ def rows(b):
 
 sys.path.insert(0, str(Path(__file__).parent))
 from place_en import place_en  # noqa: E402
+from exit_names import exit_name  # noqa: E402
 
 
 def norm(s):
@@ -85,6 +86,14 @@ for r in g("stop_times"):
             sys.exit(f"station code {code}: lift file says {stations[code]['ja']}, timetable says {stops[t]['stop_name']}")
         stations[code]["stop"] = t
         stations[code]["en"] = stations[code]["en"] or en.get(stops[t]["stop_name"], "")
+# Stations that Toei's list leaves out, because another railway runs the station or its elevators (the notes under the PDF schedules say so).
+# No closure can ever show up for them, so "no closure listed" would be false there: they carry the name of who runs them.
+other = {r["station_code"]: {"en": r["run_by_en"], "ja": r["run_by_ja"], "what": r["what"]} for r in rows((ROOT / "data/not-listed.csv").read_bytes())}
+missing = set(stations) - {r["station_code"] for r in rows((ROOT / "data/lift-list.csv").read_bytes())} - {c["code"] for c in closures}
+if missing != set(other):
+    sys.exit(f"stations not in Toei's list: {sorted(missing)}, but data/not-listed.csv has {sorted(other)}")
+for c, o in other.items():
+    stations[c]["other"] = o
 match = [{**m, "key": f"{m['station_code']}|{norm(m['floors'])}|{norm(m['location'])}"} for m in rows((ROOT / "data/lift-matching.csv").read_bytes())]
 for c in closures:
     c["key"] = f"{c['code']}|{c['floors'].replace('-', '～')}|{c['where']}"
@@ -185,7 +194,7 @@ for sid, slug in IDS.items():
         ins = {pl: route(e, ns) for pl, ns in board.items()}
         outs = {pl: min((r for r in (route(n, {e}) for n in sorted(ns)) if r), key=lambda r: r["min"], default=None) for pl, ns in board.items()}
         if all(ins.values()) and all(outs.values()):
-            way[stops[e]["stop_name"]] = {"in": ins, "out": outs}
+            way[exit_name(sid, stops[e]["stop_name"])] = {"in": ins, "out": outs}
     change = {}
     if sid == "429":  # the line's end and its loop meet here: changing trains means going platform to platform
         for a, na in board.items():

@@ -2,7 +2,7 @@
  "header": {
   "gtfs_realtime_version": "2.0",
   "incrementality": "FULL_DATASET",
-  "timestamp": "1798552038"
+  "timestamp": "1798559941"
  },
  "entity": [
   {
@@ -38,7 +38,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nishi-magome: lift closed 10:00-16:00",
+       "text": "Nishi-magome: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -50,11 +50,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift (B3F-B4F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: platform 2 to passage.",
+       "text": "Elevator (B3F-B4F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: platform 2 to passage.",
        "language": "en"
       },
       {
-       "text": "2番線ホーム～連絡通路（B3F-B4F）のエレベーターは、点検・工事のため 2027-01-08 10:00～16:00 に停止します。",
+       "text": "2番線ホーム～連絡通路（B3F-B4F）のエレベーターは、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。",
        "language": "ja"
       }
      ]
@@ -94,7 +94,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Magome: lift closed 10:00-16:00",
+       "text": "Magome: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -106,11 +106,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-02_01 (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator A-02_01 (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター A-02_01は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター A-02_01は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -150,7 +150,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Magome: lift closed 10:00-16:00",
+       "text": "Magome: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -162,11 +162,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-02_02 (B1F-B2F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator A-02_02 (B1F-B2F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター A-02_02は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター A-02_02は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -206,7 +206,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nakanobu: lift closed 10:00-16:00",
+       "text": "Nakanobu: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -218,11 +218,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-03_01 (1F-B1F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: street exit A4 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator A-03_01 (1F-B1F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: street exit A4 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A4地上出入口～改札口（1F-B1F）のエレベーター A-03_01は、点検・工事のため 2027-01-14 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A4地上出入口～改札口（1F-B1F）のエレベーター A-03_01は、点検・工事のため、2027年1月14日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -262,7 +262,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nakanobu: lift closed 10:00-16:00",
+       "text": "Nakanobu: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -274,11 +274,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-03_02 (B1F-B2F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator A-03_02 (B1F-B2F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター A-03_02は、点検・工事のため 2027-01-14 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター A-03_02は、点検・工事のため、2027年1月14日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -318,7 +318,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Togoshi: lift closed 10:00-16:00",
+       "text": "Togoshi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -330,11 +330,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-04_01 (1F-B1F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: street exit A2 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator A-04_01 (1F-B1F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: street exit A2 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A2地上出入口～改札口（1F-B1F）のエレベーター A-04_01は、点検・工事のため 2027-01-14 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A2地上出入口～改札口（1F-B1F）のエレベーター A-04_01は、点検・工事のため、2027年1月14日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -374,7 +374,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Togoshi: lift closed 10:00-16:00",
+       "text": "Togoshi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -386,11 +386,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-04_02 (B1F-B2F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator A-04_02 (B1F-B2F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター A-04_02は、点検・工事のため 2027-01-14 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター A-04_02は、点検・工事のため、2027年1月14日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -430,7 +430,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Sengakuji: lift closed 10:00-16:00",
+       "text": "Sengakuji: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -442,11 +442,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-07_01 (1F-B1F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: street exit A2 to ticket gates.",
+       "text": "Elevator A-07_01 (1F-B1F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: street exit A2 to ticket gates.",
        "language": "en"
       },
       {
-       "text": "A2地上出入口～改札口（1F-B1F）のエレベーター A-07_01は、点検・工事のため 2027-01-15 10:00～16:00 に停止します。",
+       "text": "A2地上出入口～改札口（1F-B1F）のエレベーター A-07_01は、点検・工事のため、2027年1月15日 10:00～16:00に運転を停止します。",
        "language": "ja"
       }
      ]
@@ -486,7 +486,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Mita: lift closed 10:00-16:00",
+       "text": "Mita: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -498,11 +498,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-08_01 (B1F-B2F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator A-08_01 (B1F-B2F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター A-08_01は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター A-08_01は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -542,7 +542,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Daimon: lift closed 10:00-16:00",
+       "text": "Daimon: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -554,11 +554,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-09_03 (1F-B1F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: street exit A1 to platform 1 ticket gates (Asakusa Line). It is on the station's official step-free route.",
+       "text": "Elevator A-09_03 (1F-B1F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: street exit A1 to platform 1 ticket gates (Asakusa Line). It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A1地上出入口～1番線改札口(浅草線)（1F-B1F）のエレベーター A-09_03は、点検・工事のため 2027-01-15 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A1地上出入口～1番線改札口(浅草線)（1F-B1F）のエレベーター A-09_03は、点検・工事のため、2027年1月15日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -598,7 +598,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Daimon: lift closed 10:00-16:00",
+       "text": "Daimon: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -610,11 +610,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-09_01 (B1F-B3F) is closed for inspection or works on 2027-01-25, 10:00 to 16:00. Location: platform 1 ticket gates to passage. It is on the station's official step-free route.",
+       "text": "Elevator A-09_01 (B1F-B3F) is closed for inspection or works on 2027-01-25, 10:00 to 16:00. Location: platform 1 ticket gates to passage. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "1番線改札口～連絡通路（B1F-B3F）のエレベーター A-09_01は、点検・工事のため 2027-01-25 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "1番線改札口～連絡通路（B1F-B3F）のエレベーター A-09_01は、点検・工事のため、2027年1月25日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -654,7 +654,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Daimon: lift closed 10:00-16:00",
+       "text": "Daimon: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -666,11 +666,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-09_02 (B1F-B3F) is closed for inspection or works on 2027-01-25, 10:00 to 16:00. Location: platform 2 ticket gates to passage. It is on the station's official step-free route.",
+       "text": "Elevator A-09_02 (B1F-B3F) is closed for inspection or works on 2027-01-25, 10:00 to 16:00. Location: platform 2 ticket gates to passage. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "2番線改札口～連絡通路（B1F-B3F）のエレベーター A-09_02は、点検・工事のため 2027-01-25 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "2番線改札口～連絡通路（B1F-B3F）のエレベーター A-09_02は、点検・工事のため、2027年1月25日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -710,7 +710,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Higashi-ginza: lift closed 10:00-16:00",
+       "text": "Higashi-ginza: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -722,11 +722,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-11_01 (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A1 to platform 2 ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator A-11_01 (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A1 to platform 2 ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A1地上出入口～2番線改札口（1F-B1F）のエレベーター A-11_01は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A1地上出入口～2番線改札口（1F-B1F）のエレベーター A-11_01は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -766,7 +766,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Takaracho: lift closed 10:00-16:00",
+       "text": "Takaracho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -778,11 +778,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-12_01 (1F-B1F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: street exit A8 to platform 1 ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator A-12_01 (1F-B1F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: street exit A8 to platform 1 ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A8地上出入口～1番線改札口（1F-B1F）のエレベーター A-12_01は、点検・工事のため 2027-01-13 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A8地上出入口～1番線改札口（1F-B1F）のエレベーター A-12_01は、点検・工事のため、2027年1月13日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -822,7 +822,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Takaracho: lift closed 10:00-16:00",
+       "text": "Takaracho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -834,11 +834,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-12_02 (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A7 to platform 2 ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator A-12_02 (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A7 to platform 2 ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A7地上出入口～2番線改札口（1F-B1F）のエレベーター A-12_02は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A7地上出入口～2番線改札口（1F-B1F）のエレベーター A-12_02は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -878,7 +878,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nihombashi: lift closed 10:00-16:00",
+       "text": "Nihombashi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -890,11 +890,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-13_01 (B2F-B3F) is closed for inspection or works on 2027-01-05, 10:00 to 16:00. Location: platform 1 ticket gates to passage. It is on the station's official step-free route.",
+       "text": "Elevator A-13_01 (B2F-B3F) is closed for inspection or works on 2027-01-05, 10:00 to 16:00. Location: platform 1 ticket gates to passage. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "1番線改札口～連絡通路（B2F-B3F）のエレベーター A-13_01は、点検・工事のため 2027-01-05 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "1番線改札口～連絡通路（B2F-B3F）のエレベーター A-13_01は、点検・工事のため、2027年1月5日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -934,7 +934,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ningyocho: lift closed 10:00-16:00",
+       "text": "Ningyocho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -946,11 +946,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-14_01 (1F-B1F) is closed for inspection or works on 2027-01-05, 10:00 to 16:00. Location: street exit A6 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator A-14_01 (1F-B1F) is closed for inspection or works on 2027-01-05, 10:00 to 16:00. Location: street exit A6 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A6地上出入口～改札口（1F-B1F）のエレベーター A-14_01は、点検・工事のため 2027-01-05 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A6地上出入口～改札口（1F-B1F）のエレベーター A-14_01は、点検・工事のため、2027年1月5日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -990,7 +990,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ningyocho: lift closed 10:00-16:00",
+       "text": "Ningyocho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1002,11 +1002,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-14_02 (B1F-B2F) is closed for inspection or works on 2027-01-05, 10:00 to 16:00. Location: Meijiza and Ningyocho crossing gates (west side) to platform (Nishi-magome end). It is on the station's official step-free route.",
+       "text": "Elevator A-14_02 (B1F-B2F) is closed for inspection or works on 2027-01-05, 10:00 to 16:00. Location: Meijiza and Ningyocho crossing gates (west side) to platform (Nishi-magome end). It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "明治座・人形町交差点(西側)改札口～ホーム(西馬込方)（B1F-B2F）のエレベーター A-14_02は、点検・工事のため 2027-01-05 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "明治座・人形町交差点(西側)改札口～ホーム(西馬込方)（B1F-B2F）のエレベーター A-14_02は、点検・工事のため、2027年1月5日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1046,7 +1046,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ningyocho: lift closed 10:00-16:00",
+       "text": "Ningyocho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1058,11 +1058,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-14_03 (B1F-B2F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: Meijiza and Ningyocho crossing gates (east side) to platform (Oshiage end). It is on the station's official step-free route.",
+       "text": "Elevator A-14_03 (B1F-B2F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: Meijiza and Ningyocho crossing gates (east side) to platform (Oshiage end). It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "明治座・人形町交差点(東側)改札口～ホーム(押上方)（B1F-B2F）のエレベーター A-14_03は、点検・工事のため 2027-01-19 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "明治座・人形町交差点(東側)改札口～ホーム(押上方)（B1F-B2F）のエレベーター A-14_03は、点検・工事のため、2027年1月19日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1102,7 +1102,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Higashi-nihombashi: lift closed 10:00-16:00",
+       "text": "Higashi-nihombashi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1114,11 +1114,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-15_01 (1F-B1F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: street exit B1 to platform 1 ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator A-15_01 (1F-B1F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: street exit B1 to platform 1 ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "B1地上出入口～1番線改札口（1F-B1F）のエレベーター A-15_01は、点検・工事のため 2027-01-06 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "B1地上出入口～1番線改札口（1F-B1F）のエレベーター A-15_01は、点検・工事のため、2027年1月6日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1158,7 +1158,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Asakusabashi: lift closed 10:00-16:00",
+       "text": "Asakusabashi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1170,11 +1170,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-16_01 (1F-B1F) is closed for inspection or works on 2027-01-20, 10:00 to 16:00. Location: street exit A1 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator A-16_01 (1F-B1F) is closed for inspection or works on 2027-01-20, 10:00 to 16:00. Location: street exit A1 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A1地上出入口～改札口（1F-B1F）のエレベーター A-16_01は、点検・工事のため 2027-01-20 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A1地上出入口～改札口（1F-B1F）のエレベーター A-16_01は、点検・工事のため、2027年1月20日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1214,7 +1214,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Asakusabashi: lift closed 10:00-16:00",
+       "text": "Asakusabashi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1226,11 +1226,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-16_02 (B1F-B2F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator A-16_02 (B1F-B2F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター A-16_02は、点検・工事のため 2027-01-07 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター A-16_02は、点検・工事のため、2027年1月7日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1270,7 +1270,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kuramae: lift closed 10:00-16:00",
+       "text": "Kuramae: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1282,11 +1282,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-17_01 (1F-B1F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit A1 to platform 1 ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator A-17_01 (1F-B1F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit A1 to platform 1 ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A1地上出入口～1番線改札口（1F-B1F）のエレベーター A-17_01は、点検・工事のため 2027-01-18 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A1地上出入口～1番線改札口（1F-B1F）のエレベーター A-17_01は、点検・工事のため、2027年1月18日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1326,7 +1326,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kuramae: lift closed 10:00-16:00",
+       "text": "Kuramae: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1338,11 +1338,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-17_02 (1F-B1F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit A0 to platform 2 ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator A-17_02 (1F-B1F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit A0 to platform 2 ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A0地上出入口～2番線改札口（1F-B1F）のエレベーター A-17_02は、点検・工事のため 2027-01-18 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A0地上出入口～2番線改札口（1F-B1F）のエレベーター A-17_02は、点検・工事のため、2027年1月18日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1382,7 +1382,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Honjo-azumabashi: lift closed 10:00-16:00",
+       "text": "Honjo-azumabashi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1394,11 +1394,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-19_01 (1F-B1F) is closed for inspection or works on 2027-01-21, 10:00 to 16:00. Location: street exit A0 to platform 1 ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator A-19_01 (1F-B1F) is closed for inspection or works on 2027-01-21, 10:00 to 16:00. Location: street exit A0 to platform 1 ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A0地上出入口～1番線改札口（1F-B1F）のエレベーター A-19_01は、点検・工事のため 2027-01-21 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A0地上出入口～1番線改札口（1F-B1F）のエレベーター A-19_01は、点検・工事のため、2027年1月21日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1438,7 +1438,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Honjo-azumabashi: lift closed 10:00-16:00",
+       "text": "Honjo-azumabashi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1450,11 +1450,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift A-19_02 (1F-B1F) is closed for inspection or works on 2027-01-21, 10:00 to 16:00. Location: street exit A5 to platform 2 ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator A-19_02 (1F-B1F) is closed for inspection or works on 2027-01-21, 10:00 to 16:00. Location: street exit A5 to platform 2 ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A5地上出入口～2番線改札口（1F-B1F）のエレベーター A-19_02は、点検・工事のため 2027-01-21 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A5地上出入口～2番線改札口（1F-B1F）のエレベーター A-19_02は、点検・工事のため、2027年1月21日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1494,7 +1494,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shibakoen: lift closed 10:00-16:00",
+       "text": "Shibakoen: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1506,11 +1506,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-05_01 (1F-B1F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator I-05_01 (1F-B1F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター I-05_01は、点検・工事のため 2027-01-07 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター I-05_01は、点検・工事のため、2027年1月7日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1550,7 +1550,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shibakoen: lift closed 10:00-16:00",
+       "text": "Shibakoen: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1562,11 +1562,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-05_02 (B1F-B2F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
+       "text": "Elevator I-05_02 (B1F-B2F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～1番線ホーム（B1F-B2F）のエレベーター I-05_02は、点検・工事のため 2027-01-07 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～1番線ホーム（B1F-B2F）のエレベーター I-05_02は、点検・工事のため、2027年1月7日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1606,7 +1606,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shibakoen: lift closed 10:00-16:00",
+       "text": "Shibakoen: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1618,11 +1618,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-05_03 (B1F-B2F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
+       "text": "Elevator I-05_03 (B1F-B2F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～2番線ホーム（B1F-B2F）のエレベーター I-05_03は、点検・工事のため 2027-01-07 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～2番線ホーム（B1F-B2F）のエレベーター I-05_03は、点検・工事のため、2027年1月7日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1662,7 +1662,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Onarimon: lift closed 10:00-16:00",
+       "text": "Onarimon: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1674,11 +1674,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-06_01 (1F-B1F) is closed for inspection or works on 2027-01-26, 10:00 to 16:00. Location: street exit A6 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator I-06_01 (1F-B1F) is closed for inspection or works on 2027-01-26, 10:00 to 16:00. Location: street exit A6 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A6地上出入口～改札口（1F-B1F）のエレベーター I-06_01は、点検・工事のため 2027-01-26 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A6地上出入口～改札口（1F-B1F）のエレベーター I-06_01は、点検・工事のため、2027年1月26日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1718,7 +1718,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Onarimon: lift closed 10:00-16:00",
+       "text": "Onarimon: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1730,11 +1730,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-06_02 (B1F-B2F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator I-06_02 (B1F-B2F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター I-06_02は、点検・工事のため 2027-01-12 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター I-06_02は、点検・工事のため、2027年1月12日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1774,7 +1774,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Uchisaiwaicho: lift closed 10:00-16:00",
+       "text": "Uchisaiwaicho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1786,11 +1786,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-07_01 (1F-B1F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: street exit A8 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator I-07_01 (1F-B1F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: street exit A8 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A8地上出入口～改札口（1F-B1F）のエレベーター I-07_01は、点検・工事のため 2027-01-06 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A8地上出入口～改札口（1F-B1F）のエレベーター I-07_01は、点検・工事のため、2027年1月6日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1830,7 +1830,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Uchisaiwaicho: lift closed 10:00-16:00",
+       "text": "Uchisaiwaicho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1842,11 +1842,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-07_02 (B1F-B3F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator I-07_02 (B1F-B3F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B3F）のエレベーター I-07_02は、点検・工事のため 2027-01-06 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B3F）のエレベーター I-07_02は、点検・工事のため、2027年1月6日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1886,7 +1886,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Hibiya: lift closed 10:00-16:00",
+       "text": "Hibiya: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1898,11 +1898,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-08_02 (B1F-B2F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator I-08_02 (B1F-B2F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター I-08_02は、点検・工事のため 2027-01-06 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター I-08_02は、点検・工事のため、2027年1月6日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1942,7 +1942,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Otemachi: lift closed 10:00-16:00",
+       "text": "Otemachi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -1954,11 +1954,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-09_02 (B1F-B2F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator I-09_02 (B1F-B2F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター I-09_02は、点検・工事のため 2027-01-07 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター I-09_02は、点検・工事のため、2027年1月7日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -1998,7 +1998,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Jimbocho: lift closed 10:00-16:00",
+       "text": "Jimbocho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2010,11 +2010,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-10_02 (1F-B2F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: street exit A9 to ticket gates towards Hitotsubashi. It is on the station's official step-free route.",
+       "text": "Elevator I-10_02 (1F-B2F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: street exit A9 to ticket gates towards Hitotsubashi. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A9地上出入口～一ツ橋方面改札口（1F-B2F）のエレベーター I-10_02は、点検・工事のため 2027-01-15 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A9地上出入口～一ツ橋方面改札口（1F-B2F）のエレベーター I-10_02は、点検・工事のため、2027年1月15日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -2054,7 +2054,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kasuga: lift closed 10:00-16:00",
+       "text": "Kasuga: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2066,11 +2066,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-12_01 (1F-B2F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: street exit A7 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator I-12_01 (1F-B2F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: street exit A7 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A7地上出入口～改札口（1F-B2F）のエレベーター I-12_01は、点検・工事のため 2027-01-19 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A7地上出入口～改札口（1F-B2F）のエレベーター I-12_01は、点検・工事のため、2027年1月19日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -2110,7 +2110,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kasuga: lift closed 10:00-16:00",
+       "text": "Kasuga: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2122,11 +2122,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-12_03 (B2F-B3F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: platform 1 to passage. It is on the station's official step-free route.",
+       "text": "Elevator I-12_03 (B2F-B3F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: platform 1 to passage. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "1番線ホーム～連絡通路（B2F-B3F）のエレベーター I-12_03は、点検・工事のため 2027-01-07 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "1番線ホーム～連絡通路（B2F-B3F）のエレベーター I-12_03は、点検・工事のため、2027年1月7日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -2166,7 +2166,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kasuga: lift closed 10:00-16:00",
+       "text": "Kasuga: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2178,11 +2178,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-12_04 (B2F-B3F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: platform 2 to passage. It is on the station's official step-free route.",
+       "text": "Elevator I-12_04 (B2F-B3F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: platform 2 to passage. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "2番線ホーム～連絡通路（B2F-B3F）のエレベーター I-12_04は、点検・工事のため 2027-01-07 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "2番線ホーム～連絡通路（B2F-B3F）のエレベーター I-12_04は、点検・工事のため、2027年1月7日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -2222,7 +2222,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Hakusan: lift closed 10:00-16:00",
+       "text": "Hakusan: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2234,11 +2234,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-13_01 (1F-B1F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator I-13_01 (1F-B1F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター I-13_01は、点検・工事のため 2027-01-22 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター I-13_01は、点検・工事のため、2027年1月22日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -2278,7 +2278,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Hakusan: lift closed 10:00-16:00",
+       "text": "Hakusan: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2290,11 +2290,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-13_02 (B1F-B2F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
+       "text": "Elevator I-13_02 (B1F-B2F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～1番線ホーム（B1F-B2F）のエレベーター I-13_02は、点検・工事のため 2027-01-06 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～1番線ホーム（B1F-B2F）のエレベーター I-13_02は、点検・工事のため、2027年1月6日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -2334,7 +2334,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Hakusan: lift closed 10:00-16:00",
+       "text": "Hakusan: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2346,11 +2346,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-13_03 (B1F-B2F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
+       "text": "Elevator I-13_03 (B1F-B2F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～2番線ホーム（B1F-B2F）のエレベーター I-13_03は、点検・工事のため 2027-01-06 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～2番線ホーム（B1F-B2F）のエレベーター I-13_03は、点検・工事のため、2027年1月6日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -2390,7 +2390,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Sengoku: lift closed 10:00-16:00",
+       "text": "Sengoku: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2402,11 +2402,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-14_01 (1F-B1F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: street exit A5 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator I-14_01 (1F-B1F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: street exit A5 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A5地上出入口～改札口（1F-B1F）のエレベーター I-14_01は、点検・工事のため 2027-01-22 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A5地上出入口～改札口（1F-B1F）のエレベーター I-14_01は、点検・工事のため、2027年1月22日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -2446,7 +2446,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Sengoku: lift closed 10:00-16:00",
+       "text": "Sengoku: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2458,11 +2458,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-14_02 (B1F-B2F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator I-14_02 (B1F-B2F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター I-14_02は、点検・工事のため 2027-01-14 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター I-14_02は、点検・工事のため、2027年1月14日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -2502,7 +2502,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nishi-sugamo: lift closed 10:00-16:00",
+       "text": "Nishi-sugamo: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2514,11 +2514,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-16_01 (1F-B1F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: street exit A4 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator I-16_01 (1F-B1F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: street exit A4 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A4地上出入口～改札口（1F-B1F）のエレベーター I-16_01は、点検・工事のため 2027-01-15 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A4地上出入口～改札口（1F-B1F）のエレベーター I-16_01は、点検・工事のため、2027年1月15日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -2558,7 +2558,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nishi-sugamo: lift closed 10:00-16:00",
+       "text": "Nishi-sugamo: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2570,11 +2570,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-16_02 (B1F-B2F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator I-16_02 (B1F-B2F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター I-16_02は、点検・工事のため 2027-01-15 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター I-16_02は、点検・工事のため、2027年1月15日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -2614,7 +2614,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shin-itabashi: lift closed 10:00-16:00",
+       "text": "Shin-itabashi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2626,11 +2626,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-17_01 (1F-B1F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator I-17_01 (1F-B1F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター I-17_01は、点検・工事のため 2027-01-19 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター I-17_01は、点検・工事のため、2027年1月19日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -2670,7 +2670,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shin-itabashi: lift closed 10:00-16:00",
+       "text": "Shin-itabashi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2682,11 +2682,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-17_02 (B1F-B2F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator I-17_02 (B1F-B2F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター I-17_02は、点検・工事のため 2027-01-19 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター I-17_02は、点検・工事のため、2027年1月19日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -2726,7 +2726,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Itabashi-kuyakushomae: lift closed 10:00-16:00",
+       "text": "Itabashi-kuyakushomae: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2738,11 +2738,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-18_01 (1F-B1F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: street exit A1 to platform 1 ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator I-18_01 (1F-B1F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: street exit A1 to platform 1 ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A1地上出入口～1番線改札口（1F-B1F）のエレベーター I-18_01は、点検・工事のため 2027-01-07 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A1地上出入口～1番線改札口（1F-B1F）のエレベーター I-18_01は、点検・工事のため、2027年1月7日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -2782,7 +2782,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Itabashi-kuyakushomae: lift closed 10:00-16:00",
+       "text": "Itabashi-kuyakushomae: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2794,11 +2794,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-18_02 (1F-BM1F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator I-18_02 (1F-BM1F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A3地上出入口～改札口（1F-BM1F）のエレベーター I-18_02は、点検・工事のため 2027-01-19 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A3地上出入口～改札口（1F-BM1F）のエレベーター I-18_02は、点検・工事のため、2027年1月19日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -2838,7 +2838,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Itabashi-kuyakushomae: lift closed 10:00-16:00",
+       "text": "Itabashi-kuyakushomae: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2850,11 +2850,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-18_03 (BM1F-B1F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
+       "text": "Elevator I-18_03 (BM1F-B1F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～2番線ホーム（BM1F-B1F）のエレベーター I-18_03は、点検・工事のため 2027-01-19 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～2番線ホーム（BM1F-B1F）のエレベーター I-18_03は、点検・工事のため、2027年1月19日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -2894,7 +2894,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Itabashihoncho: lift closed 10:00-16:00",
+       "text": "Itabashihoncho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2906,11 +2906,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-19_02 (1F-B3F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit A1 (Honcho South) to platform 1 ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator I-19_02 (1F-B3F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit A1 (Honcho South) to platform 1 ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A1地上出入口(本町南口)～1番線改札口（1F-B3F）のエレベーター I-19_02は、点検・工事のため 2027-01-18 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A1地上出入口(本町南口)～1番線改札口（1F-B3F）のエレベーター I-19_02は、点検・工事のため、2027年1月18日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -2950,7 +2950,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Itabashihoncho: lift closed 10:00-16:00",
+       "text": "Itabashihoncho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -2962,11 +2962,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-19_01 (1F-B3F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit A3 (Yamatocho South) to platform 2 ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator I-19_01 (1F-B3F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit A3 (Yamatocho South) to platform 2 ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A3地上出入口(大和町南口)～2番線改札口（1F-B3F）のエレベーター I-19_01は、点検・工事のため 2027-01-18 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A3地上出入口(大和町南口)～2番線改札口（1F-B3F）のエレベーター I-19_01は、点検・工事のため、2027年1月18日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3006,7 +3006,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Motohasunuma: lift closed 10:00-16:00",
+       "text": "Motohasunuma: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3018,11 +3018,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-20_01 (1F-B1F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit A2 to platform 1 ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator I-20_01 (1F-B1F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit A2 to platform 1 ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A2地上出入口～1番線改札口（1F-B1F）のエレベーター I-20_01は、点検・工事のため 2027-01-18 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A2地上出入口～1番線改札口（1F-B1F）のエレベーター I-20_01は、点検・工事のため、2027年1月18日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3062,7 +3062,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Motohasunuma: lift closed 10:00-16:00",
+       "text": "Motohasunuma: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3074,11 +3074,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-20_02 (1F-B1F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit A4 to platform 2 ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator I-20_02 (1F-B1F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit A4 to platform 2 ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A4地上出入口～2番線改札口（1F-B1F）のエレベーター I-20_02は、点検・工事のため 2027-01-18 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A4地上出入口～2番線改札口（1F-B1F）のエレベーター I-20_02は、点検・工事のため、2027年1月18日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3118,7 +3118,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shimura-sakaue: lift closed 10:00-16:00",
+       "text": "Shimura-sakaue: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3130,11 +3130,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-21_01 (1F-B1F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator I-21_01 (1F-B1F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター I-21_01は、点検・工事のため 2027-01-14 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター I-21_01は、点検・工事のため、2027年1月14日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3174,7 +3174,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shimura-sakaue: lift closed 10:00-16:00",
+       "text": "Shimura-sakaue: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3186,11 +3186,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-21_02 (B1F-B2F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
+       "text": "Elevator I-21_02 (B1F-B2F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～1番線ホーム（B1F-B2F）のエレベーター I-21_02は、点検・工事のため 2027-01-14 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～1番線ホーム（B1F-B2F）のエレベーター I-21_02は、点検・工事のため、2027年1月14日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3230,7 +3230,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shimura-sakaue: lift closed 10:00-16:00",
+       "text": "Shimura-sakaue: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3242,11 +3242,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-21_03 (B1F-B2F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
+       "text": "Elevator I-21_03 (B1F-B2F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～2番線ホーム（B1F-B2F）のエレベーター I-21_03は、点検・工事のため 2027-01-14 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～2番線ホーム（B1F-B2F）のエレベーター I-21_03は、点検・工事のため、2027年1月14日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3286,7 +3286,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shimura-sanchome: lift closed 10:00-16:00",
+       "text": "Shimura-sanchome: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3298,11 +3298,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-22_01 (1F-2F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
+       "text": "Elevator I-22_01 (1F-2F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～1番線ホーム（1F-2F）のエレベーター I-22_01は、点検・工事のため 2027-01-07 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～1番線ホーム（1F-2F）のエレベーター I-22_01は、点検・工事のため、2027年1月7日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3342,7 +3342,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shimura-sanchome: lift closed 10:00-16:00",
+       "text": "Shimura-sanchome: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3354,11 +3354,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-22_02 (1F-2F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
+       "text": "Elevator I-22_02 (1F-2F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～2番線ホーム（1F-2F）のエレベーター I-22_02は、点検・工事のため 2027-01-07 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～2番線ホーム（1F-2F）のエレベーター I-22_02は、点検・工事のため、2027年1月7日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3398,7 +3398,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Hasune: lift closed 10:00-16:00",
+       "text": "Hasune: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3410,11 +3410,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-23_01 (1F-2F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator I-23_01 (1F-2F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（1F-2F）のエレベーター I-23_01は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（1F-2F）のエレベーター I-23_01は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3454,7 +3454,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nishidai: lift closed 10:00-16:00",
+       "text": "Nishidai: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3466,11 +3466,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-24_01 (1F-2F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
+       "text": "Elevator I-24_01 (1F-2F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～1番線ホーム（1F-2F）のエレベーター I-24_01は、点検・工事のため 2027-01-13 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～1番線ホーム（1F-2F）のエレベーター I-24_01は、点検・工事のため、2027年1月13日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3510,7 +3510,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nishidai: lift closed 10:00-16:00",
+       "text": "Nishidai: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3522,11 +3522,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-24_02 (1F-2F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
+       "text": "Elevator I-24_02 (1F-2F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～2番線ホーム（1F-2F）のエレベーター I-24_02は、点検・工事のため 2027-01-13 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～2番線ホーム（1F-2F）のエレベーター I-24_02は、点検・工事のため、2027年1月13日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3566,7 +3566,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Takashimadaira: lift closed 10:00-16:00",
+       "text": "Takashimadaira: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3578,11 +3578,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-25_01 (1F-2F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: ticket gates to platforms 1 and 2. It is on the station's official step-free route.",
+       "text": "Elevator I-25_01 (1F-2F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: ticket gates to platforms 1 and 2. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～1・2番線ホーム（1F-2F）のエレベーター I-25_01は、点検・工事のため 2027-01-15 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～1・2番線ホーム（1F-2F）のエレベーター I-25_01は、点検・工事のため、2027年1月15日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3622,7 +3622,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Takashimadaira: lift closed 10:00-16:00",
+       "text": "Takashimadaira: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3634,11 +3634,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-25_02 (1F-2F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: ticket gates to platforms 3 and 4. It is on the station's official step-free route.",
+       "text": "Elevator I-25_02 (1F-2F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: ticket gates to platforms 3 and 4. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～3・4番線ホーム（1F-2F）のエレベーター I-25_02は、点検・工事のため 2027-01-15 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～3・4番線ホーム（1F-2F）のエレベーター I-25_02は、点検・工事のため、2027年1月15日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3678,7 +3678,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shin-takashimadaira: lift closed 10:00-16:00",
+       "text": "Shin-takashimadaira: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3690,11 +3690,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-26_01 (1F-2F) is closed for inspection or works on 2027-01-05, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
+       "text": "Elevator I-26_01 (1F-2F) is closed for inspection or works on 2027-01-05, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～1番線ホーム（1F-2F）のエレベーター I-26_01は、点検・工事のため 2027-01-05 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～1番線ホーム（1F-2F）のエレベーター I-26_01は、点検・工事のため、2027年1月5日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3734,7 +3734,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shin-takashimadaira: lift closed 10:00-16:00",
+       "text": "Shin-takashimadaira: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3746,11 +3746,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-26_02 (1F-2F) is closed for inspection or works on 2027-01-05, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
+       "text": "Elevator I-26_02 (1F-2F) is closed for inspection or works on 2027-01-05, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～2番線ホーム（1F-2F）のエレベーター I-26_02は、点検・工事のため 2027-01-05 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～2番線ホーム（1F-2F）のエレベーター I-26_02は、点検・工事のため、2027年1月5日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3790,7 +3790,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nishi-takashimadaira: lift closed 10:00-16:00",
+       "text": "Nishi-takashimadaira: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3802,11 +3802,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-27_01 (1F-2F) is closed for inspection or works on 2027-01-05, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
+       "text": "Elevator I-27_01 (1F-2F) is closed for inspection or works on 2027-01-05, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～1番線ホーム（1F-2F）のエレベーター I-27_01は、点検・工事のため 2027-01-05 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～1番線ホーム（1F-2F）のエレベーター I-27_01は、点検・工事のため、2027年1月5日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3846,7 +3846,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nishi-takashimadaira: lift closed 10:00-16:00",
+       "text": "Nishi-takashimadaira: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3858,11 +3858,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift I-27_02 (1F-2F) is closed for inspection or works on 2027-01-05, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
+       "text": "Elevator I-27_02 (1F-2F) is closed for inspection or works on 2027-01-05, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～2番線ホーム（1F-2F）のエレベーター I-27_02は、点検・工事のため 2027-01-05 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～2番線ホーム（1F-2F）のエレベーター I-27_02は、点検・工事のため、2027年1月5日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3902,7 +3902,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shinjuku-sanchome: lift closed 10:00-16:00",
+       "text": "Shinjuku-sanchome: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3914,11 +3914,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-02_01 (1F-B1F) is closed for inspection or works on 2027-01-21, 10:00 to 16:00. Location: street exit C6 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator S-02_01 (1F-B1F) is closed for inspection or works on 2027-01-21, 10:00 to 16:00. Location: street exit C6 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "C6地上出入口～改札口（1F-B1F）のエレベーター S-02_01は、点検・工事のため 2027-01-21 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "C6地上出入口～改札口（1F-B1F）のエレベーター S-02_01は、点検・工事のため、2027年1月21日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -3958,7 +3958,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shinjuku-sanchome: lift closed 10:00-16:00",
+       "text": "Shinjuku-sanchome: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -3970,11 +3970,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-02_02 (B1F-B2F) is closed for inspection or works on 2027-01-25, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator S-02_02 (B1F-B2F) is closed for inspection or works on 2027-01-25, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター S-02_02は、点検・工事のため 2027-01-25 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター S-02_02は、点検・工事のため、2027年1月25日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -4014,7 +4014,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Akebonobashi: lift closed 10:00-16:00",
+       "text": "Akebonobashi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4026,11 +4026,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-03_01 (1F-B1F) is closed for inspection or works on 2027-01-29, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator S-03_01 (1F-B1F) is closed for inspection or works on 2027-01-29, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター S-03_01は、点検・工事のため 2027-01-29 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター S-03_01は、点検・工事のため、2027年1月29日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -4070,7 +4070,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Akebonobashi: lift closed 10:00-16:00",
+       "text": "Akebonobashi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4082,11 +4082,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-03_02 (B1F-B2F) is closed for inspection or works on 2027-01-29, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
+       "text": "Elevator S-03_02 (B1F-B2F) is closed for inspection or works on 2027-01-29, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～1番線ホーム（B1F-B2F）のエレベーター S-03_02は、点検・工事のため 2027-01-29 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～1番線ホーム（B1F-B2F）のエレベーター S-03_02は、点検・工事のため、2027年1月29日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -4126,7 +4126,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Akebonobashi: lift closed 10:00-16:00",
+       "text": "Akebonobashi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4138,11 +4138,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-03_03 (B1F-B2F) is closed for inspection or works on 2027-01-29, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
+       "text": "Elevator S-03_03 (B1F-B2F) is closed for inspection or works on 2027-01-29, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～2番線ホーム（B1F-B2F）のエレベーター S-03_03は、点検・工事のため 2027-01-29 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～2番線ホーム（B1F-B2F）のエレベーター S-03_03は、点検・工事のため、2027年1月29日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -4182,7 +4182,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ichigaya: lift closed 10:00-16:00",
+       "text": "Ichigaya: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4194,11 +4194,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-04_01 (1F-B1F) is closed for inspection or works on 2027-01-25, 10:00 to 16:00. Location: street exit A1 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator S-04_01 (1F-B1F) is closed for inspection or works on 2027-01-25, 10:00 to 16:00. Location: street exit A1 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A1地上出入口～改札口（1F-B1F）のエレベーター S-04_01は、点検・工事のため 2027-01-25 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A1地上出入口～改札口（1F-B1F）のエレベーター S-04_01は、点検・工事のため、2027年1月25日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -4238,7 +4238,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ichigaya: lift closed 10:00-16:00",
+       "text": "Ichigaya: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4250,11 +4250,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-04_03 (B1F-B3F) is closed for inspection or works on 2027-01-25, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
+       "text": "Elevator S-04_03 (B1F-B3F) is closed for inspection or works on 2027-01-25, 10:00 to 16:00. Location: ticket gates to platform 1. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～1番線ホーム（B1F-B3F）のエレベーター S-04_03は、点検・工事のため 2027-01-25 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～1番線ホーム（B1F-B3F）のエレベーター S-04_03は、点検・工事のため、2027年1月25日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -4294,7 +4294,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ichigaya: lift closed 10:00-16:00",
+       "text": "Ichigaya: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4306,11 +4306,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-04_02 (B1F-B3F) is closed for inspection or works on 2027-01-25, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
+       "text": "Elevator S-04_02 (B1F-B3F) is closed for inspection or works on 2027-01-25, 10:00 to 16:00. Location: ticket gates to platform 2. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～2番線ホーム（B1F-B3F）のエレベーター S-04_02は、点検・工事のため 2027-01-25 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～2番線ホーム（B1F-B3F）のエレベーター S-04_02は、点検・工事のため、2027年1月25日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -4350,7 +4350,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kudanshita: lift closed 10:00-16:00",
+       "text": "Kudanshita: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4362,11 +4362,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-05_02 (B3F-B4F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: concourse to platform 5 (Jimbocho end). It is on the station's official step-free route.",
+       "text": "Elevator S-05_02 (B3F-B4F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: concourse to platform 5 (Jimbocho end). It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "コンコース～5番線ホーム(神保町方)（B3F-B4F）のエレベーター S-05_02は、点検・工事のため 2027-01-13 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "コンコース～5番線ホーム(神保町方)（B3F-B4F）のエレベーター S-05_02は、点検・工事のため、2027年1月13日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -4406,7 +4406,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kudanshita: lift closed 10:00-16:00",
+       "text": "Kudanshita: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4418,11 +4418,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-05_01 (B3F-B4F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: concourse to platform 6 (Jimbocho end). It is on the station's official step-free route.",
+       "text": "Elevator S-05_01 (B3F-B4F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: concourse to platform 6 (Jimbocho end). It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "コンコース～6番線ホーム(神保町方)（B3F-B4F）のエレベーター S-05_01は、点検・工事のため 2027-01-13 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "コンコース～6番線ホーム(神保町方)（B3F-B4F）のエレベーター S-05_01は、点検・工事のため、2027年1月13日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -4462,7 +4462,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kudanshita: lift closed 10:00-16:00",
+       "text": "Kudanshita: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4474,11 +4474,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-05_03 (B2F-B3F-B4F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: ticket gates to platform 5 (Ichigaya end).",
+       "text": "Elevator S-05_03 (B2F-B3F-B4F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: ticket gates to platform 5 (Ichigaya end).",
        "language": "en"
       },
       {
-       "text": "改札口～5番線ホーム(市ヶ谷方)（B2F-B3F-B4F）のエレベーター S-05_03は、点検・工事のため 2027-01-15 10:00～16:00 に停止します。",
+       "text": "改札口～5番線ホーム(市ヶ谷方)（B2F-B3F-B4F）のエレベーター S-05_03は、点検・工事のため、2027年1月15日 10:00～16:00に運転を停止します。",
        "language": "ja"
       }
      ]
@@ -4518,7 +4518,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kudanshita: lift closed 10:00-16:00",
+       "text": "Kudanshita: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4530,11 +4530,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-05_04 (B2F-B3F-B4F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: ticket gates to platform 6 (Ichigaya end).",
+       "text": "Elevator S-05_04 (B2F-B3F-B4F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: ticket gates to platform 6 (Ichigaya end).",
        "language": "en"
       },
       {
-       "text": "改札口～6番線ホーム(市ヶ谷方)（B2F-B3F-B4F）のエレベーター S-05_04は、点検・工事のため 2027-01-15 10:00～16:00 に停止します。",
+       "text": "改札口～6番線ホーム(市ヶ谷方)（B2F-B3F-B4F）のエレベーター S-05_04は、点検・工事のため、2027年1月15日 10:00～16:00に運転を停止します。",
        "language": "ja"
       }
      ]
@@ -4574,7 +4574,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Jimbocho: lift closed 10:00-16:00",
+       "text": "Jimbocho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4586,11 +4586,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift (1F-B2F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: street exit A9 to ticket gates.",
+       "text": "Elevator (1F-B2F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: street exit A9 to ticket gates.",
        "language": "en"
       },
       {
-       "text": "A9地上出入口～改札口（1F-B2F）のエレベーターは、点検・工事のため 2027-01-15 10:00～16:00 に停止します。",
+       "text": "A9地上出入口～改札口（1F-B2F）のエレベーターは、点検・工事のため、2027年1月15日 10:00～16:00に運転を停止します。",
        "language": "ja"
       }
      ]
@@ -4630,7 +4630,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ogawamachi: lift closed 10:00-16:00",
+       "text": "Ogawamachi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4642,11 +4642,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-07_01 (1F-B2F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: street exit A6 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator S-07_01 (1F-B2F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: street exit A6 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A6地上出入口～改札口（1F-B2F）のエレベーター S-07_01は、点検・工事のため 2027-01-12 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A6地上出入口～改札口（1F-B2F）のエレベーター S-07_01は、点検・工事のため、2027年1月12日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -4686,7 +4686,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ogawamachi: lift closed 10:00-16:00",
+       "text": "Ogawamachi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4698,11 +4698,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-07_02 (B2F-B4F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator S-07_02 (B2F-B4F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B2F-B4F）のエレベーター S-07_02は、点検・工事のため 2027-01-12 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B2F-B4F）のエレベーター S-07_02は、点検・工事のため、2027年1月12日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -4742,7 +4742,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ogawamachi: lift closed 10:00-16:00",
+       "text": "Ogawamachi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4754,11 +4754,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-07_03 (B1F-B2F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: concourse to concourse.",
+       "text": "Elevator S-07_03 (B1F-B2F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: concourse to concourse.",
        "language": "en"
       },
       {
-       "text": "コンコース～コンコース（B1F-B2F）のエレベーター S-07_03は、点検・工事のため 2027-01-06 10:00～16:00 に停止します。",
+       "text": "コンコース～コンコース（B1F-B2F）のエレベーター S-07_03は、点検・工事のため、2027年1月6日 10:00～16:00に運転を停止します。",
        "language": "ja"
       }
      ]
@@ -4798,7 +4798,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Iwamotocho: lift closed 10:00-16:00",
+       "text": "Iwamotocho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4810,11 +4810,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-08_01 (1F-B1F) is closed for inspection or works on 2027-01-20, 10:00 to 16:00. Location: street exit A6 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator S-08_01 (1F-B1F) is closed for inspection or works on 2027-01-20, 10:00 to 16:00. Location: street exit A6 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A6地上出入口～改札口（1F-B1F）のエレベーター S-08_01は、点検・工事のため 2027-01-20 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A6地上出入口～改札口（1F-B1F）のエレベーター S-08_01は、点検・工事のため、2027年1月20日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -4854,7 +4854,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Iwamotocho: lift closed 10:00-16:00",
+       "text": "Iwamotocho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4866,11 +4866,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-08_02 (B1F-B3F) is closed for inspection or works on 2027-01-20, 10:00 to 16:00. Location: ticket gates to platforms 1 and 2. It is on the station's official step-free route.",
+       "text": "Elevator S-08_02 (B1F-B3F) is closed for inspection or works on 2027-01-20, 10:00 to 16:00. Location: ticket gates to platforms 1 and 2. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～1・2番線ホーム（B1F-B3F）のエレベーター S-08_02は、点検・工事のため 2027-01-20 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～1・2番線ホーム（B1F-B3F）のエレベーター S-08_02は、点検・工事のため、2027年1月20日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -4910,7 +4910,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Iwamotocho: lift closed 10:00-16:00",
+       "text": "Iwamotocho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4922,11 +4922,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-08_03 (B1F-B3F) is closed for inspection or works on 2027-01-20, 10:00 to 16:00. Location: ticket gates to platforms 3 and 4. It is on the station's official step-free route.",
+       "text": "Elevator S-08_03 (B1F-B3F) is closed for inspection or works on 2027-01-20, 10:00 to 16:00. Location: ticket gates to platforms 3 and 4. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～3・4番線ホーム（B1F-B3F）のエレベーター S-08_03は、点検・工事のため 2027-01-20 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～3・4番線ホーム（B1F-B3F）のエレベーター S-08_03は、点検・工事のため、2027年1月20日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -4966,7 +4966,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Bakuro-yokoyama: lift closed 10:00-16:00",
+       "text": "Bakuro-yokoyama: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -4978,11 +4978,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-09_01 (1F-B1F) is closed for inspection or works on 2027-01-21, 10:00 to 16:00. Location: street exit A4 to passage to the Asakusa Line. It is on the station's official step-free route.",
+       "text": "Elevator S-09_01 (1F-B1F) is closed for inspection or works on 2027-01-21, 10:00 to 16:00. Location: street exit A4 to passage to the Asakusa Line. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A4地上出入口～浅草線連絡通路（1F-B1F）のエレベーター S-09_01は、点検・工事のため 2027-01-21 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A4地上出入口～浅草線連絡通路（1F-B1F）のエレベーター S-09_01は、点検・工事のため、2027年1月21日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5022,7 +5022,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Bakuro-yokoyama: lift closed 10:00-16:00",
+       "text": "Bakuro-yokoyama: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5034,11 +5034,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-09_02 (B1F-B2F-B3F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: ticket gates to hall to platform 1. It is on the station's official step-free route.",
+       "text": "Elevator S-09_02 (B1F-B2F-B3F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: ticket gates to hall to platform 1. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～連絡ホール～1番線ホーム（B1F-B2F-B3F）のエレベーター S-09_02は、点検・工事のため 2027-01-18 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～連絡ホール～1番線ホーム（B1F-B2F-B3F）のエレベーター S-09_02は、点検・工事のため、2027年1月18日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5078,7 +5078,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Bakuro-yokoyama: lift closed 10:00-16:00",
+       "text": "Bakuro-yokoyama: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5090,11 +5090,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-09_03 (B2F-B3F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: hall to platform 2. It is on the station's official step-free route.",
+       "text": "Elevator S-09_03 (B2F-B3F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: hall to platform 2. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "連絡ホール～2番線ホーム（B2F-B3F）のエレベーター S-09_03は、点検・工事のため 2027-01-18 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "連絡ホール～2番線ホーム（B2F-B3F）のエレベーター S-09_03は、点検・工事のため、2027年1月18日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5134,7 +5134,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Hamacho: lift closed 10:00-16:00",
+       "text": "Hamacho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5146,11 +5146,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-10_01 (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A2 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator S-10_01 (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A2 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A2地上出入口～改札口（1F-B1F）のエレベーター S-10_01は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A2地上出入口～改札口（1F-B1F）のエレベーター S-10_01は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5190,7 +5190,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Hamacho: lift closed 10:00-16:00",
+       "text": "Hamacho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5202,11 +5202,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-10_02 (B1F-B3F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator S-10_02 (B1F-B3F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B3F）のエレベーター S-10_02は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B3F）のエレベーター S-10_02は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5246,7 +5246,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Morishita: lift closed 10:00-16:00",
+       "text": "Morishita: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5258,11 +5258,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-11_01 (1F-B1F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator S-11_01 (1F-B1F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター S-11_01は、点検・工事のため 2027-01-07 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター S-11_01は、点検・工事のため、2027年1月7日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5302,7 +5302,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Morishita: lift closed 10:00-16:00",
+       "text": "Morishita: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5314,11 +5314,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-11_02 (B1F-B2F) is closed for inspection or works on 2027-01-05, 10:00 to 16:00. Location: ticket gates towards Shin-ohashi to Shinjuku Line platform. It is on the station's official step-free route.",
+       "text": "Elevator S-11_02 (B1F-B2F) is closed for inspection or works on 2027-01-05, 10:00 to 16:00. Location: ticket gates towards Shin-ohashi to Shinjuku Line platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "新大橋方面改札口～新宿線ホーム（B1F-B2F）のエレベーター S-11_02は、点検・工事のため 2027-01-05 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "新大橋方面改札口～新宿線ホーム（B1F-B2F）のエレベーター S-11_02は、点検・工事のため、2027年1月5日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5358,7 +5358,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kikukawa: lift closed 10:00-16:00",
+       "text": "Kikukawa: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5370,11 +5370,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-12_01 (1F-B1F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator S-12_01 (1F-B1F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター S-12_01は、点検・工事のため 2027-01-22 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター S-12_01は、点検・工事のため、2027年1月22日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5414,7 +5414,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kikukawa: lift closed 10:00-16:00",
+       "text": "Kikukawa: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5426,11 +5426,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-12_02 (B1F-B2F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator S-12_02 (B1F-B2F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター S-12_02は、点検・工事のため 2027-01-22 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター S-12_02は、点検・工事のため、2027年1月22日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5470,7 +5470,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nishi-ojima: lift closed 10:00-16:00",
+       "text": "Nishi-ojima: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5482,11 +5482,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-14_01 (1F-B1F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: street exit A4 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator S-14_01 (1F-B1F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: street exit A4 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A4地上出入口～改札口（1F-B1F）のエレベーター S-14_01は、点検・工事のため 2027-01-22 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A4地上出入口～改札口（1F-B1F）のエレベーター S-14_01は、点検・工事のため、2027年1月22日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5526,7 +5526,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nishi-ojima: lift closed 10:00-16:00",
+       "text": "Nishi-ojima: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5538,11 +5538,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-14_02 (B1F-B2F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator S-14_02 (B1F-B2F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター S-14_02は、点検・工事のため 2027-01-22 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター S-14_02は、点検・工事のため、2027年1月22日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5582,7 +5582,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ojima: lift closed 10:00-16:00",
+       "text": "Ojima: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5594,11 +5594,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-15_01 (1F-B1F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: street exit A4 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator S-15_01 (1F-B1F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: street exit A4 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A4地上出入口～改札口（1F-B1F）のエレベーター S-15_01は、点検・工事のため 2027-01-12 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A4地上出入口～改札口（1F-B1F）のエレベーター S-15_01は、点検・工事のため、2027年1月12日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5638,7 +5638,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ojima: lift closed 10:00-16:00",
+       "text": "Ojima: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5650,11 +5650,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-15_02 (B1F-B2F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: ticket gates to platforms 1 and 2. It is on the station's official step-free route.",
+       "text": "Elevator S-15_02 (B1F-B2F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: ticket gates to platforms 1 and 2. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～1・2番線ホーム（B1F-B2F）のエレベーター S-15_02は、点検・工事のため 2027-01-12 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～1・2番線ホーム（B1F-B2F）のエレベーター S-15_02は、点検・工事のため、2027年1月12日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5694,7 +5694,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ojima: lift closed 10:00-16:00",
+       "text": "Ojima: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5706,11 +5706,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-15_03 (B1F-B2F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: ticket gates to platforms 3 and 4. It is on the station's official step-free route.",
+       "text": "Elevator S-15_03 (B1F-B2F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: ticket gates to platforms 3 and 4. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～3・4番線ホーム（B1F-B2F）のエレベーター S-15_03は、点検・工事のため 2027-01-12 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～3・4番線ホーム（B1F-B2F）のエレベーター S-15_03は、点検・工事のため、2027年1月12日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5750,7 +5750,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Higashi-ojima: lift closed 10:00-16:00",
+       "text": "Higashi-ojima: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5762,11 +5762,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-16_01 (1F-2F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: Ojima street exit to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator S-16_01 (1F-2F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: Ojima street exit to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "地上出入口(大島口)～改札口（1F-2F）のエレベーター S-16_01は、点検・工事のため 2027-01-12 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "地上出入口(大島口)～改札口（1F-2F）のエレベーター S-16_01は、点検・工事のため、2027年1月12日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5806,7 +5806,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Higashi-ojima: lift closed 10:00-16:00",
+       "text": "Higashi-ojima: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5818,11 +5818,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-16_02 (2F-3F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: Ojima ticket gates to platform 1. It is on the station's official step-free route.",
+       "text": "Elevator S-16_02 (2F-3F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: Ojima ticket gates to platform 1. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口(大島口)～1番線ホーム（2F-3F）のエレベーター S-16_02は、点検・工事のため 2027-01-12 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口(大島口)～1番線ホーム（2F-3F）のエレベーター S-16_02は、点検・工事のため、2027年1月12日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5862,7 +5862,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Higashi-ojima: lift closed 10:00-16:00",
+       "text": "Higashi-ojima: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5874,11 +5874,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-16_03 (2F-3F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: Ojima ticket gates to platform 2. It is on the station's official step-free route.",
+       "text": "Elevator S-16_03 (2F-3F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: Ojima ticket gates to platform 2. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口(大島口)～2番線ホーム（2F-3F）のエレベーター S-16_03は、点検・工事のため 2027-01-13 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口(大島口)～2番線ホーム（2F-3F）のエレベーター S-16_03は、点検・工事のため、2027年1月13日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5918,7 +5918,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Higashi-ojima: lift closed 10:00-16:00",
+       "text": "Higashi-ojima: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5930,11 +5930,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-16_04 (1F-3F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: Komatsugawa ticket gates to platform 1. It is on the station's official step-free route.",
+       "text": "Elevator S-16_04 (1F-3F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: Komatsugawa ticket gates to platform 1. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口(小松川口)～1番線ホーム（1F-3F）のエレベーター S-16_04は、点検・工事のため 2027-01-13 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口(小松川口)～1番線ホーム（1F-3F）のエレベーター S-16_04は、点検・工事のため、2027年1月13日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -5974,7 +5974,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Higashi-ojima: lift closed 10:00-16:00",
+       "text": "Higashi-ojima: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -5986,11 +5986,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-16_05 (1F-3F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: Komatsugawa ticket gates to platform 2. It is on the station's official step-free route.",
+       "text": "Elevator S-16_05 (1F-3F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: Komatsugawa ticket gates to platform 2. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口(小松川口)～2番線ホーム（1F-3F）のエレベーター S-16_05は、点検・工事のため 2027-01-13 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口(小松川口)～2番線ホーム（1F-3F）のエレベーター S-16_05は、点検・工事のため、2027年1月13日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -6030,7 +6030,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ichinoe: lift closed 10:00-16:00",
+       "text": "Ichinoe: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6042,11 +6042,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-18_01 (1F-B1F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: street exit A2 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator S-18_01 (1F-B1F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: street exit A2 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A2地上出入口～改札口（1F-B1F）のエレベーター S-18_01は、点検・工事のため 2027-01-07 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A2地上出入口～改札口（1F-B1F）のエレベーター S-18_01は、点検・工事のため、2027年1月7日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -6086,7 +6086,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ichinoe: lift closed 10:00-16:00",
+       "text": "Ichinoe: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6098,11 +6098,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-18_02 (B1F-B2F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator S-18_02 (B1F-B2F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター S-18_02は、点検・工事のため 2027-01-07 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター S-18_02は、点検・工事のため、2027年1月7日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -6142,7 +6142,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ichinoe: lift closed 10:00-16:00",
+       "text": "Ichinoe: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6154,11 +6154,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-18_03 (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A0 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator S-18_03 (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A0 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A0地上出入口～改札口（1F-B1F）のエレベーター S-18_03は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A0地上出入口～改札口（1F-B1F）のエレベーター S-18_03は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -6198,7 +6198,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Mizue: lift closed 10:00-16:00",
+       "text": "Mizue: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6210,11 +6210,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: North street exit to ticket gates.",
+       "text": "Elevator (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: North street exit to ticket gates.",
        "language": "en"
       },
       {
-       "text": "地上出入口(北口)～改札口（1F-B1F）のエレベーターは、点検・工事のため 2027-01-08 10:00～16:00 に停止します。",
+       "text": "地上出入口(北口)～改札口（1F-B1F）のエレベーターは、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。",
        "language": "ja"
       }
      ]
@@ -6254,7 +6254,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shinozaki: lift closed 10:00-16:00",
+       "text": "Shinozaki: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6266,11 +6266,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-20_01 (1F-B1F) is closed for inspection or works on 2027-01-20, 10:00 to 16:00. Location: South street exit to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator S-20_01 (1F-B1F) is closed for inspection or works on 2027-01-20, 10:00 to 16:00. Location: South street exit to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "地上出入口(南口)～改札口（1F-B1F）のエレベーター S-20_01は、点検・工事のため 2027-01-20 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "地上出入口(南口)～改札口（1F-B1F）のエレベーター S-20_01は、点検・工事のため、2027年1月20日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -6310,7 +6310,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shinozaki: lift closed 10:00-16:00",
+       "text": "Shinozaki: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6322,11 +6322,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-20_02 (B1F-B2F) is closed for inspection or works on 2027-01-20, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator S-20_02 (B1F-B2F) is closed for inspection or works on 2027-01-20, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター S-20_02は、点検・工事のため 2027-01-20 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター S-20_02は、点検・工事のため、2027年1月20日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -6366,7 +6366,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Motoyawata: lift closed 10:00-16:00",
+       "text": "Motoyawata: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6378,11 +6378,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift S-21_02 (B1F-B3F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator S-21_02 (B1F-B3F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B3F）のエレベーター S-21_02は、点検・工事のため 2027-01-13 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B3F）のエレベーター S-21_02は、点検・工事のため、2027年1月13日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -6422,7 +6422,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shinjuku-nishiguchi: lift closed 10:00-16:00",
+       "text": "Shinjuku-nishiguchi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6434,11 +6434,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-01_03 (B1F-B1F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: passage to Shinjuku Station to hall.",
+       "text": "Elevator E-01_03 (B1F-B1F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: passage to Shinjuku Station to hall.",
        "language": "en"
       },
       {
-       "text": "新宿駅連絡通路～連絡ホール（B1F-B1F）のエレベーター E-01_03は、点検・工事のため 2027-01-07 10:00～16:00 に停止します。",
+       "text": "新宿駅連絡通路～連絡ホール（B1F-B1F）のエレベーター E-01_03は、点検・工事のため、2027年1月7日 10:00～16:00に運転を停止します。",
        "language": "ja"
       }
      ]
@@ -6478,7 +6478,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Higashi-shinjuku: lift closed 10:00-16:00",
+       "text": "Higashi-shinjuku: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6490,11 +6490,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-02_01 (1F-B2F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: street exit A2 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-02_01 (1F-B2F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: street exit A2 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A2地上出入口～改札口（1F-B2F）のエレベーター E-02_01は、点検・工事のため 2027-01-13 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A2地上出入口～改札口（1F-B2F）のエレベーター E-02_01は、点検・工事のため、2027年1月13日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -6534,7 +6534,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Higashi-shinjuku: lift closed 10:00-16:00",
+       "text": "Higashi-shinjuku: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6546,11 +6546,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-02_02 (B2F-B3F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-02_02 (B2F-B3F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B2F-B3F）のエレベーター E-02_02は、点検・工事のため 2027-01-13 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B2F-B3F）のエレベーター E-02_02は、点検・工事のため、2027年1月13日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -6590,7 +6590,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Wakamatsu-kawada: lift closed 10:00-16:00",
+       "text": "Wakamatsu-kawada: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6602,11 +6602,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift (1F-B1F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: Kawada street exit to ticket gates.",
+       "text": "Elevator (1F-B1F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: Kawada street exit to ticket gates.",
        "language": "en"
       },
       {
-       "text": "河田口地上出入口～改札口（1F-B1F）のエレベーターは、点検・工事のため 2027-01-18 10:00～16:00 に停止します。",
+       "text": "河田口地上出入口～改札口（1F-B1F）のエレベーターは、点検・工事のため、2027年1月18日 10:00～16:00に運転を停止します。",
        "language": "ja"
       }
      ]
@@ -6646,7 +6646,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Wakamatsu-kawada: lift closed 10:00-16:00",
+       "text": "Wakamatsu-kawada: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6658,11 +6658,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift (B1F-B3F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: ticket gates to platform.",
+       "text": "Elevator (B1F-B3F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: ticket gates to platform.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B3F）のエレベーターは、点検・工事のため 2027-01-18 10:00～16:00 に停止します。",
+       "text": "改札口～ホーム（B1F-B3F）のエレベーターは、点検・工事のため、2027年1月18日 10:00～16:00に運転を停止します。",
        "language": "ja"
       }
      ]
@@ -6702,7 +6702,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ushigome-yanagicho: lift closed 10:00-16:00",
+       "text": "Ushigome-yanagicho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6714,11 +6714,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-04_02 (1F-B1F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: South-east street exit to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-04_02 (1F-B1F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: South-east street exit to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "南東口地上出入口～改札口（1F-B1F）のエレベーター E-04_02は、点検・工事のため 2027-01-14 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "南東口地上出入口～改札口（1F-B1F）のエレベーター E-04_02は、点検・工事のため、2027年1月14日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -6758,7 +6758,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ushigome-yanagicho: lift closed 10:00-16:00",
+       "text": "Ushigome-yanagicho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6770,11 +6770,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-04_01 (B1F-B3F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-04_01 (B1F-B3F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B3F）のエレベーター E-04_01は、点検・工事のため 2027-01-14 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B3F）のエレベーター E-04_01は、点検・工事のため、2027年1月14日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -6814,7 +6814,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ushigome-kagurazaka: lift closed 10:00-16:00",
+       "text": "Ushigome-kagurazaka: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6826,11 +6826,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-05_01 (1F-BM1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A1 to transfer passage. It is on the station's official step-free route.",
+       "text": "Elevator E-05_01 (1F-BM1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A1 to transfer passage. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A1地上出入口～乗換通路（1F-BM1F）のエレベーター E-05_01は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A1地上出入口～乗換通路（1F-BM1F）のエレベーター E-05_01は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -6870,7 +6870,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ushigome-kagurazaka: lift closed 10:00-16:00",
+       "text": "Ushigome-kagurazaka: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6882,11 +6882,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-05_02 (BM1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: transfer passage to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-05_02 (BM1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: transfer passage to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "乗換通路～改札口（BM1F-B1F）のエレベーター E-05_02は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "乗換通路～改札口（BM1F-B1F）のエレベーター E-05_02は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -6926,7 +6926,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ushigome-kagurazaka: lift closed 10:00-16:00",
+       "text": "Ushigome-kagurazaka: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6938,11 +6938,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-05_03 (B1F-B3F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-05_03 (B1F-B3F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B3F）のエレベーター E-05_03は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B3F）のエレベーター E-05_03は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -6982,7 +6982,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Iidabashi: lift closed 10:00-16:00",
+       "text": "Iidabashi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -6994,11 +6994,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-06_01 (1F-B1F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit C2 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-06_01 (1F-B1F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit C2 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "C2地上出入口～改札口（1F-B1F）のエレベーター E-06_01は、点検・工事のため 2027-01-18 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "C2地上出入口～改札口（1F-B1F）のエレベーター E-06_01は、点検・工事のため、2027年1月18日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -7038,7 +7038,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Iidabashi: lift closed 10:00-16:00",
+       "text": "Iidabashi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -7050,11 +7050,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-06_02 (B1F-B6F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-06_02 (B1F-B6F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B6F）のエレベーター E-06_02は、点検・工事のため 2027-01-18 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B6F）のエレベーター E-06_02は、点検・工事のため、2027年1月18日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -7094,7 +7094,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kasuga: lift closed 10:00-16:00",
+       "text": "Kasuga: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -7106,11 +7106,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-07_01 (1F-B1F-B2F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit 6 (Civic Center) to Namboku Line ticket gates to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-07_01 (1F-B1F-B2F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit 6 (Civic Center) to Namboku Line ticket gates to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "6番地上出入口(シビックセンター)～南北線改札口～改札口（1F-B1F-B2F）のエレベーター E-07_01は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "6番地上出入口(シビックセンター)～南北線改札口～改札口（1F-B1F-B2F）のエレベーター E-07_01は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -7150,7 +7150,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kasuga: lift closed 10:00-16:00",
+       "text": "Kasuga: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -7162,11 +7162,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-07_02 (B2F-B4F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-07_02 (B2F-B4F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B2F-B4F）のエレベーター E-07_02は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B2F-B4F）のエレベーター E-07_02は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -7206,7 +7206,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Hongo-sanchome: lift closed 10:00-16:00",
+       "text": "Hongo-sanchome: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -7218,11 +7218,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-08_01 (1F-BM1F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: street exit 5 to transfer passage. It is on the station's official step-free route.",
+       "text": "Elevator E-08_01 (1F-BM1F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: street exit 5 to transfer passage. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "5番地上出入口～乗換通路（1F-BM1F）のエレベーター E-08_01は、点検・工事のため 2027-01-14 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "5番地上出入口～乗換通路（1F-BM1F）のエレベーター E-08_01は、点検・工事のため、2027年1月14日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -7262,7 +7262,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Hongo-sanchome: lift closed 10:00-16:00",
+       "text": "Hongo-sanchome: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -7274,11 +7274,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-08_02 (BM1F-B1F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: transfer passage to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-08_02 (BM1F-B1F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: transfer passage to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "乗換通路～改札口（BM1F-B1F）のエレベーター E-08_02は、点検・工事のため 2027-01-14 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "乗換通路～改札口（BM1F-B1F）のエレベーター E-08_02は、点検・工事のため、2027年1月14日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -7318,7 +7318,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Hongo-sanchome: lift closed 10:00-16:00",
+       "text": "Hongo-sanchome: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -7330,11 +7330,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-08_03 (B1F-B3F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-08_03 (B1F-B3F) is closed for inspection or works on 2027-01-14, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B3F）のエレベーター E-08_03は、点検・工事のため 2027-01-14 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B3F）のエレベーター E-08_03は、点検・工事のため、2027年1月14日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -7374,7 +7374,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ueno-okachimachi: lift closed 10:00-16:00",
+       "text": "Ueno-okachimachi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -7386,11 +7386,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-09_01 (1F-B1F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: street exit A6 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-09_01 (1F-B1F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: street exit A6 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A6地上出入口～改札口（1F-B1F）のエレベーター E-09_01は、点検・工事のため 2027-01-19 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A6地上出入口～改札口（1F-B1F）のエレベーター E-09_01は、点検・工事のため、2027年1月19日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -7430,7 +7430,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Ueno-okachimachi: lift closed 10:00-16:00",
+       "text": "Ueno-okachimachi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -7442,11 +7442,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-09_02 (B1F-B2F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-09_02 (B1F-B2F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター E-09_02は、点検・工事のため 2027-01-19 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター E-09_02は、点検・工事のため、2027年1月19日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -7486,7 +7486,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shin-okachimachi: lift closed 10:00-16:00",
+       "text": "Shin-okachimachi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -7498,11 +7498,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-10_01 (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-10_01 (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター E-10_01は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター E-10_01は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -7542,7 +7542,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shin-okachimachi: lift closed 10:00-16:00",
+       "text": "Shin-okachimachi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -7554,11 +7554,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-10_02 (B1F-B2F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-10_02 (B1F-B2F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター E-10_02は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター E-10_02は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -7598,7 +7598,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shin-okachimachi: lift closed 10:00-16:00",
+       "text": "Shin-okachimachi: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -7610,11 +7610,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-10_03 (B2F-B3F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: platform to Tsukuba Express gates.",
+       "text": "Elevator E-10_03 (B2F-B3F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: platform to Tsukuba Express gates.",
        "language": "en"
       },
       {
-       "text": "ホーム～つくばエクスプレス改札口（B2F-B3F）のエレベーター E-10_03は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。",
+       "text": "ホーム～つくばエクスプレス改札口（B2F-B3F）のエレベーター E-10_03は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。",
        "language": "ja"
       }
      ]
@@ -7654,7 +7654,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kuramae: lift closed 10:00-16:00",
+       "text": "Kuramae: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -7666,11 +7666,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-11_01 (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A5 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-11_01 (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A5 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A5地上出入口～改札口（1F-B1F）のエレベーター E-11_01は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A5地上出入口～改札口（1F-B1F）のエレベーター E-11_01は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -7710,7 +7710,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kuramae: lift closed 10:00-16:00",
+       "text": "Kuramae: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -7722,11 +7722,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-11_02 (B1F-B3F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-11_02 (B1F-B3F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B3F）のエレベーター E-11_02は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B3F）のエレベーター E-11_02は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -7766,7 +7766,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kiyosumi-shirakawa: lift closed 10:00-16:00",
+       "text": "Kiyosumi-shirakawa: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -7778,11 +7778,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-14_01 (1F-B1F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-14_01 (1F-B1F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: street exit A3 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター E-14_01は、点検・工事のため 2027-01-12 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A3地上出入口～改札口（1F-B1F）のエレベーター E-14_01は、点検・工事のため、2027年1月12日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -7822,7 +7822,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kiyosumi-shirakawa: lift closed 10:00-16:00",
+       "text": "Kiyosumi-shirakawa: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -7834,11 +7834,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-14_02 (B1F-B2F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: ticket gates to platforms 1 and 2 (towards Ryogoku and Kasuga). It is on the station's official step-free route.",
+       "text": "Elevator E-14_02 (B1F-B2F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: ticket gates to platforms 1 and 2 (towards Ryogoku and Kasuga). It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～1・2番線(両国・春日方面)ホーム（B1F-B2F）のエレベーター E-14_02は、点検・工事のため 2027-01-12 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～1・2番線(両国・春日方面)ホーム（B1F-B2F）のエレベーター E-14_02は、点検・工事のため、2027年1月12日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -7878,7 +7878,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kiyosumi-shirakawa: lift closed 10:00-16:00",
+       "text": "Kiyosumi-shirakawa: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -7890,11 +7890,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-14_03 (B1F-B2F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: ticket gates to platforms 3 and 4 (towards Daimon and Hikarigaoka). It is on the station's official step-free route.",
+       "text": "Elevator E-14_03 (B1F-B2F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: ticket gates to platforms 3 and 4 (towards Daimon and Hikarigaoka). It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～3・4番線(大門・光が丘方面)ホーム（B1F-B2F）のエレベーター E-14_03は、点検・工事のため 2027-01-12 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～3・4番線(大門・光が丘方面)ホーム（B1F-B2F）のエレベーター E-14_03は、点検・工事のため、2027年1月12日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -7934,7 +7934,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Monzen-nakacho: lift closed 10:00-16:00",
+       "text": "Monzen-nakacho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -7946,11 +7946,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-15_01 (1F-B2F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: street exit 6 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-15_01 (1F-B2F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: street exit 6 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "6番地上出入口～改札口（1F-B2F）のエレベーター E-15_01は、点検・工事のため 2027-01-12 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "6番地上出入口～改札口（1F-B2F）のエレベーター E-15_01は、点検・工事のため、2027年1月12日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -7990,7 +7990,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Monzen-nakacho: lift closed 10:00-16:00",
+       "text": "Monzen-nakacho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8002,11 +8002,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-15_02 (B2F-B3F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-15_02 (B2F-B3F) is closed for inspection or works on 2027-01-12, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B2F-B3F）のエレベーター E-15_02は、点検・工事のため 2027-01-12 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B2F-B3F）のエレベーター E-15_02は、点検・工事のため、2027年1月12日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -8046,7 +8046,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kachidoki: lift closed 10:00-16:00",
+       "text": "Kachidoki: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8058,11 +8058,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-17_01 (1F-B2F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: street exit A4b to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-17_01 (1F-B2F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: street exit A4b to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A4b地上出入口～改札口（1F-B2F）のエレベーター E-17_01は、点検・工事のため 2027-01-13 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A4b地上出入口～改札口（1F-B2F）のエレベーター E-17_01は、点検・工事のため、2027年1月13日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -8102,7 +8102,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kachidoki: lift closed 10:00-16:00",
+       "text": "Kachidoki: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8114,11 +8114,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-17_02 (B2F-B3F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: ticket gates to platform towards Ryogoku. It is on the station's official step-free route.",
+       "text": "Elevator E-17_02 (B2F-B3F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: ticket gates to platform towards Ryogoku. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～両国方面ホーム（B2F-B3F）のエレベーター E-17_02は、点検・工事のため 2027-01-13 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～両国方面ホーム（B2F-B3F）のエレベーター E-17_02は、点検・工事のため、2027年1月13日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -8158,7 +8158,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kachidoki: lift closed 10:00-16:00",
+       "text": "Kachidoki: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8170,11 +8170,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-17_03 (B2F-B3F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: ticket gates to platform towards Daimon. It is on the station's official step-free route.",
+       "text": "Elevator E-17_03 (B2F-B3F) is closed for inspection or works on 2027-01-13, 10:00 to 16:00. Location: ticket gates to platform towards Daimon. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～大門方面ホーム（B2F-B3F）のエレベーター E-17_03は、点検・工事のため 2027-01-13 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～大門方面ホーム（B2F-B3F）のエレベーター E-17_03は、点検・工事のため、2027年1月13日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -8214,7 +8214,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shiodome: lift closed 10:00-16:00",
+       "text": "Shiodome: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8226,11 +8226,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-19_01 (B1F-B2F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: underground passage towards Shimbashi Station to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-19_01 (B1F-B2F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: underground passage towards Shimbashi Station to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "新橋駅方地下通路～改札口（B1F-B2F）のエレベーター E-19_01は、点検・工事のため 2027-01-19 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "新橋駅方地下通路～改札口（B1F-B2F）のエレベーター E-19_01は、点検・工事のため、2027年1月19日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -8270,7 +8270,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shiodome: lift closed 10:00-16:00",
+       "text": "Shiodome: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8282,11 +8282,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-19_02 (B1F-B2F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: underground passage towards Yurikamome Shiodome Station to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-19_02 (B1F-B2F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: underground passage towards Yurikamome Shiodome Station to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "ゆりかもめ汐留駅方地下通路～改札口（B1F-B2F）のエレベーター E-19_02は、点検・工事のため 2027-01-19 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "ゆりかもめ汐留駅方地下通路～改札口（B1F-B2F）のエレベーター E-19_02は、点検・工事のため、2027年1月19日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -8326,7 +8326,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shiodome: lift closed 10:00-16:00",
+       "text": "Shiodome: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8338,11 +8338,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-19_03 (B2F-B3F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-19_03 (B2F-B3F) is closed for inspection or works on 2027-01-19, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B2F-B3F）のエレベーター E-19_03は、点検・工事のため 2027-01-19 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B2F-B3F）のエレベーター E-19_03は、点検・工事のため、2027年1月19日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -8382,7 +8382,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Daimon: lift closed 10:00-16:00",
+       "text": "Daimon: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8394,11 +8394,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-20_01 (1F-B3F) is closed for inspection or works on 2027-01-25, 10:00 to 16:00. Location: street exit B4 to passage and ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-20_01 (1F-B3F) is closed for inspection or works on 2027-01-25, 10:00 to 16:00. Location: street exit B4 to passage and ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "B4地上出入口～連絡通路・改札口（1F-B3F）のエレベーター E-20_01は、点検・工事のため 2027-01-25 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "B4地上出入口～連絡通路・改札口（1F-B3F）のエレベーター E-20_01は、点検・工事のため、2027年1月25日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -8438,7 +8438,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Daimon: lift closed 10:00-16:00",
+       "text": "Daimon: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8450,11 +8450,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-20_02 (B3F-B5F) is closed for inspection or works on 2027-01-25, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-20_02 (B3F-B5F) is closed for inspection or works on 2027-01-25, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B3F-B5F）のエレベーター E-20_02は、点検・工事のため 2027-01-25 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B3F-B5F）のエレベーター E-20_02は、点検・工事のため、2027年1月25日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -8494,7 +8494,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Azabu-juban: lift closed 10:00-16:00",
+       "text": "Azabu-juban: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8506,11 +8506,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-22_01 (B1F-B4F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: passage to exits 5 and 6 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-22_01 (B1F-B4F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: passage to exits 5 and 6 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "5,6番連絡通路～改札口（B1F-B4F）のエレベーター E-22_01は、点検・工事のため 2027-01-07 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "5,6番連絡通路～改札口（B1F-B4F）のエレベーター E-22_01は、点検・工事のため、2027年1月7日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -8550,7 +8550,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Azabu-juban: lift closed 10:00-16:00",
+       "text": "Azabu-juban: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8562,11 +8562,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-22_02 (B4F-B6F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-22_02 (B4F-B6F) is closed for inspection or works on 2027-01-07, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B4F-B6F）のエレベーター E-22_02は、点検・工事のため 2027-01-07 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B4F-B6F）のエレベーター E-22_02は、点検・工事のため、2027年1月7日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -8606,7 +8606,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Aoyama-itchome: lift closed 10:00-16:00",
+       "text": "Aoyama-itchome: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8618,11 +8618,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-24_04 (B1F-B1F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: Oedo Line gate level to Ginza Line gate level.",
+       "text": "Elevator E-24_04 (B1F-B1F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: Oedo Line gate level to Ginza Line gate level.",
        "language": "en"
       },
       {
-       "text": "大江戸線改札階～銀座線改札階（B1F-B1F）のエレベーター E-24_04は、点検・工事のため 2027-01-06 10:00～16:00 に停止します。",
+       "text": "大江戸線改札階～銀座線改札階（B1F-B1F）のエレベーター E-24_04は、点検・工事のため、2027年1月6日 10:00～16:00に運転を停止します。",
        "language": "ja"
       }
      ]
@@ -8662,7 +8662,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Aoyama-itchome: lift closed 10:00-16:00",
+       "text": "Aoyama-itchome: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8674,11 +8674,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-24_05 (B1F-B4F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: ticket gates to passage towards Shinjuku.",
+       "text": "Elevator E-24_05 (B1F-B4F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: ticket gates to passage towards Shinjuku.",
        "language": "en"
       },
       {
-       "text": "改札口～連絡通路(新宿方面)（B1F-B4F）のエレベーター E-24_05は、点検・工事のため 2027-01-15 10:00～16:00 に停止します。",
+       "text": "改札口～連絡通路(新宿方面)（B1F-B4F）のエレベーター E-24_05は、点検・工事のため、2027年1月15日 10:00～16:00に運転を停止します。",
        "language": "ja"
       }
      ]
@@ -8718,7 +8718,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kokuritsu-kyogijo: lift closed 10:00-16:00",
+       "text": "Kokuritsu-kyogijo: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8730,11 +8730,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-25_01 (1F-B1F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: street exit A2 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-25_01 (1F-B1F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: street exit A2 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A2地上出入口～改札口（1F-B1F）のエレベーター E-25_01は、点検・工事のため 2027-01-22 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A2地上出入口～改札口（1F-B1F）のエレベーター E-25_01は、点検・工事のため、2027年1月22日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -8774,7 +8774,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Kokuritsu-kyogijo: lift closed 10:00-16:00",
+       "text": "Kokuritsu-kyogijo: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8786,11 +8786,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-25_02 (B1F-B3F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-25_02 (B1F-B3F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B3F）のエレベーター E-25_02は、点検・工事のため 2027-01-22 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B3F）のエレベーター E-25_02は、点検・工事のため、2027年1月22日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -8830,7 +8830,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Shinjuku: lift closed 10:00-16:00",
+       "text": "Shinjuku: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8842,11 +8842,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-27_01 (1F-B3F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: street exit A1 (Maynds Tower) to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-27_01 (1F-B3F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: street exit A1 (Maynds Tower) to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A1地上出入口(マインズタワー口)～改札口（1F-B3F）のエレベーター E-27_01は、点検・工事のため 2027-01-06 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A1地上出入口(マインズタワー口)～改札口（1F-B3F）のエレベーター E-27_01は、点検・工事のため、2027年1月6日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -8886,7 +8886,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nishi-shinjuku-gochome: lift closed 10:00-16:00",
+       "text": "Nishi-shinjuku-gochome: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8898,11 +8898,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-29_01 (1F-B1F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit A1 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-29_01 (1F-B1F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit A1 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A1地上出入口～改札口（1F-B1F）のエレベーター E-29_01は、点検・工事のため 2027-01-18 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A1地上出入口～改札口（1F-B1F）のエレベーター E-29_01は、点検・工事のため、2027年1月18日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -8942,7 +8942,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nishi-shinjuku-gochome: lift closed 10:00-16:00",
+       "text": "Nishi-shinjuku-gochome: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -8954,11 +8954,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-29_02 (B1F-B3F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-29_02 (B1F-B3F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B3F）のエレベーター E-29_02は、点検・工事のため 2027-01-18 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B3F）のエレベーター E-29_02は、点検・工事のため、2027年1月18日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -8998,7 +8998,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nakano-sakaue: lift closed 10:00-16:00",
+       "text": "Nakano-sakaue: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -9010,11 +9010,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-30_01 (1F-B2F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A1 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-30_01 (1F-B2F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A1 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A1地上出入口～改札口（1F-B2F）のエレベーター E-30_01は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A1地上出入口～改札口（1F-B2F）のエレベーター E-30_01は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -9054,7 +9054,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nakano-sakaue: lift closed 10:00-16:00",
+       "text": "Nakano-sakaue: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -9066,11 +9066,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-30_02 (B2F-B4F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-30_02 (B2F-B4F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B2F-B4F）のエレベーター E-30_02は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B2F-B4F）のエレベーター E-30_02は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -9110,7 +9110,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Higashi-nakano: lift closed 10:00-16:00",
+       "text": "Higashi-nakano: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -9122,11 +9122,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift (1F-B1F) is closed for inspection or works on 2027-01-20, 10:00 to 16:00. Location: street exit A1 to ticket gates.",
+       "text": "Elevator (1F-B1F) is closed for inspection or works on 2027-01-20, 10:00 to 16:00. Location: street exit A1 to ticket gates.",
        "language": "en"
       },
       {
-       "text": "A1地上出入口～改札口（1F-B1F）のエレベーターは、点検・工事のため 2027-01-20 10:00～16:00 に停止します。",
+       "text": "A1地上出入口～改札口（1F-B1F）のエレベーターは、点検・工事のため、2027年1月20日 10:00～16:00に運転を停止します。",
        "language": "ja"
       }
      ]
@@ -9166,7 +9166,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Higashi-nakano: lift closed 10:00-16:00",
+       "text": "Higashi-nakano: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -9178,11 +9178,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift (B1F-B4F) is closed for inspection or works on 2027-01-20, 10:00 to 16:00. Location: ticket gates to platform.",
+       "text": "Elevator (B1F-B4F) is closed for inspection or works on 2027-01-20, 10:00 to 16:00. Location: ticket gates to platform.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B4F）のエレベーターは、点検・工事のため 2027-01-20 10:00～16:00 に停止します。",
+       "text": "改札口～ホーム（B1F-B4F）のエレベーターは、点検・工事のため、2027年1月20日 10:00～16:00に運転を停止します。",
        "language": "ja"
       }
      ]
@@ -9222,7 +9222,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nakai: lift closed 10:00-16:00",
+       "text": "Nakai: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -9234,11 +9234,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-32_01 (1F-B1F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit A2 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-32_01 (1F-B1F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: street exit A2 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A2地上出入口～改札口（1F-B1F）のエレベーター E-32_01は、点検・工事のため 2027-01-18 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A2地上出入口～改札口（1F-B1F）のエレベーター E-32_01は、点検・工事のため、2027年1月18日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -9278,7 +9278,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nakai: lift closed 10:00-16:00",
+       "text": "Nakai: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -9290,11 +9290,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-32_02 (B1F-B4F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-32_02 (B1F-B4F) is closed for inspection or works on 2027-01-18, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B4F）のエレベーター E-32_02は、点検・工事のため 2027-01-18 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B4F）のエレベーター E-32_02は、点検・工事のため、2027年1月18日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -9334,7 +9334,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Toshimaen: lift closed 10:00-16:00",
+       "text": "Toshimaen: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -9346,11 +9346,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-36_01 (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A2 to ticket gates. It is on the station's official step-free route.",
+       "text": "Elevator E-36_01 (1F-B1F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: street exit A2 to ticket gates. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "A2地上出入口～改札口（1F-B1F）のエレベーター E-36_01は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "A2地上出入口～改札口（1F-B1F）のエレベーター E-36_01は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -9390,7 +9390,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Toshimaen: lift closed 10:00-16:00",
+       "text": "Toshimaen: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -9402,11 +9402,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-36_02 (B1F-B3F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-36_02 (B1F-B3F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B3F）のエレベーター E-36_02は、点検・工事のため 2027-01-08 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B3F）のエレベーター E-36_02は、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -9446,7 +9446,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Nerima-kasugacho: lift closed 10:00-16:00",
+       "text": "Nerima-kasugacho: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -9458,11 +9458,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-37_02 (B1F-B2F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-37_02 (B1F-B2F) is closed for inspection or works on 2027-01-22, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター E-37_02は、点検・工事のため 2027-01-22 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター E-37_02は、点検・工事のため、2027年1月22日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -9502,7 +9502,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Hikarigaoka: lift closed 10:00-16:00",
+       "text": "Hikarigaoka: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -9514,11 +9514,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift E-38_01 (B1F-B2F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
+       "text": "Elevator E-38_01 (B1F-B2F) is closed for inspection or works on 2027-01-06, 10:00 to 16:00. Location: ticket gates to platform. It is on the station's official step-free route.",
        "language": "en"
       },
       {
-       "text": "改札口～ホーム（B1F-B2F）のエレベーター E-38_01は、点検・工事のため 2027-01-06 10:00～16:00 に停止します。バリアフリー1ルート対象。",
+       "text": "改札口～ホーム（B1F-B2F）のエレベーター E-38_01は、点検・工事のため、2027年1月6日 10:00～16:00に運転を停止します。バリアフリー1ルート対象。",
        "language": "ja"
       }
      ]
@@ -9558,7 +9558,7 @@
     "header_text": {
      "translation": [
       {
-       "text": "Hikarigaoka: lift closed 10:00-16:00",
+       "text": "Hikarigaoka: elevator closed 10:00-16:00",
        "language": "en"
       },
       {
@@ -9570,11 +9570,11 @@
     "description_text": {
      "translation": [
       {
-       "text": "Lift (1F-B1F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: street exit A5 to ticket gates.",
+       "text": "Elevator (1F-B1F) is closed for inspection or works on 2027-01-15, 10:00 to 16:00. Location: street exit A5 to ticket gates.",
        "language": "en"
       },
       {
-       "text": "A5地上出入口～改札口（1F-B1F）のエレベーターは、点検・工事のため 2027-01-15 10:00～16:00 に停止します。",
+       "text": "A5地上出入口～改札口（1F-B1F）のエレベーターは、点検・工事のため、2027年1月15日 10:00～16:00に運転を停止します。",
        "language": "ja"
       }
      ]

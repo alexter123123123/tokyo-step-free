@@ -1,0 +1,19 @@
+/* Hallmark · v2.0.0 · redesign: full · shape: app screen · genre: editorial · theme: grid (dealt 3/3, seed day-trip-planner-wheelchair-02d5·d6f48d27·2026-12-29·r0) · posture: full-palette · signature: the headline printed across paper and ultramarine, two elevator arrows at poster size · built: app.js, setup.js */
+/* critique: one job a colour. Ultramarine = you, your choice, an elevator. Red = closed or steep, never anything else (the theme's red marks the chosen thing; in a tool people trust with their safety it must warn). Ink = type and the one action. Magenta = the Oedo Line's own colour, only on its track. */
+/* waive 48 · network.js and cutaway.js draw maps that also stand alone; pages.css sets their colours from the tokens */
+/* answered 24b · distances follow the 4px scale; the few others are the map's measured label and touch sizes */
+@font-face { font-family: "Radio Canada Big"; src: url(fonts/big.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Radio Canada"; src: url(fonts/text.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --paper: oklch(97.5% .005 90); --mist: oklch(94.2% .006 90); --well: oklch(90.5% .008 90); --rule: oklch(87.5% .008 90);
+  --ink: oklch(19% .022 266); --ink-2: oklch(31% .02 266); --soft: oklch(47% .016 266);
+  --field: oklch(44% .2 266); --deep: oklch(33% .15 266); --tint: oklch(91% .045 266); --field-soft: oklch(88% .05 266);
+  --bad: oklch(55% .21 29); --line: #cf3366; --land: oklch(95.5% .006 90); --water: oklch(84% .05 255); --park: oklch(90% .035 145);
+  --plate: var(--field); --blue: var(--field); --focus: oklch(46% .2 266); --veil: oklch(19% .022 266 / .6);
+  --land-dusk: #f0ddd0; --water-dusk: #b9a9c9; --park-dusk: #dccfae; --land-night: #1f2635; --water-night: #090f1d; --park-night: #203930;
+  --line-a: #ff535f; --line-i: #0067b0; --line-s: #9fb01c; --line-e: #cf3366;  /* Toei's own line colours: never change them */
+  --g-wall: oklch(52% .17 266); --g-floor: oklch(60% .13 266); --g-town: oklch(50% .18 266); --g-faint: oklch(75% .09 266); --g-1: oklch(40% .185 266); --g-2: oklch(36% .165 266); --g-3: oklch(32% .145 266); --g-grit: oklch(58% .15 266);
+  --tight: "Radio Canada Big", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; --text: "Radio Canada", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; --jp: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --s-0: .9375rem; --s-1: 1.0625rem; --s-2: 1.1875rem; --s-3: 1.375rem; --s-4: 1.75rem; --s-5: 2.25rem;
+  --bar: 60px; --side: 460px; --dur: 200ms; --ease: cubic-bezier(.2, .8, .2, 1);
+}

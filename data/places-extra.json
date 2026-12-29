@@ -33,7 +33,18 @@
    "_": "short days: left out rather than planned with the wrong closing time"
   },
   "mori-art-museum": {
-   "closedNoteJa": "火曜の最終入館は16:30。ただし2月23日（火）は22:00まで。現在の展覧会は3月28日まで。その後は次の展覧会まで休館です。"
+   "closedNoteJa": "火曜の最終入館は16:30。ただし2月23日（火）は22:00まで。現在の展覧会は3月28日まで。その後は次の展覧会まで休館です。",
+   "unsureDates": [
+    "2027-04",
+    "2027-05",
+    "2027-06",
+    "2027-07",
+    "2027-08",
+    "2027-09",
+    "2027-10",
+    "2027-11",
+    "2027-12"
+   ]
   },
   "tokyo-city-view": {
    "closedNoteJa": "2月15日、23～25日、3月31日は休館。2月16～22日は富士山側が閉鎖され、入館料は2,000円。営業時間は2月14日分までしか公表されていません。"
@@ -58,7 +69,16 @@
     "2027-01-23",
     "2027-01-24",
     "2027-01-25",
-    "2027-03"
+    "2027-03",
+    "2027-04",
+    "2027-05",
+    "2027-06",
+    "2027-07",
+    "2027-08",
+    "2027-09",
+    "2027-10",
+    "2027-11",
+    "2027-12"
    ]
   },
   "japan-olympic-museum": {
@@ -80,7 +100,16 @@
    "closedNoteJa": "毎月のカレンダーにある日だけ開いています。2月・3月の日程は後日公表されます。お出かけ前にご確認ください。",
    "unsureDates": [
     "2027-02",
-    "2027-03"
+    "2027-03",
+    "2027-04",
+    "2027-05",
+    "2027-06",
+    "2027-07",
+    "2027-08",
+    "2027-09",
+    "2027-10",
+    "2027-11",
+    "2027-12"
    ]
   },
   "shinjuku-gyoen": {
@@ -118,6 +147,17 @@
    "openDates": [
     "2027-01-11",
     "2027-03-22"
+   ],
+   "unsureDates": [
+    "2027-04",
+    "2027-05",
+    "2027-06",
+    "2027-07",
+    "2027-08",
+    "2027-09",
+    "2027-10",
+    "2027-11",
+    "2027-12"
    ]
   },
   "keio-department-store": {
@@ -166,21 +206,20 @@
   },
   {
    "id": "ueno",
-   "name": "Ueno at an easy pace",
-   "ja": "ゆっくり上野",
+   "name": "Ueno: a pond, a zoo and a market",
+   "ja": "上野の池と動物園と市場",
    "places": [
     "shinobazu-pond-ueno-park",
-    "kyu-iwasaki-tei-gardens",
+    "ueno-zoo",
     "ameyoko"
    ]
   },
   {
    "id": "art",
-   "name": "Art in Roppongi",
-   "ja": "六本木でアート",
+   "name": "Art and shops in Roppongi",
+   "ja": "六本木でアートと買い物",
    "places": [
     "national-art-center-tokyo",
-    "mori-art-museum",
     "tokyo-midtown"
    ]
   },
@@ -197,5 +236,95 @@
  ],
  "status": {
   "ameyoko": "partly"
+ },
+ "limits": {
+  "zojoji": [
+   "Stairs at the front, elevator inside: ask staff",
+   "正面は階段。本堂内のエレベーターは係員へ"
+  ],
+  "shiba-park": [
+   "Some steps, steep paths and rough paving",
+   "一部に段差、急な勾配、石畳あり"
+  ],
+  "hamarikyu-gardens": [
+   "A marked wheelchair route, some steps and steep parts",
+   "車いすルートあり。一部に段差と急な勾配"
+  ],
+  "kyu-shiba-rikyu-gardens": [
+   "The outer path only, not the pond islands",
+   "外周の園路のみ。池の島へは行けません"
+  ],
+  "azabu-juban-shopping-street": [
+   "The official site says nothing about steps",
+   "公式サイトに段差の情報なし"
+  ],
+  "azabudai-hills": [
+   "We haven't checked its step-free map",
+   "バリアフリーマップの内容は未確認"
+  ],
+  "teamlab-borderless": [
+   "Elevator in, but some artworks are off limits",
+   "エレベーターで入場。一部の作品は体験不可"
+  ],
+  "mori-art-museum": [
+   "Wheelchair lift inside, but one artwork has stairs",
+   "館内にエレベーターあり。階段の作品が1点"
+  ],
+  "tokyo-city-view": [
+   "The indoor deck, not the rooftop",
+   "屋内展望台のみ。屋上は不可"
+  ],
+  "nogi-shrine": [
+   "The official site says nothing about steps",
+   "公式サイトに段差の情報なし"
+  ],
+  "akasaka-palace": [
+   "Ramped side entrance, gravel in the garden",
+   "スロープのある別の入口。庭は砂利"
+  ],
+  "japan-olympic-museum": [
+   "No word on an elevator to the exhibition",
+   "展示室へのエレベーターの記載なし"
+  ],
+  "shinjuku-gyoen": [
+   "Some gravel, slopes and steps",
+   "一部に砂利、坂、段差あり"
+  ],
+  "meiji-jingu": [
+   "Long gravel paths, shrine steps not described",
+   "長い砂利道。御社殿の段差は記載なし"
+  ],
+  "kabukicho-tower-food-hall": [
+   "No word on a step-free entrance",
+   "段差のない入口の記載なし"
+  ],
+  "shinjuku-central-park": [
+   "Step-free to the park, paths inside not described",
+   "公園の入口まで段差なし。園内は記載なし"
+  ],
+  "keio-department-store": [
+   "No word on a step-free entrance",
+   "段差のない入口の記載なし"
+  ],
+  "national-museum-nature-science": [
+   "No word on a step-free entrance",
+   "段差のない入口の記載なし"
+  ],
+  "ueno-zoo": [
+   "You can reach every area, but some slopes are steep",
+   "すべてのエリアに行けますが、急な坂あり"
+  ],
+  "ameyoko": [
+   "Flat street, very crowded, shops differ",
+   "通りは平ら。混雑し、店ごとに対応が違います"
+  ],
+  "yushima-tenjin": [
+   "A stair-free entrance, on a hill",
+   "階段のない入口あり。坂の上です"
+  ],
+  "kyu-iwasaki-tei-gardens": [
+   "7 steps at the door: call ahead for the ramp",
+   "入口に7段。スロープは事前に電話を"
+  ]
  }
 }

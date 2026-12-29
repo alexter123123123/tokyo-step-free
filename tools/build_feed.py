@@ -28,10 +28,10 @@ for c in cl["closures"]:
     p = a.active_period.add(); p.start, p.end = at(c["date"], c["from"]), at(c["date"], c["to"])
     i = a.informed_entity.add(); i.agency_id, i.route_id, i.stop_id = "toei", ROUTE[s["line"]], s["stop"]
     a.cause, a.effect = rt.Alert.MAINTENANCE, rt.Alert.ACCESSIBILITY_ISSUE
-    for f, en, ja in ((a.header_text, f"{s['en']}: lift closed {c['from']}-{c['to']}", f"{s['ja']}駅：エレベーター停止 {c['from']}～{c['to']}"),
-                      (a.description_text, f"Lift {c['lift'] + ' ' if c['lift'] else ''}({c['floors']}) is closed for inspection or works on {c['date']}, {c['from']} to {c['to']}. Location: {c['whereEn'] or c['where']}."
+    for f, en, ja in ((a.header_text, f"{s['en']}: elevator closed {c['from']}-{c['to']}", f"{s['ja']}駅：エレベーター停止 {c['from']}～{c['to']}"),
+                      (a.description_text, f"Elevator {c['lift'] + ' ' if c['lift'] else ''}({c['floors']}) is closed for inspection or works on {c['date']}, {c['from']} to {c['to']}. Location: {c['whereEn'] or c['where']}."
                        + (" It is on the station's official step-free route." if c["route"] else ""),
-                       f"{c['where']}（{c['floors']}）のエレベーター{c['lift'] and " " + c['lift']}は、点検・工事のため {c['date']} {c['from']}～{c['to']} に停止します。" + ("バリアフリー1ルート対象。" if c["route"] else "")),
+                       f"{c['where']}（{c['floors']}）のエレベーター{c['lift'] and " " + c['lift']}は、点検・工事のため、{int(c['date'][:4])}年{int(c['date'][5:7])}月{int(c['date'][8:])}日 {c['from']}～{c['to']}に運転を停止します。" + ("バリアフリー1ルート対象。" if c["route"] else "")),
                       (a.url, NOTICE, NOTICE)):
         for lang, txt in (("en", en), ("ja", ja)):
             t = f.translation.add(); t.text, t.language = txt, lang

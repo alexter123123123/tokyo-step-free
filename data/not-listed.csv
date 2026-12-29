@@ -1,0 +1,7 @@
+station_code,run_by_en,run_by_ja,what,source
+A-20,Keisei,京成電鉄,station,"2027-01_01.pdf, note 4"
+I-01,Tokyu,東急電鉄,station,"2027-01_02.pdf, note 5"
+I-02,Tokyo Metro,東京メトロ,station,"2027-01_02.pdf, note 4"
+I-03,Tokyo Metro,東京メトロ,station,"2027-01_02.pdf, note 4"
+S-01,Keio,京王電鉄,station,"2027-01_03.pdf, note 4"
+S-13,Tokyo Metro,東京メトロ,elevators,"2027-01_03.pdf, note 5"

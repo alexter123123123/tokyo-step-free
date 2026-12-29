@@ -29,7 +29,7 @@ E-25,B1F～B3F,改札口～ホーム,35.679853,139.714799,either,See above
 E-26,1F～M1F～B1F,A3地上出入口～JR線改札口～改札口,35.683917,139.701654,exact,Only lift joining the street and the gates
 E-26,B1F～B3F,改札口～ホーム,35.683637,139.701576,exact,Only lift joining the gates and the platform
 E-27,B3F～B4F～B7F,改札口～新宿線連絡ホール～ホーム,35.687654,139.699321,exact,Only lift reaching the Oedo platform
-E-28,1F～B2F,A4地上出入口～改札口,35.690233,139.691737,exact,Only lift joining the street and the gates
+E-28,1F～B2F,A4地上出入口～改札口,35.690233,139.691737,exact,"Only lift joining the street and the gates. The path file calls this entrance E1; Toei's list calls it A4, and so does a surveyed elevator on OpenStreetMap at the same spot"
 E-28,B2F～B3F,改札口～1・2番線ホーム,35.690649,139.692629,either,One lift per platform; both are watched for either
 E-28,B2F～B3F,改札口～1・2番線ホーム,35.690515,139.692644,either,See above
 E-28,B2F～B3F,改札口～3・4番線ホーム,35.690649,139.692629,either,See above
