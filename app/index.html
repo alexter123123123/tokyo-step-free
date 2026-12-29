@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokyo Step-Free: a day in Tokyo, lift to lift</title>
+<meta name="description" content="Pick your date and get a step-free day in Tokyo along the Oedo subway line. The plan changes when a station lift is closed for maintenance. Free, English and Japanese.">
+<meta name="theme-color" content="#10233f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./" data-t="brand">Tokyo Step-Free</a>
+  <nav aria-label="Main"><a href="#plan" data-t="nav_plan"></a><a href="#check" data-t="nav_check"></a><a href="about.html" data-t="nav_about"></a></nav>
+  <button type="button" id="lang" lang="ja"></button>
+</header>
+<p id="mt" class="mt" hidden></p>
+<main id="main" tabindex="-1">
+  <noscript><p>This page plans your day in your browser and needs JavaScript. / このページにはJavaScriptが必要です。</p></noscript>
+  <section id="plan" aria-labelledby="h-plan">
+    <h1 id="h-plan" data-t="h1"></h1>
+    <p class="lead" data-t="lead"></p>
+    <form id="ask">
+      <fieldset><legend data-t="s1"></legend>
+        <div class="row">
+          <label><span data-t="date"></span><input type="date" name="date" required></label>
+          <label><span data-t="start"></span><select name="start"></select></label>
+          <label class="wide"><span data-t="home"></span><select name="home"></select></label>
+        </div>
+        <p id="pub" class="pub" role="status"></p>
+      </fieldset>
+      <fieldset><legend data-t="s3"></legend>
+        <h2 class="sub" data-t="ready"></h2>
+        <div id="ready" class="cards"></div>
+        <details id="own"><summary data-t="own"></summary><p id="count" class="count" role="status"></p><div id="places"></div></details>
+      </fieldset>
+      <fieldset><legend data-t="s2"></legend>
+        <div class="who" id="who"></div>
+        <p class="note" data-t="who_note"></p>
+      </fieldset>
+      <button class="go" type="submit" data-t="go"></button>
+    </form>
+    <div id="result" tabindex="-1" aria-live="off"></div>
+  </section>
+  <section id="check" aria-labelledby="h-check">
+    <h2 id="h-check" data-t="check_h"></h2>
+    <p data-t="check_lead"></p>
+    <form id="ask2" class="row">
+      <label class="wide"><span data-t="station"></span><select name="station"></select></label>
+      <label><span data-t="date"></span><input type="date" name="date" required></label>
+      <button class="go small" type="submit" data-t="check_go"></button>
+    </form>
+    <div id="result2" role="status"></div>
+  </section>
+</main>
+<footer>
+  <p id="fetched"></p>
+  <div lang="en" id="foot-en">
+  <p>Public transport data in this app comes from the Public Transportation Open Data Center and is based on data provided by the operators. Its accuracy and completeness are not guaranteed. Please do not contact the operators about this app. Questions: <a href="mailto:hello@tokyostepfree.com">hello@tokyostepfree.com</a></p>
+  <p>Toei subway data and lift closure dates: Bureau of Transportation, Tokyo Metropolitan Government, and the Association for Open Data of Public Transportation, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changed by us. Not an official service.</p>
+  </div>
+  <div lang="ja" id="foot-ja" hidden>
+  <p>本アプリの公共交通データは、公共交通オープンデータセンターにおいて提供されるもので、公共交通事業者により提供されたデータを元にしています。その正確性・完全性は保証されません。本アプリについて、公共交通事業者へ直接お問い合わせにならないでください。<a href="about-ja.html#contact">お問い合わせ</a></p>
+  <p>都営地下鉄のデータとエレベーター点検日：東京都交通局・公共交通オープンデータ協議会、<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>。加工して使用しています。公式のサービスではありません。</p>
+  </div>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

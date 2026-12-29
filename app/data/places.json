@@ -1,0 +1,1526 @@
+{
+ "from": "2027-01-01",
+ "to": "2027-03-31",
+ "places": [
+  {
+   "id": "tokyo-tower",
+   "name": "Tokyo Tower",
+   "ja": "東京タワー",
+   "type": "view",
+   "coords": [
+    139.74556,
+    35.65861
+   ],
+   "stations": [
+    {
+     "id": "akabanebashi",
+     "walkMin": 10
+    },
+    {
+     "id": "azabu-juban",
+     "walkMin": 19
+    }
+   ],
+   "visitMin": 90,
+   "hours": {
+    "mon": "09:00-23:00",
+    "tue": "09:00-23:00",
+    "wed": "09:00-23:00",
+    "thu": "09:00-23:00",
+    "fri": "09:00-23:00",
+    "sat": "09:00-23:00",
+    "sun": "09:00-23:00"
+   },
+   "lastEntry": "22:30",
+   "closedNote": "Last entry can be earlier when it is crowded.",
+   "closedNoteJa": "混雑時は最終入場が早まることがあります。",
+   "closedDates": [],
+   "priceAdultYen": 1500,
+   "why": "See the city from 150 m up in Tokyo's red tower.",
+   "whyJa": "赤い東京タワーの高さ150mの展望台から街を眺める。",
+   "access": {
+    "status": "step-free",
+    "note": "Staff guide you step-free from the entrance to the Main Deck lift, which stops at 2F. Ask staff for 1F. Top Deck access not confirmed.",
+    "noteJa": "入口からメインデッキのエレベーターまで係員がバリアフリーで案内。到着は2階、1階へは係員に申し出を。トップデッキは未確認。",
+    "url": "https://en.tokyotower.co.jp/access/barrierfree/"
+   },
+   "toilet": true,
+   "url": "https://en.tokyotower.co.jp/",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "zojoji",
+   "name": "Zojoji Temple",
+   "ja": "増上寺",
+   "type": "temple",
+   "coords": [
+    139.748376,
+    35.657479
+   ],
+   "stations": [
+    {
+     "id": "akabanebashi",
+     "walkMin": 11
+    },
+    {
+     "id": "daimon",
+     "walkMin": 15
+    }
+   ],
+   "visitMin": 45,
+   "hours": {
+    "mon": "06:00-17:30",
+    "tue": "06:00-17:30",
+    "wed": "06:00-17:30",
+    "thu": "06:00-17:30",
+    "fri": "06:00-17:30",
+    "sat": "06:00-17:30",
+    "sun": "06:00-17:30"
+   },
+   "lastEntry": null,
+   "closedNote": "Hours are for the main hall; Ankokuden hall 09:00-17:00. Treasure room and shogun tombs keep shorter hours and close on Tuesdays, except holidays. Main gate under repair.",
+   "closedNoteJa": "時間は大殿のものです。安国殿は9:00～17:00。宝物展示室と徳川将軍家墓所は時間が短く、祝日を除く火曜は休み。三解脱門は修理中です。",
+   "closedDates": [],
+   "priceAdultYen": null,
+   "why": "Visit a large temple hall close to Tokyo Tower.",
+   "whyJa": "東京タワーのそばにある大きな本堂にお参りする。",
+   "access": {
+    "status": "partly",
+    "note": "Lift inside the main hall; ask staff. The front has flights of 18 and 25 steps, and the site does not name a step-free entrance.",
+    "noteJa": "本堂内にエレベーターあり、車いすの貸し出しも係員へ。正面は18段と25段の階段で、段差のない入口は公式サイトに記載なし。",
+    "url": "https://www.zojoji.or.jp/faq/"
+   },
+   "toilet": null,
+   "url": "https://www.zojoji.or.jp/",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "shiba-park",
+   "name": "Shiba Park",
+   "ja": "芝公園",
+   "type": "park",
+   "coords": [
+    139.750275,
+    35.654422
+   ],
+   "stations": [
+    {
+     "id": "daimon",
+     "walkMin": 12
+    },
+    {
+     "id": "akabanebashi",
+     "walkMin": 13
+    }
+   ],
+   "visitMin": 40,
+   "hours": {
+    "mon": "00:00-24:00",
+    "tue": "00:00-24:00",
+    "wed": "00:00-24:00",
+    "thu": "00:00-24:00",
+    "fri": "00:00-24:00",
+    "sat": "00:00-24:00",
+    "sun": "00:00-24:00"
+   },
+   "lastEntry": null,
+   "closedNote": "Park always open; the service centre and sports facilities close over New Year.",
+   "closedNoteJa": "公園は常時開園。サービスセンターと運動施設は年末年始休み。",
+   "closedDates": [],
+   "priceAdultYen": 0,
+   "why": "Stroll a free park of trees and paths around Zojoji Temple.",
+   "whyJa": "増上寺を囲む、木々と園路のある無料の公園を散策する。",
+   "access": {
+    "status": "partly",
+    "note": "Follow the official barrier-free map. It marks steps at several points, slopes of 8% or more, and stone paving where a helper is advised.",
+    "noteJa": "公式マップのバリアフリールートを利用。数か所に段差、8%以上の勾配、介助者の同行を勧める石畳の区間あり。",
+    "url": "https://www.tokyo-park.or.jp/park/siba/facility/index.html"
+   },
+   "toilet": true,
+   "url": "https://www.tokyo-park.or.jp/park/siba/index.html",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "hamarikyu-gardens",
+   "name": "Hamarikyu Gardens",
+   "ja": "浜離宮恩賜庭園",
+   "type": "garden",
+   "coords": [
+    139.763075,
+    35.662301
+   ],
+   "stations": [
+    {
+     "id": "daimon",
+     "walkMin": 20
+    }
+   ],
+   "visitMin": 75,
+   "hours": {
+    "mon": "09:00-17:00",
+    "tue": "09:00-17:00",
+    "wed": "09:00-17:00",
+    "thu": "09:00-17:00",
+    "fri": "09:00-17:00",
+    "sat": "09:00-17:00",
+    "sun": "09:00-17:00"
+   },
+   "lastEntry": "16:30",
+   "closedNote": "Closed 1 January. Art event equipment is being set up or removed in the garden until 31 January 2027.",
+   "closedNoteJa": "1月1日は休園。2027年1月31日まで、アートイベントの設営・撤去作業があります。",
+   "closedDates": [
+    "2027-01-01"
+   ],
+   "priceAdultYen": 300,
+   "why": "Walk around a tidal seawater pond in a former shogun family garden.",
+   "whyJa": "海水を引く潮入の池を囲む、将軍家ゆかりの庭園を歩く。",
+   "access": {
+    "status": "partly",
+    "note": "Use the wheelchair route on the official map. It marks some steps, steeper slopes and puddles after rain. Nakajima teahouse is not on the route.",
+    "noteJa": "公式マップの車いす通行可ルートを利用。一部に段差、急な勾配、雨天時の水たまりあり。中島の御茶屋はルート外。",
+    "url": "https://www.tokyo-park.or.jp/park/hama-rikyu/assets/files/hama_bf.pdf"
+   },
+   "toilet": true,
+   "url": "https://www.tokyo-park.or.jp/park/hama-rikyu/index.html",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "kyu-shiba-rikyu-gardens",
+   "name": "Kyu-Shiba-rikyu Gardens",
+   "ja": "旧芝離宮恩賜庭園",
+   "type": "garden",
+   "coords": [
+    139.758223,
+    35.656008
+   ],
+   "stations": [
+    {
+     "id": "daimon",
+     "walkMin": 6
+    }
+   ],
+   "visitMin": 45,
+   "hours": {
+    "mon": "09:00-17:00",
+    "tue": "09:00-17:00",
+    "wed": "09:00-17:00",
+    "thu": "09:00-17:00",
+    "fri": "09:00-17:00",
+    "sat": "09:00-17:00",
+    "sun": "09:00-17:00"
+   },
+   "lastEntry": "16:30",
+   "closedNote": "Closed 1 January.",
+   "closedNoteJa": "1月1日は休園。",
+   "closedDates": [
+    "2027-01-01"
+   ],
+   "priceAdultYen": 150,
+   "why": "Circle the pond of a small, early Edo landscape garden.",
+   "whyJa": "江戸初期の大名庭園で、池のまわりを巡る。",
+   "access": {
+    "status": "partly",
+    "note": "Wheelchairs can visit on the outer route shown on the official map. The pond islands and causeway are not on it. One loan wheelchair.",
+    "noteJa": "車いすで観覧可。公式マップの外周ルートを利用。池の島と西湖の堤はルート外。貸出用車いすは1台。",
+    "url": "https://www.tokyo-park.or.jp/park/kyu-shiba-rikyu/faq/index.html"
+   },
+   "toilet": true,
+   "url": "https://www.tokyo-park.or.jp/park/kyu-shiba-rikyu/index.html",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "azabu-juban-shopping-street",
+   "name": "Azabu-Juban Shopping Street",
+   "ja": "麻布十番商店街",
+   "type": "shopping",
+   "coords": [
+    139.735586,
+    35.654547
+   ],
+   "stations": [
+    {
+     "id": "azabu-juban",
+     "walkMin": 5
+    },
+    {
+     "id": "akabanebashi",
+     "walkMin": 17
+    }
+   ],
+   "visitMin": 60,
+   "hours": null,
+   "lastEntry": null,
+   "closedNote": null,
+   "closedDates": [],
+   "priceAdultYen": null,
+   "why": "Browse old restaurants, cafes and small shops on a local shopping street.",
+   "whyJa": "老舗の飲食店やカフェ、小さな店が並ぶ商店街を歩く。",
+   "access": {
+    "status": "not-checked",
+    "note": "The official site gives no information on steps, kerbs, shop entrances or accessible toilets.",
+    "noteJa": "公式サイトに、段差、店舗の入口、車いす対応トイレの情報がない。",
+    "url": null
+   },
+   "toilet": null,
+   "url": "https://www.azabujuban.or.jp/",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "azabudai-hills",
+   "name": "Azabudai Hills",
+   "ja": "麻布台ヒルズ",
+   "type": "shopping",
+   "coords": [
+    139.740657,
+    35.660544
+   ],
+   "stations": [
+    {
+     "id": "azabu-juban",
+     "walkMin": 14
+    },
+    {
+     "id": "akabanebashi",
+     "walkMin": 15
+    }
+   ],
+   "visitMin": 75,
+   "hours": {
+    "mon": "11:00-20:00",
+    "tue": "11:00-20:00",
+    "wed": "11:00-20:00",
+    "thu": "11:00-20:00",
+    "fri": "11:00-20:00",
+    "sat": "11:00-20:00",
+    "sun": "11:00-20:00"
+   },
+   "lastEntry": null,
+   "closedNote": "Shop hours; restaurants 11:00-23:00, market 10:00-20:00. Each store may differ. New Year hours not checked.",
+   "closedNoteJa": "ショップの時間です。レストランは11:00～23:00、マーケットは10:00～20:00。店舗により異なります。年末年始の時間は未確認です。",
+   "closedDates": [],
+   "priceAdultYen": null,
+   "why": "Browse shops, restaurants and a food market in a high-rise district.",
+   "whyJa": "高層ビル街で、ショップやレストラン、食品マーケットを巡る。",
+   "access": {
+    "status": "not-checked",
+    "note": "Barrier-free routes are only on the digital map, which was not checked. Manual and electric wheelchairs on loan at Tower Plaza B1.",
+    "noteJa": "バリアフリールートはデジタルマップでのみ案内され、内容は未確認。タワープラザB1で手動・電動車いすを貸出。",
+    "url": "https://www.azabudai-hills.com/information/index.html"
+   },
+   "toilet": true,
+   "url": "https://www.azabudai-hills.com/en/",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "teamlab-borderless",
+   "name": "teamLab Borderless",
+   "ja": "チームラボボーダレス",
+   "type": "museum",
+   "coords": [
+    139.740657,
+    35.660544
+   ],
+   "stations": [
+    {
+     "id": "azabu-juban",
+     "walkMin": 14
+    },
+    {
+     "id": "akabanebashi",
+     "walkMin": 15
+    }
+   ],
+   "visitMin": 120,
+   "hours": {
+    "mon": "08:30-21:00",
+    "tue": "08:30-21:00",
+    "wed": "08:30-21:00",
+    "thu": "08:30-21:00",
+    "fri": "08:30-21:00",
+    "sat": "08:30-21:00",
+    "sun": "08:30-21:00"
+   },
+   "lastEntry": "20:00",
+   "closedNote": "Closed 13 and 19 Jan, 2, 17 and 18 Feb, 16 and 23 Mar. Closes 17:00 (last entry 16:00) on 9 and 16 Feb. Open to 22:00 on 21 and 24-31 Mar.",
+   "closedNoteJa": "休館日：1月13日・19日、2月2日・17日・18日、3月16日・23日。2月9日・16日は17:00閉館（最終入館16:00）。3月21日と24～31日は22:00まで。",
+   "closedDates": [
+    "2027-01-13",
+    "2027-01-19",
+    "2027-02-02",
+    "2027-02-17",
+    "2027-02-18",
+    "2027-03-16",
+    "2027-03-23"
+   ],
+   "priceAdultYen": null,
+   "why": "Walk through dark rooms of moving digital art.",
+   "whyJa": "動くデジタルアートが広がる暗い空間を歩く。",
+   "access": {
+    "status": "partly",
+    "note": "Enter by lift. Some artworks are off limits to wheelchairs, and you may wait. Electric chairs must keep to 2 km/h or be swapped.",
+    "noteJa": "エレベーターで入場可。車いすで体験できない作品があり、入場待ちの場合も。時速2km以下に保てない電動車いすは乗り換え。",
+    "url": "https://www.teamlab.art/e/tokyo/"
+   },
+   "toilet": null,
+   "url": "https://www.teamlab.art/e/tokyo/",
+   "checked": "2026-12-29",
+   "unsureDates": [
+    "2027-02-09",
+    "2027-02-16"
+   ]
+  },
+  {
+   "id": "mori-art-museum",
+   "name": "Mori Art Museum",
+   "ja": "森美術館",
+   "type": "museum",
+   "coords": [
+    139.7290667,
+    35.6605056
+   ],
+   "stations": [
+    {
+     "id": "roppongi",
+     "walkMin": 10
+    },
+    {
+     "id": "azabu-juban",
+     "walkMin": 18
+    }
+   ],
+   "visitMin": 90,
+   "hours": {
+    "mon": "10:00-22:00",
+    "tue": "10:00-17:00",
+    "wed": "10:00-22:00",
+    "thu": "10:00-22:00",
+    "fri": "10:00-22:00",
+    "sat": "10:00-22:00",
+    "sun": "10:00-22:00"
+   },
+   "lastEntry": "21:30",
+   "closedNote": "Tuesday last entry 16:30, but open to 22:00 on Tuesday 23 Feb. Current show ends 28 March; closed after that until the next show.",
+   "closedNoteJa": "火曜の最終入館は16:30。ただし2月23日（火）は22:00まで。現在の展覧会は3月28日まで。その後は次の展覧会まで休館です。",
+   "closedDates": [
+    "2027-03-29",
+    "2027-03-30",
+    "2027-03-31"
+   ],
+   "priceAdultYen": 2800,
+   "why": "See contemporary art on the 53rd floor of Roppongi Hills.",
+   "whyJa": "六本木ヒルズ53階で現代アートを鑑賞する。",
+   "access": {
+    "status": "partly",
+    "note": "Wheelchairs can be used inside, with a wheelchair lift. The Wave UFO work has stairs and bars wheelchairs. Joystick chairs allowed, handlebar scooters not.",
+    "noteJa": "館内は車いす利用可、対応エレベーターあり。作品「Wave UFO」は階段のため車いす不可。ハンドル型電動車いすは入館不可。",
+    "url": "https://art-view.roppongihills.com/jp/info/services/"
+   },
+   "toilet": true,
+   "url": "https://www.mori.art.museum/en/",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "tokyo-city-view",
+   "name": "Tokyo City View",
+   "ja": "東京シティビュー",
+   "type": "view",
+   "coords": [
+    139.72917,
+    35.66056
+   ],
+   "stations": [
+    {
+     "id": "roppongi",
+     "walkMin": 10
+    },
+    {
+     "id": "azabu-juban",
+     "walkMin": 18
+    }
+   ],
+   "visitMin": 60,
+   "hours": {
+    "mon": "10:00-22:00",
+    "tue": "10:00-22:00",
+    "wed": "10:00-22:00",
+    "thu": "10:00-22:00",
+    "fri": "10:00-22:00",
+    "sat": "10:00-22:00",
+    "sun": "10:00-22:00"
+   },
+   "lastEntry": "21:30",
+   "closedNote": "Closed 15 and 23-25 Feb and 31 Mar. Mt. Fuji side shut 16-22 Feb, when entry is 2,000 yen. Hours published only to 14 Feb.",
+   "closedNoteJa": "2月15日、23～25日、3月31日は休館。2月16～22日は富士山側が閉鎖され、入館料は2,000円。営業時間は2月14日分までしか公表されていません。",
+   "closedDates": [
+    "2027-02-15",
+    "2027-02-23",
+    "2027-02-24",
+    "2027-02-25",
+    "2027-03-31"
+   ],
+   "priceAdultYen": 2400,
+   "why": "Look out over Tokyo from the 52nd floor of Roppongi Hills.",
+   "whyJa": "六本木ヒルズ52階の展望台から東京を見渡す。",
+   "access": {
+    "status": "partly",
+    "note": "Wheelchairs can be used on the indoor 52F deck, with a wheelchair lift. The rooftop Sky Deck has steps, bars wheelchairs and is currently closed.",
+    "noteJa": "52階の屋内展望台は車いす利用可、対応エレベーターあり。屋上スカイデッキは段差があり車いす不可、現在は閉鎖中。",
+    "url": "https://art-view.roppongihills.com/jp/info/services/"
+   },
+   "toilet": true,
+   "url": "https://tcv.roppongihills.com/en/",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "national-art-center-tokyo",
+   "name": "The National Art Center, Tokyo",
+   "ja": "国立新美術館",
+   "type": "museum",
+   "coords": [
+    139.72634,
+    35.66528
+   ],
+   "stations": [
+    {
+     "id": "roppongi",
+     "walkMin": 11
+    },
+    {
+     "id": "aoyama-itchome",
+     "walkMin": 20
+    }
+   ],
+   "visitMin": 90,
+   "hours": {
+    "mon": "10:00-18:00",
+    "tue": "closed",
+    "wed": "10:00-18:00",
+    "thu": "10:00-18:00",
+    "fri": "10:00-20:00",
+    "sat": "10:00-20:00",
+    "sun": "10:00-18:00"
+   },
+   "lastEntry": "17:30",
+   "closedNote": "Closed to 5 Jan. Open Tuesday 23 Feb (holiday), closed 24 Feb instead. Fri and Sat last entry 19:30. Hours and price vary by show.",
+   "closedNoteJa": "1月5日まで休館。2月23日（火・祝）は開館、翌24日は休館。金・土の最終入場は19:30。時間と料金は展覧会により異なります。",
+   "closedDates": [
+    "2027-01-01",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-02-24"
+   ],
+   "priceAdultYen": null,
+   "why": "See changing art exhibitions in a large glass-fronted museum.",
+   "whyJa": "ガラス張りの大きな美術館で、企画展や公募展を見る。",
+   "access": {
+    "status": "step-free",
+    "note": "Nogizaka Station exit 6 connects directly by lift. From Roppongi (Oedo line), use the exit 7 lift. Museum lifts take wheelchairs; 15 loan chairs.",
+    "noteJa": "乃木坂駅6番出口からエレベーターで直結。大江戸線六本木駅は7番出口のエレベーターを利用。館内エレベーターは車いす対応、貸出15台。",
+    "url": "https://www.nact.jp/english/information/barrierfree/"
+   },
+   "toilet": true,
+   "url": "https://www.nact.jp/english/",
+   "checked": "2026-12-29",
+   "openDates": [
+    "2027-02-23"
+   ]
+  },
+  {
+   "id": "tokyo-midtown",
+   "name": "Tokyo Midtown",
+   "ja": "東京ミッドタウン",
+   "type": "shopping",
+   "coords": [
+    139.73111,
+    35.66583
+   ],
+   "stations": [
+    {
+     "id": "roppongi",
+     "walkMin": 5
+    }
+   ],
+   "visitMin": 60,
+   "hours": {
+    "mon": "11:00-20:00",
+    "tue": "11:00-20:00",
+    "wed": "11:00-20:00",
+    "thu": "11:00-20:00",
+    "fri": "11:00-20:00",
+    "sat": "11:00-20:00",
+    "sun": "11:00-20:00"
+   },
+   "lastEntry": null,
+   "closedNote": "Shop hours; food and cafes to 21:00, restaurants to 23:00. Some stores differ. New Year hours apply until 3 January.",
+   "closedNoteJa": "ショップの時間です。カフェなどは21:00、レストランは23:00まで。店舗により異なります。1月3日までは年始の営業時間です。",
+   "closedDates": [],
+   "priceAdultYen": null,
+   "why": "Browse shops and cafes in one large indoor complex.",
+   "whyJa": "大きな複合施設でショップやカフェを巡る。",
+   "access": {
+    "status": "step-free",
+    "note": "Use the Oedo line passage to B2F; the Hibiya line passage has stairs. Inside is almost all barrier-free, with a lift for the 3F step.",
+    "noteJa": "大江戸線六本木駅から地下2階に直結。日比谷線からの通路は階段あり。館内はほとんどバリアフリー、3階の段差には昇降機。",
+    "url": "https://www.tokyo-midtown.com/jp/service/hcp/"
+   },
+   "toilet": true,
+   "url": "https://www.tokyo-midtown.com/en/",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "nogi-shrine",
+   "name": "Nogi Shrine",
+   "ja": "乃木神社",
+   "type": "temple",
+   "coords": [
+    139.72806,
+    35.66889
+   ],
+   "stations": [
+    {
+     "id": "aoyama-itchome",
+     "walkMin": 13
+    },
+    {
+     "id": "roppongi",
+     "walkMin": 14
+    }
+   ],
+   "visitMin": 30,
+   "hours": {
+    "mon": "06:00-17:00",
+    "tue": "06:00-17:00",
+    "wed": "06:00-17:00",
+    "thu": "06:00-17:00",
+    "fri": "06:00-17:00",
+    "sat": "06:00-17:00",
+    "sun": "06:00-17:00"
+   },
+   "lastEntry": null,
+   "closedNote": "Gates shut fully at 17:00. New Year hours not checked.",
+   "closedNoteJa": "17:00に閉門します。年始の時間は未確認です。",
+   "closedDates": [],
+   "priceAdultYen": 0,
+   "why": "Visit a quiet city shrine to General Nogi, with a free treasure hall.",
+   "whyJa": "乃木将軍を祀る静かな神社と、無料の宝物殿を訪ねる。",
+   "access": {
+    "status": "not-checked",
+    "note": "The official pages checked say nothing about steps, ramps or wheelchair access. Ask first: 03-3478-3001.",
+    "noteJa": "確認した公式ページに、段差、スロープ、車いすでの参拝の記載がない。事前に要確認：03-3478-3001。",
+    "url": null
+   },
+   "toilet": null,
+   "url": "https://nogijinja.or.jp/english/",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "akasaka-palace",
+   "name": "State Guest House, Akasaka Palace",
+   "ja": "迎賓館赤坂離宮",
+   "type": "other",
+   "coords": [
+    139.72861,
+    35.68
+   ],
+   "stations": [
+    {
+     "id": "aoyama-itchome",
+     "walkMin": 23
+    }
+   ],
+   "visitMin": 100,
+   "hours": {
+    "mon": "10:00-17:00",
+    "tue": "10:00-17:00",
+    "wed": "closed",
+    "thu": "10:00-17:00",
+    "fri": "10:00-17:00",
+    "sat": "10:00-17:00",
+    "sun": "10:00-17:00"
+   },
+   "lastEntry": "16:00",
+   "closedNote": "21-25 Jan undecided and March dates not yet published. Can close at short notice for state guests. Garden last entry 16:30.",
+   "closedNoteJa": "1月21～25日は未定、3月の日程は未公表。国の行事で急に休館することがあります。庭園の最終入場は16:30。",
+   "closedDates": [
+    "2027-01-01",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-06",
+    "2027-01-13",
+    "2027-01-20",
+    "2027-01-27",
+    "2027-02-03",
+    "2027-02-10",
+    "2027-02-15",
+    "2027-02-17",
+    "2027-02-24",
+    "2027-02-25"
+   ],
+   "priceAdultYen": 1800,
+   "why": "See the ornate halls where Japan receives state guests.",
+   "whyJa": "国賓を迎える迎賓館の、華やかな広間を見学する。",
+   "access": {
+    "status": "partly",
+    "note": "Use the separate ramped entrance; the main one has 16 steps. Lift inside, ask staff. Main garden is gravel. Japanese-style annex bars wheelchairs.",
+    "noteJa": "本館正面は16段の階段。車いすはスロープのある別の入口へ。館内エレベーターは係員に依頼。主庭は砂利、和風別館は車いす不可。",
+    "url": "https://www.geihinkan.go.jp/en/akasaka/visit/barrier_free/"
+   },
+   "toilet": true,
+   "url": "https://www.geihinkan.go.jp/en/akasaka/",
+   "checked": "2026-12-29",
+   "unsureDates": [
+    "2027-01-21",
+    "2027-01-22",
+    "2027-01-23",
+    "2027-01-24",
+    "2027-01-25",
+    "2027-03"
+   ]
+  },
+  {
+   "id": "japan-olympic-museum",
+   "name": "Japan Olympic Museum",
+   "ja": "日本オリンピックミュージアム",
+   "type": "museum",
+   "coords": [
+    139.71517,
+    35.67514
+   ],
+   "stations": [
+    {
+     "id": "kokuritsu-kyogijo",
+     "walkMin": 12
+    },
+    {
+     "id": "aoyama-itchome",
+     "walkMin": 18
+    }
+   ],
+   "visitMin": 60,
+   "hours": {
+    "mon": "closed",
+    "tue": "10:00-17:00",
+    "wed": "10:00-17:00",
+    "thu": "10:00-17:00",
+    "fri": "10:00-17:00",
+    "sat": "10:00-17:00",
+    "sun": "10:00-17:00"
+   },
+   "lastEntry": "16:30",
+   "closedNote": "Closed over New Year (dates not given). 5 Jan 13:00-17:00; 16 Jan 10:00-13:30. Open holiday Mondays 11 Jan and 22 Mar, closed the next day.",
+   "closedNoteJa": "年末年始は休館（日付は未確認）。1月5日は13:00～17:00、16日は10:00～13:30。1月11日と3月22日（月・祝）は開館、翌日は休館。",
+   "closedDates": [
+    "2027-01-12",
+    "2027-03-23"
+   ],
+   "priceAdultYen": 500,
+   "why": "Explore a hands-on Olympic exhibition near the National Stadium.",
+   "whyJa": "国立競技場の近くで、体験型のオリンピック展示を見る。",
+   "access": {
+    "status": "not-checked",
+    "note": "The site says you can visit in a wheelchair and lends one, but gives no lift or step-free route to the 2F exhibition.",
+    "noteJa": "車いすでの観覧は可能、貸出1台と記載。ただし2階展示へのエレベーターや段差のない経路の記載がない。",
+    "url": "https://japan-olympicmuseum.jp/jp/faq/"
+   },
+   "toilet": null,
+   "url": "https://japan-olympicmuseum.jp/en/",
+   "checked": "2026-12-29",
+   "openDates": [
+    "2027-01-11",
+    "2027-03-22"
+   ],
+   "unsureDates": [
+    "2027-01-01",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-16"
+   ]
+  },
+  {
+   "id": "national-stadium-sora-no-mori",
+   "name": "Sora no Mori, National Stadium",
+   "ja": "空の杜（国立競技場）",
+   "type": "view",
+   "coords": [
+    139.714583,
+    35.678194
+   ],
+   "stations": [
+    {
+     "id": "kokuritsu-kyogijo",
+     "walkMin": 5
+    }
+   ],
+   "visitMin": 40,
+   "hours": {
+    "mon": "10:00-16:00",
+    "tue": "10:00-16:00",
+    "wed": "10:00-16:00",
+    "thu": "10:00-16:00",
+    "fri": "10:00-16:00",
+    "sat": "10:00-16:00",
+    "sun": "10:00-16:00"
+   },
+   "lastEntry": "15:50",
+   "closedNote": "Open only on days in the monthly calendar. February and March dates come out later; check before you go.",
+   "closedNoteJa": "毎月のカレンダーにある日だけ開いています。2月・3月の日程は後日公表されます。お出かけ前にご確認ください。",
+   "closedDates": [
+    "2027-01-01",
+    "2027-01-02",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-10",
+    "2027-01-11",
+    "2027-01-13",
+    "2027-01-14",
+    "2027-01-15",
+    "2027-01-16",
+    "2027-01-17",
+    "2027-01-21",
+    "2027-01-22",
+    "2027-01-23",
+    "2027-01-30",
+    "2027-01-31"
+   ],
+   "priceAdultYen": null,
+   "why": "Walk an 850 m loop on level 5 of the stadium, with city views.",
+   "whyJa": "スタジアム5階にある1周850mの遊歩道を歩き、東京の街を眺めます。",
+   "access": {
+    "status": "step-free",
+    "note": "Use lift N2 near Gate A; the other ways up are stairs. Part of the loop has building works. No loan wheelchairs.",
+    "noteJa": "Aゲート付近のN2エレベーターを利用。ほかの出入口は階段。ルートの一部は工事中。車いすの貸出なし。",
+    "url": "https://jns-e.com/faq/"
+   },
+   "toilet": true,
+   "url": "https://jns-e.com/",
+   "checked": "2026-12-29",
+   "unsureDates": [
+    "2027-02",
+    "2027-03"
+   ]
+  },
+  {
+   "id": "shinjuku-gyoen",
+   "name": "Shinjuku Gyoen National Garden",
+   "ja": "新宿御苑",
+   "type": "garden",
+   "coords": [
+    139.71,
+    35.685
+   ],
+   "stations": [
+    {
+     "id": "kokuritsu-kyogijo",
+     "walkMin": 7
+    },
+    {
+     "id": "shinjuku",
+     "walkMin": 14
+    }
+   ],
+   "visitMin": 90,
+   "hours": {
+    "mon": "closed",
+    "tue": "09:00-16:30",
+    "wed": "09:00-16:30",
+    "thu": "09:00-16:30",
+    "fri": "09:00-16:30",
+    "sat": "09:00-16:30",
+    "sun": "09:00-16:30"
+   },
+   "lastEntry": "16:00",
+   "closedNote": "Winter hours shown; to 18:00 from 15 March. Open on holiday Mondays 11 January and 22 March, and on Monday 29 March. Works near Okido Gate until end of February.",
+   "closedNoteJa": "冬の時間です。3月15日からは18:00まで。1月11日と3月22日（月・祝）、3月29日（月）は開園。大木戸門付近は2月末まで工事中です。",
+   "closedDates": [
+    "2027-01-01",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-12",
+    "2027-03-23"
+   ],
+   "priceAdultYen": 500,
+   "why": "See wide lawns, a Japanese garden and a greenhouse of tropical plants.",
+   "whyJa": "広い芝生、日本庭園、熱帯植物の温室を見て回れます。",
+   "access": {
+    "status": "partly",
+    "note": "Formal and Japanese gardens have gravel; some paths have slopes or steps. Get the UD map. From Sendagaya take the flat route. Free loan wheelchairs.",
+    "noteJa": "整形式庭園と日本庭園は砂利。坂や段差のある園路あり。UDマップを確認。千駄ヶ谷駅からは平坦なルートを。車椅子の無料貸出あり。",
+    "url": "https://policies.env.go.jp/national-garden/shinjukugyoen/guide/ud/"
+   },
+   "toilet": true,
+   "url": "https://policies.env.go.jp/national-garden/shinjukugyoen/english/",
+   "checked": "2026-12-29",
+   "openDates": [
+    "2027-01-11",
+    "2027-03-22",
+    "2027-03-29"
+   ]
+  },
+  {
+   "id": "meiji-jingu",
+   "name": "Meiji Jingu",
+   "ja": "明治神宮",
+   "type": "temple",
+   "coords": [
+    139.69917,
+    35.67611
+   ],
+   "stations": [
+    {
+     "id": "yoyogi",
+     "walkMin": 20
+    }
+   ],
+   "visitMin": 75,
+   "hours": {
+    "mon": "06:40-16:20",
+    "tue": "06:40-16:20",
+    "wed": "06:40-16:20",
+    "thu": "06:40-16:20",
+    "fri": "06:40-16:20",
+    "sat": "06:40-16:20",
+    "sun": "06:40-16:20"
+   },
+   "lastEntry": null,
+   "closedNote": "January hours shown, the shortest. February 06:20-16:50, March 05:40-17:20. Inner garden and museum cost 500 yen each and may close earlier.",
+   "closedNoteJa": "最も短い1月の時間です。2月は6:20～16:50、3月は5:40～17:20。御苑とミュージアムは各500円で、早く閉まることがあります。",
+   "closedDates": [],
+   "priceAdultYen": 0,
+   "why": "Walk through a forest to a large Shinto shrine.",
+   "whyJa": "森の中の参道を通って、大きな神社にお参りします。",
+   "access": {
+    "status": "partly",
+    "note": "Approach paths are gravel. Main shrine is 10 minutes or more from the entrance. Wheelchairs at the entrance. Shrine steps are not described.",
+    "noteJa": "参道は玉砂利。入口から御社殿まで10分以上。入口に車いすあり。御社殿の段差についての案内は見つかりません。",
+    "url": "https://www.meijijingu.or.jp/en/access/"
+   },
+   "toilet": null,
+   "url": "https://www.meijijingu.or.jp/en/",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "takashimaya-shinjuku",
+   "name": "Shinjuku Takashimaya",
+   "ja": "新宿高島屋",
+   "type": "shopping",
+   "coords": [
+    139.70214,
+    35.68769
+   ],
+   "stations": [
+    {
+     "id": "shinjuku",
+     "walkMin": 7
+    },
+    {
+     "id": "yoyogi",
+     "walkMin": 11
+    }
+   ],
+   "visitMin": 60,
+   "hours": {
+    "mon": "10:30-19:30",
+    "tue": "10:30-19:30",
+    "wed": "10:30-19:30",
+    "thu": "10:30-19:30",
+    "fri": "10:30-19:30",
+    "sat": "10:30-19:30",
+    "sun": "10:30-19:30"
+   },
+   "lastEntry": null,
+   "closedNote": "Closed 1 and 2 January. Open 09:30-18:30 on 3 January.",
+   "closedNoteJa": "1月1日・2日は休業。1月3日は9:30～18:30。",
+   "closedDates": [
+    "2027-01-01",
+    "2027-01-02"
+   ],
+   "priceAdultYen": null,
+   "why": "Shop in a large department store with a food floor and restaurants.",
+   "whyJa": "食品売場やレストランもある大きな百貨店で買い物ができます。",
+   "access": {
+    "status": "step-free",
+    "note": "The store calls the building barrier-free. From JR New South Gate, its wheelchair route leads to the 2F JR entrance. Priority lifts; loan wheelchairs.",
+    "noteJa": "公式にバリアフリーの建物と案内。JR新南改札からの車椅子ルートは2階JR口へ。優先エレベーターと車いす貸出あり。",
+    "url": "https://www.takashimaya.co.jp/shinjuku/wheelchair/index.html"
+   },
+   "toilet": true,
+   "url": "https://www.takashimaya.co.jp/shinjuku/",
+   "checked": "2026-12-29",
+   "unsureDates": [
+    "2027-01-03"
+   ]
+  },
+  {
+   "id": "kabukicho-tower-food-hall",
+   "name": "Shinjuku Kabuki Hall, Tokyu Kabukicho Tower",
+   "ja": "新宿カブキhall～歌舞伎横丁",
+   "type": "food",
+   "coords": [
+    139.70056,
+    35.69583
+   ],
+   "stations": [
+    {
+     "id": "shinjuku-nishiguchi",
+     "walkMin": 7
+    },
+    {
+     "id": "higashi-shinjuku",
+     "walkMin": 15
+    }
+   ],
+   "visitMin": 60,
+   "hours": {
+    "mon": "06:00-05:00",
+    "tue": "06:00-05:00",
+    "wed": "06:00-05:00",
+    "thu": "06:00-05:00",
+    "fri": "06:00-05:00",
+    "sat": "06:00-05:00",
+    "sun": "06:00-05:00"
+   },
+   "lastEntry": null,
+   "closedNote": "Runs overnight to 05:00. Normal hours over New Year too.",
+   "closedNoteJa": "翌朝5:00まで営業。年末年始も通常営業です。",
+   "closedDates": [],
+   "priceAdultYen": null,
+   "why": "Eat and drink at food counters on the second floor of a tower.",
+   "whyJa": "タワー2階のフードホールで食事やお酒を楽しめます。",
+   "access": {
+    "status": "not-checked",
+    "note": "Multipurpose toilet on 2F, for customers only. The site does not describe a step-free entrance or lifts to the hall.",
+    "noteJa": "2階に多目的トイレあり（利用客のみ）。段差のない入口やエレベーターの案内は見つかりません。",
+    "url": "https://www.tokyu-kabukicho-tower.jp/faq/"
+   },
+   "toilet": true,
+   "url": "https://www.tokyu-kabukicho-tower.jp/",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "tmg-observatories",
+   "name": "Tokyo Metropolitan Government Building Observatories",
+   "ja": "東京都庁展望室",
+   "type": "view",
+   "coords": [
+    139.691468,
+    35.689389
+   ],
+   "stations": [
+    {
+     "id": "tochomae",
+     "walkMin": 4
+    },
+    {
+     "id": "shinjuku",
+     "walkMin": 15
+    }
+   ],
+   "visitMin": 60,
+   "hours": {
+    "mon": "09:30-22:00",
+    "tue": "09:30-22:00",
+    "wed": "09:30-22:00",
+    "thu": "09:30-22:00",
+    "fri": "09:30-22:00",
+    "sat": "09:30-22:00",
+    "sun": "09:30-22:00"
+   },
+   "lastEntry": "21:30",
+   "closedNote": "One deck may be shut: South 1st and 3rd Tuesday, North 2nd and 4th Monday (or next day). North usually shuts 17:30. 1 January 07:30-17:00. Opens about 11:00 on 7 March.",
+   "closedNoteJa": "片方の展望室が休みの日があります。南は第1・第3火曜、北は第2・第4月曜（または翌日）。北は通常17:30まで。1月1日は7:30～17:00。3月7日は11:00頃から。",
+   "closedDates": [
+    "2027-01-02",
+    "2027-01-03"
+   ],
+   "priceAdultYen": 0,
+   "why": "Look over Tokyo from the 45th floor of the city government building.",
+   "whyJa": "都庁舎の45階から東京の街を見渡せます。",
+   "access": {
+    "status": "step-free",
+    "note": "Take the observatory lift from 1F of Building No. 1. Ask guards for the barrier-free route between 1F and 2F. Loan wheelchairs, manual and electric.",
+    "noteJa": "第一本庁舎1階から展望室専用エレベーターへ。1階と2階の間のバリアフリールートは警備員に確認。手動・電動車いすの貸出あり。",
+    "url": "https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai"
+   },
+   "toilet": true,
+   "url": "https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou",
+   "checked": "2026-12-29",
+   "unsureDates": [
+    "2027-01-01",
+    "2027-03-07"
+   ]
+  },
+  {
+   "id": "shinjuku-central-park",
+   "name": "Shinjuku Central Park",
+   "ja": "新宿中央公園",
+   "type": "park",
+   "coords": [
+    139.688158,
+    35.690907
+   ],
+   "stations": [
+    {
+     "id": "tochomae",
+     "walkMin": 9
+    }
+   ],
+   "visitMin": 45,
+   "hours": null,
+   "lastEntry": null,
+   "closedNote": "Park has no closing days. Lawn closed 12 January to 19 March; biotope closed 7 January. Lookout area open 06:00-22:00.",
+   "closedNoteJa": "公園に休園日はありません。芝生は1月12日～3月19日、ビオトープは1月7日に閉鎖。眺望のもりは6:00～22:00。",
+   "closedDates": [],
+   "priceAdultYen": null,
+   "why": "Rest among trees beside the city government towers.",
+   "whyJa": "都庁のそばの緑の中でひと休みできます。",
+   "access": {
+    "status": "not-checked",
+    "note": "Official wheelchair route runs from Tochomae exit A4 to the park entrance by SHUKNOVA. Paths inside are not described. Some areas have wood chips.",
+    "noteJa": "都庁前駅A4出口からSHUKNOVA横の入口まで公式の車椅子ルートあり。園内の園路は案内なし。一部はウッドチップ。",
+    "url": "https://shinjukuchuo-park.jp/wp-content/uploads/2023/10/a7530e9fb5dba8bb92b1407bb59c5465-1.pdf"
+   },
+   "toilet": true,
+   "url": "https://shinjukuchuo-park.jp/",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "sompo-museum-of-art",
+   "name": "Sompo Museum of Art",
+   "ja": "SOMPO美術館",
+   "type": "museum",
+   "coords": [
+    139.69652,
+    35.69264
+   ],
+   "stations": [
+    {
+     "id": "shinjuku-nishiguchi",
+     "walkMin": 6
+    },
+    {
+     "id": "tochomae",
+     "walkMin": 9
+    }
+   ],
+   "visitMin": 75,
+   "hours": {
+    "mon": "closed",
+    "tue": "10:00-18:00",
+    "wed": "10:00-18:00",
+    "thu": "10:00-18:00",
+    "fri": "10:00-18:00",
+    "sat": "10:00-18:00",
+    "sun": "10:00-18:00"
+   },
+   "lastEntry": "17:30",
+   "closedNote": "Exhibitions run 9 January-21 February and 6-28 March; closed between them. Fridays to 20:00 in the first. Price is for the first; March price not published. Open on holiday Mondays.",
+   "closedNoteJa": "展覧会は1月9日～2月21日と3月6～28日。その間は休館。最初の展覧会は金曜20:00まで。料金は最初の展覧会のもので、3月分は未公表。祝日の月曜は開館します。",
+   "closedDates": [
+    "2027-01-01",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-12",
+    "2027-02-22",
+    "2027-02-23",
+    "2027-02-24",
+    "2027-02-25",
+    "2027-02-26",
+    "2027-02-27",
+    "2027-02-28",
+    "2027-03-01",
+    "2027-03-02",
+    "2027-03-03",
+    "2027-03-04",
+    "2027-03-05",
+    "2027-03-23",
+    "2027-03-29",
+    "2027-03-30",
+    "2027-03-31"
+   ],
+   "priceAdultYen": 1600,
+   "why": "See paintings in an art museum near Shinjuku Station's west side.",
+   "whyJa": "新宿駅西口に近い美術館で絵画を鑑賞します。",
+   "access": {
+    "status": "step-free",
+    "note": "The whole building, galleries included, is barrier-free. Site has a route map from Shinjuku Station. Loan wheelchairs at reception. Toilets on 2F and 5F.",
+    "noteJa": "展示室を含め全館バリアフリー。新宿駅からのバリアフリールート図あり。車椅子は受付で貸出。車椅子用トイレは2階と5階。",
+    "url": "https://www.sompo-museum.org/information/visit/"
+   },
+   "toilet": true,
+   "url": "https://www.sompo-museum.org/en/",
+   "checked": "2026-12-29",
+   "openDates": [
+    "2027-01-11",
+    "2027-03-22"
+   ]
+  },
+  {
+   "id": "keio-department-store",
+   "name": "Keio Department Store Shinjuku",
+   "ja": "京王百貨店新宿店",
+   "type": "shopping",
+   "coords": [
+    139.699111,
+    35.690194
+   ],
+   "stations": [
+    {
+     "id": "shinjuku",
+     "walkMin": 5
+    },
+    {
+     "id": "shinjuku-nishiguchi",
+     "walkMin": 8
+    }
+   ],
+   "visitMin": 45,
+   "hours": {
+    "mon": "10:00-20:00",
+    "tue": "10:00-20:00",
+    "wed": "10:00-20:00",
+    "thu": "10:00-20:00",
+    "fri": "10:00-20:00",
+    "sat": "10:00-20:00",
+    "sun": "10:00-20:00"
+   },
+   "lastEntry": null,
+   "closedNote": "Closed 1 January. Open 09:30-18:00 on 2 January. Floors B1 to 2F stay open to 20:30 except Sundays and holidays.",
+   "closedNoteJa": "1月1日は休業。1月2日は9:30～18:00。地下1階～2階は日曜・祝日を除き20:30まで。",
+   "closedDates": [
+    "2027-01-01"
+   ],
+   "priceAdultYen": null,
+   "why": "Shop for food and gifts in a department store by Shinjuku Station.",
+   "whyJa": "新宿駅そばの百貨店で食品や贈り物を買えます。",
+   "access": {
+    "status": "not-checked",
+    "note": "Loan wheelchairs at the 1F front desk; multipurpose toilets on some floors. The site does not say the entrances are step-free.",
+    "noteJa": "1階正面案内所で車いす貸出。多機能トイレのある階あり。入口に段差がないかは案内なし。",
+    "url": "https://www.keionet.com/info/shinjuku/service/"
+   },
+   "toilet": true,
+   "url": "https://www.keionet.com/info/shinjuku/",
+   "checked": "2026-12-29",
+   "unsureDates": [
+    "2027-01-02"
+   ]
+  },
+  {
+   "id": "national-museum-nature-science",
+   "name": "National Museum of Nature and Science",
+   "ja": "国立科学博物館",
+   "type": "museum",
+   "coords": [
+    139.776527,
+    35.715939
+   ],
+   "stations": [
+    {
+     "id": "ueno-okachimachi",
+     "walkMin": 21
+    }
+   ],
+   "visitMin": 120,
+   "hours": {
+    "mon": "closed",
+    "tue": "09:00-17:00",
+    "wed": "09:00-17:00",
+    "thu": "09:00-17:00",
+    "fri": "09:00-17:00",
+    "sat": "09:00-17:00",
+    "sun": "09:00-17:00"
+   },
+   "lastEntry": "16:30",
+   "closedNote": "Open on Mondays 11 January, 15 February, 22 and 29 March. Global Gallery B3 and part of 2F are closed.",
+   "closedNoteJa": "1月11日、2月15日、3月22日・29日の月曜は開館。地球館の地下3階と2階の一部は閉鎖中です。",
+   "closedDates": [
+    "2027-01-01",
+    "2027-01-12",
+    "2027-03-23"
+   ],
+   "priceAdultYen": 630,
+   "why": "See fossils, animals and science displays in two linked galleries.",
+   "whyJa": "化石や動物、科学の展示を2つの館で見られます。",
+   "access": {
+    "status": "not-checked",
+    "note": "No official word on a step-free entrance. Inside, wheelchair lifts serve 3F and B1 halls of the Global Gallery: call staff by intercom.",
+    "noteJa": "段差のない入口の案内は見つかりません。地球館3階と地下1階の展示室に車いす用リフトあり。インターホンで係員を呼びます。",
+    "url": "https://www.kahaku.go.jp/english/riyou/kannai-guide/accessibility.html"
+   },
+   "toilet": true,
+   "url": "https://www.kahaku.go.jp/english/",
+   "checked": "2026-12-29",
+   "openDates": [
+    "2027-01-11",
+    "2027-03-22",
+    "2027-02-15",
+    "2027-03-29"
+   ]
+  },
+  {
+   "id": "ueno-zoo",
+   "name": "Ueno Zoo",
+   "ja": "恩賜上野動物園",
+   "type": "park",
+   "coords": [
+    139.772458,
+    35.715783
+   ],
+   "stations": [
+    {
+     "id": "ueno-okachimachi",
+     "walkMin": 19
+    }
+   ],
+   "visitMin": 150,
+   "hours": {
+    "mon": "closed",
+    "tue": "09:30-17:00",
+    "wed": "09:30-17:00",
+    "thu": "09:30-17:00",
+    "fri": "09:30-17:00",
+    "sat": "09:30-17:00",
+    "sun": "09:30-17:00"
+   },
+   "lastEntry": "16:00",
+   "closedNote": "Open on holiday Mondays 11 January and 22 March, and on Monday 29 March. Shuttle bus between gardens suspended since 20 December.",
+   "closedNoteJa": "1月11日と3月22日（月・祝）、3月29日（月）は開園。東園と西園を結ぶシャトルバスは12月20日から運休中です。",
+   "closedDates": [
+    "2027-01-01",
+    "2027-01-12",
+    "2027-03-23"
+   ],
+   "priceAdultYen": 600,
+   "why": "See animals in two gardens, East and West, joined by a bridge.",
+   "whyJa": "橋でつながる東園と西園で動物を見られます。",
+   "access": {
+    "status": "partly",
+    "note": "Wheelchair users can reach every area, but some slopes are steep. Use the Aesop Bridge lift between East and West Gardens. Free loan wheelchairs.",
+    "noteJa": "車いすで行けない場所はないが、急な坂あり。東園と西園の間はいそっぷ橋のエレベーターを利用。車いすの無料貸出あり。",
+    "url": "https://www.tokyo-zoo.net/en/ueno/visitor-info/accessibility/index.html"
+   },
+   "toilet": true,
+   "url": "https://www.tokyo-zoo.net/en/ueno/",
+   "checked": "2026-12-29",
+   "openDates": [
+    "2027-01-11",
+    "2027-03-22",
+    "2027-03-29"
+   ]
+  },
+  {
+   "id": "shinobazu-pond-ueno-park",
+   "name": "Shinobazu Pond, Ueno Park",
+   "ja": "上野恩賜公園 不忍池",
+   "type": "park",
+   "coords": [
+    139.77226,
+    35.709934
+   ],
+   "stations": [
+    {
+     "id": "ueno-okachimachi",
+     "walkMin": 6
+    }
+   ],
+   "visitMin": 45,
+   "hours": {
+    "mon": "05:00-23:00",
+    "tue": "05:00-23:00",
+    "wed": "05:00-23:00",
+    "thu": "05:00-23:00",
+    "fri": "05:00-23:00",
+    "sat": "05:00-23:00",
+    "sun": "05:00-23:00"
+   },
+   "lastEntry": null,
+   "closedNote": null,
+   "closedDates": [],
+   "priceAdultYen": null,
+   "why": "Go round a large city pond and watch the birds.",
+   "whyJa": "大きな池のまわりを巡り、水鳥を眺めます。",
+   "access": {
+    "status": "step-free",
+    "note": "Smooth, almost level path all round the pond, and a deck for close views. Accessible toilet near Shitamachi Museum. No loan wheelchairs.",
+    "noteJa": "池のまわりはなめらかでほぼ平らな道。デッキから間近に池を見られます。下町風俗資料館近くに車いす対応トイレ。車いす貸出なし。",
+    "url": "https://www.sangyo-rodo1.metro.tokyo.lg.jp/tourism/accessible/en/course16_03.html"
+   },
+   "toilet": true,
+   "url": "https://www.kensetsu.metro.tokyo.lg.jp/jimusho/toubuk/ueno/kouenannai",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "ameyoko",
+   "name": "Ameyoko Shopping Street",
+   "ja": "アメ横商店街",
+   "type": "shopping",
+   "coords": [
+    139.7745428,
+    35.7100592
+   ],
+   "stations": [
+    {
+     "id": "ueno-okachimachi",
+     "walkMin": 6
+    }
+   ],
+   "visitMin": 60,
+   "hours": null,
+   "lastEntry": null,
+   "closedNote": "Hours and closing days vary by shop.",
+   "closedNoteJa": "営業時間と定休日は店により異なります。",
+   "closedDates": [],
+   "priceAdultYen": null,
+   "why": "Browse a market street of food, clothes and cosmetics shops.",
+   "whyJa": "食品や衣類、化粧品の店が並ぶ商店街を歩きます。",
+   "access": {
+    "status": "partly",
+    "note": "The street is flat but can be very crowded, above all on weekends and holidays. Access differs by shop. No public toilets.",
+    "noteJa": "通りは平らですが、週末や祝日はとても混みます。店内の対応は店ごとに異なります。公衆トイレなし。",
+    "url": "https://www.sangyo-rodo1.metro.tokyo.lg.jp/tourism/accessible/en/course16_03.html"
+   },
+   "toilet": null,
+   "url": "https://www.ameyoko.net/",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "yushima-tenjin",
+   "name": "Yushima Tenjin",
+   "ja": "湯島天満宮",
+   "type": "temple",
+   "coords": [
+    139.76833,
+    35.70778
+   ],
+   "stations": [
+    {
+     "id": "ueno-okachimachi",
+     "walkMin": 10
+    }
+   ],
+   "visitMin": 40,
+   "hours": {
+    "mon": "06:00-20:00",
+    "tue": "06:00-20:00",
+    "wed": "06:00-20:00",
+    "thu": "06:00-20:00",
+    "fri": "06:00-20:00",
+    "sat": "06:00-20:00",
+    "sun": "06:00-20:00"
+   },
+   "lastEntry": null,
+   "closedNote": "New Year period: queues, one-way routes and closed sections; gate hours may differ. Treasure hall shut until 13 January.",
+   "closedNoteJa": "正月は行列、一方通行、通行止めがあり、開門時間が変わることがあります。宝物殿は1月13日まで休館。",
+   "closedDates": [],
+   "priceAdultYen": 0,
+   "why": "Visit a hilltop shrine to the god of learning, with a plum garden.",
+   "whyJa": "学問の神様をまつる高台の神社で、梅園もあります。",
+   "access": {
+    "status": "partly",
+    "note": "Use the stair-free Kasuga-dori entrance. It is on a hill; coming from Hongo avoids the steepest part. Main hall steps are not described.",
+    "noteJa": "春日通り側から階段なしで境内へ。坂の上にあり、本郷側から来ると急な坂を避けられます。本殿の段差についての案内なし。",
+    "url": "https://www.yushimatenjin.or.jp/en/access/"
+   },
+   "toilet": true,
+   "url": "https://www.yushimatenjin.or.jp/en/",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "kyu-iwasaki-tei-gardens",
+   "name": "Kyu-Iwasaki-tei Gardens",
+   "ja": "旧岩崎邸庭園",
+   "type": "garden",
+   "coords": [
+    139.767616,
+    35.709727
+   ],
+   "stations": [
+    {
+     "id": "ueno-okachimachi",
+     "walkMin": 12
+    }
+   ],
+   "visitMin": 60,
+   "hours": {
+    "mon": "09:00-17:00",
+    "tue": "09:00-17:00",
+    "wed": "09:00-17:00",
+    "thu": "09:00-17:00",
+    "fri": "09:00-17:00",
+    "sat": "09:00-17:00",
+    "sun": "09:00-17:00"
+   },
+   "lastEntry": "16:30",
+   "closedNote": "Closed 1 January only.",
+   "closedNoteJa": "休園は1月1日のみ。",
+   "closedDates": [
+    "2027-01-01"
+   ],
+   "priceAdultYen": 400,
+   "why": "See a Western-style mansion of 1896, a Japanese house and a lawn garden.",
+   "whyJa": "1896年の洋館と和館、芝庭を見学できます。",
+   "access": {
+    "status": "partly",
+    "note": "Call ahead for the ramp at the 7 entrance steps. Upper floor not reachable. Japanese house: 18 cm step, needs lifting. Gravel off route.",
+    "noteJa": "玄関は階段7段、スロープは事前連絡を。洋館2階は不可。和館へは約18cmの段差で車いすを持ち上げる必要あり。ルート外は大きい砂利。",
+    "url": "https://www.tokyo-park.or.jp/park/kyu-iwasaki-tei/assets/%E8%BB%8A%E3%81%84%E3%81%99%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E7%94%A8202609%E6%94%B9%E8%A8%82%E7%89%88.pdf"
+   },
+   "toilet": true,
+   "url": "https://www.tokyo-park.or.jp/park/kyu-iwasaki-tei/",
+   "checked": "2026-12-29"
+  }
+ ],
+ "days": [
+  {
+   "id": "tower",
+   "name": "Tokyo Tower, a garden and a market",
+   "ja": "東京タワーと庭園と市場",
+   "places": [
+    "kyu-shiba-rikyu-gardens",
+    "tokyo-tower",
+    "ameyoko"
+   ]
+  },
+  {
+   "id": "ueno",
+   "name": "Ueno at an easy pace",
+   "ja": "ゆっくり上野",
+   "places": [
+    "shinobazu-pond-ueno-park",
+    "kyu-iwasaki-tei-gardens",
+    "ameyoko"
+   ]
+  },
+  {
+   "id": "art",
+   "name": "Art in Roppongi",
+   "ja": "六本木でアート",
+   "places": [
+    "national-art-center-tokyo",
+    "mori-art-museum",
+    "tokyo-midtown"
+   ]
+  },
+  {
+   "id": "shinjuku",
+   "name": "Shinjuku: a view, a park and shops",
+   "ja": "新宿の展望と公園と買い物",
+   "places": [
+    "tmg-observatories",
+    "shinjuku-gyoen",
+    "takashimaya-shinjuku"
+   ]
+  }
+ ]
+}

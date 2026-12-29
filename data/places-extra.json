@@ -1,0 +1,201 @@
+{
+ "skip": [
+  "21-21-design-sight",
+  "meiji-jingu-gaien",
+  "isetan-shinjuku",
+  "hanazono-shrine"
+ ],
+ "places": {
+  "tokyo-tower": {
+   "closedNoteJa": "混雑時は最終入場が早まることがあります。"
+  },
+  "zojoji": {
+   "closedNoteJa": "時間は大殿のものです。安国殿は9:00～17:00。宝物展示室と徳川将軍家墓所は時間が短く、祝日を除く火曜は休み。三解脱門は修理中です。"
+  },
+  "shiba-park": {
+   "closedNoteJa": "公園は常時開園。サービスセンターと運動施設は年末年始休み。"
+  },
+  "hamarikyu-gardens": {
+   "closedNoteJa": "1月1日は休園。2027年1月31日まで、アートイベントの設営・撤去作業があります。"
+  },
+  "kyu-shiba-rikyu-gardens": {
+   "closedNoteJa": "1月1日は休園。"
+  },
+  "azabudai-hills": {
+   "closedNoteJa": "ショップの時間です。レストランは11:00～23:00、マーケットは10:00～20:00。店舗により異なります。年末年始の時間は未確認です。"
+  },
+  "teamlab-borderless": {
+   "closedNoteJa": "休館日：1月13日・19日、2月2日・17日・18日、3月16日・23日。2月9日・16日は17:00閉館（最終入館16:00）。3月21日と24～31日は22:00まで。",
+   "unsureDates": [
+    "2027-02-09",
+    "2027-02-16"
+   ],
+   "_": "short days: left out rather than planned with the wrong closing time"
+  },
+  "mori-art-museum": {
+   "closedNoteJa": "火曜の最終入館は16:30。ただし2月23日（火）は22:00まで。現在の展覧会は3月28日まで。その後は次の展覧会まで休館です。"
+  },
+  "tokyo-city-view": {
+   "closedNoteJa": "2月15日、23～25日、3月31日は休館。2月16～22日は富士山側が閉鎖され、入館料は2,000円。営業時間は2月14日分までしか公表されていません。"
+  },
+  "national-art-center-tokyo": {
+   "closedNoteJa": "1月5日まで休館。2月23日（火・祝）は開館、翌24日は休館。金・土の最終入場は19:30。時間と料金は展覧会により異なります。",
+   "openDates": [
+    "2027-02-23"
+   ]
+  },
+  "tokyo-midtown": {
+   "closedNoteJa": "ショップの時間です。カフェなどは21:00、レストランは23:00まで。店舗により異なります。1月3日までは年始の営業時間です。"
+  },
+  "nogi-shrine": {
+   "closedNoteJa": "17:00に閉門します。年始の時間は未確認です。"
+  },
+  "akasaka-palace": {
+   "closedNoteJa": "1月21～25日は未定、3月の日程は未公表。国の行事で急に休館することがあります。庭園の最終入場は16:30。",
+   "unsureDates": [
+    "2027-01-21",
+    "2027-01-22",
+    "2027-01-23",
+    "2027-01-24",
+    "2027-01-25",
+    "2027-03"
+   ]
+  },
+  "japan-olympic-museum": {
+   "closedNoteJa": "年末年始は休館（日付は未確認）。1月5日は13:00～17:00、16日は10:00～13:30。1月11日と3月22日（月・祝）は開館、翌日は休館。",
+   "openDates": [
+    "2027-01-11",
+    "2027-03-22"
+   ],
+   "unsureDates": [
+    "2027-01-01",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-16"
+   ]
+  },
+  "national-stadium-sora-no-mori": {
+   "closedNoteJa": "毎月のカレンダーにある日だけ開いています。2月・3月の日程は後日公表されます。お出かけ前にご確認ください。",
+   "unsureDates": [
+    "2027-02",
+    "2027-03"
+   ]
+  },
+  "shinjuku-gyoen": {
+   "closedNoteJa": "冬の時間です。3月15日からは18:00まで。1月11日と3月22日（月・祝）、3月29日（月）は開園。大木戸門付近は2月末まで工事中です。",
+   "openDates": [
+    "2027-01-11",
+    "2027-03-22",
+    "2027-03-29"
+   ]
+  },
+  "meiji-jingu": {
+   "closedNoteJa": "最も短い1月の時間です。2月は6:20～16:50、3月は5:40～17:20。御苑とミュージアムは各500円で、早く閉まることがあります。"
+  },
+  "takashimaya-shinjuku": {
+   "closedNoteJa": "1月1日・2日は休業。1月3日は9:30～18:30。",
+   "unsureDates": [
+    "2027-01-03"
+   ]
+  },
+  "kabukicho-tower-food-hall": {
+   "closedNoteJa": "翌朝5:00まで営業。年末年始も通常営業です。"
+  },
+  "tmg-observatories": {
+   "closedNoteJa": "片方の展望室が休みの日があります。南は第1・第3火曜、北は第2・第4月曜（または翌日）。北は通常17:30まで。1月1日は7:30～17:00。3月7日は11:00頃から。",
+   "unsureDates": [
+    "2027-01-01",
+    "2027-03-07"
+   ]
+  },
+  "shinjuku-central-park": {
+   "closedNoteJa": "公園に休園日はありません。芝生は1月12日～3月19日、ビオトープは1月7日に閉鎖。眺望のもりは6:00～22:00。"
+  },
+  "sompo-museum-of-art": {
+   "closedNoteJa": "展覧会は1月9日～2月21日と3月6～28日。その間は休館。最初の展覧会は金曜20:00まで。料金は最初の展覧会のもので、3月分は未公表。祝日の月曜は開館します。",
+   "openDates": [
+    "2027-01-11",
+    "2027-03-22"
+   ]
+  },
+  "keio-department-store": {
+   "closedNoteJa": "1月1日は休業。1月2日は9:30～18:00。地下1階～2階は日曜・祝日を除き20:30まで。",
+   "unsureDates": [
+    "2027-01-02"
+   ]
+  },
+  "national-museum-nature-science": {
+   "closedNoteJa": "1月11日、2月15日、3月22日・29日の月曜は開館。地球館の地下3階と2階の一部は閉鎖中です。",
+   "openDates": [
+    "2027-01-11",
+    "2027-03-22",
+    "2027-02-15",
+    "2027-03-29"
+   ]
+  },
+  "ueno-zoo": {
+   "closedNoteJa": "1月11日と3月22日（月・祝）、3月29日（月）は開園。東園と西園を結ぶシャトルバスは12月20日から運休中です。",
+   "openDates": [
+    "2027-01-11",
+    "2027-03-22",
+    "2027-03-29"
+   ]
+  },
+  "ameyoko": {
+   "closedNoteJa": "営業時間と定休日は店により異なります。"
+  },
+  "yushima-tenjin": {
+   "closedNoteJa": "正月は行列、一方通行、通行止めがあり、開門時間が変わることがあります。宝物殿は1月13日まで休館。"
+  },
+  "kyu-iwasaki-tei-gardens": {
+   "closedNoteJa": "休園は1月1日のみ。"
+  }
+ },
+ "days": [
+  {
+   "id": "tower",
+   "name": "Tokyo Tower, a garden and a market",
+   "ja": "東京タワーと庭園と市場",
+   "places": [
+    "kyu-shiba-rikyu-gardens",
+    "tokyo-tower",
+    "ameyoko"
+   ]
+  },
+  {
+   "id": "ueno",
+   "name": "Ueno at an easy pace",
+   "ja": "ゆっくり上野",
+   "places": [
+    "shinobazu-pond-ueno-park",
+    "kyu-iwasaki-tei-gardens",
+    "ameyoko"
+   ]
+  },
+  {
+   "id": "art",
+   "name": "Art in Roppongi",
+   "ja": "六本木でアート",
+   "places": [
+    "national-art-center-tokyo",
+    "mori-art-museum",
+    "tokyo-midtown"
+   ]
+  },
+  {
+   "id": "shinjuku",
+   "name": "Shinjuku: a view, a park and shops",
+   "ja": "新宿の展望と公園と買い物",
+   "places": [
+    "tmg-observatories",
+    "shinjuku-gyoen",
+    "takashimaya-shinjuku"
+   ]
+  }
+ ],
+ "status": {
+  "ameyoko": "partly"
+ }
+}

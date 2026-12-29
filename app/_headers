@@ -1,0 +1,10 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/feed/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=900
+/feed/lift-alerts.pb
+  Content-Type: application/x-protobuf
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

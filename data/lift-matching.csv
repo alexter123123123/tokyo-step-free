@@ -1,0 +1,36 @@
+station_code,floors,location,gtfs_lat,gtfs_lon,confidence,note
+E-01,B1F～B1F,新宿駅連絡通路～連絡ホール,35.692424,139.699372,exact,Three lifts in both files; this is the half-floor one on the passage to the JR station
+E-01,BM1F～B1F～B3F,D2出口乗換通路～連絡ホール～改札口,35.692828,139.699159,exact,Only lift with three stops down to the gates
+E-01,B3F～B4F,改札口～ホーム,35.693559,139.699097,exact,Only lift joining the gates and the platform
+E-02,1F～B2F,A2地上出入口～改札口,35.698021,139.708007,exact,Only lift joining the street and the gates
+E-02,B2F～B3F,改札口～ホーム,35.697869,139.707684,exact,Only lift joining the gates and the platform
+E-09,1F～B1F,A6地上出入口～改札口,35.707346,139.775144,exact,Only lift at exit A6
+E-09,B1F～B2F,改札口～ホーム,35.707952,139.773486,exact,Only lift joining the gates and the platform
+E-20,1F～B3F,B4地上出入口～連絡通路・改札口,35.656449,139.756018,exact,The lift on the path from exit B4
+E-20,B3F～B5F,改札口～ホーム,35.656704,139.755516,exact,Only lift joining the gates and the platform
+E-21,1F～B1F,中之橋口地上出入口～改札口,35.655214,139.743503,exact,Only lift joining the street and the gates
+E-21,B1F～B2F,改札口～ホーム,35.655029,139.744092,exact,Only lift joining the gates and the platform
+E-22,B1F～B4F,"5,6番連絡通路～改札口",35.656400,139.736424,exact,Only lift joining those floors
+E-22,B4F～B6F,改札口～ホーム,35.656511,139.736172,exact,Only lift joining the gates and the platform
+E-23,B1F～B5F,改札口～2番線(新宿・光が丘方面)ホーム,35.664953,139.730397,exact,Only lift joining those floors
+E-23,B5F～B7F,2番線(新宿・光が丘方面)ホーム～1番線(大門・両国方面)ホーム,35.664898,139.730354,exact,Only lift joining those floors
+E-24,1F～B1F,5番地上出入口～改札口,35.672219,139.724021,exact,The lift at exit 5
+E-24,B1F～B4F,改札口～連絡通路(六本木方面),35.672462,139.724098,either,"Two lifts join B1F and B4F; the list names them by direction only, so a closure warns for both"
+E-24,B1F～B4F,改札口～連絡通路(六本木方面),35.673326,139.723917,either,See above
+E-24,B1F～B4F,改札口～連絡通路(新宿方面),35.672462,139.724098,either,See above
+E-24,B1F～B4F,改札口～連絡通路(新宿方面),35.673326,139.723917,either,See above
+E-24,B4F～B5F,連絡通路・半蔵門線乗換改札口～ホーム,35.673139,139.723888,exact,Only lift joining those floors
+E-24,B1F～B1F,大江戸線改札階～銀座線改札階,35.672435,139.724323,either,Two half-floor lifts on B1F
+E-24,B1F～B1F,大江戸線改札階～銀座線改札階,35.673016,139.724134,either,See above
+E-25,1F～B1F,A2地上出入口～改札口,35.679675,139.714311,either,The paths file draws two lifts side by side; the list has one entry
+E-25,1F～B1F,A2地上出入口～改札口,35.679729,139.714274,either,See above
+E-25,B1F～B3F,改札口～ホーム,35.679840,139.714861,either,The paths file draws two lifts side by side; the list has one entry
+E-25,B1F～B3F,改札口～ホーム,35.679853,139.714799,either,See above
+E-26,1F～M1F～B1F,A3地上出入口～JR線改札口～改札口,35.683917,139.701654,exact,Only lift joining the street and the gates
+E-26,B1F～B3F,改札口～ホーム,35.683637,139.701576,exact,Only lift joining the gates and the platform
+E-27,B3F～B4F～B7F,改札口～新宿線連絡ホール～ホーム,35.687654,139.699321,exact,Only lift reaching the Oedo platform
+E-28,1F～B2F,A4地上出入口～改札口,35.690233,139.691737,exact,Only lift joining the street and the gates
+E-28,B2F～B3F,改札口～1・2番線ホーム,35.690649,139.692629,either,One lift per platform; both are watched for either
+E-28,B2F～B3F,改札口～1・2番線ホーム,35.690515,139.692644,either,See above
+E-28,B2F～B3F,改札口～3・4番線ホーム,35.690649,139.692629,either,See above
+E-28,B2F～B3F,改札口～3・4番線ホーム,35.690515,139.692644,either,See above

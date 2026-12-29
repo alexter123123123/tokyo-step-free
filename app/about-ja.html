@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>このサイトとデータについて - Tokyo Step-Free</title>
+<meta name="description" content="段差のない経路の判定方法、わからないこと、都営地下鉄エレベーター停止情報の公開フィードについて。">
+<meta name="theme-color" content="#10233f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>main h2 { margin-top: 40px; } main code { background: var(--tint); padding: 2px 6px; border-radius: 4px; overflow-wrap: anywhere; } dt { font-weight: 800; margin-top: 12px; } dd { margin: 0; }</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top"><a class="brand" href="./?lang=ja">Tokyo Step-Free</a><nav aria-label="メイン"><a href="./?lang=ja#plan">1日の計画</a><a href="./?lang=ja#check">駅を調べる</a><a href="about-ja.html" aria-current="page">このサイトについて</a></nav><a class="lng" href="about.html" lang="en" hreflang="en">English</a></header>
+<p class="mt">このページの日本語は機械翻訳です。</p>
+<main id="main" tabindex="-1">
+<h1>わかること、わからないこと</h1>
+<p class="lead">東京都は、地下鉄駅のエレベーターが点検で止まる日を公表しています。階段を使えない人にとって、その1日は旅がホームで終わる日になりかねません。このサイトは、その日付を1日の計画に組み込みます。</p>
+
+<h2>4つの答え</h2>
+<dl>
+<dt>段差のない経路がデータにあり、エレベーターの停止予定なし</dt><dd>公式データで、地上から両方向のホームまでがエレベーターと段差のない通路だけでつながっていて、公表された一覧にその日の停止がない場合です。</dd>
+<dt>この日はエレベーター停止あり</dt><dd>公式の一覧に、その駅の停止があります。計画はその時間を避けるか、別の経路を使うか、その場所を外して理由を示します。</dd>
+<dt>経路はデータにあるが、停止日は未公表</dt><dd>停止日は月ごとに公表されます。先の月はまだわからないため、「停止なし」とは表示せず、未公表と表示します。</dd>
+<dt>わかりません</dt><dd>段差のない経路がデータの中でつながっていません。大江戸線の新宿駅がこれにあたります。実際には経路があるかもしれませんが、この駅を通る計画は作りません。</dd>
+</dl>
+
+<h2>このサイトではわからないこと</h2>
+<ul>
+<li>当日の工事や故障。必ず駅の掲示をご確認ください。</li>
+<li>ビルや他社が管理するエレベーターの停止日（六本木駅7番出口など）。都営の一覧にないため、使う場合は計画の中でお知らせします。</li>
+<li>夜間の点検。一覧に日付がないため、表示できません。</li>
+<li>駅から目的地までの道の坂、段差、横断歩道。</li>
+<li>電車とホームのすき間や、エレベーターの混雑。</li>
+<li>大江戸線の12駅以外の駅構内の経路。「駅を調べる」は都営地下鉄の全106駅に対応していますが、停止日だけの案内です。</li>
+</ul>
+<p>一覧にあるエレベーターを駅構内データと対応づけられないときは、駅全体を停止として扱います。動いていないエレベーターへ案内するより、行き先が1つ減るほうがよいと考えるためです。</p>
+
+<h2 id="feed">公開フィード：都営地下鉄のエレベーター停止</h2>
+<p>停止日は月ごとにPDFで、その後に表形式のデータで公表されます。このサイトは両方を読み取り、乗換案内などが読める形式であるGTFS-RealtimeのService Alerts（<code>ACCESSIBILITY_ISSUE</code>）に変換しています。無料で、登録なしにどなたでも使えます。</p>
+<ul>
+<li>GTFS-Realtime: <a href="feed/lift-alerts.pb">feed/lift-alerts.pb</a></li>
+<li>同じ内容のJSON: <a href="feed/lift-alerts.json">feed/lift-alerts.json</a></li>
+</ul>
+<p>各情報には、階と設置場所（日本語と英語）、都営地下鉄GTFSの<code>stop_id</code>が入っています。今日以降の予定された停止だけが対象で、終了日のない工事は含みません。ライセンスはCC BY 4.0、出典は東京都交通局です。</p>
+
+<h2>出典</h2>
+<ul>
+<li>都営地下鉄の時刻表、駅構内の経路、エレベーター点検日：東京都交通局・公共交通オープンデータ協議会、CC BY 4.0。加工して使用しています。</li>
+<li>スポット：各施設の公式サイトと、街路や公園については東京都のバリアフリー案内で確認しました。開館日は2027年1月1日～3月31日の分を確認しています。徒歩の時間は推定です。段差のない入口が確認できない場合は「段差の有無は未確認」と表示します。</li>
+<li>書体：Atkinson Hyperlegible Next（Braille Institute、SIL Open Font License）</li>
+</ul>
+
+<h2>プライバシー</h2>
+<p>計画はお使いの端末の中で作られます。選んだ内容は送信されません。登録も広告もありません。</p>
+
+<h2 id="contact">お問い合わせ</h2>
+<p><a href="mailto:hello@tokyostepfree.com">hello@tokyostepfree.com</a></p>
+</main>
+<footer><p>本アプリの公共交通データは、公共交通オープンデータセンターにおいて提供されるもので、公共交通事業者により提供されたデータを元にしています。その正確性・完全性は保証されません。本アプリについて、公共交通事業者へ直接お問い合わせにならないでください。公式のサービスではありません。</p></footer>
+</body>
+</html>
