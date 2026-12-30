@@ -12,7 +12,7 @@
 export const URL_TRAINS = "https://api-public.odpt.org/api/v4/odpt:Train?odpt:railway=odpt.Railway:Toei.Oedo";
 export const CREDIT = {
   en: "Live trains: Bureau of Transportation, Tokyo Metropolitan Government / Association for Open Data of Public Transportation, CC BY 4.0",
-  ja: "列車位置：東京都交通局・公共交通オープンデータ協議会（CC BY 4.0）" };
+  ja: "列車走行位置：東京都交通局・公共交通オープンデータ協議会（CC BY 4.0）" };
 /** The names the live data uses, in station-number order: E-01 first. */
 const IDS = ("ShinjukuNishiguchi HigashiShinjuku WakamatsuKawada UshigomeYanagicho UshigomeKagurazaka Iidabashi Kasuga HongoSanchome UenoOkachimachi "
   + "ShinOkachimachi Kuramae Ryogoku Morishita KiyosumiShirakawa MonzenNakacho Tsukishima Kachidoki Tsukijishijo Shiodome Daimon Akabanebashi AzabuJuban "
@@ -123,7 +123,7 @@ export function say(t, name, lang = "en") {
 /** The one line under the map. */
 export function summary(v, name, lang = "en") {
   const ja = lang === "ja", n = v.trains.length, late = v.trains.filter(t => t.delay >= 60), worst = Math.max(0, ...late.map(t => t.delay)), dumb = v.trains.filter(t => t.delay == null).length;
-  if (v.state === "off") return ja ? "列車位置を取得できません。予定は時刻表をもとにしています。" : "Live train positions aren't available right now. Plans use the timetable.";
+  if (v.state === "off") return ja ? "現在、列車走行位置を取得できません。予定は時刻表をもとにしています。" : "Live train positions aren't available right now. Plans use the timetable.";
   if (v.state === "none") return ja ? "現在、大江戸線の電車は走っていません。" : "No Oedo Line trains are running right now.";
   return ja ? `大江戸線 ${n}本が運行中${late.length ? `、うち${late.length}本に遅れ（最大約${Math.round(worst / 60)}分）` : dumb ? "" : "、遅れなし"}${dumb ? "、遅れの情報なし" + (dumb < n ? `${dumb}本` : "") : ""}。${clock(v.at, lang)}時点`
     : `${n} Oedo Line train${n > 1 ? "s" : ""} running${late.length ? `, ${late.length} late (up to ${Math.round(worst / 60)} min)` : dumb ? "" : ", none late"}${dumb ? `, delay not given${dumb < n ? ` for ${dumb}` : ""}` : ""}. Read at ${clock(v.at, lang)} Tokyo time`;

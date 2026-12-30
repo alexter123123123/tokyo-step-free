@@ -303,6 +303,7 @@ function about(lang) {
   else if (lang === "en") [src.network, src.height] = walks.meta.credits.slice(1);  // word for word as the owners ask
   const body = `<div class="night ab"><div class="in"><h1>${esc(t.ab_h)}</h1>${p(t.ab_lead)}
 <h2 class="sr">${esc(t.ab_states_h)}</h2><ul class="four">${["ok", "closed", "not-published", "uncovered", "no-path"].map((k) => `<li><figure class="shaft">${SHAFT[k]}</figure><h3>${esc(t.state[k])}</h3>${p(t.state_more[k])}</li>`).join("")}</ul></div></div>
+<section class="wide mine" id="why"><h2>${esc(t.ab_why_h)}</h2>${p(t.ab_why)}<p class="by">${esc(t.ab_why_by)}</p></section>
 ${try60(lang)}
 <section class="wide two"><div><h2>${esc(t.ab_who_h)}</h2>${p(t.ab_who)}${p(t.ab_test)}<h2>${esc(t.ab_ai_h)}</h2>${p(t.ab_ai)}</div><div><h2>${esc(t.ab_no_h)}</h2><ul>${Object.values(t.ab_no).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${p(t.ab_safe)}</div></section>
 <section class="wide" id="help"><h2>${esc(t.ab_help_h)}</h2><ul>${Object.values(t.ab_help).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>

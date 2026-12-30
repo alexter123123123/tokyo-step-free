@@ -154,3 +154,4 @@ figure.shaft svg .shut { fill: var(--bad); }
 @media (max-width: 480px) { :lang(ja) .brand { padding-inline: 12px 4px; gap: 8px; } :lang(ja) .brand small { font-size: .8125rem; white-space: nowrap; } :lang(ja) .bar { flex-wrap: nowrap; font-size: 1rem; } :lang(ja) .brand > span { white-space: nowrap; font-size: 1.125rem; } }
 @media (max-width: 480px) { :lang(ja) .bar :is(.lng, summary) { white-space: nowrap; padding-inline: 8px; } } @media (max-width: 380px) { :lang(ja) .brand small { display: none; } }
 @media (max-width: 340px) { :lang(ja) .brand { padding-left: 10px; } :lang(ja) .brand > span { font-size: 1rem; } :lang(ja) .bar :is(.lng, summary) { padding-inline: 5px; } }
+.mine p { max-width: 40em; font-size: 1.1875rem; line-height: 1.6; } .mine .by { font-weight: 700; }

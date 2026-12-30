@@ -19,13 +19,13 @@ const T = {
     times: n => `${n} day${n > 1 ? "s" : ""}`, elevators: n => `${n} elevator${n > 1 ? "s" : ""}`, open: "No closure listed", notIn: (o) => o.what === "elevators" ? `not in Toei's list, ${o.en} runs the elevators` : `not in Toei's list, ${o.en} runs the station`, nd: "Dates not published", week: ["M", "T", "W", "T", "F", "S", "S"], notMap: "Schematic, not to scale. Not an official map. A station on two lines counts once per line, as in Toei's station numbers.", alt: "Schematic map of the four Toei subway lines. ", unpub: "Dates not\npublished yet" },
   ja: { all: m => `${m}全体`, play: "1か月を再生", stop: "停止", months: "月", days: "日", none: "停止予定の掲載なし",
     day: (d, n, of) => n ? `${d}：日程表にある${of}駅のうち${n}駅でエレベーターが停止` : `${d}：都営地下鉄の日程表に停止予定はありません`,
-    month: (d, c, n, k, of) => `${d}：日程表にある${of}駅のうち${n}駅で計${c}件のエレベーター停止予定（${k}日間）`,
+    month: (d, c, n, k, of) => `${d}：日程表にある${of}駅のうち${n}駅で計${c}件のエレベーター停止予定（計${k}日）`,
     unknown: d => `${d}：停止日は未公表`, unknownLong: "点検日は都営交通が月ごとに公表します。公表されるまで、どの駅で止まるかは分かりません。",
     when: h => `停止時間は${h.replace(" to ", "～")}。作業が長引いたり、日程が変わったりすることがあります。`,
-    main: "公式のバリアフリールート上", other: "別のエレベーター", unsure: "バリアフリールート上かどうか記載なし",
-    key: ["停止予定の掲載なし", "停止：公式バリアフリールート上", "停止：別の設備、または記載なし", "都営地下鉄の日程表になし（停止日は不明）"], keyMonth: "停止のある日数", list: "エレベーターが停止する駅", listMonth: "停止日の多い駅",
+    main: "バリアフリー1ルート上", other: "別のエレベーター", unsure: "バリアフリー1ルートかどうか記載なし",
+    key: ["停止予定の掲載なし", "停止：バリアフリー1ルート上", "停止：別の設備、または記載なし", "都営地下鉄の日程表に記載なし（停止日は不明）"], keyMonth: "停止のある日数", list: "エレベーターが停止する駅", listMonth: "停止日の多い駅",
     table: m => `${m}の停止予定をすべて表で見る`, cols: ["日付", "駅", "路線", "エレベーター", "時間"], station: (n, l) => `${n}（${l}）`, count: (c, m) => `${m}駅中 ${c}駅`, dark: () => "駅でエレベーターが\n停止",
-    times: n => `${n}日`, elevators: n => `${n}基`, open: "停止予定の掲載なし", notIn: (o) => o.what === "elevators" ? `都営地下鉄の日程表になし。エレベーターは${o.ja}の管理` : `都営地下鉄の日程表になし。${o.ja}の管理駅`, nd: "停止日未公表", week: ["月", "火", "水", "木", "金", "土", "日"], notMap: "略図（縮尺なし）。公式の路線図ではありません。2路線が乗り入れる駅は、駅番号どおり路線ごとに数えています。", alt: "都営地下鉄4路線の略図。", unpub: "停止日は\n未公表" } };
+    times: n => `${n}日`, elevators: n => `${n}基`, open: "停止予定の掲載なし", notIn: (o) => o.what === "elevators" ? `都営地下鉄の日程表に記載なし。エレベーターは${o.ja}の管理` : `都営地下鉄の日程表に記載なし。${o.ja}の管理駅`, nd: "停止日未公表", week: ["月", "火", "水", "木", "金", "土", "日"], notMap: "略図（縮尺なし）。公式の路線図ではありません。2路線が乗り入れる駅は、駅番号どおり路線ごとに数えています。", alt: "都営地下鉄4路線の略図。", unpub: "停止日は\n未公表" } };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const utc = d => new Date(`${d.length === 7 ? `${d}-01` : d}T00:00:00Z`);
 const fmt = (d, lang, o) => new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", { timeZone: "UTC", ...o }).format(utc(d));
@@ -147,7 +147,7 @@ export function mount(el, { net, closures, stations, lang = "en", date, onStatio
   }
   function table() {
     const rows = [...rowsOf(month, data)].sort((a, b) => a.date.localeCompare(b.date) || a.code.localeCompare(b.code)), name = Object.fromEntries(net.stations.map(s => [s.code, s[lang]]));
-    $("[data-table]").innerHTML = `<table><caption>${esc(describe(month, data, lang))}</caption><thead><tr>${t.cols.map(c => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${rows.map(c => `<tr><td>${esc(fmt(c.date, lang, { weekday: "short", month: "short", day: "numeric" }))}</td><th scope="row">${esc(name[c.code])} ${c.code}</th><td>${esc(ln[c.code[0]][lang])}</td><td>${esc(liftWords(c, lang))}</td><td>${c.from}–${c.to}</td></tr>`).join("")}</tbody></table>`;
+    $("[data-table]").innerHTML = `<table><caption>${esc(describe(month, data, lang))}</caption><thead><tr>${t.cols.map(c => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${rows.map(c => `<tr><td>${esc(fmt(c.date, lang, { weekday: "short", month: "short", day: "numeric" }))}</td><th scope="row">${esc(name[c.code])} ${c.code}</th><td>${esc(ln[c.code[0]][lang])}</td><td>${esc(liftWords(c, lang))}</td><td>${c.from}${lang === "ja" ? "～" : "–"}${c.to}</td></tr>`).join("")}</tbody></table>`;
   }
   const badge = l => `<span class="nw-ln" aria-hidden="true" style="background:${ln[l].color};color:${l === "A" || l === "S" ? BG : "#fff"}">${l}</span>`;
   function list() {

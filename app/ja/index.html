@@ -58,7 +58,7 @@
   <main id="dock" tabindex="-1">
     <div id="begin"><button type="button" class="big" id="plan" data-t="ask.plan">予定を作る</button><button type="button" class="wideb" id="example" data-t="ask.example">例を見る</button><p id="first-map"></p></div>
     <div id="sum"><h2></h2><p></p>
-      <button type="button" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.500v15l12.500-7.500z"/><path class="s" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span data-t="play">一日を見る</span></button>
+      <button type="button" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.500v15l12.500-7.500z"/><path class="s" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span data-t="play">動きを見る</span></button>
       <button type="button" id="more" aria-controls="view"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div>
     <div id="when">
       <div id="strip" role="group"></div>
@@ -68,20 +68,20 @@
       <div id="go"><button type="button" id="main"></button></div>
     </div>
     <div id="panel">
-      <div id="view"><noscript><p>このページは端末の中で予定を作るため、JavaScriptが必要です。エレベーターの停止日は「停止日一覧」のページでも読めます。</p><p><a href="/ja/closures/">停止日一覧</a></p></noscript></div>
+      <div id="view"><noscript><p>このページは端末上で予定を作るため、JavaScriptが必要です。エレベーターの停止日は「停止日一覧」のページでも読めます。</p><p><a href="/ja/closures/">停止日一覧</a></p></noscript></div>
       <div id="foot">
-        <p data-t="lead">出かける日と見たい場所を選ぶと、予定ができます。エレベーターが止まる日は、それに合わせて変わります。</p><p data-t="scope">移動は大江戸線です。上り下りにはエレベーターだけを使います。</p>
+        <p data-t="lead">出かける日と行きたい場所を選ぶと、一日の予定ができます。エレベーターが止まる日は、それに合わせて順番や時刻が変わります。</p><p data-t="scope">移動には都営大江戸線を使います。駅での上下の移動は、エレベーターだけです。</p>
         <section id="qa" aria-labelledby="qa-h"><h2 id="qa-h" data-t="qa_h">よくある質問</h2>
-          <h3 data-t="qa.wheelchair.q">東京の地下鉄は車いすで使えますか</h3><p data-q="wheelchair">都営地下鉄は全駅で、地上からホームまでエレベーターによる1ルートを確保しています。このサイトでは大江戸線の12駅の詳しい道順を載せ、停止予定と照らし合わせています。行き先には一部だけ段差がない場所もあり、その場所には印を付けています。</p>
+          <h3 data-t="qa.wheelchair.q">東京の地下鉄は車いすで使えますか</h3><p data-q="wheelchair">都営地下鉄は全駅で、地上からホームまでエレベーターによる1ルートを確保しています。このサイトでは大江戸線の12駅の詳しい道順を載せ、停止予定と照らし合わせています。行き先には段差のない経路が一部に限られる場所もあり、その場所には印を付けています。</p>
           <h3 data-t="qa.stroller.q">ベビーカーで地下鉄に乗れますか</h3><p data-t="qa.stroller.a">車いすと同じ、エレベーターだけの経路をお使いください。駅の中で階段は通りません。</p>
-          <h3 data-t="qa.where.q">エレベーターはどの出口にありますか</h3><p data-q="where">12駅のうち9駅では、データ上、エレベーターだけでホームまで行ける出口は1つだけです。駅を選ぶと、その出口を地図に表示します。</p>
+          <h3 data-t="qa.where.q">エレベーターはどの出口にありますか</h3><p data-q="where">このサイトで道順を載せている12駅のうち9駅では、データ上、エレベーターだけでホームまで行ける出口は1つだけです。駅を選ぶと、その出口を地図に表示します。</p>
           <h3 data-t="qa.closed.q">地下鉄のエレベーター点検はいつですか</h3><p data-q="closed">都営地下鉄は、駅ごとに日を分けて点検や工事をしています。2027年1月の一覧にある日中の停止は、すべて10:00～16:00です。分かるのは都営地下鉄だけで、東京メトロとJRは分かりません。</p>
         </section>
         <footer>
           <div class="nav"><a href="/ja/closures/" data-t="nav_closures">停止日一覧</a><a href="/ja/developers/" data-t="nav_dev">オープンデータ</a><a href="/ja/about/" data-t="nav_about">このサイトについて</a></div>
           <p data-t="foot">本アプリの公共交通データは、公共交通オープンデータセンターにおいて提供されるもので、公共交通事業者により提供されたデータを元にしています。その正確性・完全性は保証されません。本アプリについて、公共交通事業者への直接のお問い合わせはご遠慮ください。お問い合わせは下記のメールアドレスまでお願いします。</p>
           <p><a href="mailto:hello@tokyostepfree.com">hello@tokyostepfree.com</a> <a id="src" href="/ja/about/#sources" data-t="src_link">データの出典とライセンス</a></p>
-          <p data-t="ab_src.toei">時刻表と駅の中の経路：東京都交通局・公共交通オープンデータ協議会、CC BY 4.0。加工して使用しています。</p>
+          <p data-t="ab_src.toei">時刻表と駅構内の経路：東京都交通局・公共交通オープンデータ協議会、CC BY 4.0。加工して使用しています。</p>
           <p data-t="ab_src.dates">停止日：都営地下鉄のオープンデータの表、CC BY 4.0。表にまだない月は、都営交通のサイトの日程表から読み取っています。その日付はCC BY 4.0の対象ではありません。</p>
           <p data-t="ab_src.streets">地図、線路、屋外の経路：© OpenStreetMap contributors、ODbL。地図タイルはProtomaps。</p>
           <p><strong data-t="unofficial">都営地下鉄の公式サービスではありません。</strong> <span id="fetched"></span></p>
@@ -99,7 +99,7 @@
   <header><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M0 0h24v24H0z"/><path fill="var(--cutout, #1f40be)" d="M7 6.5 11.200 13.900H2.800zM17 17.5 12.800 10.100h8.400z"/></svg><b data-t="brand">Tokyo Step-Free</b><p id="ask-n" aria-hidden="true" hidden></p><a id="ask-lang" href="/" lang="en" hreflang="en" data-t="other_lang">English</a><button type="button" id="ask-x" data-l="ask.close" aria-label="この画面を閉じる"><span data-t="close">閉じる</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <form novalidate>
     <div id="ask-q"><div class="poster"><h2 id="ask-h" tabindex="-1" data-t="h1">エレベーターが止まる日も、東京をめぐる</h2><p class="print2" data-t="h1" aria-hidden="true">エレベーターが止まる日も、東京をめぐる</p></div><p class="why1" data-t="why1">エレベーターが止まると、ホームから先へ進めなくなることがあります。</p><p class="who" data-t="who">車いすやベビーカーをご利用の方へ。3つの質問に答えると、駅でエレベーターだけを使う一日の予定ができます。</p><div class="lift"><div class="view"></div><i></i><i></i><p class="ride"><span></span><button type="button" data-ride="1" data-l="ask.up" aria-label="次の場所"><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M9 0l9 16H0z"/></svg></button><button type="button" data-ride="-1" data-l="ask.down" aria-label="前の場所"><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M0 0h18L9 16z"/></svg></button></p></div>
-      <ol><li data-t="ask.steps.day">出かける日</li><li data-t="ask.steps.see">見たい場所</li><li data-t="ask.steps.stay">泊まる場所の近くの駅</li></ol></div>
+      <ol><li data-t="ask.steps.day">出かける日</li><li data-t="ask.steps.see">行きたい場所</li><li data-t="ask.steps.stay">宿泊先の最寄り駅</li></ol></div>
     <div id="ask-end"><div id="ask-got"></div><p id="ask-say" role="status"></p><div id="ask-go"><button type="submit" id="ask-next" class="big" data-t="ask.plan">予定を作る</button><button type="button" id="ask-ex" class="wideb" data-t="ask.example">例を見る</button></div><p id="ask-mt" data-t="mt">この日本語は機械翻訳です。</p></div>
   </form>
 </dialog>

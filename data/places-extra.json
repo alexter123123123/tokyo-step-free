@@ -70,7 +70,7 @@
    "access": {
     "status": "not-checked",
     "note": "The pages for visitors say nothing about steps or ramps. The wedding page says guests can attend in a wheelchair if they tell staff first. Ask before you go: 03-3478-3001.",
-    "noteJa": "参拝者向けのページに、段差やスロープの記載なし。結婚式のページには、事前に申し出れば車椅子のまま参列できると記載。事前にお問い合わせください：03-3478-3001。",
+    "noteJa": "参拝者向けのページに、段差やスロープの記載なし。結婚式のページには、事前に申し出れば車いすのまま参列できると記載。事前にお問い合わせください：03-3478-3001。",
     "url": "https://nogijinja.or.jp/wedding/access.html"
    },
    "checked": "2026-12-30"
@@ -172,7 +172,7 @@
    "access": {
     "status": "not-checked",
     "note": "The park gives a wheelchair and stroller route from Tochomae exit A4 to the entrance by SHUKNOVA. Five accessible toilets, no loan wheelchairs; the entrance step was not recorded (Tokyo survey, 19 November 2024).",
-    "noteJa": "都庁前駅A4出口からSHUKNOVA側の入口まで、車椅子・ベビーカー用の公式案内あり。車椅子使用者対応トイレ5か所、車いす貸出なし、入口の段差はデータなし（東京都の調査、2024年11月19日）。",
+    "noteJa": "都庁前駅A4出口からSHUKNOVA側の入口まで、車いす・ベビーカー用の公式案内あり。車いす使用者対応トイレ5か所、車いす貸出なし、入口の段差はデータなし（東京都の調査、2024年11月19日）。",
     "url": "https://shinjukuchuo-park.jp/access/"
    },
    "checked": "2026-12-30"
@@ -203,7 +203,7 @@
    "access": {
     "status": "step-free",
     "note": "The store says its 1F main entrance has a ramp without a step. Priority elevators for wheelchairs; accessible toilets on 1F to 8F; loan wheelchairs at the 1F front desk. For B1, use the elevator beside the south entrance.",
-    "noteJa": "1階正面入口は段差のないスロープ（公式サイト）。車椅子などの優先エレベーターあり。1～8階に多機能トイレ。1階正面案内所で車いす貸出。地下1階へは南側入口脇のエレベーターを利用。",
+    "noteJa": "1階正面入口は段差のないスロープ（公式サイト）。車いすなどの優先エレベーターあり。1～8階に多機能トイレ。1階正面案内所で車いす貸出。地下1階へは南側入口脇のエレベーターを利用。",
     "url": "https://www.keionet.com/corp/effort/universaldesign/index.html"
    },
    "checked": "2026-12-30"
@@ -255,7 +255,7 @@
   {
    "id": "tower",
    "name": "Tokyo Tower, a garden and a market",
-   "ja": "東京タワーと庭園と市場",
+   "ja": "東京タワー、庭園、商店街",
    "places": [
     "kyu-shiba-rikyu-gardens",
     "tokyo-tower",
@@ -265,7 +265,7 @@
   {
    "id": "ueno",
    "name": "Ueno: a pond, a zoo and a market",
-   "ja": "上野の池と動物園と市場",
+   "ja": "上野の池、動物園、商店街",
    "places": [
     "shinobazu-pond-ueno-park",
     "ueno-zoo",
@@ -284,7 +284,7 @@
   {
    "id": "shinjuku",
    "name": "Shinjuku: a view, a park and shops",
-   "ja": "新宿の展望と公園と買い物",
+   "ja": "新宿の展望、公園、買い物",
    "places": [
     "tmg-observatories",
     "shinjuku-gyoen",
@@ -318,7 +318,7 @@
   ],
   "mori-art-museum": [
    "Wheelchair lift inside, but one artwork has stairs",
-   "館内にエレベーターあり。階段の作品が1点"
+   "館内にエレベーターあり。階段を使う作品が1点"
   ],
   "tokyo-city-view": [
    "The indoor deck, not the rooftop",
@@ -350,7 +350,7 @@
   ],
   "kyu-iwasaki-tei-gardens": [
    "7 steps at the door: call ahead for the ramp",
-   "入口に7段。スロープは事前に電話を"
+   "入口に7段。スロープの利用は事前連絡が必要"
   ],
   "national-museum-nature-science": [
    "Entrance with a step under 2 cm, 150 cm wide (Tokyo survey, 10 December 2024)",
