@@ -17,6 +17,7 @@ const more = [...outs.map(([f]) => f).filter((f) => f.endsWith(".js") && !start.
 
 // styles and the first script go into the page; everything else is copied
 const css = (f) => esbuild.transformSync(read(f), { loader: "css", minify: true, charset: "utf8" }).code.trim().replaceAll("url(fonts/", "url(/fonts/"), first = esbuild.transformSync(read("first.js"), { minify: true, charset: "utf8" }).code.trim(), sheets = {};
+const FONT = (n) => createHash("sha256").update(readFileSync(`${APP}fonts/${n}.woff2`)).digest("hex").slice(0, 8); for (const n of ["big", "text"]) put(`fonts/${n}.${FONT(n)}.woff2`, readFileSync(`${APP}fonts/${n}.woff2`));
 const sha = `'sha256-${createHash("sha256").update(first).digest("base64")}'`;
 for (const f of files) {
   if (/\.(js|css)$/.test(f) && !f.startsWith("vendor/") && f !== "sw.js") continue;
@@ -24,6 +25,7 @@ for (const f of files) {
     let s = read(f).replace(/<!--(?!email_off|\/email_off|\[)[\s\S]*?-->\n?/g, "");
     s = s.replace(/(?:<link rel="stylesheet" href="[^"]+">\s*)+/g, (x) => `<style>${[...x.matchAll(/href="\/?([^"]+)"/g)].map((m) => (sheets[m[1]] ??= css(m[1]))).join("")}</style>\n`);
     s = s.replace('<script src="/first.js"></script>', `<script>${first}</script>`).replace(/ data-files="[^"]*"/, ` data-a="${A}" data-files="${start}" data-more="${more}"`).replace(/(<html(?![^>]*data-a)[^>]*)>/, `$1 data-a="${A}">`).replace(/<script type="module" src="\/?(boot|pages)\.js"><\/script>/g, (_, n) => `<link rel="modulepreload" href="${A}${n}.js">${n === "pages" ? need(`${A}pages.js`).slice(1).map((x) => `<link rel="modulepreload" href="${x}">`).join("") : ""}<script type="module" src="${A}${n}.js"></script>`);
+    s = s.replace(/\/?fonts\/(big|text)\.woff2/g, (_, n) => `/fonts/${n}.${FONT(n)}.woff2`);  // named after its content too: a browser that once stored a wrong answer asks again
     if (/href="[^"]*\.css"|src="\/?(first|boot|pages|app)\.js"/.test(s)) throw new Error(`${f}: a style or a script was not packed`); put(f, s); continue;
   }
   if (f === "_headers") { put(f, `${read(f).replace("script-src 'self'", `script-src 'self' ${sha}`)}/a/*\n  Cache-Control: public, max-age=31536000, immutable\n`); continue; }
