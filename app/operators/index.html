@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How your railway can publish the same table | Tokyo Step-Free</title>
+<meta name="description" content="Toei publishes its planned elevator closures as a table. With the same few columns, trip planners can warn people before they leave home.">
+<link rel="canonical" href="https://tokyostepfree.com/operators/">
+<link rel="alternate" hreflang="en" href="https://tokyostepfree.com/operators/">
+<link rel="alternate" hreflang="ja" href="https://tokyostepfree.com/ja/operators/">
+<link rel="alternate" hreflang="x-default" href="https://tokyostepfree.com/operators/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tokyo Step-Free">
+<meta property="og:title" content="How your railway can publish the same table | Tokyo Step-Free">
+<meta property="og:description" content="Toei publishes its planned elevator closures as a table. With the same few columns, trip planners can warn people before they leave home.">
+<meta property="og:url" content="https://tokyostepfree.com/operators/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://tokyostepfree.com/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8f7f3">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/app.webmanifest">
+<link rel="preload" href="/fonts/big.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/pages.css">
+</head>
+<body data-page="operators">
+<a class="skip" href="#main">Skip to the content</a>
+<header>
+<div class="bar">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1f40be" d="M0 0h24v24H0z"/><path fill="#f8f7f3" d="M7 6.5 11.200 13.900H2.800zM17 17.5 12.800 10.100h8.400z"/></svg><span>Tokyo Step-Free</span></a>
+<nav aria-label="Main"><ul><li><a href="/">My day</a></li><li><a href="/closures/">Closures by date</a></li><li><a href="/developers/">Open data</a></li><li><a href="/about/">About</a></li></ul></nav>
+<a class="lng" href="/ja/operators/" lang="ja" hreflang="ja">日本語</a>
+<details class="menu"><summary>Menu</summary><nav aria-label="Main"><ul><li><a href="/">My day</a></li><li><a href="/closures/">Closures by date</a></li><li><a href="/developers/">Open data</a></li><li><a href="/about/">About</a></li></ul></nav></details>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="night"><div class="in"><h1>How your railway can publish the same table</h1><p>Toei publishes its planned elevator closures as a table. With the same few columns, trip planners can warn people before they leave home.</p></div></div>
+<section class="wide" aria-labelledby="col-h"><h2 id="col-h">The columns</h2><div class="scroll" tabindex="0" role="region" aria-label="The columns"><table><thead><tr><th scope="col">Column</th><th scope="col">Example</th><th scope="col">Why it helps</th></tr></thead><tbody><tr><th scope="row" lang="ja">駅コード</th><td lang="ja">A-02</td><td>Which station</td></tr><tr><th scope="row" lang="ja">エレベータID</th><td lang="ja">A-02_01</td><td>Which elevator, with the same number every month</td></tr><tr><th scope="row" lang="ja">停止階</th><td lang="ja">1F～B1F</td><td>Which floors it joins</td></tr><tr><th scope="row" lang="ja">設置場所</th><td lang="ja">A3地上出入口～改札口</td><td>What it joins, in words</td></tr><tr><th scope="row" lang="ja">点検日</th><td lang="ja">2026/12/04</td><td>The day it is closed</td></tr><tr><th scope="row" lang="ja">点検開始時間</th><td lang="ja">10:00</td><td>When the closure starts</td></tr><tr><th scope="row" lang="ja">点検終了時間</th><td lang="ja">16:00</td><td>When it ends</td></tr><tr><th scope="row" lang="ja">バリアフリー1ルート用</th><td lang="ja">TRUE</td><td>If the elevator is on the station's one elevator route</td></tr></tbody></table></div>
+<h3>One real row</h3><p>This row is from Toei's open data table for Magome, Friday, December 4, 2026. The table has more columns. These are the ones we use.</p><pre tabindex="0" role="region" aria-label="One real row"><code>駅コード,エレベータID,停止階,設置場所,点検日,点検開始時間,点検終了時間,バリアフリー1ルート用
+A-02,A-02_01,1F～B1F,A3地上出入口～改札口,2026/12/04,10:00,16:00,TRUE</code></pre><p><a href="https://ckan.odpt.org/dataset/train-toei">Toei's open data</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></section>
+<section class="wide two"><div><h2>How we match a row to an elevator</h2><ol class="rule"><li>Same station number.</li><li>Same floors.</li><li>The place in words fits only one elevator in the station path file. If two fit, we warn for both.</li></ol><p>If the table also had the elevator's number from the station path file, no matching would be needed.</p></div><div><h2>Four things that help most</h2><ul><li>Use one elevator number in the closure table and in the station path file.</li><li>Publish the table before the month begins.</li><li>Say when a month has no closures. An empty list and a missing list look the same.</li><li>Give it an open license, such as CC BY 4.0.</li></ul></div></section>
+<section class="wide"><h2>Source code</h2><p>Our code that turns the table into a feed is free to use.</p><p><a href="https://github.com/alexter123123123/tokyo-step-free">github.com/alexter123123123/tokyo-step-free</a></p><p><!--email_off--><a href="mailto:hello@tokyostepfree.com">hello@tokyostepfree.com</a><!--/email_off--></p><p><a href="/developers/">Open data</a></p></section>
+</main>
+<footer>
+<div>
+<ul><li><a href="/">My day</a></li><li><a href="/closures/">Closures by date</a></li><li><a href="/developers/">Open data</a></li><li><a href="/about/">About</a></li><li><a href="/about/#sources">Sources and licenses</a></li></ul>
+<p>Public transport data in this app comes from the Public Transportation Open Data Center and is based on data provided by the operators. Its accuracy and completeness are not guaranteed. Please do not contact the operators about this app.</p>
+<p>This is not an official Toei service. Data from Tuesday, December 29, 2026. <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></p>
+<p><!--email_off--><a href="mailto:hello@tokyostepfree.com">hello@tokyostepfree.com</a><!--/email_off--></p>
+</div>
+</footer>
+<p id="say" class="sr" role="status"></p>
+<script type="module" src="/pages.js"></script>
+</body>
+</html>

@@ -8,9 +8,9 @@
 <meta name="description" content="Answer 3 quick questions and get a day trip in Tokyo that uses only elevators in the subway. For wheelchair users and parents with strollers. Free.">
 <link rel="canonical" href="https://tokyostepfree.com/">
 <link rel="alternate" hreflang="en" href="https://tokyostepfree.com/"><link rel="alternate" hreflang="ja" href="https://tokyostepfree.com/ja/"><link rel="alternate" hreflang="x-default" href="https://tokyostepfree.com/">
-<meta property="og:title" content="Tokyo Subway Without Stairs: Wheelchair and Stroller Trips"><meta property="og:description" content="See Tokyo by subway without stairs. Answer 3 quick questions and get your day trip."><meta property="og:type" content="website"><meta property="og:url" content="https://tokyostepfree.com/"><meta property="og:image" content="https://tokyostepfree.com/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Tokyo Subway Without Stairs: Wheelchair and Stroller Trips"><meta property="og:description" content="See Tokyo, even when an elevator is closed. Answer 3 quick questions and get your day trip."><meta property="og:type" content="website"><meta property="og:url" content="https://tokyostepfree.com/"><meta property="og:image" content="https://tokyostepfree.com/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f40be">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="manifest" href="/app.webmanifest">
 <link rel="preload" href="fonts/big.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/first.js"></script>
 <link rel="stylesheet" href="tokens.css">
@@ -24,16 +24,16 @@
 <div id="stage">
   <header id="top">
     <div class="bar">
-      <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1f40be" d="M0 0h24v24H0z"/><path fill="#f8f7f3" d="M7 6.5 11.200 13.900H2.800zM17 17.5 12.800 10.100h8.400z"/></svg><span data-t="brand">Tokyo Step-Free</span></a>
+      <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1f40be" d="M0 0h24v24H0z"/><path fill="#f8f7f3" d="M7 6.5 11.200 13.900H2.800zM17 17.5 12.800 10.100h8.400z"/></svg><span><span data-t="brand">Tokyo Step-Free</span><small data-t="tagline">Tokyo by elevator</small></span></a>
       <nav data-l="nav" aria-label="Main"><a href="/" aria-current="page" data-t="nav_day">My day</a><a href="closures/" data-t="nav_closures">Closures by date</a><a href="developers/" data-t="nav_dev">Open data</a><a href="about/" data-t="nav_about">About</a></nav>
       <a id="lang" href="ja/" lang="ja" hreflang="ja" data-t="other_lang">日本語</a>
       <button type="button" id="menu" aria-expanded="false" aria-controls="view"><span data-t="menu">Menu</span></button>
     </div>
     <p id="mt" data-t="mt" hidden></p>
-    <h1 data-t="h1">See Tokyo by subway without stairs</h1>
-    <p id="who" data-t="who">For wheelchair users and parents with strollers. Answer 3 quick questions and get a day trip that uses only elevators in the subway.</p>
+    <h1 data-t="h1">See Tokyo, even when an elevator is closed</h1>
+    <p id="who" data-t="who">For wheelchair users and parents with strollers. Answer 3 quick questions and get a day that uses only elevators in the subway.</p>
     <div id="kind" hidden><b></b><button type="button" id="redo"></button></div>
-    <div id="say" hidden><div class="msg"><p id="trip"></p><p id="works"></p><button type="button" id="notes" aria-expanded="false" hidden><span></span><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><p id="cause"></p><div id="steep" hidden><p></p><button type="button"></button></div><p id="tip" data-t="trip_tip">Tap a place to move it or remove it.</p></div><button type="button" id="undo" data-t="act.undo" hidden>Undo</button><div id="fixes" hidden></div></div>
+    <div id="say" hidden><div class="msg"><p id="trip"></p><p id="works"></p><button type="button" id="notes" aria-expanded="false" hidden><span></span><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><p id="cause"></p><button type="button" id="what" data-t="what_changed" hidden>See what changed</button><p id="linkp" hidden></p><div id="steep" hidden><p></p><button type="button"></button></div><p id="tip" data-t="trip_tip">Tap a place to move it or remove it.</p></div><button type="button" id="undo" data-t="act.undo" hidden>Undo</button><div id="fixes" hidden></div></div>
     <p id="now" aria-hidden="true" hidden></p>
   </header>
   <div id="map"></div>
@@ -45,7 +45,7 @@
     <div class="zoom"><button type="button" id="zin" data-l="zoom_in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="zout" data-l="zoom_out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="whole" data-l="whole_day" aria-label="Show the whole day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.500 5.800M4 12l-1.500-3M4 12l3-1.500"/></svg></button></div>
   </div>
   <main id="dock" tabindex="-1">
-    <div id="begin"><button type="button" class="big" id="plan" data-t="ask.plan">Plan my day</button><button type="button" class="wideb" id="example" data-t="ask.example">Show me an example</button></div>
+    <div id="begin"><button type="button" class="big" id="plan" data-t="ask.plan">Plan my day</button><button type="button" class="wideb" id="example" data-t="ask.example">Show me an example</button><p id="first-map"></p></div>
     <div id="sum"><h2></h2><p></p>
       <button type="button" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.500v15l12.500-7.500z"/><path class="s" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span data-t="play">Watch the day</span></button>
       <button type="button" id="more" aria-controls="view"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div>
@@ -61,9 +61,9 @@
       <div id="foot">
         <p data-t="lead">Tell us your day and what you want to see. We plan the trip, and change it if an elevator is closed that day.</p><p data-t="scope">The day uses the Oedo Line, and only elevators to get up and down.</p>
         <section id="qa" aria-labelledby="qa-h"><h2 id="qa-h" data-t="qa_h">Short answers</h2>
-          <h3 data-t="qa.wheelchair.q">Is the Tokyo subway wheelchair accessible?</h3><p data-q="wheelchair">It depends on the station and the day. On this map, 11 Oedo Line stations have a full elevator way from the street to the platform in the official data. Some places you visit are only partly step-free, and we say which.</p>
+          <h3 data-t="qa.wheelchair.q">Is the Tokyo subway wheelchair accessible?</h3><p data-q="wheelchair">Toei says every one of its stations has one elevator route from the street to the platform. We give the full steps for 12 Oedo Line stations and check them against the closure dates. Some places you visit are only partly step-free, and we say which.</p>
           <h3 data-t="qa.stroller.q">Can I take a stroller on the Tokyo subway?</h3><p data-t="qa.stroller.a">Use the same route as a wheelchair: elevators all the way. The route has no stairs inside the stations.</p>
-          <h3 data-t="qa.where.q">Which exit has the elevator?</h3><p data-q="where">At 8 of these 11 stations, only one exit has a full elevator way in the data. Tap a station and we show you that exit on the map.</p>
+          <h3 data-t="qa.where.q">Which exit has the elevator?</h3><p data-q="where">At 9 of these 12 stations, only one exit has a full elevator way in the data. Tap a station and we show you that exit on the map.</p>
           <h3 data-t="qa.closed.q">When are Tokyo subway elevators closed?</h3><p data-q="closed">Toei closes elevators for inspection and other work, on different days for different stations. We know this for Toei only, not for Tokyo Metro or JR.</p>
         </section>
         <footer>
@@ -87,7 +87,7 @@
 <dialog id="setup" open aria-labelledby="ask-h" data-step="0">
   <header><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M0 0h24v24H0z"/><path fill="var(--cutout, #1f40be)" d="M7 6.5 11.200 13.900H2.800zM17 17.5 12.800 10.100h8.400z"/></svg><b data-t="brand">Tokyo Step-Free</b><p id="ask-n" aria-hidden="true" hidden></p><a id="ask-lang" href="ja/" lang="ja" hreflang="ja" data-t="other_lang">日本語</a><button type="button" id="ask-x" data-l="ask.close" aria-label="Close this window"><span data-t="close">Close</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <form novalidate>
-    <div id="ask-q"><div class="poster"><h2 id="ask-h" tabindex="-1" data-t="h1">See Tokyo by subway without stairs</h2><p class="print2" data-t="h1" aria-hidden="true">See Tokyo by subway without stairs</p></div><p class="who" data-t="who">For wheelchair users and parents with strollers. Answer 3 quick questions and get a day trip that uses only elevators in the subway.</p><div class="lift"><div class="view"></div><i></i><i></i><p class="ride"><span></span><button type="button" data-ride="1" data-l="ask.up" aria-label="Next place"><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M9 0l9 16H0z"/></svg></button><button type="button" data-ride="-1" data-l="ask.down" aria-label="Previous place"><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M0 0h18L9 16z"/></svg></button></p></div>
+    <div id="ask-q"><div class="poster"><h2 id="ask-h" tabindex="-1" data-t="h1">See Tokyo, even when an elevator is closed</h2><p class="print2" data-t="h1" aria-hidden="true">See Tokyo, even when an elevator is closed</p></div><p class="why1" data-t="why1">In Tokyo, a closed elevator can end a trip on the platform.</p><p class="who" data-t="who">For wheelchair users and parents with strollers. Answer 3 quick questions and get a day that uses only elevators in the subway.</p><div class="lift"><div class="view"></div><i></i><i></i><p class="ride"><span></span><button type="button" data-ride="1" data-l="ask.up" aria-label="Next place"><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M9 0l9 16H0z"/></svg></button><button type="button" data-ride="-1" data-l="ask.down" aria-label="Previous place"><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M0 0h18L9 16z"/></svg></button></p></div>
       <ol><li data-t="ask.steps.day">Your day</li><li data-t="ask.steps.see">What you want to see</li><li data-t="ask.steps.stay">Where you're staying</li></ol></div>
     <div id="ask-end"><div id="ask-got"></div><p id="ask-say" role="status"></p><div id="ask-go"><button type="submit" id="ask-next" class="big" data-t="ask.plan">Plan my day</button><button type="button" id="ask-ex" class="wideb" data-t="ask.example">Show me an example</button></div><p id="ask-mt" data-t="mt" hidden></p></div>
   </form>

@@ -11,9 +11,12 @@
   Cache-Control: public, max-age=900
 /feed/lift-alerts.pb
   Content-Type: application/x-protobuf
-/developers/*.csv
+/developers/*
   Access-Control-Allow-Origin: *
+/developers/*.csv
   Content-Type: text/csv; charset=utf-8
+/*.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /tiles/*

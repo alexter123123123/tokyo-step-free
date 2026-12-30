@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from exit_names import exit_name  # noqa: E402
+from station_link import add_link  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OLD = json.loads((ROOT / "app/data/stations.json").read_text())
@@ -51,7 +52,7 @@ def lev(i):
 
 
 by = defaultdict(list)
-for p in g("pathways"):
+for p in add_link(S, list(g("pathways"))):
     by[top(p["from_stop_id"])].append(p)
 
 # the next stop of every platform, from the timetable: one answer per platform or stop

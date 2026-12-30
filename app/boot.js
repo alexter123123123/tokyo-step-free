@@ -23,6 +23,7 @@ function other() {
 }
 async function swap(e) {
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+  try { localStorage.setItem("lang", root.lang === "ja" ? "en" : "ja"); } catch { /* not kept */ }
   e.preventDefault(); const href = e.currentTarget.href; let n;
   try { n = new DOMParser().parseFromString(await other(), "text/html"); if (!n.querySelector("#setup")) throw new Error("not our page"); } catch { location.href = href + location.hash; return; }
   const by = (a) => new Map([...n.querySelectorAll(`[${a}]`)].map((x) => [x.getAttribute(a), x])), words = by("data-t"), answers = by("data-q"), labels = by("data-l");

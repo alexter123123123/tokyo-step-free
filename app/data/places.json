@@ -265,16 +265,16 @@
    "why": "Browse old restaurants, cafes and small shops on a local shopping street.",
    "whyJa": "老舗の飲食店やカフェ、小さな店が並ぶ商店街を歩く。",
    "access": {
-    "status": "not-checked",
-    "note": "The official site gives no information on steps, curbs, shop entrances or accessible toilets.",
-    "noteJa": "公式サイトに、段差、店舗の入口、車いす対応トイレの情報がない。",
-    "url": null,
-    "limit": "The official site says nothing about steps",
-    "limitJa": "公式サイトに段差の情報なし"
+    "status": "partly",
+    "note": "Part of Minato City's wheelchair walking map. The map warns: \"There are areas with narrow sidewalk blocks and level differences.\" Access inside the shops is not stated.",
+    "noteJa": "港区のバリアフリーまち歩きMAPのコースにあります。歩道が狭い所や段差のある所があると記載。各店舗の中の対応は記載なし。",
+    "url": "https://www.city.minato.tokyo.jp/documents/73746/en_12_13_c.pdf",
+    "limit": "Narrow sidewalks and level differences in places",
+    "limitJa": "歩道が狭い所や段差のある所があります"
    },
    "toilet": null,
    "url": "https://www.azabujuban.or.jp/",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   {
    "id": "azabudai-hills",
@@ -313,16 +313,16 @@
    "why": "Browse shops, restaurants and a food market in a high-rise district.",
    "whyJa": "高層ビル街で、ショップやレストラン、食品マーケットを巡る。",
    "access": {
-    "status": "not-checked",
-    "note": "Barrier-free routes are only on the digital map, which was not checked. Manual and electric wheelchairs on loan at Tower Plaza B1.",
-    "noteJa": "バリアフリールートはデジタルマップでのみ案内され、内容は未確認。タワープラザB1で手動・電動車いすを貸出。",
-    "url": "https://www.azabudai-hills.com/information/index.html",
-    "limit": "We haven't checked its step-free map",
-    "limitJa": "バリアフリーマップの内容は未確認"
+    "status": "partly",
+    "note": "Minato City's barrier-free map marks step removal, automatic doors, wheelchair elevators and accessible toilets here, without naming an entrance. Manual and electric wheelchairs on loan at Tower Plaza B1.",
+    "noteJa": "港区のバリアフリーまち歩きMAPに、段差解消、自動ドア、車いす対応エレベーター、車いす対応トイレの表示あり。どの入口かは記載なし。タワープラザB1で手動・電動車いすを貸出。",
+    "url": "https://www.city.minato.tokyo.jp/documents/73746/en_36_37_o.pdf",
+    "limit": "City map marks it step-free; no entrance is named",
+    "limitJa": "区の地図に段差解消の表示。入口の指定は記載なし"
    },
    "toilet": true,
    "url": "https://www.azabudai-hills.com/en/",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   {
    "id": "teamlab-borderless",
@@ -637,15 +637,15 @@
    "whyJa": "乃木将軍を祀る静かな神社と、無料の宝物殿を訪ねる。",
    "access": {
     "status": "not-checked",
-    "note": "The official pages checked say nothing about steps, ramps or wheelchair access. Ask first: 03-3478-3001.",
-    "noteJa": "確認した公式ページに、段差、スロープ、車いすでの参拝の記載がない。事前にお問い合わせください：03-3478-3001。",
-    "url": null,
+    "note": "The pages for visitors say nothing about steps or ramps. The wedding page says guests can attend in a wheelchair if they tell staff first. Ask before you go: 03-3478-3001.",
+    "noteJa": "参拝者向けのページに、段差やスロープの記載なし。結婚式のページには、事前に申し出れば車椅子のまま参列できると記載。事前にお問い合わせください：03-3478-3001。",
+    "url": "https://nogijinja.or.jp/wedding/access.html",
     "limit": "The official site says nothing about steps",
-    "limitJa": "公式サイトに段差の情報なし"
+    "limitJa": "公式サイトに段差の記載なし"
    },
    "toilet": null,
    "url": "https://nogijinja.or.jp/english/",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   {
    "id": "akasaka-palace",
@@ -763,16 +763,16 @@
    "why": "Explore a hands-on Olympic exhibition near the National Stadium.",
    "whyJa": "国立競技場の近くで、体験型のオリンピック展示を見る。",
    "access": {
-    "status": "not-checked",
-    "note": "The site says you can visit in a wheelchair and lends one, but gives no elevator or step-free route to the 2F exhibition.",
-    "noteJa": "車いすでの観覧は可能、貸出1台と記載。ただし2階展示へのエレベーターや段差のない経路の記載がない。",
-    "url": "https://japan-olympicmuseum.jp/jp/faq/",
-    "limit": "No word on an elevator to the exhibition",
-    "limitJa": "展示室へのエレベーターの記載なし"
+    "status": "partly",
+    "note": "The museum's floor maps show an elevator on 1F and in the 2F exhibition, and an accessible toilet on 1F. You can visit in a wheelchair; one is on loan. Steps at the entrance are not stated.",
+    "noteJa": "公式フロアマップの1階と2階展示エリアにエレベーター、1階に車いす対応トイレの表示あり。館内は車いすで観覧可、貸出は1台。入口の段差は記載なし。",
+    "url": "https://japan-olympicmuseum.jp/jp/floor_map/",
+    "limit": "Elevator to the 2F exhibition; entrance step not stated",
+    "limitJa": "2階展示へエレベーターあり。入口の段差は記載なし"
    },
    "toilet": null,
    "url": "https://japan-olympicmuseum.jp/en/",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "openDates": [
     "2027-01-11",
     "2027-03-22"
@@ -1052,15 +1052,15 @@
    "whyJa": "タワー2階のフードホールで食事やお酒を楽しめます。",
    "access": {
     "status": "not-checked",
-    "note": "Multipurpose toilet on 2F, for customers only. The site does not describe a step-free entrance or elevators to the hall.",
-    "noteJa": "2階に多目的トイレあり（利用客のみ）。段差のない入口やエレベーターの案内は見つかりません。",
-    "url": "https://www.tokyu-kabukicho-tower.jp/faq/",
-    "limit": "No word on a step-free entrance",
-    "limitJa": "段差のない入口の記載なし"
+    "note": "The tower's floor maps show elevators on 1F and 2F, and an accessible toilet on 2F for customers only. Steps at the entrances are not stated.",
+    "noteJa": "公式フロアマップの1階と2階にエレベーター、2階に多目的トイレ（店舗の利用客のみ）の表示あり。入口の段差は記載なし。",
+    "url": "https://www.tokyu-kabukicho-tower.jp/floorguide/index.html",
+    "limit": "Elevator on the map; entrance steps not stated",
+    "limitJa": "地図にエレベーターあり。入口の段差は記載なし"
    },
    "toilet": true,
    "url": "https://www.tokyu-kabukicho-tower.jp/",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   {
    "id": "tmg-observatories",
@@ -1141,15 +1141,15 @@
    "whyJa": "都庁のそばの緑の中でひと休みできます。",
    "access": {
     "status": "not-checked",
-    "note": "Official wheelchair route runs from Tochomae exit A4 to the park entrance by SHUKNOVA. Paths inside are not described. Some areas have wood chips.",
-    "noteJa": "都庁前駅A4出口からSHUKNOVA横の入口まで公式の車いすルートあり。園内の園路は案内なし。一部はウッドチップ。",
-    "url": "https://shinjukuchuo-park.jp/wp-content/uploads/2023/10/a7530e9fb5dba8bb92b1407bb59c5465-1.pdf",
-    "limit": "Step-free to the park, paths inside not described",
-    "limitJa": "公園の入口まで段差なし。園内は記載なし"
+    "note": "The park gives a wheelchair and stroller route from Tochomae exit A4 to the entrance by SHUKNOVA. Five accessible toilets, no loan wheelchairs; the entrance step was not recorded (Tokyo survey, 19 November 2024).",
+    "noteJa": "都庁前駅A4出口からSHUKNOVA側の入口まで、車椅子・ベビーカー用の公式案内あり。車椅子使用者対応トイレ5か所、車いす貸出なし、入口の段差はデータなし（東京都の調査、2024年11月19日）。",
+    "url": "https://shinjukuchuo-park.jp/access/",
+    "limit": "Wheelchair route to the park; paths inside not stated",
+    "limitJa": "公園入口まで車いす用の案内あり。園内は記載なし"
    },
    "toilet": true,
    "url": "https://shinjukuchuo-park.jp/",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   {
    "id": "sompo-museum-of-art",
@@ -1277,16 +1277,14 @@
    "why": "Shop for food and gifts in a department store by Shinjuku Station.",
    "whyJa": "新宿駅そばの百貨店で食品や贈り物を買えます。",
    "access": {
-    "status": "not-checked",
-    "note": "Loan wheelchairs at the 1F front desk; multipurpose toilets on some floors. The site does not say the entrances are step-free.",
-    "noteJa": "1階正面案内所で車いす貸出。多機能トイレのある階あり。入口に段差がないかは案内なし。",
-    "url": "https://www.keionet.com/info/shinjuku/service/",
-    "limit": "No word on a step-free entrance",
-    "limitJa": "段差のない入口の記載なし"
+    "status": "step-free",
+    "note": "The store says its 1F main entrance has a ramp without a step. Priority elevators for wheelchairs; accessible toilets on 1F to 8F; loan wheelchairs at the 1F front desk. For B1, use the elevator beside the south entrance.",
+    "noteJa": "1階正面入口は段差のないスロープ（公式サイト）。車椅子などの優先エレベーターあり。1～8階に多機能トイレ。1階正面案内所で車いす貸出。地下1階へは南側入口脇のエレベーターを利用。",
+    "url": "https://www.keionet.com/corp/effort/universaldesign/index.html"
    },
    "toilet": true,
    "url": "https://www.keionet.com/info/shinjuku/",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "unsureDates": [
     "2027-01-02"
    ]
@@ -1328,16 +1326,16 @@
    "why": "See fossils, animals and science displays in two linked galleries.",
    "whyJa": "化石や動物、科学の展示を2つの館で見られます。",
    "access": {
-    "status": "not-checked",
-    "note": "No official word on a step-free entrance. Inside, wheelchair lifts serve 3F and B1 halls of the Global Gallery: call staff by intercom.",
-    "noteJa": "段差のない入口の案内は見つかりません。地球館3階と地下1階の展示室に車いす用リフトあり。インターホンで係員を呼びます。",
-    "url": "https://www.kahaku.go.jp/english/riyou/kannai-guide/accessibility.html",
-    "limit": "No word on a step-free entrance",
-    "limitJa": "段差のない入口の記載なし"
+    "status": "partly",
+    "note": "Permanent exhibition entrance: step under 2 cm, 150 cm wide, automatic door, ramp (Tokyo survey, 10 December 2024). Wheelchair lifts serve halls on 3F and B1 of the Global Gallery: call staff by intercom. Two loan wheelchairs.",
+    "noteJa": "常設展入口は段差2cm未満、幅150cm、自動ドア、スロープあり（東京都の調査、2024年12月10日）。地球館3階と地下1階の展示室は車いす用簡易リフトを利用し、インターホンで係員を呼びます。貸出用車いすは2台。",
+    "url": "https://www.daredemo-tokyo.metro.tokyo.lg.jp/facility/public/40090/",
+    "limit": "Entrance with a step under 2 cm, 150 cm wide (Tokyo survey, 10 December 2024)",
+    "limitJa": "入口の段差は2cm未満、幅150cm（東京都の調査、2024年12月10日）"
    },
    "toilet": true,
    "url": "https://www.kahaku.go.jp/english/",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "openDates": [
     "2027-01-11",
     "2027-03-22",
@@ -1431,8 +1429,8 @@
    "whyJa": "大きな池のまわりを巡り、水鳥を眺めます。",
    "access": {
     "status": "step-free",
-    "note": "Smooth, almost level path all round the pond, and a deck for close views. Accessible toilet near Shitamachi Museum. No loan wheelchairs.",
-    "noteJa": "池のまわりはなめらかでほぼ平らな道。デッキから間近に池を見られます。したまちミュージアム（旧・下町風俗資料館）近くに車いす対応トイレ。車いす貸出なし。",
+    "note": "Smooth, almost level path all round the pond, and a deck for close views. Accessible toilet near Shitamachi Museum. Ueno Park has 4 loan wheelchairs (Tokyo survey).",
+    "noteJa": "池のまわりはなめらかでほぼ平らな道。デッキから間近に池を見られます。したまちミュージアム（旧・下町風俗資料館）近くに車いす対応トイレ。上野公園に貸出用車いす4台（東京都の調査）。",
     "url": "https://www.sangyo-rodo1.metro.tokyo.lg.jp/tourism/accessible/en/course16_03.html"
    },
    "toilet": true,

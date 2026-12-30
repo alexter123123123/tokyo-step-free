@@ -7,7 +7,7 @@ const GROUPS = { view: ["view"], green: ["garden", "park"], temple: ["temple"], 
 
 /** on: { step(n), done(answers), example(), close() }. The caller keeps the browser history; this keeps the answers. */
 export function makeSetup(d, { t, on }) {
-  let a = t.ask; const $ = (s) => d.querySelector(s), A = { date: null, ids: [], home: "?", start: "10:00", gentle: false }, q = $("#ask-q"), go = $("#ask-go"), say = $("#ask-say"), welcome = q.innerHTML;
+  let a = t.ask; const $ = (s) => d.querySelector(s), A = { date: null, ids: [], home: "?", start: "10:00", gentle: false, slow: false, ramp: false }, q = $("#ask-q"), go = $("#ask-go"), say = $("#ask-say"), welcome = q.innerHTML;
   let c = null, step = 0, want = null, again = false, finger = false, turned = 0, picked = 0, silent = false;
   const button = (id, label, big) => `<button type="${big ? "submit" : "button"}" id="${id}" class="${big ? "big" : "wideb"}">${esc(label)}</button>`;
   const opt = (type, name, value, on_, label, small = "", cls = "", off = false) => `<label class="opt ${cls}"><input type="${type}" name="${name}" value="${esc(value)}"${on_ ? " checked" : ""}${off ? " disabled" : ""}><span>${label.html ?? esc(label)}${small}</span></label>`;
@@ -19,8 +19,10 @@ export function makeSetup(d, { t, on }) {
   let shownMonth = null; const two = matchMedia("(min-width: 900px)");
   function sheet(m) {
     const n = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 0)).getUTCDate(), first = new Date(`${m}-01T00:00:00Z`).getUTCDay();
-    return `<div class="month"><h3${two.matches ? "" : ' class="sr"'}>${esc(c.month(m))}</h3><div class="wd" aria-hidden="true">${c.weekdays.map((x) => `<i>${esc(x)}</i>`).join("")}</div><div class="cells">${Array.from({ length: n }, (_, i) => iso(m, i + 1)).map((x, i) => { const off = !c.dates.includes(x); return `<label class="dayc"${i ? "" : ` style="grid-column:${first + 1}"`}><input type="radio" name="day" value="${x}"${x === A.date ? " checked" : ""}${off ? " disabled" : ""} aria-label="${esc(c.dt(x))}"><b aria-hidden="true">${i + 1}</b></label>`; }).join("")}</div></div>`;
+    return `<div class="month"><h3${two.matches ? "" : ' class="sr"'}>${esc(c.month(m))}</h3><div class="wd" aria-hidden="true">${c.weekdays.map((x) => `<i>${esc(x)}</i>`).join("")}</div><div class="cells">${Array.from({ length: n }, (_, i) => iso(m, i + 1)).map((x, i) => { const off = !c.dates.includes(x); const red = c.holiday(x), sun = new Date(`${x}T00:00:00Z`).getUTCDay() === 0; return `<label class="dayc${red || sun ? " red" : ""}"${i ? "" : ` style="grid-column:${first + 1}"`}><input type="radio" name="day" value="${x}"${x === A.date ? " checked" : ""}${off ? " disabled" : ""} aria-label="${esc([c.dt(x), red].filter(Boolean).join(", "))}"><b aria-hidden="true">${i + 1}</b></label>`; }).join("")}</div>${hol(m)}</div>`;
   }
+  /** The month's national holidays by name: trains then run the holiday timetable. */
+  const hol = (m) => { const l = c.dates.filter((x) => x.startsWith(m) && c.holiday(x)); return l.length ? `<p class="hol">${l.map((x) => `<span><b>${+x.slice(8)}</b> ${esc(c.holiday(x))}</span>`).join("")}</p>` : ""; };
   function calendar(focus) {
     const all = monthsOf(), k = Math.max(0, Math.min(all.length - (two.matches ? 2 : 1), all.indexOf(shownMonth ?? A.date?.slice(0, 7) ?? all[0]))); shownMonth = all[k];
     const step_ = (id, n, label, path) => `<button type="button" id="${id}" aria-label="${esc(label)}"${all[k + n] && (n < 0 || k + (two.matches ? 1 : 0) + n < all.length) ? "" : " disabled"}>${svg(path)}</button>`;
@@ -34,7 +36,7 @@ export function makeSetup(d, { t, on }) {
     const by = { ArrowRight: 1, ArrowDown: 7, ArrowLeft: -1, ArrowUp: -7 }[e.key]; if (e.target.name !== "day" || !by) return;
     e.preventDefault(); const to = c.dates[c.dates.indexOf(e.target.value) + by]; if (!to) return; A.date = to; if (!$(`[value="${to}"]`)) shownMonth = to.slice(0, 7); calendar(`[value="${to}"]`);
   }
-  const dayNote = () => { on.keep(); tell(A.date && !c.known(A.date) ? a.unknown({ mo: c.month(A.date) }) : ""); };
+  const dayNote = () => { on.keep(); tell(A.date && !c.known(A.date) ? a.unknown({ mo: c.month(A.date) }) : c.weekdays_only((A.date ?? shownMonth ?? "").slice(0, 7)) ? a.weekdays({ mo: c.month(A.date ?? shownMonth) }) : ""); };
   /** Pictures first: a card per place. The name and the reasons are text under the picture, so they can be read, enlarged and translated. */
   let only = "free";
   function places() {
@@ -49,7 +51,7 @@ export function makeSetup(d, { t, on }) {
   const count = () => { on.keep(); thumbs(); tell(A.ids.length ? a.count({ n: A.ids.length, places: A.ids.map((i) => c.nm(c.places.find((p) => p.id === i))) }) : a.count0); };
   function stay() {
     q.insertAdjacentHTML("beforeend", `<div class="homes" role="radiogroup" aria-labelledby="ask-h">${opt("radio", "home", "?", A.home === "?", a.dont, `<small>${esc(a.dont_more({ s: c.sn(c.home) }))}</small>`, "all")}${c.homes.map((s) => { const x = A.date && c.closed(s, A.date); return opt("radio", "home", s, A.home === s, c.sn(s), `${a.near[s] ? `<small>${esc(a.near[s])}</small>` : ""}${x ? `<small class="no">${esc(a.closed(x))}</small>` : ""}`); }).join("")}</div>
-      <label class="leave">${esc(a.time)}<select id="leave">${[...new Set([...c.times, A.start])].sort().map((x) => `<option${x === A.start ? " selected" : ""}>${x}</option>`).join("")}</select></label><label class="opt gentle"><input type="checkbox" id="gentle"${A.gentle ? " checked" : ""}><span>${esc(a.gentle)}<small>${esc(a.gentle_note)}</small></span></label>${c.noShinjuku ? `<p class="help">${esc(a.no_shinjuku)}</p>` : ""}`); steepNote();
+      <label class="leave">${esc(a.time)}<select id="leave">${[...new Set([...c.times, A.start])].sort().map((x) => `<option${x === A.start ? " selected" : ""}>${x}</option>`).join("")}</select></label><div class="gentle">${["slow", "ramp", "gentle"].map((k) => `<label class="opt"><input type="checkbox" id="${k}"${A[k] ? " checked" : ""}><span>${esc(a[k])}<small>${esc(a[`${k}_note`])}</small></span></label>`).join("")}</div>${c.noShinjuku ? `<p class="help">${esc(a.no_shinjuku)}</p>` : ""}`); steepNote();
   }
   /** Said before the visitor chooses: which of their places the tick takes away. */
   const steepNote = () => { const l = A.gentle ? A.ids.filter((i) => c.tooSteep.includes(i)) : []; tell(A.gentle && l.length ? a.gentle_out({ places: l.map((i) => c.nm(c.places.find((p) => p.id === i))) }) : "", A.gentle && l.length); };
@@ -79,15 +81,15 @@ export function makeSetup(d, { t, on }) {
   d.addEventListener("click", (e) => { if (finger && turned && performance.now() - turned < 350 && e.target.closest("#ask-end")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   d.addEventListener("click", ({ target: e }) => {
     if (e.closest("#cal-prev")) turnMonth(-1, "#cal-prev"); else if (e.closest("#cal-next")) turnMonth(1, "#cal-next"); else if (e.closest("#ask-x")) d.close(); else if (e.closest("#ask-back")) { if (step === 1 && again) d.close(); else turn(step - 1); } else if (e.closest("#ask-ex")) example();
-    else if (e.closest("#showall")) { only = "all"; $("[name=kind][value=all]").checked = true; sift(); $(".card:nth-child(9) input").focus({ preventScroll: true }); } else if (e.closest("[data-drop]")) { const id = e.closest("[data-drop]").dataset.drop; A.ids = A.ids.filter((x) => x !== id); $(`[name=place][value="${id}"]`).checked = false; count(); ($("#ask-got button") ?? $("#pickme")).focus({ preventScroll: true }); } else if (e.closest("#pickme")) { const x = c.pick(A.date, picked++); if (x) { A.ids = [...x.ids]; for (const i of d.querySelectorAll("[name=place]")) i.checked = A.ids.includes(i.value); on.keep(); thumbs(); tell(a.picked({ p: x.name })); } else tell(a.pick_none, true); }
+    else if (e.closest("#showall")) { const more = [...q.querySelectorAll(".card[hidden]")][0]; only = "all"; $("[name=kind][value=all]").checked = true; sift(); (more ?? q.querySelector(".card")).querySelector("input").focus({ preventScroll: true }); } else if (e.closest("[data-drop]")) { const id = e.closest("[data-drop]").dataset.drop; A.ids = A.ids.filter((x) => x !== id); $(`[name=place][value="${id}"]`).checked = false; count(); ($("#ask-got button") ?? $("#pickme")).focus({ preventScroll: true }); } else if (e.closest("#pickme")) { const x = c.pick(A.date, picked++); if (x) { A.ids = [...x.ids]; for (const i of d.querySelectorAll("[name=place]")) i.checked = A.ids.includes(i.value); on.keep(); thumbs(); tell(a.picked({ p: x.name })); } else tell(a.pick_none, true); }
   });
   d.addEventListener("change", ({ target: e }) => {
     if (e.name === "day") { A.date = e.value; dayNote(); } else if (e.id === "cal-month") { shownMonth = e.value; calendar("#cal-month"); }
     else if (e.name === "kind") { only = e.value; sift(); }
     else if (e.name === "place") { if (e.checked && A.ids.length >= 5) { e.checked = false; tell(a.full, true); return; } A.ids = e.checked ? [...A.ids, e.value] : A.ids.filter((x) => x !== e.value); count(); }
-    else if (e.name === "home") A.home = e.value; else if (e.id === "leave") A.start = e.value; else if (e.id === "gentle") { A.gentle = e.checked; steepNote(); }
+    else if (e.name === "home") A.home = e.value; else if (e.id === "leave") A.start = e.value; else if (e.id === "gentle") { A.gentle = e.checked; steepNote(); } else if (e.id === "slow" || e.id === "ramp") A[e.id] = e.checked;
   });
-  const open = (n, o = {}, mine = false) => { again = mine; if (o.gentle != null) A.gentle = o.gentle; for (const k of ["date", "ids", "start"]) if (o[k]) A[k] = k === "ids" ? [...o[k]] : o[k]; if (o.home && !(A.home === "?" && o.home === c?.home)) A.home = o.home; if (!d.matches(":modal")) { d.removeAttribute("open"); d.showModal(); } show(n); };
+  const open = (n, o = {}, mine = false) => { again = mine; for (const k of ["gentle", "slow", "ramp"]) if (o[k] != null) A[k] = o[k]; for (const k of ["date", "ids", "start"]) if (o[k]) A[k] = k === "ids" ? [...o[k]] : o[k]; if (o.home && !(A.home === "?" && o.home === c?.home)) A.home = o.home; if (!d.matches(":modal")) { d.removeAttribute("open"); d.showModal(); } show(n); };
   return {
     open, hide, wait, get step() { return step; }, get answers() { return { ...A, ids: [...A.ids] }; },
     /** Another language: the same question, the same answers, the same place on the page. */

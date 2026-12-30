@@ -506,9 +506,9 @@ def main():
 
 NOT_THESE = {("daimon", "A1"),    # its elevator ends half a floor under the street; B4 and B5 reach the sidewalk
              ("tochomae", "A4")}  # the stairs of A4; its elevator is the file's E1 (exit_names.py)
-EXTRA_EXITS = {"shinjuku": ("A1",)}  # the station file has no paths here; Toei's elevator list puts a street elevator at A1 (E-27, 1F to B3F)
+EXTRA_EXITS = {"shinjuku": ("A1",)}  # its street elevator is not joined to the street in the station file (station_link.py)
 
-A1_NOTE = "Toei's elevator list names an elevator at exit A1, but the station path data doesn't connect it to the gates. Ask the station staff before you rely on it."
+A1_NOTE = "We don't know when the street door of the elevator at exit A1 is open. Ask the station staff before you rely on it."
 DISPUTED = {507709088, 1385308464}  # the slope beside the big stairs at the south end of Ueno Park
 RAMP_NOTE = "The slope beside the stairs at the south end of Ueno Park is on the map, but the ministry's network shows only the stairs there."
 

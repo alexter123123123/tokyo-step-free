@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { planDay, explain, impact, swaps, repairs, nextTrains, stationState, leg, dayTrains, blocks, services, mins, clock, sunset, street, hoursOn } from "../app/planner.js";
+import { closedLifts, planDay, explain, impact, swaps, repairs, nextTrains, stationState, leg, dayTrains, blocks, services, mins, clock, sunset, street, hoursOn, escape } from "../app/planner.js";
 const J = (n, dir = "../app/data") => JSON.parse(readFileSync(new URL(`${dir}/${n}.json`, import.meta.url)));
 const st = J("stations"), cl = J("closures"), tt = J("trains"), pl = J("places"), esc = J("escalators"), walks = J("walks", "fixtures");
 const data = { paths: st.paths, closures: cl.closures, months: cl.meta.months }, by = new Map(pl.places.map((p) => [p.id, p]));
@@ -42,14 +42,15 @@ function honest(plan, ask) {
 }
 
 test("states: missing data is never shown as step-free", () => {
-  assert.equal(stationState(data, "shinjuku", "2026-12-20"), "no-path"); assert.equal(stationState(data, "daimon", "2027-03-01"), "not-published");
+  assert.equal(stationState(data, "shinjuku", "2026-12-20"), "ok"); assert.equal(stationState({ ...data, paths: { ...data.paths, shinjuku: { ...data.paths.shinjuku, ways: {} } } }, "shinjuku", "2026-12-20"), "no-path"); assert.equal(stationState(data, "daimon", "2027-03-01"), "not-published");
   assert.equal(stationState(data, "daimon", "2026-12-23"), "closed"); assert.equal(stationState(data, "daimon", "2026-12-22"), "ok");
   assert.equal(stationState(data, "daimon", "2027-01-25"), "closed"); assert.equal(stationState(data, "daimon", "2027-01-26"), "ok"); assert.equal(stationState(data, "ueno-okachimachi", "2027-01-19"), "closed");
 });
 test("both lifts at Daimon closed 23 Dec: blocked inside the hours, free outside them", () => {
   const w = st.paths.daimon.ways.B4.out["4"], at = (a, b) => blocks(data, "daimon", "2026-12-23", w, mins(a), mins(b));
   assert.ok(at("12:00", "12:09")); assert.equal(at("16:30", "16:39"), null); assert.ok(at("16:05", "16:14"), "an inspection can run over: half an hour of margin");
-  assert.equal(at("09:40", "09:49"), null); assert.ok(at("09:55", "10:04"), "still inside when the lift closes");
+  assert.equal(at("09:35", "09:44"), null); assert.ok(at("09:40", "09:49"), "a late train: a quarter of an hour of margin before it closes"); assert.ok(at("09:55", "10:04"), "still inside when the lift closes");
+  const c = closedLifts(data, "daimon", "2026-12-23")[0]; assert.equal(c.from, "10:00"); assert.equal(c.to, "16:00");  // what people read are Toei's hours
 });
 test("a closure we can't match to a lift blocks the station's step-free ways, never ignored", () => {
   const w = Object.values(st.paths["kokuritsu-kyogijo"].ways)[0].out["1"], strange = { ...cl.closures.find((c) => c.code === "E-25"), date: "2026-12-16", key: "E-25|new lift", route: true }, d = { ...data, closures: [strange] };
@@ -96,8 +97,10 @@ test("the demo: 20 January against 19 January keeps all three places and walks n
 });
 test("other changed days say why", () => {
   const ask = { ...day, date: "2026-12-23" }, b = planDay(data, tt, ask), ex = explain(data, tt, ask, b); assert.ok(ex.changes.some((c) => c.station === "daimon"));
-  const lost = ready("shinjuku", "2027-01-22"), p = planDay(data, tt, lost), o = p.out.find((x) => x.place.id === "shinjuku-gyoen"); assert.equal(o.because, "lift"); assert.equal(o.closure.at, "kokuritsu-kyogijo");
-  assert.ok(explain(data, tt, lost, p).changes.some((c) => c.place?.id === "shinjuku-gyoen" && c.did === "dropped"));
+  const eleven = { ...data, paths: { ...data.paths, shinjuku: { ...data.paths.shinjuku, ways: {} } } };  // without exit A1 at Shinjuku, so a place is really lost; with it the garden is reached from there
+  assert.ok(ids(planDay(data, tt, ready("shinjuku", "2027-01-22"))).includes("shinjuku-gyoen"));
+  const lost = ready("shinjuku", "2027-01-22"), p = planDay(eleven, tt, lost), o = p.out.find((x) => x.place.id === "shinjuku-gyoen"); assert.equal(o.because, "lift"); assert.equal(o.closure.at, "kokuritsu-kyogijo");
+  assert.ok(explain(eleven, tt, lost, p).changes.some((c) => c.place?.id === "shinjuku-gyoen" && c.did === "dropped"));
 });
 test("a place's single closed dates are respected", () => {
   const shut = { ...day, date: "2027-01-26", places: day.places.map((p) => (p.id === "tower" ? { ...p, closedDates: ["2027-01-26"] } : p)) };
@@ -136,7 +139,7 @@ test("swaps and repairs offer only what works", () => {
 test("next trains from a station, now", () => {
   const a = nextTrains(data, tt, "daimon", "2027-01-26", mins("11:00")); assert.equal(a.closure, null); assert.ok(a.platforms.length === 2 && a.platforms.every((p) => p.trains.length === 3 && p.trains[0].leave >= 660 && p.trains[0].dep > p.trains[0].leave));
   const b = nextTrains(data, tt, "daimon", "2027-01-25", mins("11:00")); assert.equal(b.closure.from, "10:00"); assert.equal(b.until, mins("16:30")); assert.ok(b.platforms.every((p) => p.trains[0].leave >= mins("16:30")));
-  const c = nextTrains(data, tt, "roppongi", "2027-01-25", mins("11:00")); assert.ok(c.platforms.flatMap((p) => p.trains[0].stops).some((s) => s.id === "daimon" && !s.open)); assert.equal(nextTrains(data, tt, "shinjuku", "2027-01-25", 660).state, "no-path");
+  const c = nextTrains(data, tt, "roppongi", "2027-01-25", mins("11:00")); assert.ok(c.platforms.flatMap((p) => p.trains[0].stops).some((s) => s.id === "daimon" && !s.open)); assert.equal(nextTrains({ ...data, paths: { ...data.paths, shinjuku: { ...data.paths.shinjuku, ways: {} } } }, tt, "shinjuku", "2027-01-25", 660).state, "no-path");
   assert.equal(nextTrains(data, tt, "daimon", "2027-01-26", 20).date, "2027-01-25", "after midnight the evening's trains still run");
 });
 test("escalators: only where the file has them, never stairs, and they open what a closed lift shuts", () => {
@@ -150,12 +153,12 @@ test("speed: fresh data each time, nothing kept from before", () => {
     three: time((d, t) => planDay(d, t, ready("tower", "2027-01-19"))), five: time((d, t) => planDay(d, t, { ...ready("tower", "2027-01-19"), places: five })), month: time((d, t) => impact(d, t, ready("tower", jan[0]), jan)), month5: time((d, t) => impact(d, t, { ...ready("tower", jan[0]), places: five }, jan)) };
   console.log("ms:", Object.fromEntries(Object.entries(ms).map(([k, v]) => [k, Math.round(v)]))); assert.ok(ms.three < 60 && ms.five < 300 && ms.month < 700, JSON.stringify(ms));
 });
-test("report 6 again: 4 ready days, 11 start stations, 09:30, 4-31 January", () => {
+test("report 6 again: 4 ready days, every start station, 09:30, 4-31 January", () => {
   let n = 0, changed = 0, lost = 0, places = 0, empty = 0;
   const then = { tower: ["kyu-shiba-rikyu-gardens", "tokyo-tower", "ameyoko"], ueno: ["shinobazu-pond-ueno-park", "kyu-iwasaki-tei-gardens", "ameyoko"], art: ["national-art-center-tokyo", "mori-art-museum", "tokyo-midtown"], shinjuku: ["tmg-observatories", "shinjuku-gyoen", "takashimaya-shinjuku"] };  // the ready days as they were in the report
   for (const home of homes) for (const l of Object.values(then)) for (const date of jan.slice(3)) { const ask = { date, start: "09:30", home, places: l.map((i) => by.get(i)) }, p = planDay(data, tt, ask), e = explain(data, tt, ask, p), k = e.open.stops.length - p.stops.length; n++; changed += e.changes.length > 0; lost += k > 0; places += Math.max(0, k); empty += !p.stops.length; honest(p, ask); }
   console.table({ "before (29 Dec engine)": { plans: 1232, changed: 53, "plans that lose a place": 42, "places lost": 66, "empty days": 12 }, now: { plans: n, changed, "plans that lose a place": lost, "places lost": places, "empty days": empty } });
-  assert.equal(n, 1232); assert.equal(empty, 0); assert.ok(lost <= 32);
+  assert.equal(n, 4 * homes.length * 28); assert.equal(homes.length, 12); assert.equal(empty, 0); assert.ok(lost <= 32);
 });
 
 test("every way from the street starts with the lift that leaves the street, Aoyama-itchome exit 2 included", () => {
@@ -178,4 +181,54 @@ test("gentle days use no street known to be steeper than 8%, and say which place
 test("a doubtful walk is never counted shorter than the longest estimate", () => {
   const real = J("walks"), p = planDay(data, tt, { date: "2027-01-20", start: "10:00", home: "tochomae", places: [by.get("mori-art-museum")], walks: real });
   assert.ok(p.stops[0].walk >= 15, String(p.stops[0].walk));
+});
+
+test("no plan uses an elevator in the 15 minutes before it closes: every closure day, every start station, six start times", () => {
+  const real = J("walks"), days = [...new Set(data.closures.filter((c) => c.date?.startsWith("2027-01")).map((c) => c.date))]; let used = 0;
+  for (const date of days) for (const home of homes) for (const start of ["08:00", "08:30", "09:00", "09:30", "10:00", "11:00"]) for (const ids of [["shinjuku-gyoen"], ["tokyo-tower", "shinjuku-gyoen"], ["ameyoko", "tokyo-midtown"]]) {
+    const p = planDay(data, tt, { date, start, home, places: ids.map((i) => by.get(i)), walks: real });
+    for (const l of [...p.stops.map((s) => s.leg), p.back]) if (l && l.mode !== "walk") for (const [slug, way, a] of [[l.from, l.in.way, l.leave], [l.to, l.out.way, l.arr]]) {
+      const refs = way.steps.filter((x) => x.k === "lift").map((x) => x.ref); used++;
+      for (const c of closedLifts(data, slug, date)) if (c.refs ? c.refs.some((r) => refs.includes(r)) : c.route !== false) assert.ok(a + way.min <= mins(c.from) - 15 || a >= mins(c.to) + 30, `${date} ${slug} ${clock(a)}`);
+    }
+  }
+  assert.ok(used > 3000, String(used));
+});
+test("22 January, 09:30 from Tochomae to Shinjuku Gyoen: nobody is brought up at 10:00, the minute the elevators close", () => {
+  const p = planDay(data, tt, { date: "2027-01-22", start: "09:30", home: "tochomae", places: [by.get("shinjuku-gyoen")], walks: J("walks") }), l = p.stops[0]?.leg;
+  assert.ok(!l || l.mode === "walk" || l.to !== "kokuritsu-kyogijo" || l.end <= mins("09:45") || l.arr >= mins("16:30"), l && clock(l.end));
+});
+test("the demo of the entry: Tokyo Tower and Shinjuku Gyoen turn round on 22 January", () => {
+  const day = (date) => planDay(data, tt, { date, start: "09:00", home: "tochomae", places: ["tokyo-tower", "shinjuku-gyoen"].map((i) => by.get(i)), walks: J("walks") }), show = (p) => [...p.stops.map((s) => `${s.place.id} ${clock(s.a)}`), clock(p.end)].join();
+  assert.equal(show(day("2027-01-21")), "tokyo-tower 09:56,shinjuku-gyoen 13:33,15:47"); assert.equal(show(day("2027-01-22")), "shinjuku-gyoen 09:44,tokyo-tower 13:30,15:59");
+});
+
+test("Shinjuku: exit A1 to both platforms by elevator only, and never on the day that elevator is closed", () => {
+  const w = data.paths.shinjuku.ways; assert.deepEqual(Object.keys(w), ["A1"]); assert.deepEqual(Object.keys(w.A1.in).sort(), ["6", "7"]);
+  for (const x of [...Object.values(w.A1.in), ...Object.values(w.A1.out)]) assert.deepEqual(x.steps.filter((s) => s.k === "lift").map((s) => s.ref).sort(), ["L1", "L3"]);
+  const c = closedLifts(data, "shinjuku", "2027-01-06"); assert.ok(c.length && c.every((x) => x.refs)); assert.equal(stationState(data, "shinjuku", "2027-01-06"), "closed");
+  const p = planDay(data, tt, { date: "2027-01-06", start: "09:00", home: "shinjuku", places: [by.get("tokyo-tower")], walks: J("walks") });
+  for (const l of [p.stops[0]?.leg, p.back]) if (l?.mode === "train") for (const [s, a, way] of [[l.from, l.leave, l.in.way], [l.to, l.arr, l.out.way]]) if (s === "shinjuku") assert.ok(c.every((x) => a >= x.b || a + way.min <= x.a));
+});
+
+test("more time: slower ways, twice the spare time before a closure; a ramp: ten minutes on the platform before every train", () => {
+  const walks = J("walks"), ask = (o = {}) => ({ date: "2027-01-22", start: "09:00", home: "tochomae", places: ["tokyo-tower", "shinjuku-gyoen"].map((i) => by.get(i)), walks, ...o }), legs = (p) => [...p.stops.map((s) => s.leg), p.back].filter((l) => l?.mode === "train");
+  const usual = planDay(data, tt, ask()), slow = planDay(data, tt, ask({ slow: true })), ramp = planDay(data, tt, ask({ ramp: true }));
+  assert.ok(legs(usual).length && legs(slow).length && legs(ramp).length); assert.ok(slow.end > usual.end);
+  for (const l of legs(ramp)) assert.ok(l.dep - l.leave >= l.in.way.min + 11, `${l.from} ${l.leave} ${l.dep}`);
+  for (const d of ["2027-01-22", "2027-01-19", "2027-01-25", "2027-01-06"]) for (const start of ["08:00", "09:00", "09:30", "10:30"]) for (const l of legs(planDay(data, tt, ask({ slow: true, date: d, start })))) for (const [s, a, way] of [[l.from, l.leave, l.in.way], [l.to, l.arr, l.out.way]]) {
+    const raw = data.closures.filter((c) => c.code === data.paths[s].code && c.date === d).map((c) => ({ a: mins(c.from), b: mins(c.to), refs: data.paths[s].lifts.filter((x) => x.official.includes(c.key)).map((x) => x.ref) }));
+    for (const c of raw) if (c.refs.some((r) => way.steps.some((x) => x.ref === r))) assert.ok(a >= c.b + 30 || a + way.min <= c.a - 30, `${d} ${s} ${a}`);
+  }
+  assert.ok(explain(data, tt, ask({ slow: true }), slow).changes); assert.equal(planDay(data, tt, ask()).end, usual.end, "the usual plan is untouched");
+});
+
+test("stuck on a platform: the next train to another station whose way up is open, never to one with a closed elevator", () => {
+  let found = 0;
+  for (const date of ["2027-01-06", "2027-01-19", "2027-01-22", "2027-01-23"]) for (const from of homes) for (const m of [600, 660, 720, 900]) {
+    const x = escape(data, tt, from, date, m); if (!x) continue; found++; assert.ok(x.to !== from && x.dep > m && x.arr > x.dep, `${date} ${from} ${m}`);
+    const shut = data.closures.filter((c) => c.code === st.paths[x.to].code && c.date === date), ways = Object.values(st.paths[x.to].ways).map((w) => Object.values(w.out)[0]);
+    assert.ok(ways.some((w) => shut.every((c) => { const refs = st.paths[x.to].lifts.filter((l) => l.official.includes(c.key)).map((l) => l.ref); return (refs.length && !w.steps.some((y) => refs.includes(y.ref))) || x.arr >= mins(c.to) + 30 || x.arr + w.min <= mins(c.from); })), `${date} ${from}: closed elevator at ${x.to} at ${clock(x.arr)}`);
+  }
+  assert.ok(found > 150, `${found}`); assert.equal(escape(data, tt, "daimon", "2027-01-22", 1500), null, "no train after the last one");
 });

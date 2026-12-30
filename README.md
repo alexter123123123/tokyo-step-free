@@ -20,9 +20,19 @@ Built with AI tools: research, code, the matching of elevators and the Japanese.
 The official PDFs come out before the spreadsheet. Save the four files as `data/lifts/pdf/<month>_01..04.pdf` and run
 `python3 tools/pdf_month.py <month>` first (needs `pdfplumber`). Once the spreadsheet for that month is out, `build_data.py` replaces them.
 
+### February 2027, step by step (about 10 minutes)
+1. From 25 January, run `python3 tools/build_data.py`. If it prints `2027-02`, the open table has the month: go to step 3.
+2. If not, and only if Toei has allowed the use of its schedules: save the PDFs in a browser, then run `pdf_month.py 2027-02` as above.
+3. Run the four commands under "New month". A new wording for an elevator stops the build and names the row to add to `data/lift-matching.csv`.
+4. On the closures page, compare three dates with Toei's own schedule. Then pack, test and publish.
+
 ## Pack and publish
     ESBUILD=<folder with node_modules/esbuild> node tools/pack.mjs <new empty folder>
     ROOT=<that folder> node tests/page.mjs
+
+## Two switches
+- `sh tools/variant.sh <new empty folder> [validator.jar]`: the whole project without the closure dates that were read from PDF schedules. Pack that folder instead of this one.
+- `sh tools/publish.sh <folder> --no-pathways`: the public copy without the files made from the station path data.
 
 The packed folder is the site that goes online: the same pages, smaller. `app/` also runs as it is.
 

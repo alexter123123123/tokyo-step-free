@@ -35,6 +35,7 @@ def rows(b):
 sys.path.insert(0, str(Path(__file__).parent))
 from place_en import place_en  # noqa: E402
 from exit_names import exit_name  # noqa: E402
+from station_link import add_link  # noqa: E402
 
 
 def norm(s):
@@ -48,8 +49,11 @@ if "--offline" not in sys.argv:
     raw = get(LIFTS); ms = {r["点検日"][:7].replace("/", "-") for r in rows(raw) if r["点検日"]}
     if len(ms) != 1:
         sys.exit(f"lift file covers {sorted(ms)}: expected exactly one month, check it by hand")
-    (ROOT / "data/lifts" / f"{ms.pop()}.csv").write_bytes(raw)
+    m = ms.pop(); (ROOT / "data/lifts" / f"{m}.csv").write_bytes(raw)
+    src = json.loads((ROOT / "data/lifts/sources.json").read_text()); (ROOT / "data/lifts/sources.json").write_text(json.dumps({**src, m: "open"}, sort_keys=True) + "\n")  # the open table replaces dates read from a PDF
     (BUILD / "fetched.txt").write_text(dt.datetime.now(JST).date().isoformat())
+# "open": Toei's open data table (CC BY 4.0). "pdf": read from the schedules on Toei's website, whose reuse is not settled: --no-pdf builds without them (tools/variant.sh).
+SOURCE, NO_PDF = json.loads((ROOT / "data/lifts/sources.json").read_text()), "--no-pdf" in sys.argv
 fetched = (BUILD / "fetched.txt").read_text().strip()
 z = zipfile.ZipFile(BUILD / "gtfs.zip")
 g = lambda n: rows(z.read(n + ".txt"))
@@ -66,6 +70,8 @@ def top(i):
 # ---------- lift closures ----------
 closures, stations, months = [], {}, []
 for f in sorted((ROOT / "data/lifts").glob("*.csv")):
+    if NO_PDF and SOURCE[f.stem] == "pdf":
+        continue
     months.append(f.stem)
     for r in rows(f.read_bytes()):
         code = r["駅コード"]
@@ -89,18 +95,29 @@ for r in g("stop_times"):
 # Stations that Toei's list leaves out, because another railway runs the station or its elevators (the notes under the PDF schedules say so).
 # No closure can ever show up for them, so "no closure listed" would be false there: they carry the name of who runs them.
 other = {r["station_code"]: {"en": r["run_by_en"], "ja": r["run_by_ja"], "what": r["what"]} for r in rows((ROOT / "data/not-listed.csv").read_bytes())}
-missing = set(stations) - {r["station_code"] for r in rows((ROOT / "data/lift-list.csv").read_bytes())} - {c["code"] for c in closures}
-if missing != set(other):
+LIST = {}  # Toei's elevators by station: from the open tables, and from the PDFs for the ones that no open table has named yet
+for f in sorted((ROOT / "data/lifts").glob("*.csv")):
+    if SOURCE[f.stem] == "open":
+        for r in rows(f.read_bytes()):
+            LIST[(r["駅コード"], norm(r["停止階"]), norm(r["設置場所"]))] = "open"
+if not NO_PDF:
+    for r in rows((ROOT / "data/lift-list.csv").read_bytes()):
+        LIST.setdefault((r["station_code"], norm(r["floors"]), norm(r["location"])), "pdf")
+missing = set() if NO_PDF else set(stations) - {r["station_code"] for r in rows((ROOT / "data/lift-list.csv").read_bytes())} - {c["code"] for c in closures}
+if not NO_PDF and missing != set(other):
     sys.exit(f"stations not in Toei's list: {sorted(missing)}, but data/not-listed.csv has {sorted(other)}")
 for c, o in other.items():
     stations[c]["other"] = o
+for (c, f, w), src in sorted(LIST.items(), key=lambda x: ("地上出入口" not in x[0][2], x[0][1].replace("B", "~"), x[0][2])):  # the street first, then down
+    stations[c].setdefault("lifts", []).append({"f": f.replace("～", "-"), "ja": w, "en": place_en(w), "src": src})
 match = [{**m, "key": f"{m['station_code']}|{norm(m['floors'])}|{norm(m['location'])}"} for m in rows((ROOT / "data/lift-matching.csv").read_bytes())]
 for c in closures:
     c["key"] = f"{c['code']}|{c['floors'].replace('-', '～')}|{c['where']}"
 
 # ---------- paths inside the 12 stations ----------
+INSIDE = json.loads((ROOT / "data/inside.json").read_text())["stations"] if (ROOT / "data/inside.json").exists() else {}  # slopes and widths, from the ministry
 by = defaultdict(list)
-for p in g("pathways"):
+for p in add_link(stops, g("pathways")):
     by[top(p["from_stop_id"])].append(p)
 paths = {}
 for sid, slug in IDS.items():
@@ -204,7 +221,7 @@ for sid, slug in IDS.items():
                     change[f"{a}-{b}"] = r
     s = stops[sid]
     paths[slug] = {"code": CODE[sid], "en": en.get(s["stop_name"], s["stop_name"]), "ja": s["stop_name"], "gtfs": sid,
-                   "c": [round(float(s["stop_lon"]), 5), round(float(s["stop_lat"]), 5)], "lifts": info, "ways": way, **({"change": change} if change else {})}
+                   "c": [round(float(s["stop_lon"]), 5), round(float(s["stop_lat"]), 5)], "lifts": info, "ways": way, **({"change": change} if change else {}), **({"inside": {**INSIDE[slug], "ways": {e: INSIDE[slug]["ways"][e] for e in way if e in INSIDE[slug]["ways"]}}} if slug in INSIDE else {})}
 
 # ---------- trains between the 12 stations (Oedo line) ----------
 trips = {t["trip_id"]: t for t in g("trips") if t["route_id"] == OEDO}
@@ -226,7 +243,7 @@ cal = [[c["service_id"], [c[d] == "1" for d in ("monday", "tuesday", "wednesday"
 exc = [[c["service_id"], c["date"], c["exception_type"]] for c in g("calendar_dates")]
 feed = g("feed_info")[0]
 
-meta = {"fetched": fetched, "timetable": feed["feed_version"], "timetableFrom": feed["feed_start_date"], "timetableTo": feed["feed_end_date"], "months": months}
+meta = {"fetched": fetched, "timetable": feed["feed_version"], "timetableFrom": feed["feed_start_date"], "timetableTo": feed["feed_end_date"], "months": months, "sources": {m: SOURCE[m] for m in months}}
 dump = lambda n, o: (OUT / n).write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")) + "\n")
 dump("stations.json", {"meta": meta, "paths": paths, "all": sorted(stations.values(), key=lambda s: s["code"])})
 dump("closures.json", {"meta": meta, "closures": closures})
@@ -241,4 +258,6 @@ for k, p in paths.items():
         out = [s["ref"] for s in next(iter(w["in"].values()))["steps"] if s["k"] == "lift" and not next(l for l in p["lifts"] if l["ref"] == s["ref"])["official"]]
         if out:
             print(f"   {p['code']} {p['en']} {e}: lift {out} is not in the Toei list")
+both = [c for c, s in stations.items() if any("地上出入口" in l["ja"] for l in s.get("lifts", [])) and any("ホーム" in l["ja"] for l in s["lifts"])]
+print("Toei's list names a street elevator and a platform elevator at", len(both), "of", len(stations), "station numbers")
 print("closures", len(closures), "months", months, "| not matched to a lift (station-level warning):", un or "none")

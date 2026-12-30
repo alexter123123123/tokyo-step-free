@@ -30,7 +30,7 @@ const lonOf = (x) => x * 360 - 180, latOf = (y) => Math.atan(Math.sinh(Math.PI *
 /** pad() -> {top, bottom, left, right, free: {left, right, top, bottom}, blocks: [[x0, y0, x1, y1]]}: where the day may be drawn, where labels may stand, what they must miss. */
 export function makeStage({ box, over, oedo, lang = "en", label = "", pad, onTap, onMove = () => {}, onGrab = () => {} }) {
   const simple = document.createElementNS("http://www.w3.org/2000/svg", "svg"); simple.id = "simple"; simple.setAttribute("aria-hidden", "true"); box.append(simple);
-  const v = { day: [], walks: [], ghost: [], dots: [], adding: false, share: 1, rest: null, sky: "day", avoid: null, targets: [] };
+  const v = { day: [], walks: [], ghost: [], dots: [], stops: [], adding: false, share: 1, rest: null, sky: "day", avoid: null, targets: [] };
   const net = Object.values(oedo.track), holder = over.querySelector("#pins"), leads = over.querySelector("#leads");
   let map = null, cam = { x: mx(139.745), y: my(35.683), z: 11 }, pins = [], W = 0, H = 0, stopCam = () => {}, shown = null, cover = true, aim = null, lifted = 0;  // cover: the drawing is on the screen; aim: where its camera is going
   const size = () => { W = box.clientWidth; H = box.clientHeight; }; size();
@@ -53,6 +53,7 @@ export function makeStage({ box, over, oedo, lang = "en", label = "", pad, onTap
     if (L) h += `<path class="dc" d="${L}" stroke-width="${w + 4.5}"${v.rest ? "" : dash}/>${v.rest && dash ? `<path class="dr" d="${L}" stroke-width="${w}"/>` : ""}<path class="dl" d="${L}" stroke-width="${w}"${dash}/>`;
     h += v.walks.map((x) => { const p = d(px(x.line)); return `<path class="wk-c" d="${p}"/><path class="wk ${x.sure}" d="${p}"/>${(x.hard ?? []).map((y) => `<path class="st${y.v}" d="${d(px(y.line))}"/>`).join("")}`; }).join("");
     h += dotted().map((x) => { const p = project(x.at); return `<circle class="${v.adding ? "dt add" : "dt"}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${v.adding ? 8 : grow(11, 2.8, 14, 7)}"/>`; }).join("");
+    h += v.stops.map((x) => { const p = project(x.at); return `<circle class="${x.ok ? "sp ok" : "sp"}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${grow(11, 4.5, 14, 9)}"/>`; }).join("");
     topG.innerHTML = h;
   }
   // before the street map is there, a finger or a mouse can still move the drawing
@@ -147,6 +148,7 @@ export function makeStage({ box, over, oedo, lang = "en", label = "", pad, onTap
   const PUSH = {
     day() { set("day", v.day.length > 1 ? line(v.day) : EMPTY); }, walks() { set("walks", fc(v.walks.map((w) => line(w.line, { sure: w.sure, name: w.name ?? "" })))); set("steep", fc(v.walks.flatMap((w) => (w.hard ?? []).map((x) => line(x.line, { v: x.v }))))); }, ghost() { set("ghost", fc(v.ghost.map((c) => line(c)))); },
     share() { P("day", "line-gradient", RAMP(v.share, LINE, v.rest ? FAINT : CLEAR)); P("day-c", "line-gradient", RAMP(v.share, PAPER, v.rest ? PAPER : CLEAR)); P("way", "icon-opacity", v.share >= 1 || v.rest ? 1 : 0); },
+    stops() { set("stops", fc(v.stops.map((x) => point(x.at, { ok: x.ok })))); P("stops", "circle-radius", ["interpolate", ["linear"], ["zoom"], 11, 4.5, 14, 9]); P("stops", "circle-color", ["case", ["get", "ok"], "#1f40be", PAPER]); P("stops", "circle-stroke-color", ["case", ["get", "ok"], PAPER, LINE]); P("stops", "circle-stroke-width", 2); },
     dots() { set("dots", fc(dotted().map((x) => point(x.at, { name: x.name })))); const a = v.adding; P("dots", "circle-radius", a ? 8 : ["interpolate", ["linear"], ["zoom"], 11, 2.6, 14, 8]); P("dots", "circle-color", a ? PAPER : ["step", ["zoom"], INK, 12.8, PAPER]); P("dots", "circle-stroke-color", a ? INK : ["step", ["zoom"], PAPER, 12.8, INK]); P("dots", "circle-stroke-width", a ? 2.5 : ["step", ["zoom"], 1.5, 12.8, 2]); },
     sky() { const c = SKY[v.sky]; for (const [l, k, x] of [["land", "background-color", c.land], ["green", "fill-color", c.green], ["water", "fill-color", c.water], ["buildings", "fill-color", c.building], ["minor", "line-color", c.road], ["major", "line-color", c.road], ["major-edge", "line-color", c.roadEdge], ["rail", "line-color", c.rail]]) P(l, k, x);
       const t = (l, a, b) => { P(l, "text-color", a); P(l, "text-halo-color", b); }; t("water-name", c.wet, c.water); t("park-name", c.leaf, c.halo); for (const l of ["area", "hood", "dot-names", "walk-t"]) t(l, c.text, c.halo); t("known", ["case", ["get", "wet"], c.wet, c.text], ["case", ["get", "wet"], c.water, c.halo]); P("known", "text-halo-width", 2); },
@@ -165,7 +167,7 @@ export function makeStage({ box, over, oedo, lang = "en", label = "", pad, onTap
     await new Promise((ok, no) => { m.once("load", ok); m.once("webglcontextcreationerror", no); setTimeout(no, 25e3); });
     m.addImage("arrow", arrow(), { pixelRatio: 2 });
     const src = (id, extra = {}) => m.addSource(id, { type: "geojson", data: EMPTY, ...extra }), add = (o, before) => m.addLayer(o, before);
-    m.addSource("net", { type: "geojson", data: fc(net.map((c) => line(c))) }); src("ghost"); src("day", { lineMetrics: true, tolerance: .1 }); src("walks"); src("steep"); src("dots"); src("known");
+    m.addSource("net", { type: "geojson", data: fc(net.map((c) => line(c))) }); src("ghost"); src("day", { lineMetrics: true, tolerance: .1 }); src("walks"); src("steep"); src("dots"); src("stops"); src("known");
     const w = (a, b, c) => ["interpolate", ["exponential", 1.5], ["zoom"], 11, a, 14, b, 17, c], round = { "line-cap": "round", "line-join": "round" }, low = "water-name", off = w(-3.1, -5, -8), T0 = { "text-color": SKY.day.text, "text-halo-color": SKY.day.halo, "text-halo-width": 2 }, font = ["Noto Sans Medium"];
     add({ id: "net", type: "line", source: "net", layout: round, paint: { "line-color": LINE, "line-opacity": .34, "line-width": w(2, 3, 5) } }, low);
     add({ id: "ghost-c", type: "line", source: "ghost", layout: round, paint: { "line-color": PAPER, "line-width": w(6, 8, 10), "line-opacity": .7 } });
@@ -182,6 +184,7 @@ export function makeStage({ box, over, oedo, lang = "en", label = "", pad, onTap
     add({ id: "steep5", type: "line", source: "steep", minzoom: 12.5, filter: ["==", ["get", "v"], 5], paint: { "line-color": INK, "line-width": w(4, 13, 19), "line-dasharray": [.22, .3] } });
     add({ id: "steep8", type: "line", source: "steep", minzoom: 12.5, filter: ["==", ["get", "v"], 8], paint: { "line-color": SHUT, "line-width": w(4, 13, 19), "line-dasharray": [.22, .12] } });
     add({ id: "walk-t", type: "symbol", source: "walks", minzoom: 13, filter: ["!=", ["get", "name"], ""], layout: { "symbol-placement": "line-center", "text-field": ["get", "name"], "text-font": font, "text-size": 15, "text-offset": [0, 1.1], "text-allow-overlap": true, "text-ignore-placement": true }, paint: T0 });
+    add({ id: "stops", type: "circle", source: "stops", paint: {} });
     add({ id: "dots", type: "circle", source: "dots", paint: {} });
     add({ id: "dot-names", type: "symbol", source: "dots", minzoom: 12.6, layout: { "text-field": ["get", "name"], "text-font": font, "text-size": 15, "text-offset": [0, .9], "text-anchor": "top", "text-max-width": 9 }, paint: T0 });
     m.jumpTo({ center: [lonOf(cam.x), latOf(cam.y)], zoom: cam.z }); map = m; api.map = m; stopCam(); simple.classList.add("under"); if (aim) goTo(aim, { ms: 500 }); aim = null; push(...Object.keys(PUSH)); place(); names();
@@ -202,6 +205,8 @@ export function makeStage({ box, over, oedo, lang = "en", label = "", pad, onTap
     paint(sky) { if (sky === v.sky) return; v.sky = sky; box.dataset.sky = sky; push("sky"); },
     /** Shows the line up to a share of its length; with `rest` the part still ahead stays pale. */
     upTo(k, rest = false) { v.share = k; v.rest = rest; push("share"); },
+    /** Stations while nothing is planned: solid where we have the steps, an outline where we only have the operator's list. */
+    stops(l) { v.stops = l; push("stops"); },
     dots(l, adding = false) { v.dots = l; v.adding = adding; spread = null; push("dots"); },
     targets(l) { v.targets = l; }, avoid(l) { v.avoid = l; },
     /** The day's line and its street walks. `ghost` = the parts of the old line that the new one no longer uses. */

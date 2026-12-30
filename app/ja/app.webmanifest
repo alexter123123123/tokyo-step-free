@@ -1,0 +1,32 @@
+{
+ "name": "エレベーターで行く東京 | Tokyo Step-Free",
+ "short_name": "エレベーターで行く東京",
+ "description": "3つの質問に答えると、地下鉄の駅でエレベーターだけを使う東京の一日の予定ができます。車いすやベビーカーをご利用の方へ。無料。",
+ "lang": "ja",
+ "id": "/ja/",
+ "start_url": "/ja/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#f8f7f3",
+ "theme_color": "#1f40be",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

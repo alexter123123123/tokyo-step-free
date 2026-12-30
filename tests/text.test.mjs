@@ -5,7 +5,7 @@ import { T, day, longDay, month, cardJa, bearing, describeMap, walkNote } from "
 
 // One value per field name described at the top of text.js. Reading a field that isn't here fails the test.
 const FIELDS = { n: 2, m: 640, m2: 420, min: 75, t: "16:50", was: "10:22", a: "10:00", b: "16:00", d: "D8", mo: "MO", s: "STA", s2: "STB", p: "PLA", p2: "PLB", e: "A6", i: 0, j: 2, of: 3, up: 15, down: 4, pct: 9, days: 16, c: 5, k: "left", w: "WHERE", f: "B2",
-  from: "F1", to: "F2", on: true, dir: "DIR", line: "LINE", state: "STATE", why: "WHY", list: [[4, 3], [5, 1]], places: ["PLA", "PLB"] };
+  from: "F1", to: "F2", on: true, dir: "DIR", line: "LINE", state: "STATE", why: "WHY", list: [[4, 3], [5, 1]], places: ["PLA", "PLB"], xs: ["exit A1", "exit A2"], lo: 5, hi: 8, y: "2026" };
 const EDGE = [{}, { n: 1, min: 5, m: 1140 }, { n: 0, min: 60, m: 0 }, { n: -0.5, e: "中之橋口" }, { n: -3, i: 1, j: 1 }, { n: -1.5, i: 2, j: 0 }];
 const leaves = (o, path = "") => Object.entries(o).flatMap(([k, v]) => (v && typeof v === "object" ? leaves(v, `${path}${k}.`) : [[`${path}${k}`, v]]));
 const run = (f, extra) => {

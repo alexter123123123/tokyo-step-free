@@ -8,13 +8,30 @@ const DOW = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 export const weekday = (date) => DOW[new Date(`${date}T00:00:00Z`).getUTCDay()];
 const LUNCH = 60, CHANGE_SLACK = 2, LIMIT = 22 * 60;
 
+const EARLY = 15;  // a train can be late: no plan counts on a lift in its last quarter of an hour before it closes
 const OVERRUN = 30;  // Toei warns that an inspection can run past its hours: no plan uses the lift in the first half hour after
-/** Which lifts are closed on the date at one station: [{lift, from, to, refs}]; refs = null when we can't say which lift it is. */
+const SLOWER = 1.5, WALK = 45, RAMP = 10;  // "I need more time": half as long again on foot or on wheels. WALK: metres a minute inside stations, as in tools/build_data.py. RAMP: minutes for staff to bring one, our estimate
+/** The data for someone who needs more time (`slow`) or a ramp onto the train (`ramp`): longer ways, twice the spare time before a closure, minutes to wait for staff. */
+export function paced(data, { slow = false, ramp = false } = {}) {
+  if ((!slow && !ramp) || data.paced) return data;
+  return keep(data.paths, `paced ${slow} ${ramp} ${idOf(data.closures)}`, () => {
+    const way = (w) => ({ ...w, min: w.min + (slow ? Math.ceil(w.steps.reduce((a, s) => a + (s.k === "walk" ? s.m : 0), 0) / WALK * (SLOWER - 1)) : 0) }), each = (o, f) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v)]));
+    return { ...data, paced: true, early: slow ? EARLY * 2 : EARLY, ramp: ramp ? RAMP : 0, paths: each(data.paths, (st) => ({ ...st, ways: each(st.ways, (e) => ({ in: each(e.in, way), out: each(e.out, way) })), ...(st.change ? { change: each(st.change, way) } : {}) })) };
+  });
+}
+const slowed = new WeakMap();
+function slower(walks) {
+  if (!walks) return walks; if (slowed.has(walks)) return slowed.get(walks); const go = (o) => Object.fromEntries(Object.entries(o ?? {}).map(([k, r]) => [k, Number.isFinite(r.min) ? { ...r, min: Math.ceil(r.min * SLOWER) } : r]));
+  const w = { ...walks, places: Object.fromEntries(Object.entries(walks.places ?? {}).map(([k, p]) => [k, { ...p, routes: go(p.routes) }])), between: go(walks.between) }; slowed.set(walks, w); return w;
+}
+
+/** Which lifts are closed on the date at one station: [{lift, from, to, a, b, refs}]; from and to are Toei's hours, a and b (minutes) the time no plan
+ *  uses the lift, with the margins; refs = null when we can't say which lift it is. */
 export function closedLifts(data, slug, date) {
   const st = data.paths[slug];
   return data.closures.filter((c) => c.code === st.code && c.date === date).map((c) => {
     const refs = st.lifts.filter((l) => l.official.includes(c.key)).map((l) => l.ref);
-    return { ...c, a: mins(c.from), b: mins(c.to) + OVERRUN, refs: refs.length ? refs : null };
+    return { ...c, a: mins(c.from) - (data.early ?? EARLY), b: mins(c.to) + OVERRUN, refs: refs.length ? refs : null };
   });
 }
 
@@ -111,7 +128,7 @@ function rides(net, A, B) {
           met = true; const p = l[j].p, a = l[j].m;
           for (const [q, list] of Object.entries(hub)) {
             const w = p === q ? { min: 0, steps: [] } : ch[`${p}-${q}`]; if (!w) continue;
-            let best = null; for (const n of list) { if (n.m < a + w.min + CHANGE_SLACK) continue; if (best && n.m > best.arr) break; if (!best || n.arr < best.arr) best = n; }
+            let best = null; for (const n of list) { if (n.m < a + w.min + CHANGE_SLACK + (net.data.ramp ?? 0)) continue; if (best && n.m > best.arr) break; if (!best || n.arr < best.arr) best = n; }
             // a change that needs lifts must save at least 12 minutes to be worth it
             if (best) out.push({ ...base, arr: best.arr, out: best.out, change: { at: HUB, from: p, to: q, way: w, arr: a, dep: best.m }, pen: w.steps.length ? 12 : 0 });
           }
@@ -123,20 +140,20 @@ function rides(net, A, B) {
 }
 
 /** The latest moment to go in for a train without meeting a closed lift, or -1. */
-function goIn(o, dep, t) {
-  let L = dep - o.way.min - 1; const last = L;
+function goIn(o, dep, t, ramp = 0) {
+  let L = dep - o.way.min - 1 - ramp; const last = L;
   for (let k = 0; k < 4; k++) { const c = L >= t && shutAt(o, L, L + o.way.min); if (!c) break; L = c.a - o.way.min; }
   return L < t || last - L > PLATFORM_WAIT || shutAt(o, L, L + o.way.min) ? -1 : L;
 }
 /** From the street at A to the street at B, leaving at t or later; goes in just in time for the train. */
 function trip(net, A, B, t) {
   const key = `${A} ${B} ${t}`; let r = net.trips.get(key); if (r !== undefined) return r;
-  const list = rides(net, A, B), ins = net.ins[A], outs = net.outs[B], hub = net.shut[HUB]; let best = null, lo = 0, hi = list.length; const hit = [];
-  const quick = Math.min(...ins.map((o) => o.way.min)); while (lo < hi) { const m = (lo + hi) >> 1; list[m].dep < t + quick + 1 ? (lo = m + 1) : (hi = m); }
+  const list = rides(net, A, B), ins = net.ins[A], outs = net.outs[B], hub = net.shut[HUB], ramp = net.data.ramp ?? 0; let best = null, lo = 0, hi = list.length; const hit = [];
+  const quick = Math.min(...ins.map((o) => o.way.min)); while (lo < hi) { const m = (lo + hi) >> 1; list[m].dep < t + quick + 1 + ramp ? (lo = m + 1) : (hi = m); }
   const met = (c) => { if (!best && !hit.some((x) => x.at === c.at && x.key === c.key)) hit.push(c); };
   for (let i = lo; i < list.length; i++) {
     const x = list[i]; if (best && x.dep >= best.score) break;
-    let g = null; for (const o of ins) if (o.p === x.platform) { const L = goIn(o, x.dep, t); if (L >= 0) { g = { o, L }; break; } if (x.dep - o.way.min - 1 >= t) o.shut.forEach((c) => x.dep - o.way.min - 1 < c.b && x.dep > c.a && met(c)); }
+    let g = null; for (const o of ins) if (o.p === x.platform) { const L = goIn(o, x.dep, t, ramp); if (L >= 0) { g = { o, L }; break; } if (x.dep - o.way.min - 1 - ramp >= t) o.shut.forEach((c) => x.dep - o.way.min - 1 < c.b && x.dep > c.a && met(c)); }
     if (!g) continue;
     if (x.change?.way.steps.length) { const used = liftsOf(x.change.way), c = hub.find((c) => x.change.arr < c.b && x.change.arr + x.change.way.min > c.a && (!c.refs || c.refs.some((r) => used.includes(r)))); if (c) { met(c); continue; } }
     let o = null; for (const q of outs) if (q.p === x.out) { const c = shutAt(q, x.arr, x.arr + q.way.min); if (!c) { o = q; break; } met(c); }
@@ -177,6 +194,7 @@ function easy(walks) {
   const keepFlat = (o) => Object.fromEntries(Object.entries(o ?? {}).filter(([, r]) => !tooSteep(r)));
   const w = { ...walks, places: Object.fromEntries(Object.entries(walks.places ?? {}).map(([k, p]) => [k, { ...p, routes: keepFlat(p.routes) }])), between: keepFlat(walks.between) }; eased.set(walks, w); return w;
 }
+const longer = new WeakMap(), unhurried = (p) => { if (!longer.has(p)) longer.set(p, { ...p, stations: p.stations.map((s) => ({ ...s, walkMin: Math.ceil(s.walkMin * SLOWER) })) }); return longer.get(p); };
 const near = (r) => r && r.min <= WALK_MAX.min && r.m <= WALK_MAX.m;
 const steep = (r) => (r.over5 ?? 0) * 0.02 + (r.over8 ?? 0) * 0.1;  // minutes a steep route has to save to be chosen
 
@@ -277,8 +295,9 @@ function visitHours(place, hours, dusk, fixed) {
 }
 
 /** The best day for up to 5 places, or the visitor's own order with order: "fixed". Nothing is left out without a reason in `out`:
- *  `gentle: true` leaves out streets known to be steeper than 8%. `why` is closed-day, unsure-day, no-path, steep (only with gentle) or no-fit; for no-fit `because` is lift (with the closure), hours (opening hours or daylight) or time. */
-export function planDay(data, tt, ask) {
+ *  `gentle: true` leaves out streets known to be steeper than 8%. `slow` and `ramp` leave more time (paced). `why` is closed-day, unsure-day, no-path, steep (only with gentle) or no-fit; for no-fit `because` is lift (with the closure), hours (opening hours or daylight) or time. */
+export function planDay(data_, tt, ask_) {
+  const data = paced(data_, ask_), ask = ask_.slow ? { ...ask_, walks: slower(ask_.walks ?? null), places: ask_.places.map(unhurried) } : ask_;
   const { date, start = "09:30", home, order = "best", stay = {}, end, escalators = null, gentle = false } = ask, walks = gentle ? easy(ask.walks ?? null) : ask.walks ?? null;
   const places = gentle ? ask.places.map((p) => ({ ...p, stations: p.stations.filter((s) => !tooSteep(anyStreet(ask.walks, p.id, s.id))) })) : ask.places;
   const trains = dayTrains(tt, date), net = network(data, trains, date, escalators), set = sunset(date), dusk = Math.floor(set / 10) * 10, fixed = order === "fixed";
@@ -315,6 +334,7 @@ const NONE = [];
 const trainLegs = (plan) => [...plan.stops.map((s, i) => ({ l: s.leg, i })), { l: plan.back, i: plan.stops.length }].filter((x) => x.l && x.l.mode !== "walk");
 /** The same day with every lift open: what the closures changed, place by place. `did`: earlier, later, station, entrance, retimed or dropped. */
 export function explain(data, tt, ask, plan) {
+  data = paced(data, ask);
   const open = planDay({ ...data, closures: NONE }, tt, ask), changes = [], done = new Set();
   if (!data.months.includes(ask.date.slice(0, 7))) return { open, changes };
   const add = (station, closure, was) => {
@@ -379,6 +399,13 @@ export function nextTrains(data, tt, station, date, minute, { count = 3, escalat
   });
   res.platforms = [...by].map(([platform, l]) => ({ platform, trains: l.sort((x, y) => x.dep - y.dep).slice(0, count) })).sort((x, y) => x.platform - y.platform);
   return res;
+}
+
+/** Someone on a platform whose elevator is shut: the first train that takes them to another station with an open way up. {dep, platform, to, arr} or null. */
+export function escape(data, tt, station, date, minute) {
+  const trains = dayTrains(tt, date), net = network(data, trains, date); let best = null;
+  for (const l of trains) { const i = l.findIndex((x) => x.s === station && x.m > minute); if (i < 0 || (best && l[i].m > best.arr)) continue; const y = l.slice(i + 1).find((q) => q.s !== station && (net.outs[q.s] ?? []).some((o) => o.p === q.p && !o.low && !shutAt(o, q.m, q.m + o.way.min))); if (y && (!best || y.m < best.arr)) best = { dep: l[i].m, platform: l[i].p, to: y.s, arr: y.m }; }
+  return best;
 }
 
 /** Lifts a plan uses that are not in the Toei list (run by a building or another operator): their closures are not published there. */

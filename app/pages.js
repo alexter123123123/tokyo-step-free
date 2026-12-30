@@ -16,6 +16,7 @@ export const plus = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86
 /** Today in Tokyo, wherever the visitor is. */
 export const today = (now = Date.now()) => new Date(now + 9 * 36e5).toISOString().slice(0, 10);
 const monday = (iso) => plus(iso, -((new Date(`${iso}T00:00:00Z`).getUTCDay() + 6) % 7));
+if (typeof document !== "undefined") document.querySelector(".lng")?.addEventListener("click", (e) => { try { localStorage.setItem("lang", e.currentTarget.lang); } catch { /* not kept */ } });
 const intl = (lang, iso, o) => new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", { timeZone: "UTC", ...o }).format(new Date(`${iso}T00:00:00Z`));
 
 /** Four weeks from this Monday. data = { code, closures, months, paths: { slug } } of one station. */

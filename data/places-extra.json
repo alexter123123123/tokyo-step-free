@@ -22,7 +22,14 @@
    "closedNoteJa": "1月1日は休園。"
   },
   "azabudai-hills": {
-   "closedNoteJa": "ショップの時間です。レストランは11:00～23:00、マーケットは10:00～20:00。店舗により異なります。年末年始の時間は未確認です。"
+   "closedNoteJa": "ショップの時間です。レストランは11:00～23:00、マーケットは10:00～20:00。店舗により異なります。年末年始の時間は未確認です。",
+   "access": {
+    "status": "partly",
+    "note": "Minato City's barrier-free map marks step removal, automatic doors, wheelchair elevators and accessible toilets here, without naming an entrance. Manual and electric wheelchairs on loan at Tower Plaza B1.",
+    "noteJa": "港区のバリアフリーまち歩きMAPに、段差解消、自動ドア、車いす対応エレベーター、車いす対応トイレの表示あり。どの入口かは記載なし。タワープラザB1で手動・電動車いすを貸出。",
+    "url": "https://www.city.minato.tokyo.jp/documents/73746/en_36_37_o.pdf"
+   },
+   "checked": "2026-12-30"
   },
   "teamlab-borderless": {
    "closedNoteJa": "休館日：1月13日・19日、2月2日・17日・18日、3月16日・23日。2月9日・16日は17:00閉館（最終入館16:00）。3月21日と24～31日は22:00まで。",
@@ -59,7 +66,14 @@
    "closedNoteJa": "ショップの時間です。カフェなどは21:00、レストランは23:00まで。店舗により異なります。1月3日までは年始の営業時間です。"
   },
   "nogi-shrine": {
-   "closedNoteJa": "17:00に閉門します。年始の時間は未確認です。"
+   "closedNoteJa": "17:00に閉門します。年始の時間は未確認です。",
+   "access": {
+    "status": "not-checked",
+    "note": "The pages for visitors say nothing about steps or ramps. The wedding page says guests can attend in a wheelchair if they tell staff first. Ask before you go: 03-3478-3001.",
+    "noteJa": "参拝者向けのページに、段差やスロープの記載なし。結婚式のページには、事前に申し出れば車椅子のまま参列できると記載。事前にお問い合わせください：03-3478-3001。",
+    "url": "https://nogijinja.or.jp/wedding/access.html"
+   },
+   "checked": "2026-12-30"
   },
   "akasaka-palace": {
    "closedNoteJa": "1月21～25日は未定、3月の日程は未公表。国の行事で急に休館することがあります。庭園の最終入場は16:30。",
@@ -94,7 +108,14 @@
     "2027-01-04",
     "2027-01-05",
     "2027-01-16"
-   ]
+   ],
+   "access": {
+    "status": "partly",
+    "note": "The museum's floor maps show an elevator on 1F and in the 2F exhibition, and an accessible toilet on 1F. You can visit in a wheelchair; one is on loan. Steps at the entrance are not stated.",
+    "noteJa": "公式フロアマップの1階と2階展示エリアにエレベーター、1階に車いす対応トイレの表示あり。館内は車いすで観覧可、貸出は1台。入口の段差は記載なし。",
+    "url": "https://japan-olympicmuseum.jp/jp/floor_map/"
+   },
+   "checked": "2026-12-30"
   },
   "national-stadium-sora-no-mori": {
    "closedNoteJa": "毎月のカレンダーにある日だけ開いています。2月・3月の日程は後日公表されます。お出かけ前にご確認ください。",
@@ -130,7 +151,14 @@
    ]
   },
   "kabukicho-tower-food-hall": {
-   "closedNoteJa": "翌朝5:00まで営業。年末年始も通常営業です。"
+   "closedNoteJa": "翌朝5:00まで営業。年末年始も通常営業です。",
+   "access": {
+    "status": "not-checked",
+    "note": "The tower's floor maps show elevators on 1F and 2F, and an accessible toilet on 2F for customers only. Steps at the entrances are not stated.",
+    "noteJa": "公式フロアマップの1階と2階にエレベーター、2階に多目的トイレ（店舗の利用客のみ）の表示あり。入口の段差は記載なし。",
+    "url": "https://www.tokyu-kabukicho-tower.jp/floorguide/index.html"
+   },
+   "checked": "2026-12-30"
   },
   "tmg-observatories": {
    "closedNoteJa": "片方の展望室が休みの日があります。南は第1・第3火曜、北は第2・第4月曜（または翌日）。北は通常17:30まで。1月1日は7:30～17:00。3月7日は11:00頃から。",
@@ -140,7 +168,14 @@
    ]
   },
   "shinjuku-central-park": {
-   "closedNoteJa": "公園に休園日はありません。芝生は1月12日～3月19日、ビオトープは1月7日に閉鎖。眺望のもりは6:00～22:00。"
+   "closedNoteJa": "公園に休園日はありません。芝生は1月12日～3月19日、ビオトープは1月7日に閉鎖。眺望のもりは6:00～22:00。",
+   "access": {
+    "status": "not-checked",
+    "note": "The park gives a wheelchair and stroller route from Tochomae exit A4 to the entrance by SHUKNOVA. Five accessible toilets, no loan wheelchairs; the entrance step was not recorded (Tokyo survey, 19 November 2024).",
+    "noteJa": "都庁前駅A4出口からSHUKNOVA側の入口まで、車椅子・ベビーカー用の公式案内あり。車椅子使用者対応トイレ5か所、車いす貸出なし、入口の段差はデータなし（東京都の調査、2024年11月19日）。",
+    "url": "https://shinjukuchuo-park.jp/access/"
+   },
+   "checked": "2026-12-30"
   },
   "sompo-museum-of-art": {
    "closedNoteJa": "展覧会は1月9日～2月21日と3月6～28日。その間は休館。最初の展覧会は金曜20:00まで。料金は最初の展覧会のもので、3月分は未公表。祝日の月曜は開館します。",
@@ -164,7 +199,14 @@
    "closedNoteJa": "1月1日は休業。1月2日は9:30～18:00。地下1階～2階は日曜・祝日を除き20:30まで。",
    "unsureDates": [
     "2027-01-02"
-   ]
+   ],
+   "access": {
+    "status": "step-free",
+    "note": "The store says its 1F main entrance has a ramp without a step. Priority elevators for wheelchairs; accessible toilets on 1F to 8F; loan wheelchairs at the 1F front desk. For B1, use the elevator beside the south entrance.",
+    "noteJa": "1階正面入口は段差のないスロープ（公式サイト）。車椅子などの優先エレベーターあり。1～8階に多機能トイレ。1階正面案内所で車いす貸出。地下1階へは南側入口脇のエレベーターを利用。",
+    "url": "https://www.keionet.com/corp/effort/universaldesign/index.html"
+   },
+   "checked": "2026-12-30"
   },
   "national-museum-nature-science": {
    "closedNoteJa": "1月11日、2月15日、3月22日・29日の月曜は開館。地球館の地下3階と2階の一部は閉鎖中です。",
@@ -173,7 +215,14 @@
     "2027-03-22",
     "2027-02-15",
     "2027-03-29"
-   ]
+   ],
+   "access": {
+    "status": "partly",
+    "note": "Permanent exhibition entrance: step under 2 cm, 150 cm wide, automatic door, ramp (Tokyo survey, 10 December 2024). Wheelchair lifts serve halls on 3F and B1 of the Global Gallery: call staff by intercom. Two loan wheelchairs.",
+    "noteJa": "常設展入口は段差2cm未満、幅150cm、自動ドア、スロープあり（東京都の調査、2024年12月10日）。地球館3階と地下1階の展示室は車いす用簡易リフトを利用し、インターホンで係員を呼びます。貸出用車いすは2台。",
+    "url": "https://www.daredemo-tokyo.metro.tokyo.lg.jp/facility/public/40090/"
+   },
+   "checked": "2026-12-30"
   },
   "ueno-zoo": {
    "closedNoteJa": "1月11日と3月22日（月・祝）、3月29日（月）は開園。東園と西園を結ぶシャトルバスは12月20日から運休中です。",
@@ -191,6 +240,15 @@
   },
   "kyu-iwasaki-tei-gardens": {
    "closedNoteJa": "休園は1月1日のみ。"
+  },
+  "azabu-juban-shopping-street": {
+   "access": {
+    "status": "partly",
+    "note": "Part of Minato City's wheelchair walking map. The map warns: \"There are areas with narrow sidewalk blocks and level differences.\" Access inside the shops is not stated.",
+    "noteJa": "港区のバリアフリーまち歩きMAPのコースにあります。歩道が狭い所や段差のある所があると記載。各店舗の中の対応は記載なし。",
+    "url": "https://www.city.minato.tokyo.jp/documents/73746/en_12_13_c.pdf"
+   },
+   "checked": "2026-12-30"
   }
  },
  "days": [
@@ -254,14 +312,6 @@
    "The outer path only, not the pond islands",
    "外周の園路のみ。池の島へは行けません"
   ],
-  "azabu-juban-shopping-street": [
-   "The official site says nothing about steps",
-   "公式サイトに段差の情報なし"
-  ],
-  "azabudai-hills": [
-   "We haven't checked its step-free map",
-   "バリアフリーマップの内容は未確認"
-  ],
   "teamlab-borderless": [
    "Elevator in, but some artworks are off limits",
    "エレベーターで入場。一部の作品は体験不可"
@@ -274,17 +324,9 @@
    "The indoor deck, not the rooftop",
    "屋内展望台のみ。屋上は不可"
   ],
-  "nogi-shrine": [
-   "The official site says nothing about steps",
-   "公式サイトに段差の情報なし"
-  ],
   "akasaka-palace": [
    "Ramped side entrance, gravel in the garden",
    "スロープのある別の入口。庭は砂利"
-  ],
-  "japan-olympic-museum": [
-   "No word on an elevator to the exhibition",
-   "展示室へのエレベーターの記載なし"
   ],
   "shinjuku-gyoen": [
    "Some gravel, slopes and steps",
@@ -293,22 +335,6 @@
   "meiji-jingu": [
    "Long gravel paths, shrine steps not described",
    "長い砂利道。御社殿の段差は記載なし"
-  ],
-  "kabukicho-tower-food-hall": [
-   "No word on a step-free entrance",
-   "段差のない入口の記載なし"
-  ],
-  "shinjuku-central-park": [
-   "Step-free to the park, paths inside not described",
-   "公園の入口まで段差なし。園内は記載なし"
-  ],
-  "keio-department-store": [
-   "No word on a step-free entrance",
-   "段差のない入口の記載なし"
-  ],
-  "national-museum-nature-science": [
-   "No word on a step-free entrance",
-   "段差のない入口の記載なし"
   ],
   "ueno-zoo": [
    "You can reach every area, but some slopes are steep",
@@ -325,6 +351,34 @@
   "kyu-iwasaki-tei-gardens": [
    "7 steps at the door: call ahead for the ramp",
    "入口に7段。スロープは事前に電話を"
+  ],
+  "national-museum-nature-science": [
+   "Entrance with a step under 2 cm, 150 cm wide (Tokyo survey, 10 December 2024)",
+   "入口の段差は2cm未満、幅150cm（東京都の調査、2024年12月10日）"
+  ],
+  "azabu-juban-shopping-street": [
+   "Narrow sidewalks and level differences in places",
+   "歩道が狭い所や段差のある所があります"
+  ],
+  "azabudai-hills": [
+   "City map marks it step-free; no entrance is named",
+   "区の地図に段差解消の表示。入口の指定は記載なし"
+  ],
+  "nogi-shrine": [
+   "The official site says nothing about steps",
+   "公式サイトに段差の記載なし"
+  ],
+  "japan-olympic-museum": [
+   "Elevator to the 2F exhibition; entrance step not stated",
+   "2階展示へエレベーターあり。入口の段差は記載なし"
+  ],
+  "kabukicho-tower-food-hall": [
+   "Elevator on the map; entrance steps not stated",
+   "地図にエレベーターあり。入口の段差は記載なし"
+  ],
+  "shinjuku-central-park": [
+   "Wheelchair route to the park; paths inside not stated",
+   "公園入口まで車いす用の案内あり。園内は記載なし"
   ]
  }
 }

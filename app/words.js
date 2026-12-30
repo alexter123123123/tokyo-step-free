@@ -33,23 +33,23 @@ const onEn = (l) => (T.en.st_line[l] ? ` on the ${T.en.st_line[l]}` : ""), onJa 
 export const T = {
   en: {
     // ── frame ──
-    brand: "Tokyo Step-Free", skip: "Skip to the map and the day", other_lang: "日本語", nav: "Main",
+    brand: "Tokyo Step-Free", tagline: "Tokyo by elevator", skip: "Skip to the map and the day", other_lang: "日本語", nav: "Main",
     nav_day: "My day", nav_now: "Stations near me now", nav_station: "Check a station", nav_closures: "Closures by date", nav_dev: "Open data", nav_about: "About",
     mt: "The Japanese version of this site is machine translated.",
     noscript: "This page builds your day on your own device, so it needs JavaScript. You can still read which elevators are closed on the closures page.",
 
     // ── first screen ──
-    h1: "See Tokyo by subway without stairs",
+    h1: "See Tokyo, even when an elevator is closed", why1: "In Tokyo, a closed elevator can end a trip on the platform.",
     lead: "Tell us your day and what you want to see. We plan the trip, and change it if an elevator is closed that day.",
     scope: "The day uses the Oedo Line, and only elevators to get up and down.",
     day_h: ({ d }) => `Your day, ${d}`,
     sum: ({ n, a, b }) => `${s_(n, "place")}, leave at ${a}, back at ${b}`,
     facts: ({ n, m }) => `${s_(n, "elevator ride")}, ${distEn(m)} on the street`,
-    try_day: ({ d }) => `What if an elevator is closed? See ${d}`, back_day: ({ d }) => `Go back to ${d}`,
+    try_day: ({ d }) => `What if an elevator is closed? See ${d}`, back_day: ({ d }) => `Go back to ${d}`, day_before: "See the day before",
     sample: "This is our example. Every part of it can change.",
 
     // ── the setup window ──
-    who: "For wheelchair users and parents with strollers. Answer 3 quick questions and get a day trip that uses only elevators in the subway.",
+    who: "For wheelchair users and parents with strollers. Answer 3 quick questions and get a day that uses only elevators in the subway.",
     ask: {
       plan: "Plan my day", example: "Show me an example", wait: "One moment", up: "Next place", down: "Previous place", cant: ({ d }) => `Can't be picked for ${d}`, steps: { day: "Your day", see: "What you want to see", stay: "Where you're staying" },
       n: ({ n, of }) => `Question ${n} of ${of}`, back: "Back", next: "Next", show: "Show my day", close: "Close this window",
@@ -60,16 +60,19 @@ export const T = {
       filter: "Show", free: "Step-free", all: ({ n }) => `All ${n}`, show_all: ({ n }) => `Show all ${n} places`, drop: ({ p }) => `Remove ${p}`, groups: { view: "Views", green: "Gardens and parks", temple: "Temples and shrines", museum: "Museums and a palace", shop: "Shopping and food" },
       acc: { "step-free": "Step-free way in", partly: "Partly step-free", "not-checked": "Step-free way in not confirmed" }, near: { akabanebashi: "Tokyo Tower", "aoyama-itchome": "Aoyama", "azabu-juban": "Azabu", daimon: "Hamamatsucho", "higashi-shinjuku": "Shinjuku, east side", "kokuritsu-kyogijo": "National Stadium, Sendagaya", roppongi: "Roppongi", "shinjuku-nishiguchi": "Shinjuku, northwest side", tochomae: "Shinjuku, west side, City Hall", "ueno-okachimachi": "Ueno", yoyogi: "Yoyogi, south of Shinjuku" }, shut: ({ d }) => `Not open on ${d}`,
       stay_h: "Where are you staying?", stay_tip: "Pick the station closest to your hotel. Your day starts and ends there.", dont: "I don't know yet", dont_more: ({ s }) => `Then we start at ${s} station. You can change it later.`,
-      closed: ({ a, b }) => `Elevator closed ${a} to ${b} that day`, time: "What time do you want to start?", gentle: "Avoid steep streets (over 8%)", gentle_note: "We can only check streets that have height data.", gentle_out: ({ places }) => `This leaves out ${list(places, "and")}: every street we know there is steeper than 8% in part.`, steep: "The street there is steeper than 8% in part",
-      no_shinjuku: "Staying near Shinjuku Station? We don't know the elevator way there. Tochomae and Shinjuku-nishiguchi are close.",
+      closed: ({ a, b }) => `Elevator closed ${a} to ${b} that day`, time: "What time do you want to start?", slow: "I need more time", slow_note: "We walk slower, and leave 30 minutes before an elevator closes.", ramp: "I need a ramp for the train", ramp_note: "We add 10 minutes before each train. That is our estimate, not Toei's.", gentle: "Avoid steep streets (over 8%)", gentle_note: "We can only check streets that have height data.", gentle_out: ({ places }) => `This leaves out ${list(places, "and")}: every street we know there is steeper than 8% in part.`, steep: "The street there is steeper than 8% in part",
+      weekdays: ({ mo }) => `In ${mo}, every closure on Toei's list is on a weekday.`, no_shinjuku: "Staying near Shinjuku Station? We don't have the elevator steps for it yet. Tochomae and Shinjuku-nishiguchi are close.",
       need_day: "Please pick a day first.", day_range: ({ a, b }) => `Please pick a day from ${a} to ${b}.`, need_place: "Please pick at least one place, or tap Pick for me.",
     },
     trip: { own: ({ d, places, s }) => `Your trip on ${d}: ${list(places, "and")}, starting from ${s} station.`, example: ({ d, places, s }) => `An example trip on ${d}: ${list(places, "and")}, starting from ${s} station.`, shared: ({ d, places, s }) => `Someone shared this trip on ${d}: ${list(places, "and")}, starting from ${s} station.` },
-    photo: "Photo:", photo_cut: "Cropped.", redo_short: "Change", more_notes: ({ n }) => `+${n} more`, full_map: "Full screen", full_close: "Close map", say_full: ({ on }) => (on ? "The map fills the screen." : "The map is small again."), around: ({ s }) => `Closed elevator avoided at ${s}`, guide: {
+    photo: "Photo:", photo_cut: "Cropped.", redo_short: "Change", more_notes: ({ n }) => `+${n} more`, notes_show: "Show details", notes_hide: "Hide details", full_map: "Full screen", full_close: "Close map", say_full: ({ on }) => (on ? "The map fills the screen." : "The map is small again."), around: ({ s }) => `Closed elevator avoided at ${s}`, guide: {
       start: "Start directions", start_note: ({ n }) => `${n} steps with pictures, maps and voice`, print_busy: "Preparing the pages", say_staff: "To show to the station staff", say_shut: "If an elevator is closed when you get there", say_wc: "If you need a restroom", n: ({ n, of }) => `Step ${n} of ${of}`, finish: "Finish", listen: "Listen", stop: "Stop", hint: "No sound? Check the volume and the silent switch.", none: "This device has no English voice stored on it.", silent: "No sound came. Check the volume and the silent switch, then tap Listen again.",
-      awake: "Your screen stays on.", staff: "Show this to staff", shut: "The elevator is closed", shut_h: "If the elevator is closed", shut_note: "We only know planned closures, not breakdowns.", other: ({ s, m }) => `Another station with an elevator way: ${s}, about ${distEn(m)} away in a straight line. Check there too.`, again: ({ s }) => `Plan again from ${s}`, wc: "Closest accessible restrooms", shut_ask: "Ask staff for a way without stairs",
+      awake: "Your screen stays on.", staff: "Show this to staff", shut: "The elevator is closed", shut_h: "If the elevator is closed", shut_note: "We only know planned closures, not breakdowns.", other: ({ s, m }) => `Another station with an elevator way: ${s}, about ${distEn(m)} away in a straight line. Check there too.`, again: ({ s }) => `Plan again from ${s}`, wc: "Closest accessible restrooms", shut_ask: "Ask staff for a way without stairs", end: "You're back. That's every elevator for today.", where_q: "Are you on the street or on the platform?", where_street: "On the street", where_platform: "On the platform",
+      escape: ({ t, p, s, a }) => `Take the train at ${t} from platform ${p} to ${s}. You get there at ${a}, and no closure is listed for its elevators then.`, escape_none: "We found no later train to a station with open elevators. Stay with the staff.", escape_first: "First show the card to the staff. They may have another elevator.",
+      toei_call: "Questions about travel today: Toei Customer Center, 9:00 to 20:00, every day.", toei_ja: "Japanese", toei_en: "English and other languages", ours: "For questions about this app, write to us, not to Toei.",
+      keep_h: "Keep this day on your phone?", keep: "The signal can drop deep in a station.",
       train: ({ a, b, n, s }) => `Take the train at ${a} from platform ${n}. Get off at ${s} at ${b}.`, down: ({ n, p }) => `${n > 1 ? `Take ${n} elevators` : "Take the elevator"} to platform ${p}.`, up: ({ n }) => `${n > 1 ? `Take ${n} elevators` : "Take the elevator"} to the street.`, car: "Ask staff for a ramp if you want one.", board: "Get on the train", stay: ({ a, b }) => `You have from ${a} to ${b} here.`, change: ({ t, n }) => `Change at ${t} to platform ${n}.`,
-      show: "Show me", again_: "Play again", front: "Front", ground: "Height along the way", updown: ({ up, down }) => `Up ${up} m, down ${down} m`, toward_: ({ p }) => `On the way to ${p}`, wc_one: "Accessible restroom near here", board2: "Get on the second train", lift_there: ({ s }) => `Elevator at ${s}`,
+      show: "Show me", again_: "Play again", front: "Front", ground: "Height along the way", updown: ({ up, down }) => `Up ${up} m, down ${down} m`, toward_: ({ p }) => `On the way to ${p}`, wc_one: "Accessible restroom near here", board2: "Get on the second train", lift_there: "Elevator when you get off",
       f: { far: "Distance", time: "About", steep: "Steepest", leaves: "Leaves", platform: "Platform", arrives: "Arrives", go_in: "Go in at", lifts: "Elevators", outside: "Outside at", from: "From platform", to: "To platform", until: "Stay until", open: "Open", fee: "Adult ticket" },
       toward: ({ p, s }) => (s ? `Platform ${p}. Next stop: ${s}` : `Platform ${p}`), get_in: ({ c, d }) => `Car ${c}, door ${d}`, train_alt: ({ c, d }) => (c ? `A train of eight cars. Car ${c}, door ${d} is marked.` : "A train of eight cars."), map_alt: ({ a, b }) => `Map of the way from ${a} to ${b}. The same way is in words below.`,
       door: ({ c, d }) => `Wait at car ${c}, door ${d}. The step there is 3 cm or less and the gap 7 cm or less, says Toei's chart of March 2020.`, no_door: "Every door here has a bigger step or gap, says Toei's chart of March 2020. Ask the staff for a ramp before the train comes.",
@@ -84,7 +87,7 @@ export const T = {
     // ── date strip ──
     strip_h: "Pick your date", strip_hint: "The mark under a date shows what closed elevators do to your day.", strip_prev: "Earlier dates", strip_next: "Later dates", strip_other: "Another date", today: "Today", tomorrow: "Tomorrow",
     strip: { same: "Same day", moved: "Day changes", lost: "A place is lost", unknown: "Not known yet", "closed-day": "A place is shut" },
-    strip_say: {
+    strip_say: { unknown_month: "Closure dates are not published yet.",
       same: ({ d }) => `${d}. Your day stays the same.`, moved: ({ d }) => `${d}. A closed elevator changes your day.`, lost: ({ d }) => `${d}. A closed elevator takes a place out of your day.`,
       unknown: ({ d }) => `${d}. Closure dates are not published yet.`, "closed-day": ({ d }) => `${d}. One of your places is not open.`,
     },
@@ -108,11 +111,11 @@ export const T = {
       long: ({ s }) => `An elevator at ${s} is closed for long works, with no end date given. We plan around the station.`,
       unmatched: ({ s }) => `Toei lists a closed elevator at ${s} that we can't find in the station data. To be safe, we treat the whole station as closed in those hours.`,
     },
-    margin: ({ b, t }) => `Toei says work can run past ${b}. We wait until ${t} before we use these elevators.`,
+    margin: ({ b, t }) => `Toei says work can run past ${b}. We wait until ${t} before we use these elevators. We also stop using an elevator 15 minutes before it closes, in case your train is late.`,
     proof: "See Toei's own list", checked: ({ d }) => `We last checked Toei's list on ${d}.`,
     planned_only: "These are planned closures. A breakdown on the day is not in the list, so look at the notices at the station.",
     ghost: "Dashed line: the way before your last change.",
-    both_h: "Why this order?", col_open: "If every elevator were open", col_day: ({ d }) => `Your plan on ${d}`, toei: "Toei runs this subway line.", moved_tag: "Moved", new_tag: "New", lost_tag: "Not today",
+    what_changed: "See what changed", pin_shut: ({ a, b }) => `Closed ${a} to ${b}`, extra_time: "This day has extra time: slower walks, and 30 minutes before an elevator closes.", ramp_time: "This day has 10 minutes before each train for a ramp. That is our estimate, not Toei's.", both_h: "Why this order?", col_open: "If every elevator were open", col_day: ({ d }) => `Your plan on ${d}`, toei: "Toei runs this subway line.", moved_tag: "Moved", new_tag: "New", lost_tag: "Not today",
 
     // ── map ──
     map_label: "Map of your day. The same day is written out in the list.", zoom_in: "Zoom in", zoom_out: "Zoom out", whole_day: "Show the whole day", map_two: "Use two fingers to move the map",
@@ -124,7 +127,7 @@ export const T = {
     poor: ({ min }) => `But you would have ${durEn(min)} with nothing planned.`, poor_late: ({ t }) => `Another order brings you back at ${t}.`, cant_add: ({ p }) => `${p} doesn't fit with your other places.`, instead: ({ p, t }) => `In place of ${p}, back at ${t}`, today_from: ({ t }) => `It is already later, so the day starts at ${t}.`,
     wc_h: "Accessible restrooms close by", wc_trains: "Open while trains run", st_closures: "Closed elevators here, by date", st_none_listed: "No closure is listed here in the months we have.", now_trains: "Where the trains are now", now_other: "Another station", print_btn: "Print the directions", photo_of: ({ p }) => `Restroom at ${p}`,
     legend_h: "What the marks mean",
-    legend: { stop: "Your places, in order", line: "Oedo Line", elevator: "Street elevator you use", closed: "Closed on your date", unknown: "Closure dates not published", nopath: "We don't know the way inside", walk: "Walk avoiding stairs", unsure: "Walk we are less sure of", restroom: "Accessible restroom", train: "Train right now", faded: "No elevator way by the Oedo Line at this hour" },
+    legend: { stop: "Your places, in order", line: "Oedo Line", elevator: "Street elevator you use", closed: "Closed on your date", unknown: "Closure dates not published", nopath: "No steps from us yet", walk: "Walk avoiding stairs", unsure: "Walk we are less sure of", restroom: "Accessible restroom", train: "Train right now", faded: "No elevator way by the Oedo Line at this hour" },
     pin_place: ({ p, i, t }) => `Stop ${i + 1}: ${p}, arrive ${t}`, pin_station: ({ s }) => `${s} Station. Open it to see inside.`, pin_add: ({ p }) => `${p}. Add it to your day.`, pin_exit: ({ s, e }) => `Street elevator, ${s}, ${exitEn(e)}`,
     describe_btn: "Describe this map", describe_h: "This map in words", close: "Close",
 
@@ -147,7 +150,7 @@ export const T = {
       closed: ({ from, to, a, b }) => `Elevator from ${from} to ${to}. Closed ${a} to ${b}. The way stops here.`,
     },
     level: ({ n }) => (n >= 0 ? "the street" : n > -1 ? "just below the street" : Number.isInteger(n) ? `floor B${-n}` : `between B${Math.floor(-n)} and B${Math.ceil(-n)}`),
-    slope_unknown: "The station data doesn't show slopes.", below: ({ e }) => `This way starts below the street, at ${exitEn(e)}. The data doesn't show how to get there from the street, so check before you go.`,
+    slope_unknown: "We don't show slopes inside this station yet.", below: ({ e }) => `This way starts below the street, at ${exitEn(e)}. The data doesn't show how to get there from the street, so check before you go.`,
     unlisted: ({ s }) => `One elevator at ${s} is not in the Toei list. Someone else may run it, so we can't see when it closes.`,
     cut_label: ({ s }) => `Drawing of the way through ${s} Station. The same way is written out below.`, cut_note: "Simple drawing. Heights are not to scale.", cut_open: ({ s }) => `See inside ${s}`, cut_text: "Your way through the station", cut_follow: ({ n }) => `Follow the white line from 1 to ${n}. The list explains each number.`, cut_breaks: ({ n }) => `The way stops at ${n}, because that elevator is closed.`, way_in: "Street to train", way_out: "Train to street",
     door: ({ list: xs }) => `Wait at ${list(xs.map(([c, n]) => `car ${c}, door ${n}`), "or")}.`, door_why: ({ mo }) => `Toei treated the platform there to make the gap smaller (Toei chart, ${mo}).`, door_none: ({ s, mo }) => `At ${s}, no door meets Toei's target for a small gap (Toei chart, ${mo}). Ask station staff for a ramp.`, door_unknown: "We don't know the gap between train and platform here. Ask station staff.",
@@ -163,7 +166,7 @@ export const T = {
     acc: { "step-free": "Step-free way in, says an official source", partly: "Partly step-free, says an official source", "not-checked": "Step-free way in not confirmed" },
     site: "Official site", acc_page: "Access page", free: "Free", yen: ({ n }) => `¥${n.toLocaleString("en-US")}`, open: ({ a, b }) => `Open ${a} to ${b}`, no_hours: "Opening hours not confirmed.", shut_on: ({ d }) => `Closed on ${d}`, unsure_on: ({ d }) => `Its official site doesn't confirm that it opens on ${d}.`,
     no_way: ({ p, t }) => `No elevator way to ${p} by the Oedo Line until ${t}.`, other_station: ({ s, p }) => `${s} (Tokyo Metro) may be closer to ${p}. We have no elevator closure dates for it.`,
-    wc_place: "Accessible restroom here, says an official source", wc_near: ({ m }) => (m < 15 ? "Accessible restroom right here" : `Accessible restroom ${distEn(m)} away`), wc_none: "No accessible restroom found nearby in the city's data.", wc_hours: ({ a, b }) => `Open ${a} to ${b}`, wc_all: "Open all day", wc_bed: "Adult changing bed", wc_ostomy: "Ostomy sink", wc_baby: "Diaper table", wc_photo: ({ mo }) => `Photo from the city's data, ${mo}`, wc_busy: "We can't see if it is free right now.",
+    wc_place: "Accessible restroom here, says an official source", wc_year: ({ y }) => `checked in ${y}`, first_map: ({ n }) => `Blue: ${n} stations with our elevator steps. White: other Oedo Line stations, with Toei's list only.`, wc_near: ({ m }) => (m < 15 ? "Accessible restroom right here" : `Accessible restroom ${distEn(m)} away`), wc_none: "No accessible restroom found nearby in the city's data.", wc_hours: ({ a, b }) => `Open ${a} to ${b}`, wc_all: "Open all day", wc_bed: "Adult changing bed", wc_ostomy: "Ostomy sink", wc_baby: "Diaper table", wc_photo: ({ mo }) => `Photo from the city's data, ${mo}`, wc_busy: "We can't see if it is free right now.",
 
     // ── play with the route ──
     act: { earlier: "Earlier", later: "Later", longer: "Stay longer", shorter: "Shorter", swap: "Swap", remove: "Remove", add: "Add a place", best: "Use the best order", undo: "Undo", more: "Change this stop" },
@@ -176,7 +179,7 @@ export const T = {
     ready_h: "Ready days", ready_use: "Show this day", ready_sum: ({ n, b }) => `${s_(n, "place")}, back at ${b}`,
 
     // ── places that did not fit ──
-    out_h: "Not in this day", out: { "closed-day": "Closed on this date.", "unsure-day": "Its official site doesn't confirm that it opens on this date.", steep: "Every street we know to it has a part steeper than 8%, and you asked to avoid those.", "no-path": "We have no full elevator way to a station near it.", "no-fit": "It doesn't fit with your other places.", closed: ({ s, b }) => `The elevators at ${s} are closed until ${b}.` },
+    out_h: "Not in this day", out: { "closed-day": "Closed on this date.", "unsure-day": "Its official site doesn't confirm that it opens on this date.", steep: "Every street we know to it has a part steeper than 8%, and you asked to avoid those.", "no-path": "We don't have the elevator steps for a station near it yet.", "no-fit": "It doesn't fit with your other places.", closed: ({ s, b }) => `The elevators at ${s} are closed until ${b}.` },
     fix_h: "Ways to make it fit", fix: { early: ({ t }) => `Leave at ${t}`, day: ({ d }) => `Go on ${d}`, swap: "Swap it", stay: ({ s, a, b }) => `Leave ${s} by ${a}, or stay near it until ${b}` },
 
     // ── empty, loading, offline, error and odd dates ──
@@ -189,24 +192,28 @@ export const T = {
     unpub_h: "Not known yet", unpub: ({ mo }) => `Toei hasn't published the closures for ${mo} yet. Dates come out month by month.`, unpub_do: "You can plan the day now. Open your link again when the dates are out.", unpub_try: ({ mo }) => `See a month with dates: ${mo}`,
 
     // ── the four elevator states ──
-    state: { ok: "No closure listed", closed: "Closed on this date", "not-published": "Closure dates not published yet", "no-path": "We don't know the way", uncovered: "Not in Toei's list" },
+    state: { ok: "No closure listed", closed: "Closed on this date", "not-published": "Closure dates not published yet", "no-path": "We don't have the steps yet", uncovered: "Not in Toei's list" },
     state_more: {
       ok: "The data has a full elevator way from the street to the platform, and Toei lists no closure that day.", closed: "Toei plans to close an elevator here on this date.",
-      "not-published": "The data has a full elevator way from the street to the platform. We can't say yet which days it is closed.", "no-path": "The data has no full elevator way from the street to the platform. There may be one, so ask Toei staff. We never send you this way.", uncovered: "Another railway runs the station or its elevators. We can't see when they close, so ask station staff.",
+      "not-published": "The data has a full elevator way from the street to the platform. We can't say yet which days it is closed.", "no-path": "Toei says every station has one elevator route. We don't have the steps for this station yet, so our plans don't use it. Ask Toei staff for the way.", uncovered: "Another railway runs the station or its elevators. We can't see when they close, so ask station staff.",
     },
     not_listed: "Not in the Toei list", st_uncovered: ({ s }) => `${s} is not in Toei's elevator list, because another railway runs the station or its elevators. We can't see when they close. Ask station staff.`, net_uncovered: ({ n, s }) => `${n} station numbers are not in Toei's list, because another railway runs the station or its elevators: ${s}. We can't see when they close.`,
 
     // ── check a station ──
     st_h: "Is an elevator closed at my station?", st_lead: "Pick any Toei subway station and a date.", st_find: "Station name or number", st_none: "No Toei station has that name. JR and Tokyo Metro stations are not here.", st_pick: "Pick a station", st_pick_exit: "Pick an exit", st_outside: "Outside those hours: ",
+    st_toei: "Toei says every station has one elevator route. We don't have the steps for this station yet.", st_toei_exit: ({ xs }) => `Toei's list names the elevator at ${list(xs, "and")}.`, st_lifts_h: "Toei's elevators here, from the street down", st_lifts_note: "These are all the elevators on Toei's list for this station. We don't have the steps between them.", st_lift_shut: ({ a, b }) => `Closed ${a} to ${b}`, st_translated: "Translated by us. The Japanese is Toei's.",
+    // slopes and widths inside a station, from the ministry's data: lo and hi in percent or meters, as the ministry sorts them
+    inside_slope: ({ lo, hi }) => (hi ? `The steepest ramp inside is over ${lo}%, up to ${hi}%.` : "No slope is recorded inside on this way."), inside_width: ({ lo, hi }) => (hi === 1 ? "The narrowest passage is recorded as under 1 m. Check it against your width." : hi ? `The narrowest passage is ${lo} to ${hi} m wide.` : `Every passage is ${lo} m wide or more.`), inside_step: "No step is recorded.", inside_end: "The last meters to the street are not in this data.",
+    inside_src: "Slopes and widths come from the land ministry's station data. Nobody has measured them for us.", inside_link: "See the ministry's data", door_note: "We don't know when the street door at exit A1 is open. Ask the station staff before you rely on it.",
     st_name: ({ s }) => `${s} Station`, st_line: { A: "Asakusa Line", I: "Mita Line", S: "Shinjuku Line", E: "Oedo Line" }, st_date: "Date",
     st_answer: ({ e, n, min }) => `Use ${exitEn(e)}. It is ${s_(n, "elevator")} and about ${durEn(min)} from the street to the platform.`, st_only: ({ e }) => `In the data, ${exitEn(e)} is the only full elevator way in.`,
-    st_clear: ({ s, d }) => `Toei lists no elevator closure at ${s} on ${d}.`, st_clear_note: "The list shows planned daytime closures only. It doesn't tell you if the station has elevators everywhere.", st_closed: ({ s, d, a, b }) => `At ${s} on ${d}, elevators are closed ${a} to ${b}.`, st_blocked: ({ t }) => `Until about ${t}, the data shows no elevator way between the street and the platform here.`, st_open_way: ({ e }) => `You can still use ${exitEn(e)}.`, st_cant_tell: "We have no map of the inside of this station, so we can't say if another elevator helps. Ask station staff.",
+    st_clear: ({ s, d }) => `Toei lists no elevator closure at ${s} on ${d}.`, st_clear_note: "The list shows planned daytime closures only.", st_closed: ({ s, d, a, b }) => `At ${s} on ${d}, elevators are closed ${a} to ${b}.`, st_blocked: ({ t }) => `Until about ${t}, the data shows no elevator way between the street and the platform here.`, st_open_way: ({ e }) => `You can still use ${exitEn(e)}.`, st_cant_tell: "We don't know yet if another elevator helps here. Ask station staff.",
     st_unknown: ({ mo }) => `Toei hasn't published the closures for ${mo} yet.`, st_which: "Which elevator", st_onroute: "On the station's main elevator way", st_offroute: "Not on the station's main elevator way", st_floors: ({ from, to }) => `Floors ${from} to ${to}`,
-    st_next: ({ d, a, b }) => `Next listed closure: ${d}, ${a} to ${b}`, st_next_none: ({ mo }) => `No more closures listed here through ${mo}.`, st_month: ({ mo }) => `All closures here in ${mo}`, st_near: "Places near this station", st_plan: ({ s }) => `Start a day from ${s}`, st_save: "Copy the link to this station", st_q: ({ s }) => `Is ${s} Station wheelchair accessible?`,
+    st_next: ({ d, a, b }) => `Next listed closure: ${d}, ${a} to ${b}`, st_next_none: ({ mo }) => `After this date, no closure is listed here through ${mo}.`, st_month: ({ mo }) => `All closures here in ${mo}`, st_near: "Places near this station", st_plan: ({ s }) => `Start a day from ${s}`, st_save: "Copy the link to this station", st_q: ({ s }) => `Is ${s} Station wheelchair accessible?`,
 
     // ── I'm in Tokyo now ──
     now_h: "Stations near me now", now_where: "Which station?", now_locate: "Find the closest one", now_private: "Your location stays on this device.", now_time: ({ t }) => `It is ${t} in Tokyo.`, now_near: ({ s, m, e }) => `${s} is closest: ${distEn(m)} in a straight line to the elevator at ${exitEn(e)}.`,
-    now_ok: ({ e, min }) => `Go in at ${exitEn(e)}. It takes about ${durEn(min)} to reach the platform by elevator.`, now_closed: ({ s, b, t }) => `The elevators you need at ${s} are closed until ${b}. Work can run late, so count on ${t}.`, now_else: ({ s, m }) => `Try ${s}, ${distEn(m)} away in a straight line. No closure is listed there now.`, now_plan: "Plan the rest of today from here", now_walk: "Places you can reach on the street from here", now_else_none: "We found no other Oedo Line station close by. Ask station staff for another way.",
+    now_ok: ({ e, min }) => `Go in at ${exitEn(e)}. It takes about ${durEn(min)} to reach the platform by elevator.`, now_closed: ({ s, b, t }) => `The elevators you need at ${s} are closed until ${b}. Work can run late, so count on ${t}.`, now_closing: ({ s, a, t }) => `The elevators you need at ${s} close at ${a}. That is too soon to count on them, so wait until about ${t} or use another station.`, now_else: ({ s, m }) => `Try ${s}, ${distEn(m)} away in a straight line. No closure is listed there now.`, now_plan: "Plan the rest of today from here", now_walk: "Places you can reach on the street from here", now_else_none: "We found no other Oedo Line station close by. Ask station staff for another way.",
     now_next: "Next trains you can reach by elevator", now_train: ({ t, s, n }) => `${t} toward ${s}, platform ${n}`, now_in: ({ min }) => `in ${durEn(min)}`, now_none: "No more trains tonight that you can reach by elevator.", now_first: ({ t }) => `The first one tomorrow leaves at ${t}.`,
     live: ({ t }) => `Live trains, read at ${t}`, live_between: ({ s, s2 }) => `Between ${s} and ${s2}`, live_at: ({ s }) => `At ${s}`, live_delay: ({ min }) => `${min} min late`, live_ok: "On time", live_note: "Toei gives the station or the stretch between two stations, not the exact spot.", timetable: "From the timetable",
 
@@ -227,7 +234,7 @@ export const T = {
     foot: "Public transport data in this app comes from the Public Transportation Open Data Center and is based on data provided by the operators. Its accuracy and completeness are not guaranteed. Please do not contact the operators about this app.", unofficial: "This is not an official Toei service.", fetched: ({ d }) => `Data from ${d}`,
 
     // ── card for station staff: the card is always Japanese, this is what it means ──
-    card_btn: "Card to show staff", card_h: "Show this to station staff", card_mean: "It says", card_next: "Another card", card_note: "The Japanese on the card is machine translated.",
+    card_btn: "Card to show staff", card_h: "Show this to station staff", card_mean: "It says", card_next: "Another card", card_note: "The Japanese on the card is machine translated.", card_reply_h: "Staff can tap an answer", card_reply: { yes: "Yes", no: "No", come: "Staff will take you", wait: "Please wait" },
     card: { elevator: ({ s }) => `Excuse me. I can't use stairs. Where is the elevator from the street into ${s} Station?`, exit: ({ e }) => `Excuse me. I can't use stairs. Please show me where the elevator to ${exitEn(e)} is.`, platform: ({ s, line }) => `Excuse me. I'm going to ${s} by train${onEn(line)}. I can't use stairs. Please show me the elevator to the right platform.`, ramp: ({ s, line }) => `Excuse me. I'm going to ${s} by train${onEn(line)}. Could you please get a ramp ready for me to get on and off?`, closed: "Excuse me. This elevator is closed. Is there a way without stairs or escalators?", restroom: "Excuse me. Where is the accessible restroom?" },
 
     // ── share, save, print ──
@@ -264,7 +271,7 @@ export const T = {
     // ── short answers under the map, in the words people search with ──
     qa_h: "Short answers",
     qa: {
-      wheelchair: { q: "Is the Tokyo subway wheelchair accessible?", a: ({ n }) => `It depends on the station and the day. On this map, ${s_(n, "Oedo Line station")} have a full elevator way from the street to the platform in the official data. Some places you visit are only partly step-free, and we say which.` },
+      wheelchair: { q: "Is the Tokyo subway wheelchair accessible?", a: ({ n }) => `Toei says every one of its stations has one elevator route from the street to the platform. We give the full steps for ${s_(n, "Oedo Line station")} and check them against the closure dates. Some places you visit are only partly step-free, and we say which.` },
       stroller: { q: "Can I take a stroller on the Tokyo subway?", a: "Use the same route as a wheelchair: elevators all the way. The route has no stairs inside the stations." },
       where: { q: "Which exit has the elevator?", a: ({ n, of }) => `At ${n} of these ${of} stations, only one exit has a full elevator way in the data. Tap a station and we show you that exit on the map.` },
       closed: { q: "When are Tokyo subway elevators closed?", a: ({ mo, a, b }) => `Toei closes elevators for inspection and other work, on different days for different stations. In ${mo}, every daytime closure on the list is from ${a} to ${b}. We know this for Toei only, not for Tokyo Metro or JR.` },
@@ -272,22 +279,22 @@ export const T = {
   },
 
   ja: {
-    brand: "Tokyo Step-Free", skip: "地図と予定へ進む", other_lang: "English", nav: "メインメニュー",
-    nav_day: "一日の予定", nav_now: "近くの駅のいま", nav_station: "駅を調べる", nav_closures: "停止日一覧", nav_dev: "オープンデータ", nav_about: "このサイトについて",
+    brand: "Tokyo Step-Free", tagline: "エレベーターで行く東京", skip: "地図と予定へ進む", other_lang: "English", nav: "メインメニュー",
+    nav_day: "一日の予定", nav_now: "近くの駅の運行・点検状況", nav_station: "駅を調べる", nav_closures: "停止日一覧", nav_dev: "オープンデータ", nav_about: "このサイトについて",
     mt: "この日本語は機械翻訳です。",
     noscript: "このページは端末の中で予定を作るため、JavaScriptが必要です。エレベーターの停止日は「停止日一覧」のページでも読めます。",
 
-    h1: "階段を使わず、地下鉄で東京へ",
+    h1: "エレベーターが止まる日も、東京をめぐる", why1: "エレベーターが止まると、ホームから先へ進めなくなることがあります。",
     lead: "出かける日と見たい場所を選ぶと、予定ができます。エレベーターが止まる日は、それに合わせて変わります。",
     scope: "移動は大江戸線です。上り下りにはエレベーターだけを使います。",
     day_h: ({ d }) => `${d}の予定`,
-    sum: ({ n, a, b }) => `${n}か所、${a}出発、${b}帰着`,
-    facts: ({ n, m }) => `エレベーター${n}回、屋外の移動${distJa(m)}`,
-    try_day: ({ d }) => `エレベーターが止まる日は？ ${d}を見る`, back_day: ({ d }) => `${d}に戻る`,
+    sum: ({ n, a, b }) => `${n}か所、${a}出発、${b}ごろ戻ります`,
+    facts: ({ n, m }) => `エレベーターを${n}回利用、屋外の移動${distJa(m)}`,
+    try_day: ({ d }) => `エレベーターが止まる日は？ ${d}を見る`, back_day: ({ d }) => `${d}に戻る`, day_before: "前の日の予定を見る",
     sample: "これは一例です。どこでも変えられます。",
 
     // ── the setup window ──
-    who: "車いすの方、ベビーカーの方へ。3つの質問に答えると、地下鉄の駅でエレベーターだけを使う一日の予定ができます。",
+    who: "車いすやベビーカーをご利用の方へ。3つの質問に答えると、駅でエレベーターだけを使う一日の予定ができます。",
     ask: {
       plan: "予定を作る", example: "例を見る", wait: "少しお待ちください", up: "次の場所", down: "前の場所", cant: ({ d }) => `${d}は選べません`, steps: { day: "出かける日", see: "見たい場所", stay: "泊まる場所の近くの駅" },
       n: ({ n, of }) => `質問 ${n}／${of}`, back: "戻る", next: "次へ", show: "予定を見る", close: "この画面を閉じる",
@@ -298,16 +305,19 @@ export const T = {
       filter: "表示", free: "段差なし", all: ({ n }) => `すべて（${n}）`, show_all: ({ n }) => `${n}か所すべてを見る`, drop: ({ p }) => `${p}を外す`, groups: { view: "展望", green: "庭園と公園", temple: "寺と神社", museum: "美術館・博物館・宮殿", shop: "買い物と食事" },
       acc: { "step-free": "段差のない入口あり", partly: "一部のみ段差なし", "not-checked": "段差のない入口は未確認" }, near: { akabanebashi: "東京タワー", "aoyama-itchome": "青山", "azabu-juban": "麻布", daimon: "浜松町", "higashi-shinjuku": "新宿の東側", "kokuritsu-kyogijo": "国立競技場、千駄ヶ谷", roppongi: "六本木", "shinjuku-nishiguchi": "新宿の北西側", tochomae: "新宿の西側、都庁", "ueno-okachimachi": "上野", yoyogi: "代々木、新宿の南" }, shut: ({ d }) => `${d}は休み`,
       stay_h: "どこに泊まりますか", stay_tip: "宿にいちばん近い駅を選んでください。この駅から出発し、この駅に戻ります。", dont: "まだ分からない", dont_more: ({ s }) => `${s}駅から出発します。あとで変えられます。`,
-      closed: ({ a, b }) => `この日は${a}～${b}にエレベーター停止`, time: "何時に出発しますか", gentle: "急な坂を避ける（8%超）", gentle_note: "高さのデータがある道だけ確認できます。", gentle_out: ({ places }) => `次の場所は外れます：${places.join("、")}。分かっている道すべてに8%を超える坂があります。`, steep: "途中に8%を超える坂あり",
-      no_shinjuku: "新宿駅の近くに泊まる場合：新宿駅はエレベーターだけの経路が分からないため、選べません。都庁前駅と新宿西口駅が近くです。",
+      closed: ({ a, b }) => `この日は${a}～${b}にエレベーター停止`, time: "何時に出発しますか", slow: "ゆっくり移動したい", slow_note: "移動時間を長めにし、停止の30分前からそのエレベーターを使いません。", ramp: "乗車時にスロープが必要", ramp_note: "電車ごとに10分の余裕を加えます。このサイトの見積もりで、都営地下鉄の案内ではありません。", gentle: "急な坂を避ける（8%超）", gentle_note: "高さのデータがある道だけ確認できます。", gentle_out: ({ places }) => `次の場所は外れます：${places.join("、")}。分かっている道すべてに8%を超える坂があります。`, steep: "途中に8%を超える坂あり",
+      weekdays: ({ mo }) => `${mo}の停止予定は、すべて平日です。`, no_shinjuku: "新宿駅の近くに泊まる場合：新宿駅の詳しい道順はまだないため、選べません。都庁前駅と新宿西口駅が近くです。",
       need_day: "先に日付を選んでください。", day_range: ({ a, b }) => `${a}から${b}までの日付を選んでください。`, need_place: "1か所以上選ぶか、「おまかせで選ぶ」を押してください。",
     },
     trip: { own: ({ d, places, s }) => `${d}の予定：${places.join("、")}。${s}駅から出発します。`, example: ({ d, places, s }) => `${d}の予定の例：${places.join("、")}。${s}駅から出発します。`, shared: ({ d, places, s }) => `${d}の共有された予定：${places.join("、")}。${s}駅から出発します。` },
-    photo: "写真：", photo_cut: "一部を切り抜いています。", redo_short: "変える", more_notes: ({ n }) => `ほか${n}件`, full_map: "全画面", full_close: "地図を閉じる", say_full: ({ on }) => (on ? "地図を画面いっぱいに表示しました。" : "地図を元の大きさに戻しました。"), around: ({ s }) => `${s}駅の停止を避けています`, guide: {
+    photo: "写真：", photo_cut: "一部を切り抜いています。", redo_short: "変える", more_notes: ({ n }) => `ほか${n}件`, notes_show: "詳細を見る", notes_hide: "詳細を閉じる", full_map: "全画面", full_close: "地図を閉じる", say_full: ({ on }) => (on ? "地図を画面いっぱいに表示しました。" : "地図を元の大きさに戻しました。"), around: ({ s }) => `${s}駅の停止を避けています`, guide: {
       start: "案内を始める", start_note: ({ n }) => `全${n}手順。絵・地図・音声つき`, print_busy: "印刷の準備をしています", say_staff: "駅係員に見せる", say_shut: "着いたときにエレベーターが止まっていたら", say_wc: "トイレを探すとき", n: ({ n, of }) => `手順 ${n}／${of}`, finish: "終わる", listen: "音声で聞く", stop: "止める", hint: "音が出ないときは、音量と消音スイッチを確認してください。", none: "この端末には日本語の音声が入っていません。", silent: "音が出ませんでした。音量と消音スイッチを確認して、もう一度押してください。",
-      awake: "画面は消えません。", staff: "駅係員に見せる", shut: "エレベーターが止まっている", shut_h: "エレベーターが止まっているとき", shut_note: "分かるのは予定された停止だけで、故障は分かりません。", other: ({ s, m }) => `エレベーターで行ける別の駅：${s}駅（直線で約${distJa(m)}）。そちらの状況もご確認ください。`, again: ({ s }) => `${s}駅から計画し直す`, wc: "近くのバリアフリートイレ", shut_ask: "階段を使わない行き方を駅係員に聞く",
+      awake: "案内中は画面が消えないようにしています。", staff: "駅係員に見せる", shut: "エレベーターが止まっている", shut_h: "エレベーターが止まっているとき", shut_note: "分かるのは予定された停止だけで、故障は分かりません。", other: ({ s, m }) => `エレベーターで行ける別の駅：${s}駅（直線で約${distJa(m)}）。そちらの状況もご確認ください。`, again: ({ s }) => `${s}駅から計画し直す`, wc: "近くのバリアフリートイレ", shut_ask: "階段を使わない行き方を駅係員に聞く", end: "お疲れさまでした。きょうの移動はこれで終わりです。", where_q: "いま地上ですか、ホームですか。", where_street: "地上にいる", where_platform: "ホームにいる",
+      escape: ({ t, p, s, a }) => `${t}に${p}番線から出る電車で${s}駅へ。${a}に着きます。その時間、その駅のエレベーターに停止予定はありません。`, escape_none: "エレベーターを使える駅へ行く電車が、このあと見つかりません。駅係員のそばでお待ちください。", escape_first: "まず駅係員にカードを見せてください。ほかのエレベーターがあるかもしれません。",
+      toei_call: "きょうの移動について：都営交通お客様センター、9時～20時、年中無休。", toei_ja: "日本語", toei_en: "英語などの外国語", ours: "このアプリについては、都営交通ではなく、このサイトの運営者にご連絡ください。",
+      keep_h: "この予定を端末に保存しますか", keep: "駅の深い場所では、電波が届かないことがあります。",
       train: ({ a, b, n, s }) => `${n}番線から${a}の電車に乗ります。${b}に${s}駅で降ります。`, down: ({ n, p }) => `エレベーター${n > 1 ? `${n}基` : ""}で${p}番線へ行きます。`, up: ({ n }) => `エレベーター${n > 1 ? `${n}基` : ""}で地上へ出ます。`, car: "必要なときは、駅係員にスロープを頼めます。", board: "電車に乗る", stay: ({ a, b }) => `滞在は${a}から${b}までです。`, change: ({ t, n }) => `${t}に${n}番線へ乗り換えます。`,
-      show: "案内を見る", again_: "もう一度見る", front: "先頭", ground: "道の高低差", updown: ({ up, down }) => `上り${up}m、下り${down}m`, toward_: ({ p }) => `${p}へ向かう途中`, wc_one: "近くのバリアフリートイレ", board2: "2本目の電車に乗る", lift_there: ({ s }) => `${s}駅のエレベーター`,
+      show: "案内を見る", again_: "もう一度見る", front: "先頭", ground: "道の高低差", updown: ({ up, down }) => `上り${up}m、下り${down}m`, toward_: ({ p }) => `${p}へ向かう途中`, wc_one: "近くのバリアフリートイレ", board2: "2本目の電車に乗る", lift_there: "降りた所のエレベーター",
       f: { far: "距離", time: "所要時間", steep: "最大の坂", leaves: "発車", platform: "番線", arrives: "到着", go_in: "入る時刻", lifts: "エレベーター", outside: "地上に出る時刻", from: "いまの番線", to: "次の番線", until: "滞在は", open: "営業時間", fee: "大人料金" },
       toward: ({ p, s }) => (s ? `${p}番線　次は${s}` : `${p}番線`), get_in: ({ c, d }) => `${c}号車 ${d}番ドア`, train_alt: ({ c, d }) => (c ? `8両編成の電車。${c}号車${d}番ドアに印があります。` : "8両編成の電車。"), map_alt: ({ a, b }) => `${a}から${b}までの地図。同じ道順を下に文章で示しています。`,
       door: ({ c, d }) => `${c}号車${d}番ドアの位置で待ちます。段差3cm以下、すき間7cm以下です（都営地下鉄の2020年3月の資料による）。`, no_door: "このホームでは、どのドアも段差かすき間が大きめです（都営地下鉄の2020年3月の資料による）。電車が来る前に、駅係員にスロープを頼んでください。",
@@ -316,20 +326,20 @@ export const T = {
       change_h: ({ n }) => `都庁前駅で${n}番線へ乗り換える`, change_lift: ({ n, m }) => `エレベーター${n > 1 ? `${n}基` : ""}で別のホームへ移動します。全部で約${distJa(m)}です。`, change_flat: ({ m }) => `同じ階で、約${distJa(m)}先です。エレベーターは使いません。`, change_stay: "このホームで次の電車を待ちます。", off_at: ({ p }) => `${p}番線で降りる`, on_at: ({ p, s }) => `${p}番線で待つ${s ? `。次は${s}` : ""}`, lift_to: ({ f, up }) => `エレベーターで${f.replace(/^B(\d+)F?$/, "地下$1階")}へ${up ? "上がる" : "下りる"}`, plat: ({ p }) => `${p}番線`, change_alt: ({ a, b }) => `${a}番線から${b}番線までの図。同じ道順を下に文章で示しています。`, away: ({ m }) => `約${distJa(m)}先です。`,
       shut_day: ({ w, a, b }) => `この日の停止：${w}、${a}～${b}。予定の時刻は停止時間を避けています。`, last_in: ({ t }) => `最終入場 ${t}。`,
     },
-    offline_save: { save: "オフライン用に保存", busy: "保存しています", done: ({ d }) => `保存しました。インターネットなしで開けます。停止日の確認日：${d}。電車の現在位置には接続が必要です。`, fail: "保存できませんでした。接続を確認して、もう一度お試しください。" },
+    offline_save: { save: "オフライン用に保存", busy: "保存しています", done: ({ d }) => `保存しました。インターネットなしで開けます。停止日の確認日：${d}。列車走行位置には接続が必要です。`, fail: "保存できませんでした。接続を確認して、もう一度お試しください。" },
     trip_tip: "場所を押すと、順番を変えたり外したりできます。", kind: { own: "あなたの予定", example: "予定の例", shared: "共有された予定" }, redo: "答えを変える", clear: "消して自分の予定を作る", under: "1日の流れ",
 
     // ── date strip ──
     strip_h: "日付を選ぶ", strip_hint: "日付の下の印は、エレベーターの停止で予定がどう変わるかを示します。", strip_prev: "前の日付", strip_next: "次の日付", strip_other: "ほかの日付", today: "今日", tomorrow: "明日",
     strip: { same: "変更なし", moved: "予定が変わる", lost: "行けない場所あり", unknown: "未公表", "closed-day": "休みの場所あり" },
-    strip_say: {
+    strip_say: { unknown_month: "停止日はまだ公表されていません。",
       same: ({ d }) => `${d}。予定は変わりません。`, moved: ({ d }) => `${d}。エレベーターの停止で予定が変わります。`, lost: ({ d }) => `${d}。エレベーターの停止で、予定から外れる場所があります。`,
       unknown: ({ d }) => `${d}。停止日はまだ公表されていません。`, "closed-day": ({ d }) => `${d}。開いていない場所があります。`,
     },
     strip_busy: "ほかの日付を確認しています",
 
-    ok_lifts: ({ n, t }) => `この予定で行けます。${n > 1 ? `${n}か所すべて、` : ""}駅ではエレベーターのみ、${t}帰着。`, ok_day: ({ n, t }) => `この予定で行けます。${n > 1 ? `${n}か所すべて、` : ""}${t}帰着。`,
-    ok_part: ({ n, of, t }) => `${of}か所中${n}か所に行けます。${t}帰着。`, steep_sum: ({ p, pct }) => `${p}までに最大${pct}%の急坂`, steep_btn: "避ける", steep_did: "8%を超える坂道を外しました。", no_mark: "印がない日は、予定が変わりません。",
+    ok_lifts: ({ n, t }) => `${n > 1 ? `${n}か所すべて回れます` : "この予定で行けます"}。駅ではエレベーターだけを使い、${t}ごろ戻ります。`, ok_day: ({ n, t }) => `${n > 1 ? `${n}か所すべて回れます` : "この予定で行けます"}。${t}ごろ戻ります。`,
+    ok_part: ({ n, of, t }) => `${of}か所中${n}か所に行けます。${t}ごろ戻ります。`, steep_sum: ({ p, pct }) => `${p}までに最大${pct}%の急坂`, steep_btn: "避ける", steep_did: "8%を超える坂道を外しました。", no_mark: "印がない日は、予定が変わりません。",
     status: {
       same: "都営地下鉄の日程表に、この日の経路上の停止予定はありません。", moved: "エレベーターの停止に合わせて予定を変えました。", lost: "この日の予定に入らない場所が1つあります。",
       unknown: ({ mo }) => `${mo}の停止日はまだ公表されていません。予定は立てられますが、お出かけが近づいたらもう一度ご確認ください。`,
@@ -337,47 +347,47 @@ export const T = {
     },
     why: {
       at_place: (o) => shutJa(o, `（${o.p}へ行く駅）`), at_home: (o) => shutJa(o, "（出発して戻る駅）"), at_other: (o) => shutJa(o),
-      we_last: ({ p }) => `${p}を最後に回したので`, we_order: ({ p, j }) => `${p}を${j + 1}番目にしたので`, we_time: ({ p, t }) => `${p}に行く時刻を${t}にしたので`, we_station: ({ p, s2 }) => `${p}へは${s2}駅を使うので`, we_exit: ({ e }) => `別のエレベーターがある${exitJa(e)}から出るので`, we_trains: "それに合わせて電車を選んだので",
+      we_last: ({ p }) => `${p}を最後に回したので`, we_order: ({ p, j }) => `${p}を${j + 1}番目にしたので`, we_time: ({ p, t }) => `${p}に行く時刻を${t}にしたので`, we_station: ({ p, s2 }) => `${p}へは${s2}駅を使うので`, we_exit: ({ e }) => `別のエレベーターがある${exitJa(e)}から出るので`, we_trains: "停止の時間を避けて電車を選んだため",
       so_after: () => "、再開した後に着きます。", so_before: () => "、停止する前に離れます。", so_clear: () => "、その時間にこのエレベーターを使いません。",
       dropped: ({ p }) => `${p}は、その前後にも予定に入りません。ほかの場所に替えるか、別の日をお試しください。`,
       long: ({ s }) => `${s}駅のエレベーターが長期工事で止まっています。終了日は示されていないため、この駅を避けて計画します。`,
       unmatched: ({ s }) => `${s}駅で止まるエレベーターを、駅のデータと照合できません。安全のため、その時間は駅全体を使わない予定にしています。`,
     },
-    margin: ({ b, t }) => `作業は${b}を過ぎることがあると都営地下鉄が案内しています。このため、${t}まではこのエレベーターを使わない予定にしています。`,
+    margin: ({ b, t }) => `作業は${b}を過ぎることがあると都営地下鉄が案内しています。このため、${t}まではこのエレベーターを使わない予定にしています。電車が遅れることもあるため、停止の15分前からも使わない予定にしています。`,
     proof: "都営地下鉄の公式日程を見る", checked: ({ d }) => `公式日程の最終確認日：${d}`,
     planned_only: "予定された停止だけを載せています。当日の故障は分からないため、駅の掲示をご確認ください。",
     ghost: "破線：最後に変更する前の経路",
-    both_h: "この順番の理由", col_open: "エレベーターがすべて動く場合", col_day: ({ d }) => `${d}の予定`, toei: "都営地下鉄（Toei）はこの路線を運行しています。", moved_tag: "移動", new_tag: "追加", lost_tag: "この日は不可",
+    what_changed: "変わった点を見る", pin_shut: ({ a, b }) => `${a}～${b} 停止`, extra_time: "この予定は移動時間が長めで、停止の30分前からそのエレベーターを使いません。", ramp_time: "この予定は、スロープのために電車ごとに10分の余裕があります。都営地下鉄ではなく、このサイトの見積もりです。", both_h: "この順番の理由", col_open: "エレベーターがすべて動く場合", col_day: ({ d }) => `${d}の予定`, toei: "都営地下鉄（Toei）はこの路線を運行しています。", moved_tag: "移動", new_tag: "追加", lost_tag: "この日は不可",
 
     map_label: "一日の予定の地図。同じ内容を一覧でも読めます。", zoom_in: "拡大", zoom_out: "縮小", whole_day: "一日全体を表示", map_two: "地図は2本の指で動かせます",
-    menu: "メニュー", list_btn: "行き方を見る", map_btn: "地図", to_exit: ({ e }) => `${exitJa(e)}のエレベーター`, home_not: ({ t, was }) => `${t}帰着（変更前は${was}）`, home_at: ({ t }) => `${t}帰着`, t_not: ({ t, was }) => `${t}（${was}から変更）`,
+    menu: "メニュー", list_btn: "行き方を見る", map_btn: "地図", to_exit: ({ e }) => `${exitJa(e)}のエレベーター`, home_not: ({ t, was }) => `${t}に戻ります（変更前は${was}）`, home_at: ({ t }) => `${t}に戻ります`, t_not: ({ t, was }) => `${t}（${was}から変更）`,
     strip_tag: { moved: "停止を避けます", lost: "1か所 行けない", unknown: "停止日 未公表", "closed-day": "休みの場所あり" },
     did: { moved: ({ p, i, of }) => `${p}は${of}か所中${i + 1}番目になりました。`, stay: ({ p, min }) => `${p}の滞在は${durJa(min)}です。`, removed: ({ p }) => `${p}を予定から外しました。`, added: ({ p, i }) => `${p}を${i + 1}番目に入れました。`, swapped: ({ p, p2 }) => `${p}の代わりに${p2}を入れました。`, best: "見つかった中で一番よい順番です。", start: ({ t, s }) => `${t}に${s}駅を出発します。` },
     climb_none: "この道は高さのデータが一部ないため、坂の急さは分かりません。", entrance: ({ p }) => `この道の終点：${p}`, entrance_unsure: "この入口は確認できていません。事前にお問い合わせください。", crossings: ({ n }) => `道路の横断${n}か所`, street_lifts: ({ n }) => `道の途中のエレベーター${n}基`, steep_key: "坂が急な部分。しま模様は5%超、細かいしま模様は8%超",
-    poor: ({ min }) => `ただし、予定のない時間が${durJa(min)}できます。`, poor_late: ({ t }) => `別の順番なら${t}に戻れます。`, cant_add: ({ p }) => `${p}は、ほかの場所と一緒には回れません。`, instead: ({ p, t }) => `${p}の代わりに（${t}帰着）`, today_from: ({ t }) => `すでに時間が過ぎているため、${t}からの予定です。`,
+    poor: ({ min }) => `ただし、予定のない時間が${durJa(min)}できます。`, poor_late: ({ t }) => `別の順番なら${t}に戻れます。`, cant_add: ({ p }) => `${p}は、ほかの場所と一緒には回れません。`, instead: ({ p, t }) => `${p}の代わりに（${t}に戻ります）`, today_from: ({ t }) => `すでに時間が過ぎているため、${t}からの予定です。`,
     wc_h: "近くのバリアフリートイレ", wc_trains: "電車の運行時間中", st_closures: "この駅のエレベーター停止日", st_none_listed: "掲載中の月に、この駅の停止予定はありません。", now_trains: "いまの電車の位置", now_other: "ほかの駅", print_btn: "案内を印刷", photo_of: ({ p }) => `${p}のトイレ`,
     legend_h: "印の意味",
-    legend: { stop: "行く場所（順番）", line: "大江戸線", elevator: "使う地上エレベーター", closed: "選んだ日に停止", unknown: "停止日は未公表", nopath: "駅の中の経路は不明", walk: "階段を避けた経路", unsure: "確認が十分でない経路", restroom: "バリアフリートイレ", train: "いま走っている電車", faded: "この時間、大江戸線でエレベーターだけの経路なし" },
+    legend: { stop: "行く場所（順番）", line: "大江戸線", elevator: "使う地上エレベーター", closed: "選んだ日に停止", unknown: "停止日は未公表", nopath: "詳しい道順は未掲載", walk: "階段を避けた経路", unsure: "確認が十分でない経路", restroom: "バリアフリートイレ", train: "いま走っている電車", faded: "この時間、大江戸線でエレベーターだけの経路なし" },
     pin_place: ({ p, i, t }) => `${i + 1}番目：${p}、${t}到着`, pin_station: ({ s }) => `${s}駅。駅の中を見る`, pin_add: ({ p }) => `${p}。予定に追加`, pin_exit: ({ s, e }) => `${s}駅 ${exitJa(e)}の地上エレベーター`,
     describe_btn: "地図を言葉で説明", describe_h: "この地図の説明", close: "閉じる",
 
     clock: "時刻", play: "一日を見る", pause: "一時停止", next_stop: "次の場所", prev_stop: "前の場所",
-    clock_say: { street: ({ t, p }) => `${t}、${p}へ屋外を移動中`, inside: ({ t, s }) => `${t}、${s}駅の中`, train: ({ t, s }) => `${t}、${s}駅行きの電車の中`, place: ({ t, p }) => `${t}、${p}`, wait: ({ t, s }) => `${t}、${s}駅の近くで自由時間`, back: ({ t, s }) => `${t}、${s}駅に帰着` },
+    clock_say: { street: ({ t, p }) => `${t}、${p}へ屋外を移動中`, inside: ({ t, s }) => `${t}、${s}駅の中`, train: ({ t, s }) => `${t}、${s}駅行きの電車の中`, place: ({ t, p }) => `${t}、${p}`, wait: ({ t, s }) => `${t}、${s}駅の近くで自由時間`, back: ({ t, s }) => `${t}、${s}駅に戻りました` },
     play_note: "電車の動きは時刻表によるものです。",
 
-    list_h: "一日の流れ", start_at: "出発時刻", stay: "滞在時間", start_station: "出発・帰着する駅", settings: "出発時刻や駅を変える",
+    list_h: "一日の流れ", start_at: "出発時刻", stay: "滞在時間", start_station: "出発して戻る駅", settings: "出発時刻や駅を変える",
     leave: ({ t, s }) => `${t} ${s}駅を出発`, in_h: ({ s, e }) => `${s}駅の${exitJa(e)}から入る`, exit_h: ({ s, e }) => `${s}駅の${exitJa(e)}から出る`, street_exit: ({ e }) => `${exitJa(e)}のエレベーター`,
-    train: ({ a, b, n }) => `大江戸線 ${a}発 ${b}着、${n}番線`, change: ({ t, n }) => `都庁前駅に${t}着。${n}番線へ乗り換え`, same_station: ({ m, min }) => (m ? `電車には乗りません。道路${distJa(m)}、約${durJa(min)}。` : `電車には乗りません。道路で約${durJa(min)}（当サイトの目安）。`), street_to: ({ p }) => `${p}までの道`, hill: ({ pct, m }) => `最も急な所は${pct}%、5%を超える坂が${distJa(m)}。`, steepest: ({ pct }) => `最も急な所は${pct}%です。`, steepest_known: ({ pct }) => `分かっている範囲で、最も急な所は${pct}%です。残りは高さのデータがありません。`, steepest_none: "これらの道には高さのデータがありません。", total: ({ m, min }) => (m ? `道路は合計約${distJa(m)}、${min}分` : `道路は合計約${min}分`), long_day: ({ min }) => `${durJa(min)}の長い一日です。場所を1つ外すと短くなります。`, no_lunch: "この予定には昼食の時間がありません。食べ物を用意するか、場所を1つ外してください。", late_shut: ({ t }) => `${t}より前には出発できません。`, late_open: ({ t, was }) => `最初の場所が開く時刻に合わせて、${was}ではなく${t}に出発します。`,
-    until: ({ a, b }) => `${a}～${b}`, about: ({ min }) => `約${durJa(min)}`, elevators: ({ n }) => `エレベーター${n}回`,
+    train: ({ a, b, n }) => `大江戸線 ${a}発 ${b}着、${n}番線`, change: ({ t, n }) => `都庁前駅に${t}着。${n}番線へ乗り換え`, same_station: ({ m, min }) => (m ? `電車には乗りません。道路${distJa(m)}、約${durJa(min)}。` : `電車には乗りません。道路で約${durJa(min)}（当サイトの目安）。`), street_to: ({ p }) => `${p}までの道`, hill: ({ pct, m }) => `最も急な所は${pct}%、5%を超える坂が${distJa(m)}。`, steepest: ({ pct }) => `最も急な所は${pct}%です。`, steepest_known: ({ pct }) => `分かっている範囲で、最も急な所は${pct}%です。残りは高さのデータがありません。`, steepest_none: "これらの道には高さのデータがありません。", total: ({ m, min }) => (m ? `駅の外の移動は合計約${distJa(m)}（約${min}分）` : `駅の外の移動は合計約${min}分`), long_day: ({ min }) => `${durJa(min)}の長い一日です。場所を1つ外すと短くなります。`, no_lunch: "この予定には昼食の時間がありません。食べ物を用意するか、場所を1つ外してください。", late_shut: ({ t }) => `${t}より前には出発できません。`, late_open: ({ t, was }) => `最初の場所が開く時刻に合わせて、${was}ではなく${t}に出発します。`,
+    until: ({ a, b }) => `${a}～${b}`, about: ({ min }) => `約${durJa(min)}`, elevators: ({ n }) => `エレベーターを${n}回利用`,
     lunch: ({ t }) => `${t} この近くで昼食（1時間）`, spare: ({ min, p }) => `${durJa(min)}の余裕があります。${p}に長くいるか、休憩にどうぞ。`,
-    back_at: ({ t, s }) => `${t} ${s}駅に帰着`, last: ({ t, s }) => `両方の駅でエレベーターを使って帰れる最終電車は、${s}駅 ${t}発です。`, late: ({ t, s }) => `帰りの最終が近づいています：${s}駅 ${t}発`,
+    back_at: ({ t, s }) => `${t} ${s}駅に戻ります`, last: ({ t, s }) => `両方の駅でエレベーターを使って帰れる最終電車は、${s}駅 ${t}発です。`, late: ({ t, s }) => `帰りの最終が近づいています：${s}駅 ${t}発`,
 
     step: {
       elevator: ({ from, to }) => `エレベーター：${from}から${to}へ`, walk: ({ m }) => `通路を${distJa(m)}`, gate: "改札口", platform: ({ n }) => `${n}番線ホーム`, street: "地上",
       closed: ({ from, to, a, b }) => `エレベーター：${from}から${to}へ。${a}～${b}は停止。ここから先へ進めません。`,
     },
     level: ({ n }) => (n >= 0 ? "地上" : n > -1 ? "地上のすぐ下" : Number.isInteger(n) ? `地下${-n}階` : `地下${Math.floor(-n)}階と${Math.ceil(-n)}階の間`),
-    slope_unknown: "駅のデータに傾斜の情報はありません。", below: ({ e }) => `この経路は地上より下の${exitJa(e)}から始まります。地上からの行き方はデータにないため、事前にご確認ください。`,
+    slope_unknown: "この駅の中の傾斜は、まだ載せていません。", below: ({ e }) => `この経路は地上より下の${exitJa(e)}から始まります。地上からの行き方はデータにないため、事前にご確認ください。`,
     unlisted: ({ s }) => `${s}駅には、都営地下鉄の一覧にないエレベーターが1基あります。別の事業者が管理している可能性があり、停止日は確認できません。`,
     cut_label: ({ s }) => `${s}駅の中の経路図。同じ経路を下に文章でも書いています。`, cut_note: "簡略図です。高さの比率は実際と異なります。", cut_open: ({ s }) => `${s}駅の中を見る`, cut_text: "駅の中の進み方", cut_follow: ({ n }) => `白い線を1から${n}まで進みます。番号の説明は一覧にあります。`, cut_breaks: ({ n }) => `${n}のエレベーターが停止中のため、ここから先へ進めません。`, way_in: "地上から電車へ", way_out: "電車から地上へ",
     door: ({ list: xs }) => `${xs.map(([c, n]) => `${c}号車${n}番ドア`).join("か、")}の位置でお待ちください。`, door_why: ({ mo }) => `ホームとのすき間を小さくする対策がされたドアです（都営地下鉄の資料、${mo}）。`, door_none: ({ s, mo }) => `${s}駅には、すき間の目標値を満たすドアがありません（都営地下鉄の資料、${mo}）。駅係員にスロープの用意をお申し出ください。`, door_unknown: "この駅の電車とホームのすき間は分かりません。駅係員にお尋ねください。",
@@ -391,46 +401,49 @@ export const T = {
     acc: { "step-free": "段差のない入口あり（公的な案内による）", partly: "一部のみ段差なし（公的な案内による）", "not-checked": "段差のない入口は未確認" },
     site: "公式サイト", acc_page: "バリアフリー案内", free: "無料", yen: ({ n }) => `${n.toLocaleString("ja-JP")}円`, open: ({ a, b }) => `営業時間 ${a}～${b}`, no_hours: "営業時間は未確認です。", shut_on: ({ d }) => `${d}は休み`, unsure_on: ({ d }) => `${d}に開いているか、公式サイトで確認できません。`,
     no_way: ({ p, t }) => `${t}まで、大江戸線からエレベーターだけで${p}へ行く経路はありません。`, other_station: ({ s, p }) => `${p}へは東京メトロの${s}駅のほうが近い場合があります。その駅の停止日のデータはありません。`,
-    wc_place: "バリアフリートイレあり（公的な案内による）", wc_near: ({ m }) => (m < 15 ? "この場所にバリアフリートイレ" : `${distJa(m)}先にバリアフリートイレ`), wc_none: "東京都のデータでは、近くにバリアフリートイレが見つかりません。", wc_hours: ({ a, b }) => `利用時間 ${a}～${b}`, wc_all: "終日利用可", wc_bed: "大型ベッド（大人の着替え・おむつ交換用）", wc_ostomy: "オストメイト用設備", wc_baby: "おむつ交換台", wc_photo: ({ mo }) => `東京都のデータの写真（${mo}）`, wc_busy: "いま空いているかどうかは分かりません。",
+    wc_place: "バリアフリートイレあり（公的な案内による）", wc_year: ({ y }) => `${y}年確認`, first_map: ({ n }) => `青：詳しい道順がある${n}駅。白：都営地下鉄の一覧だけがある大江戸線の駅。`, wc_near: ({ m }) => (m < 15 ? "この場所にバリアフリートイレ" : `${distJa(m)}先にバリアフリートイレ`), wc_none: "東京都のデータでは、近くにバリアフリートイレが見つかりません。", wc_hours: ({ a, b }) => `利用時間 ${a}～${b}`, wc_all: "終日利用可", wc_bed: "大型ベッド（大人の着替え・おむつ交換用）", wc_ostomy: "オストメイト用設備", wc_baby: "おむつ交換台", wc_photo: ({ mo }) => `東京都のデータの写真（${mo}）`, wc_busy: "いま空いているかどうかは分かりません。",
 
     act: { earlier: "順番を前に", later: "順番を後ろに", longer: "長くする", shorter: "短くする", swap: "別の場所に替える", remove: "外す", add: "場所を追加", best: "おすすめの順番に戻す", undo: "元に戻す", more: "この場所を変更" },
     act_say: { earlier: ({ p }) => `${p}の順番を前へ`, later: ({ p }) => `${p}の順番を後へ`, longer: ({ p, min }) => `${p}の滞在を${min}分長くする`, shorter: ({ p, min }) => `${p}の滞在を${min}分短くする`, swap: ({ p }) => `${p}を別の場所に替える`, remove: ({ p }) => `${p}を外す`, add: ({ p }) => `${p}を予定に追加` },
-    works: { same: "この順番で行けます。帰着時刻は同じです。", later: ({ min, t }) => `この予定で行けます。帰着は${durJa(min)}遅く、${t}です。`, earlier: ({ min, t }) => `この予定で行けます。帰着は${durJa(min)}早く、${t}です。` },
+    works: { same: "この順番で行けます。戻る時刻は同じです。", later: ({ min, t }) => `この予定で行けます。${durJa(min)}遅く、${t}に戻ります。`, earlier: ({ min, t }) => `この予定で行けます。${durJa(min)}早く、${t}に戻ります。` },
     cant: { closed: ({ s, b }) => `この順番では行けません。${s}駅のエレベーターが${b}まで止まっています。`, hours: ({ p }) => `この順番では行けません。その時間、${p}は開いていません。`, train: "この順番では行けません。利用できる最終電車を過ぎてしまいます。", long: "一日に収まりません。" },
     fixed: "ご自分で決めた順番のままにしています。", first_already: "すでに最初です", last_already: "すでに最後です", stay_min: "滞在時間はこれより短くできません。",
     add_h: "場所を追加", add_find: "場所を探す", add_filter: "段差のない入口を確認できた場所だけ", add_none: "その名前の場所はありません。", add_full: "一日に5か所までです。追加するには1か所外してください。", added: "追加済み",
-    swap_h: ({ p }) => `${p}の代わりに`, swap_item: ({ p, t }) => `${p}（${t}帰着）`, swap_none: "この日に入るほかの場所はありません。出発を早めるか、別の日をお試しください。", swap_keep: ({ p }) => `${p}のままにする`,
-    ready_h: "おすすめの一日", ready_use: "この予定を見る", ready_sum: ({ n, b }) => `${n}か所、${b}帰着`,
+    swap_h: ({ p }) => `${p}の代わりに`, swap_item: ({ p, t }) => `${p}（${t}に戻ります）`, swap_none: "この日に入るほかの場所はありません。出発を早めるか、別の日をお試しください。", swap_keep: ({ p }) => `${p}のままにする`,
+    ready_h: "おすすめの一日", ready_use: "この予定を見る", ready_sum: ({ n, b }) => `${n}か所、${b}に戻ります`,
 
-    out_h: "この日の予定に入らない場所", out: { "closed-day": "この日は休みです。", "unsure-day": "この日に開いているか、公式サイトで確認できません。", steep: "分かっている道にはすべて8%を超える坂があります。急な坂を避ける設定のため外しました。", "no-path": "近くの駅に、エレベーターだけで行ける経路のデータがありません。", "no-fit": "ほかの場所と合わせると収まりません。", closed: ({ s, b }) => `${s}駅のエレベーターが${b}まで止まっています。` },
+    out_h: "この日の予定に入らない場所", out: { "closed-day": "この日は休みです。", "unsure-day": "この日に開いているか、公式サイトで確認できません。", steep: "分かっている道にはすべて8%を超える坂があります。急な坂を避ける設定のため外しました。", "no-path": "近くの駅の詳しい道順が、まだこのサイトにありません。", "no-fit": "ほかの場所と合わせると収まりません。", closed: ({ s, b }) => `${s}駅のエレベーターが${b}まで止まっています。` },
     fix_h: "予定に入れるには", fix: { early: ({ t }) => `${t}に出発する`, day: ({ d }) => `${d}に行く`, swap: "ほかの場所に替える", stay: ({ s, a, b }) => `${a}までに${s}駅を出るか、${b}まで駅の近くで過ごす` },
 
     load_day: "予定を作っています", load_map: "予定ができました。地図を読み込んでいます。", load_now: "次の電車を調べています",
-    offline: "オフラインです。この予定はそのまま使えます。電車の現在位置は、接続が戻ると表示されます。", online: "接続が戻りました。",
-    err_data: "駅のデータを読み込めませんでした。接続を確認して、もう一度お試しください。", err_map: "地図を読み込めませんでした。簡単な地図と一覧で同じ予定を確認できます。", err_live: "いま電車の現在位置を取得できません。ここの電車の時刻は時刻表によるものです。", err_link: "このリンクは読み取れないため、予定は開いていません。「予定を作る」を押してください。", err_part: ({ d, places, s }) => `リンクの一部を読み取れませんでした。開いた予定：${d}、${places.join("、")}、${s}駅から。`, err_place: "現在地を取得できませんでした。一覧から駅を選んでください。", retry: "もう一度試す",
+    offline: "オフラインです。この予定はそのまま使えます。列車走行位置は、接続が戻ると表示されます。", online: "接続が戻りました。",
+    err_data: "駅のデータを読み込めませんでした。接続を確認して、もう一度お試しください。", err_map: "地図を読み込めませんでした。簡単な地図と一覧で同じ予定を確認できます。", err_live: "いま列車走行位置を取得できません。ここの電車の時刻は時刻表によるものです。", err_link: "このリンクは読み取れないため、予定は開いていません。「予定を作る」を押してください。", err_part: ({ d, places, s }) => `リンクの一部を読み取れませんでした。開いた予定：${d}、${places.join("、")}、${s}駅から。`, err_place: "現在地を取得できませんでした。一覧から駅を選んでください。", retry: "もう一度試す",
     empty_h: "予定はまだ空です", empty: "地図で場所を選ぶか、「予定を作る」を押してください。",
     noplan_h: "この日に入る予定がありません", noplan: "出発を早めるか、場所を減らすか、別の日をお試しください。", noplan_late: "この予定を始めるには遅い時刻です。出発を早めるか、明日を選んでください。",
     past: ({ d }) => `${d}は過ぎました。場所はそのままで、新しい日付を選べます。`, past_btn: "次の日付を見る", range: "このサイトの対象は2027年1月1日から12月31日までです。この期間の日付を選んでください。", hours_later: "4月以降の営業時間は、ふだんの曜日ごとの時間です。出かける前に各施設でご確認ください。",
     unpub_h: "まだ分かりません", unpub: ({ mo }) => `${mo}の停止日はまだ公表されていません。停止日は月ごとに公表されます。`, unpub_do: "予定は今から作れます。公表されたら、このリンクをもう一度開いてください。", unpub_try: ({ mo }) => `停止日が分かる月を見る：${mo}`,
 
-    state: { ok: "停止予定の掲載なし", closed: "この日は停止あり", "not-published": "停止日は未公表", "no-path": "経路は不明", uncovered: "都営地下鉄の日程表になし" },
+    state: { ok: "停止予定の掲載なし", closed: "この日は停止あり", "not-published": "停止日は未公表", "no-path": "詳しい道順は未掲載", uncovered: "都営地下鉄の日程表になし" },
     state_more: {
       ok: "地上からホームまでエレベーターだけで行く経路がデータにあり、都営地下鉄の日程表にこの日の停止予定はありません。", closed: "この日、この駅のエレベーターが止まる予定です。",
-      "not-published": "地上からホームまでエレベーターだけで行く経路がデータにあります。止まる日はまだ分かりません。", "no-path": "地上からホームまでエレベーターだけで行く経路がデータにありません。実際にはある可能性があるため、駅係員にお尋ねください。予定ではこの駅を使いません。", uncovered: "駅またはエレベーターを他の鉄道会社が管理しています。停止日は分かりませんので、駅係員にお尋ねください。",
+      "not-published": "地上からホームまでエレベーターだけで行く経路がデータにあります。止まる日はまだ分かりません。", "no-path": "都営地下鉄は全駅でエレベーターによる1ルートを確保しています。この駅の詳しい道順は、まだこのサイトにありません。予定ではこの駅を使わないため、行き方は駅係員にお尋ねください。", uncovered: "駅またはエレベーターを他の鉄道会社が管理しています。停止日は分かりませんので、駅係員にお尋ねください。",
     },
     not_listed: "都営地下鉄の一覧になし", st_uncovered: ({ s }) => `${s}駅は、駅またはエレベーターを他の鉄道会社が管理しているため、都営地下鉄の日程表に載っていません。停止日は分かりませんので、駅係員にお尋ねください。`, net_uncovered: ({ n, s }) => `次の${n}つの駅番号は、駅またはエレベーターを他の鉄道会社が管理しているため、都営地下鉄の日程表に載っていません：${s}。停止日は分かりません。`,
 
     st_h: "駅のエレベーターが止まる日を調べる", st_lead: "都営地下鉄の駅と日付を選んでください。", st_find: "駅名または駅番号", st_none: "その名前の都営地下鉄の駅はありません。JRと東京メトロの駅は載っていません。", st_pick: "駅を選ぶ", st_pick_exit: "出口を選ぶ", st_outside: "停止時間以外は、",
+    st_toei: "都営地下鉄は全駅でエレベーターによる1ルートを確保しています。この駅の詳しい道順は、まだこのサイトにありません。", st_toei_exit: ({ xs }) => `都営地下鉄の一覧では、${xs.join("と")}にエレベーターがあります。`, st_lifts_h: "この駅のエレベーター（地上から順に）", st_lifts_note: "都営地下鉄の一覧にある、この駅のすべてのエレベーターです。エレベーターの間の道順は載せていません。", st_lift_shut: ({ a, b }) => `${a}～${b} 停止`, st_translated: "場所の表記は都営地下鉄の一覧のとおりです。",
+    inside_slope: ({ lo, hi }) => (hi ? `駅の中で最も急な傾斜は、${lo}%超～${hi}%以下です。` : "この経路に、傾斜の記録はありません。"), inside_width: ({ lo, hi }) => (hi === 1 ? "最も狭い通路は1m未満と記録されています。車いすの幅をご確認ください。" : hi ? `最も狭い通路の幅は${lo}～${hi}mです。` : `通路の幅は、どこも${lo}m以上です。`), inside_step: "段差の記録はありません。", inside_end: "地上に出る最後の数メートルは、このデータでは分かりません。",
+    inside_src: "傾斜と幅は国土交通省の駅のデータによるものです。現地での確認はしていません。", inside_link: "国土交通省のデータを見る", door_note: "A1出口の地上側の扉が開いている時間は、確認できていません。利用する前に駅係員にお尋ねください。",
     st_name: ({ s }) => `${s}駅`, st_line: { A: "浅草線", I: "三田線", S: "新宿線", E: "大江戸線" }, st_date: "日付",
     st_answer: ({ e, n, min }) => `${exitJa(e)}をご利用ください。地上からホームまでエレベーター${n}回、約${durJa(min)}です。`, st_only: ({ e }) => `データ上、エレベーターだけでホームまで行ける出口は${exitJa(e)}だけです。`,
-    st_clear: ({ s, d }) => `都営地下鉄の日程表に、${d}の${s}駅のエレベーター停止予定はありません。`, st_clear_note: "日中の予定された停止だけの一覧です。駅のどこにでもエレベーターがあるという意味ではありません。", st_closed: ({ s, d, a, b }) => `${d}の${a}～${b}、${s}駅のエレベーターが止まります。`, st_blocked: ({ t }) => `${t}ごろまで、データ上は地上とホームの間にエレベーターだけの経路がありません。`, st_open_way: ({ e }) => `${exitJa(e)}は利用できます。`, st_cant_tell: "この駅の中の経路データがないため、ほかのエレベーターで行けるかどうかは分かりません。駅係員にお尋ねください。",
-    st_unknown: ({ mo }) => `${mo}の停止日はまだ公表されていません。`, st_which: "止まるエレベーター", st_onroute: "駅の主なバリアフリールート上です", st_offroute: "駅の主なバリアフリールートの外です", st_floors: ({ from, to }) => `${from}～${to}`,
-    st_next: ({ d, a, b }) => `次の停止予定：${d} ${a}～${b}`, st_next_none: ({ mo }) => `${mo}までの日程表に、この駅のほかの停止予定はありません。`, st_month: ({ mo }) => `${mo}のこの駅の停止日`, st_near: "駅の近くの場所", st_plan: ({ s }) => `${s}駅から一日を始める`, st_save: "この駅のリンクをコピー", st_q: ({ s }) => `${s}駅は車いすで使えますか`,
+    st_clear: ({ s, d }) => `都営地下鉄の日程表に、${d}の${s}駅のエレベーター停止予定はありません。`, st_clear_note: "日中の予定された停止だけの一覧です。", st_closed: ({ s, d, a, b }) => `${d}の${a}～${b}、${s}駅のエレベーターが止まります。`, st_blocked: ({ t }) => `${t}ごろまで、データ上は地上とホームの間にエレベーターだけの経路がありません。`, st_open_way: ({ e }) => `${exitJa(e)}は利用できます。`, st_cant_tell: "ほかのエレベーターで行けるかどうかは、まだ分かりません。駅係員にお尋ねください。",
+    st_unknown: ({ mo }) => `${mo}の停止日はまだ公表されていません。`, st_which: "止まるエレベーター", st_onroute: "駅のバリアフリー1ルート上です", st_offroute: "駅のバリアフリー1ルートの外です", st_floors: ({ from, to }) => `${from}～${to}`,
+    st_next: ({ d, a, b }) => `次の停止予定：${d} ${a}～${b}`, st_next_none: ({ mo }) => `この日より後、${mo}までの日程表に、この駅の停止予定はありません。`, st_month: ({ mo }) => `${mo}のこの駅の停止日`, st_near: "駅の近くの場所", st_plan: ({ s }) => `${s}駅から一日を始める`, st_save: "この駅のリンクをコピー", st_q: ({ s }) => `${s}駅は車いすで使えますか`,
 
-    now_h: "近くの駅のいま", now_where: "どの駅ですか", now_locate: "近い駅を探す", now_private: "現在地は端末の外に送りません。", now_time: ({ t }) => `東京は${t}です。`, now_near: ({ s, m, e }) => `最も近いのは${s}駅です。${exitJa(e)}のエレベーターまで直線で${distJa(m)}。`,
-    now_ok: ({ e, min }) => `${exitJa(e)}からお入りください。ホームまでエレベーターで約${durJa(min)}です。`, now_closed: ({ s, b, t }) => `${s}駅で必要なエレベーターは${b}まで止まっています。作業が延びることがあるため、${t}ごろまで使えないものとしてご計画ください。`, now_else: ({ s, m }) => `代わりに${s}駅があります（直線で${distJa(m)}）。現在、日程表に停止予定はありません。`, now_plan: "ここから今日の残りの予定を作る", now_walk: "ここから道路で行ける場所", now_else_none: "近くに大江戸線のほかの駅が見つかりません。駅係員に別の行き方をお尋ねください。",
+    now_h: "近くの駅の運行・点検状況", now_where: "どの駅ですか", now_locate: "近い駅を探す", now_private: "現在地は端末の外に送りません。", now_time: ({ t }) => `現在の日本時間 ${t}`, now_near: ({ s, m, e }) => `最も近いのは${s}駅です。${exitJa(e)}のエレベーターまで直線で${distJa(m)}。`,
+    now_ok: ({ e, min }) => `${exitJa(e)}からお入りください。ホームまでエレベーターで約${durJa(min)}です。`, now_closed: ({ s, b, t }) => `${s}駅で必要なエレベーターは${b}まで止まっています。作業が延びることがあるため、${t}ごろまで使えないものとしてご計画ください。`, now_closing: ({ s, a, t }) => `${s}駅で必要なエレベーターは${a}に止まります。間に合わないおそれがあるため、${t}ごろまで待つか、別の駅をご利用ください。`, now_else: ({ s, m }) => `代わりに${s}駅があります（直線で${distJa(m)}）。現在、日程表に停止予定はありません。`, now_plan: "ここから今日の残りの予定を作る", now_walk: "ここから道路で行ける場所", now_else_none: "近くに大江戸線のほかの駅が見つかりません。駅係員に別の行き方をお尋ねください。",
     now_next: "エレベーターで間に合う次の電車", now_train: ({ t, s, n }) => `${t} ${s}方面、${n}番線`, now_in: ({ min }) => `あと${durJa(min)}`, now_none: "今夜、エレベーターで間に合う電車はもうありません。", now_first: ({ t }) => `明日、エレベーターで間に合う最初の電車は${t}発です。`,
-    live: ({ t }) => `電車の現在位置（${t}取得）`, live_between: ({ s, s2 }) => `${s}駅と${s2}駅の間`, live_at: ({ s }) => `${s}駅`, live_delay: ({ min }) => `${min}分遅れ`, live_ok: "遅れなし", live_note: "公開データで分かるのは、停車中の駅か、どの駅の間にいるかまでです。", timetable: "時刻表による",
+    live: ({ t }) => `列車走行位置（${t}取得）`, live_between: ({ s, s2 }) => `${s}駅と${s2}駅の間`, live_at: ({ s }) => `${s}駅`, live_delay: ({ min }) => `${min}分遅れ`, live_ok: "遅れなし", live_note: "公開データで分かるのは、停車中の駅か、どの駅の間にいるかまでです。", timetable: "時刻表による",
 
     net_h: ({ mo }) => `都営地下鉄のエレベーター停止日 ${mo}`, net_h1: "選んだ日にエレベーターが止まる駅", net_lead: "日付を選ぶと、日中に点検などで止まる都営地下鉄の駅が分かります。", net_day: ({ n, s, d }) => `${d}：${s}駅でエレベーター${n}基が停止`, net_zero: ({ d }) => `${d}：日中の停止予定の掲載はありません`, net_month: ({ n, s, days, mo }) => `${mo}：${s}駅で${n}件の停止（${days}日間）`, net_all: "全路線", net_line: ({ line }) => `${line}のみ`, net_list: "停止日の一覧", net_label: "都営地下鉄4路線の図。止まる駅は一覧でも読めます。", net_scope: "都営地下鉄の4路線だけです。JRと東京メトロは載っていません。", net_go: ({ s }) => `${s}駅を見る`, net_plan: "一日の予定への影響を見る",
 
@@ -441,21 +454,21 @@ export const T = {
     ab_src: {
       toei: "時刻表と駅の中の経路：東京都交通局・公共交通オープンデータ協議会、CC BY 4.0。加工して使用しています。",
       dates: "停止日：都営地下鉄のオープンデータの表、CC BY 4.0。表にまだない月は、都営交通のサイトの日程表から読み取っています。その日付はCC BY 4.0の対象ではありません。",
-      live: "電車の現在位置：公共交通オープンデータセンターの都営地下鉄データ、CC BY 4.0。", door: "号車とドアの番号：都営地下鉄のホームと電車のすき間の資料（2020年3月）をもとにしています。",
+      live: "列車走行位置：公共交通オープンデータセンターの都営地下鉄データ、CC BY 4.0。", door: "号車とドアの番号：都営地下鉄のホームと電車のすき間の資料（2020年3月）をもとにしています。",
       streets: "地図、線路、屋外の経路：© OpenStreetMap contributors、ODbL。地図タイルはProtomaps。", network: "屋外経路の照合：国土交通省「歩行空間ネットワークデータ」（公共データ利用規約 第1.0版）を当サイトが加工して使用", height: "標高：国土地理院の地理院タイル（標高タイル）を加工して作成",
       restroom: "トイレ情報・写真：東京都福祉局（CC BY 4.0）を加工して作成", daredemo: "入口の調査（だれでも東京）：東京都、CC BY 4.0。加工して使用しています。", places: "場所：2026年12月29日に公式サイトで開館日と時間を確認しました。記載がない場合は、その旨を表示しています。", font: "書体：Radio Canada（The Radio-Canada Project）、Radio Canada Big（The Radio Canada Big Project）、Noto Sans（The Noto Project）、SIL Open Font License", software: "地図の表示：MapLibre GL JS、BSD 3-Clause License",
     },
     foot: "本アプリの公共交通データは、公共交通オープンデータセンターにおいて提供されるもので、公共交通事業者により提供されたデータを元にしています。その正確性・完全性は保証されません。本アプリについて、公共交通事業者への直接のお問い合わせはご遠慮ください。お問い合わせは下記のメールアドレスまでお願いします。", unofficial: "都営地下鉄の公式サービスではありません。", fetched: ({ d }) => `データ取得日：${d}`,
 
-    card_btn: "駅係員に見せるカード", card_h: "駅係員にこの画面を見せてください", card_mean: "カードの内容", card_next: "ほかのカード", card_note: "カードの日本語は機械翻訳です。",
+    card_btn: "駅係員に見せるカード", card_h: "駅係員にこの画面を見せてください", card_mean: "カードの内容", card_next: "ほかのカード", card_note: "カードの日本語は機械翻訳です。", card_reply_h: "駅係員の方へ：答えを押してください", card_reply: { yes: "はい", no: "いいえ", come: "係員がご案内します", wait: "少しお待ちください" },
     card: { elevator: ({ s }) => `すみません。階段が使えません。地上から${s}駅に入るエレベーターはどこですか。`, exit: ({ e }) => `すみません。階段が使えません。${exitJa(e)}へ行くエレベーターの場所を教えてください。`, platform: ({ s, line }) => `すみません。${onJa(line)}${s}駅まで電車で行きます。階段が使えないので、乗り場のホームへ行くエレベーターの場所を教えてください。`, ramp: ({ s, line }) => `すみません。${onJa(line)}${s}駅まで電車で行きます。乗るときと降りるときに、スロープの用意をお願いできますか。`, closed: "すみません。このエレベーターが止まっています。階段もエスカレーターも使わずに行ける方法はありますか。", restroom: "すみません。バリアフリートイレ（多機能トイレ）はどこですか。" },
 
     share: "この予定を共有", copy: "リンクをコピー", copied: "コピーしました", copy_fail: "コピーできませんでした。リンクはこちらです：", print: "印刷", share_note: "リンクに入るのは日付、場所、時刻だけです。個人の情報は入りません。",
     print_h: ({ d, s }) => `${d}、${s}駅から`, print_note: ({ d }) => `tokyostepfree.com から印刷。停止日の確認日：${d}。駅の掲示もご確認ください。`,
 
     say: {
-      ready: ({ d, n, b }) => `${d}の予定ができました。${n}か所、${b}帰着です。`, date: ({ d, why, b }) => `${d}。${why}${b}帰着です。`, moved: ({ p, i, of, b }) => `${p}は${of}か所中${i + 1}番目になりました。${b}帰着です。`,
-      stay: ({ p, min, b }) => `${p}の滞在は${durJa(min)}。${b}帰着です。`, removed: ({ p, n }) => `${p}を外しました。残り${n}か所です。`, added: ({ p, i, b }) => `${p}を${i + 1}番目に追加しました。${b}帰着です。`, swapped: ({ p, p2, b }) => `${p}を${p2}に替えました。${b}帰着です。`, undone: "元に戻しました。", best: ({ b }) => `おすすめの順番にしました。${b}帰着です。`,
+      ready: ({ d, n, b }) => `${d}の予定ができました。${n}か所、${b}に戻ります。`, date: ({ d, why, b }) => `${d}。${why}${b}に戻ります。`, moved: ({ p, i, of, b }) => `${p}は${of}か所中${i + 1}番目になりました。${b}に戻ります。`,
+      stay: ({ p, min, b }) => `${p}の滞在は${durJa(min)}。${b}に戻ります。`, removed: ({ p, n }) => `${p}を外しました。残り${n}か所です。`, added: ({ p, i, b }) => `${p}を${i + 1}番目に追加しました。${b}に戻ります。`, swapped: ({ p, p2, b }) => `${p}を${p2}に替えました。${b}に戻ります。`, undone: "元に戻しました。", best: ({ b }) => `おすすめの順番にしました。${b}に戻ります。`,
       station: ({ s, state }) => `${s}駅。${state}。`, closed_panel: "閉じました。予定に戻ります。", found: ({ n }) => (n ? `${n}件見つかりました` : "見つかりません"), live: ({ n }) => `地図に${n}本の電車を表示しています。`,
     },
 
@@ -468,8 +481,8 @@ export const T = {
     },
 
     seo: {
-      home: { title: "エレベーターで行く東京の一日｜車いす・ベビーカー", desc: "3つの質問に答えると、地下鉄の駅でエレベーターだけを使う東京の一日の予定ができます。車いすの方、ベビーカーの方へ。無料。", share: "階段を使わず、地下鉄で東京へ。3つの質問に答えると予定ができます。" },
-      day: { title: ({ d }) => `${d} エレベーターでめぐる東京`, desc: ({ places, a, b }) => `${places.join("、")}。${a}出発、${b}帰着。`, share: ({ d, places }) => `${d}、地下鉄のエレベーターでめぐる東京：${places.join("、")}` },
+      home: { title: "エレベーターで行く東京の一日｜車いす・ベビーカー", desc: "3つの質問に答えると、地下鉄の駅でエレベーターだけを使う東京の一日の予定ができます。車いすやベビーカーをご利用の方へ。無料。", share: "エレベーターが止まる日も、東京をめぐる。3つの質問に答えると予定ができます。" },
+      day: { title: ({ d }) => `${d} エレベーターでめぐる東京`, desc: ({ places, a, b }) => `${places.join("、")}。${a}に出発し、${b}に戻ります。`, share: ({ d, places }) => `${d}、地下鉄のエレベーターでめぐる東京：${places.join("、")}` },
       station: { title: ({ s }) => `${s}駅のエレベーター｜出口・構内経路・点検で止まる日`, desc: ({ s, e, n }) => `${s}駅は${exitJa(e)}から。地上からホームまでエレベーター${n}回です。駅の中の経路と、点検などで止まる日を確認できます。`, share: ({ s }) => `${s}駅のエレベーターの場所と止まる日` },
       station_dates: { title: ({ s }) => `${s}駅のエレベーター｜点検で止まる日`, desc: ({ s }) => `${s}駅のエレベーターが点検などで止まる日、時間、階、場所を、日付を選んで確認できます。`, share: ({ s }) => `${s}駅のエレベーターが止まる日` },
       closures: { title: ({ mo }) => `都営地下鉄 エレベーター点検日 ${mo}｜大江戸線ほか`, desc: ({ mo }) => `${mo}に点検などで止まる都営地下鉄のエレベーターを日付で確認。大江戸線、浅草線、三田線、新宿線を図と一覧で見られます。`, share: ({ n, s, mo }) => `${mo}、都営地下鉄の${s}駅でエレベーター停止${n}件。日付ごとに確認できます。` },
@@ -479,7 +492,7 @@ export const T = {
 
     qa_h: "よくある質問",
     qa: {
-      wheelchair: { q: "東京の地下鉄は車いすで使えますか", a: ({ n }) => `駅と日によって違います。この地図では、大江戸線の${n}駅に、地上からホームまでエレベーターだけで行く経路が公式データにあります。行き先には一部だけ段差がない場所もあり、その場所には印を付けています。` },
+      wheelchair: { q: "東京の地下鉄は車いすで使えますか", a: ({ n }) => `都営地下鉄は全駅で、地上からホームまでエレベーターによる1ルートを確保しています。このサイトでは大江戸線の${n}駅の詳しい道順を載せ、停止予定と照らし合わせています。行き先には一部だけ段差がない場所もあり、その場所には印を付けています。` },
       stroller: { q: "ベビーカーで地下鉄に乗れますか", a: "車いすと同じ、エレベーターだけの経路をお使いください。駅の中で階段は通りません。" },
       where: { q: "エレベーターはどの出口にありますか", a: ({ n, of }) => `${of}駅のうち${n}駅では、データ上、エレベーターだけでホームまで行ける出口は1つだけです。駅を選ぶと、その出口を地図に表示します。` },
       closed: { q: "地下鉄のエレベーター点検はいつですか", a: ({ mo, a, b }) => `都営地下鉄は、駅ごとに日を分けて点検や工事をしています。${mo}の一覧にある日中の停止は、すべて${a}～${b}です。分かるのは都営地下鉄だけで、東京メトロとJRは分かりません。` },
@@ -487,6 +500,8 @@ export const T = {
   },
 };
 
+/** National holidays in 2027, for the calendar and the timetable. */
+export const HOLIDAYS = { "2027-01-01": ["New Year's Day", "元日"], "2027-01-11": ["Coming of Age Day", "成人の日"], "2027-02-11": ["National Foundation Day", "建国記念の日"], "2027-02-23": ["Emperor's Birthday", "天皇誕生日"], "2027-03-21": ["Vernal Equinox Day", "春分の日"], "2027-03-22": ["Holiday", "振替休日"], "2027-04-29": ["Showa Day", "昭和の日"], "2027-05-03": ["Constitution Day", "憲法記念日"], "2027-05-04": ["Greenery Day", "みどりの日"], "2027-05-05": ["Children's Day", "こどもの日"], "2027-07-19": ["Marine Day", "海の日"], "2027-08-11": ["Mountain Day", "山の日"], "2027-09-20": ["Respect for the Aged Day", "敬老の日"], "2027-09-23": ["Autumnal Equinox Day", "秋分の日"], "2027-10-11": ["Sports Day", "スポーツの日"], "2027-11-03": ["Culture Day", "文化の日"], "2027-11-23": ["Labor Thanksgiving Day", "勤労感謝の日"] };
 /** The text on the card for station staff: always Japanese, whatever the page's language. `T[lang].card[id]` says what it means. */
 export const cardJa = (id, o) => { const c = T.ja.card[id]; return typeof c === "function" ? c(o) : c; };
 
@@ -499,7 +514,7 @@ const NOTE_JA = [
   [/^About (\d+) m by the entrance cross open ground that the map shows no path for\./, (m) => `入口の手前の約${m}mは、地図に道が載っていない場所を通ります。`],
   [/^Minato City's wheelchair map takes an elevator from exit 1c to the plaza on 2F\. No source shows that this elevator can be reached from the street\./, () => "港区の車いす用地図は、1c出口から2階の広場へエレベーターで上がります。このエレベーターに地上から行けるかどうかは、どの資料でも確認できません。"],
   [/^No source says that visitors may use this gate, and there are steps on other ways inside\./, () => "この門を参拝者が使えるという資料は見つかりません。境内のほかの道には階段があります。"],
-  [/^Toei's elevator list names an elevator at exit A1, but the station path data doesn't connect it to the gates\. Ask the station staff before you rely on it\./, () => "A1出口のエレベーターは都営地下鉄の一覧にありますが、駅の経路データでは改札口とつながっていません。ご利用の前に駅係員にお尋ねください。"],
+  [/^We don't know when the street door of the elevator at exit A1 is open\. Ask the station staff before you rely on it\./, () => "A1出口のエレベーターの地上側の扉が開いている時間は、確認できていません。利用する前に駅係員にお尋ねください。"],
   [/^The slope beside the stairs at the south end of Ueno Park is on the map, but the ministry's network shows only the stairs there\./, () => "上野公園の南端では、階段の横のスロープが地図に載っていますが、国土交通省のデータには階段しかありません。"],
 ];
 /** A walk's note in the page's language: { text, lang }. A note can hold several of the pieces above; if one has no Japanese yet, all of it stays English. */

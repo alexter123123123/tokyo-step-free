@@ -1,0 +1,362 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Tokyo Step-Free: Toei elevator closures",
+    "version": "2.0",
+    "description": "Planned daytime elevator closures on the Toei subway. No key, no sign-up. Texts are in English and Japanese; the English is translated by us. Not an official Toei service.\n都営地下鉄のエレベーター停止予定。キーも登録も不要です。英語はこのサイトによる翻訳です。都営交通の公式サービスではありません。",
+    "contact": {
+      "email": "hello@tokyostepfree.com",
+      "url": "https://tokyostepfree.com/developers/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://tokyostepfree.com"
+    }
+  ],
+  "paths": {
+    "/feed/lift-alerts.json": {
+      "get": {
+        "operationId": "getAlertsJson",
+        "summary": "All alerts as JSON / 停止予定の一覧（JSON）",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Feed"
+                },
+                "examples": {
+                  "ja": {
+                    "summary": "日本語の応答例（1件に省略）",
+                    "value": {
+                      "header": {
+                        "gtfs_realtime_version": "2.0",
+                        "incrementality": "FULL_DATASET",
+                        "timestamp": "1798559941"
+                      },
+                      "entity": [
+                        {
+                          "id": "A-01-f381eb1e-2027-01-08",
+                          "alert": {
+                            "active_period": [
+                              {
+                                "start": "1799370000",
+                                "end": "1799391600"
+                              }
+                            ],
+                            "informed_entity": [
+                              {
+                                "agency_id": "toei",
+                                "route_id": "1",
+                                "stop_id": "101"
+                              }
+                            ],
+                            "cause": "MAINTENANCE",
+                            "effect": "ACCESSIBILITY_ISSUE",
+                            "url": {
+                              "translation": [
+                                {
+                                  "text": "https://www.kotsu.metro.tokyo.jp/subway/kanren/inspection.html",
+                                  "language": "en"
+                                },
+                                {
+                                  "text": "https://www.kotsu.metro.tokyo.jp/subway/kanren/inspection.html",
+                                  "language": "ja"
+                                }
+                              ]
+                            },
+                            "header_text": {
+                              "translation": [
+                                {
+                                  "text": "西馬込駅：エレベーター停止 10:00～16:00",
+                                  "language": "ja"
+                                }
+                              ]
+                            },
+                            "description_text": {
+                              "translation": [
+                                {
+                                  "text": "2番線ホーム～連絡通路（B3F-B4F）のエレベーターは、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。",
+                                  "language": "ja"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "both": {
+                    "summary": "One alert as it is sent, in both languages",
+                    "value": {
+                      "header": {
+                        "gtfs_realtime_version": "2.0",
+                        "incrementality": "FULL_DATASET",
+                        "timestamp": "1798559941"
+                      },
+                      "entity": [
+                        {
+                          "id": "A-01-f381eb1e-2027-01-08",
+                          "alert": {
+                            "active_period": [
+                              {
+                                "start": "1799370000",
+                                "end": "1799391600"
+                              }
+                            ],
+                            "informed_entity": [
+                              {
+                                "agency_id": "toei",
+                                "route_id": "1",
+                                "stop_id": "101"
+                              }
+                            ],
+                            "cause": "MAINTENANCE",
+                            "effect": "ACCESSIBILITY_ISSUE",
+                            "url": {
+                              "translation": [
+                                {
+                                  "text": "https://www.kotsu.metro.tokyo.jp/subway/kanren/inspection.html",
+                                  "language": "en"
+                                },
+                                {
+                                  "text": "https://www.kotsu.metro.tokyo.jp/subway/kanren/inspection.html",
+                                  "language": "ja"
+                                }
+                              ]
+                            },
+                            "header_text": {
+                              "translation": [
+                                {
+                                  "text": "Nishi-magome: elevator closed 10:00-16:00",
+                                  "language": "en"
+                                },
+                                {
+                                  "text": "西馬込駅：エレベーター停止 10:00～16:00",
+                                  "language": "ja"
+                                }
+                              ]
+                            },
+                            "description_text": {
+                              "translation": [
+                                {
+                                  "text": "Elevator (B3F-B4F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: platform 2 to passage.",
+                                  "language": "en"
+                                },
+                                {
+                                  "text": "2番線ホーム～連絡通路（B3F-B4F）のエレベーターは、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。",
+                                  "language": "ja"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feed/lift-alerts.pb": {
+      "get": {
+        "operationId": "getAlerts",
+        "summary": "All alerts as GTFS-Realtime / 停止予定の一覧（GTFS-Realtime）",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/x-protobuf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/developers/elevator-matching.csv": {
+      "get": {
+        "operationId": "getMatching",
+        "summary": "Which elevator in Toei's list is which in the station path file / 対応表",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "station_code,floors,location,gtfs_lat,gtfs_lon,confidence,note,note_ja,source\nE-01,B1F～B1F,新宿駅連絡通路～連絡ホール,35.692424,139.699372,exact,Three elevators in both files; this is the half-floor one on the passage to the JR station,両方の資料に3基あり、これはJR新宿駅への通路にある半階分のエレベーター,open"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Feed": {
+        "type": "object",
+        "required": [
+          "header",
+          "entity"
+        ],
+        "properties": {
+          "header": {
+            "type": "object",
+            "properties": {
+              "gtfs_realtime_version": {
+                "type": "string"
+              },
+              "incrementality": {
+                "type": "string"
+              },
+              "timestamp": {
+                "type": "string",
+                "description": "Unix time"
+              }
+            }
+          },
+          "entity": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "alert"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "alert": {
+                  "type": "object",
+                  "properties": {
+                    "active_period": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "type": "string",
+                            "description": "Unix time"
+                          },
+                          "end": {
+                            "type": "string",
+                            "description": "Unix time"
+                          }
+                        }
+                      }
+                    },
+                    "informed_entity": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "agency_id": {
+                            "type": "string"
+                          },
+                          "route_id": {
+                            "type": "string"
+                          },
+                          "stop_id": {
+                            "type": "string",
+                            "description": "stop_id of Toei's GTFS"
+                          }
+                        }
+                      }
+                    },
+                    "cause": {
+                      "type": "string"
+                    },
+                    "effect": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "object",
+                      "properties": {
+                        "translation": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "text": {
+                                "type": "string"
+                              },
+                              "language": {
+                                "type": "string",
+                                "enum": [
+                                  "en",
+                                  "ja"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "header_text": {
+                      "type": "object",
+                      "properties": {
+                        "translation": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "text": {
+                                "type": "string"
+                              },
+                              "language": {
+                                "type": "string",
+                                "enum": [
+                                  "en",
+                                  "ja"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "description_text": {
+                      "type": "object",
+                      "properties": {
+                        "translation": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "text": {
+                                "type": "string"
+                              },
+                              "language": {
+                                "type": "string",
+                                "enum": [
+                                  "en",
+                                  "ja"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

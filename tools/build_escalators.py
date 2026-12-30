@@ -9,11 +9,14 @@ Same source as stations.json (GTFS-Pathways, Bureau of Transportation, Tokyo Met
 - up to two ways per entrance and platform: the quickest, and the quickest without any elevator (still open when the elevators are closed).
 The file has no escalator hours, outages or repair dates. The page must say so wherever it shows such a way.
 """
-import csv, heapq, io, json, math, zipfile
+import csv, heapq, io, json, math, sys, zipfile
 from collections import defaultdict
 from pathlib import Path
 
 from exit_names import exit_name
+
+sys.path.insert(0, str(Path(__file__).parent))
+from station_link import add_link  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "app/data/escalators.json"
@@ -33,7 +36,7 @@ def top(i):
 
 
 by = defaultdict(list)
-for p in g("pathways"):
+for p in add_link(stops, g("pathways")):
     by[top(p["from_stop_id"])].append(p)
 
 
