@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { closedLifts, planDay, explain, impact, swaps, repairs, nextTrains, stationState, leg, dayTrains, blocks, services, mins, clock, sunset, street, hoursOn, escape } from "../app/planner.js";
+import { closedLifts, planDay, explain, impact, swaps, repairs, nextTrains, stationState, leg, dayTrains, blocks, services, mins, clock, sunset, street, hoursOn, escape, islands } from "../app/planner.js";
 const J = (n, dir = "../app/data") => JSON.parse(readFileSync(new URL(`${dir}/${n}.json`, import.meta.url)));
 const st = J("stations"), cl = J("closures"), tt = J("trains"), pl = J("places"), esc = J("escalators"), walks = J("walks", "fixtures");
 const data = { paths: st.paths, closures: cl.closures, months: cl.meta.months }, by = new Map(pl.places.map((p) => [p.id, p]));
@@ -225,10 +225,32 @@ test("more time: slower ways, twice the spare time before a closure; a ramp: ten
 
 test("stuck on a platform: the next train to another station whose way up is open, never to one with a closed elevator", () => {
   let found = 0;
-  for (const date of ["2027-01-06", "2027-01-19", "2027-01-22", "2027-01-23"]) for (const from of homes) for (const m of [600, 660, 720, 900]) {
-    const x = escape(data, tt, from, date, m); if (!x) continue; found++; assert.ok(x.to !== from && x.dep > m && x.arr > x.dep, `${date} ${from} ${m}`);
+  for (const date of ["2027-01-06", "2027-01-19", "2027-01-22", "2027-01-23"]) for (const from of homes) for (const m of [600, 660, 720, 900]) for (const { platforms, train: x } of escape(data, tt, from, date, m)) {
+    if (!x) continue; found++; assert.ok(x.to !== from && x.dep > m && x.arr > x.dep && platforms.includes(String(x.platform)), `${date} ${from} ${m}`);
     const shut = data.closures.filter((c) => c.code === st.paths[x.to].code && c.date === date), ways = Object.values(st.paths[x.to].ways).map((w) => Object.values(w.out)[0]);
     assert.ok(ways.some((w) => shut.every((c) => { const refs = st.paths[x.to].lifts.filter((l) => l.official.includes(c.key)).map((l) => l.ref); return (refs.length && !w.steps.some((y) => refs.includes(y.ref))) || x.arr >= mins(c.to) + 30 || x.arr + w.min <= mins(c.from); })), `${date} ${from}: closed elevator at ${x.to} at ${clock(x.arr)}`);
   }
-  assert.ok(found > 150, `${found}`); assert.equal(escape(data, tt, "daimon", "2027-01-22", 1500), null, "no train after the last one");
+  assert.ok(found > 150, `${found}`); assert.ok(escape(data, tt, "daimon", "2027-01-22", 1500).every((g) => g.train === null), "no train after the last one");
+});
+
+test("stuck on a platform: Roppongi (one above the other) and Tochomae (two islands) get an answer for each platform they can't leave", () => {
+  const split = Object.fromEntries(homes.map((h) => [h, islands(data, h)]));
+  assert.deepEqual(split.roppongi, [["1"], ["2"]]); assert.deepEqual(split.tochomae, [["1", "2"], ["3", "4"]]);
+  for (const h of homes) if (!["roppongi", "tochomae"].includes(h)) assert.equal(split[h].length, 1, h);
+  for (const h of ["roppongi", "tochomae"]) { const l = escape(data, tt, h, "2027-01-20", 660); assert.equal(l.length, 2); for (const g of l) assert.ok(!g.train || g.platforms.includes(String(g.train.platform)), `${h} ${g.platforms}`); }
+  assert.equal(escape(data, tt, "tochomae", "2027-01-20", 660)[1].train, null, "platforms 3 and 4 only go on towards Hikarigaoka, where we have no elevator data"); assert.ok(escape(data, tt, "roppongi", "2027-01-20", 660).every((g) => g.train));
+});
+
+test("a place lost to a closed elevator names the station that costs it: with that station open, the place fits", () => {
+  let n = 0;
+  for (const date of ["2027-01-06", "2027-01-19", "2027-01-20", "2027-01-22"]) for (const home of homes.slice(0, 6)) for (const p of pl.places.slice(0, 40)) {
+    const ask = { date, start: "13:00", home, places: [p] }, o = planDay(data, tt, ask).out.find((x) => x.because === "lift"); if (!o) continue; n++;
+    const open = { ...data, closures: data.closures.filter((c) => c.code !== st.paths[o.closure.at].code) }; assert.ok(planDay(open, tt, ask).stops.length, `${date} ${home} ${p.id}: ${o.closure.at} is not the cause`);
+  }
+  assert.ok(n > 5, `${n}`);
+});
+
+test("About says for how many stations slopes are missing, and it matches the data", async () => {
+  const { TEXT } = await import("../app/text.js").then((m) => ({ TEXT: m.T ?? m.default ?? Object.values(m).find((x) => x?.en) })), n = homes.filter((h) => st.paths[h].inside).length;
+  assert.match(TEXT.en.ab_no.slope, new RegExp(`\\b${homes.length - n} of our ${homes.length}\\b.*\\b${n}\\b`)); assert.match(TEXT.ja.ab_no.slope, new RegExp(`${homes.length}駅のうち${homes.length - n}駅.*${n}駅`));
 });

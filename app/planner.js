@@ -401,11 +401,22 @@ export function nextTrains(data, tt, station, date, minute, { count = 3, escalat
   return res;
 }
 
-/** Someone on a platform whose elevator is shut: the first train that takes them to another station with an open way up. {dep, platform, to, arr} or null. */
+/** The platforms of a station in groups you can move within on the level: two platforms belong together only when every way up starts with the same lift.
+ *  Roppongi has one platform above the other and Tochomae has two islands, so there the other platform is out of reach when the lift is shut. */
+export function islands(data, station) {
+  const by = new Map(), ways = Object.values(data.paths[station]?.ways ?? {});
+  for (const p of [...new Set(ways.flatMap((w) => Object.keys(w.out)))].sort((a, b) => a - b)) { const k = ways.map((w) => { const x = w.out[p]?.steps.find((y) => y.k === "lift"); return x ? `${x.ref} ${x.from}` : `own ${p}`; }).join("|"); (by.get(k) ?? by.set(k, []).get(k)).push(p); }
+  return [...by.values()];
+}
+
+/** Someone on a platform whose elevator is shut: for each group of platforms, the first train from there to another station with an open way up. [{platforms, train: {dep, platform, to, arr} or null}] */
 export function escape(data, tt, station, date, minute) {
-  const trains = dayTrains(tt, date), net = network(data, trains, date); let best = null;
-  for (const l of trains) { const i = l.findIndex((x) => x.s === station && x.m > minute); if (i < 0 || (best && l[i].m > best.arr)) continue; const y = l.slice(i + 1).find((q) => q.s !== station && (net.outs[q.s] ?? []).some((o) => o.p === q.p && !o.low && !shutAt(o, q.m, q.m + o.way.min))); if (y && (!best || y.m < best.arr)) best = { dep: l[i].m, platform: l[i].p, to: y.s, arr: y.m }; }
-  return best;
+  const trains = dayTrains(tt, date), net = network(data, trains, date);
+  return islands(data, station).map((platforms) => {
+    let best = null;
+    for (const l of trains) { const i = l.findIndex((x) => x.s === station && x.m > minute && platforms.includes(String(x.p))); if (i < 0 || (best && l[i].m > best.arr)) continue; const y = l.slice(i + 1).find((q) => q.s !== station && (net.outs[q.s] ?? []).some((o) => o.p === q.p && !o.low && !shutAt(o, q.m, q.m + o.way.min))); if (y && (!best || y.m < best.arr)) best = { dep: l[i].m, platform: l[i].p, to: y.s, arr: y.m }; }
+    return { platforms, train: best };
+  });
 }
 
 /** Lifts a plan uses that are not in the Toei list (run by a building or another operator): their closures are not published there. */
