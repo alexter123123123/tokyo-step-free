@@ -38,15 +38,18 @@ export function makeSetup(d, { t, on }) {
   }
   const dayNote = () => { on.keep(); tell(A.date && !c.known(A.date) ? a.unknown({ mo: c.month(A.date) }) : c.weekdays_only((A.date ?? shownMonth ?? "").slice(0, 7)) ? a.weekdays({ mo: c.month(A.date ?? shownMonth) }) : ""); };
   /** Pictures first: a card per place. The name and the reasons are text under the picture, so they can be read, enlarged and translated. */
-  let only = "free";
+  let only = "all", free = true;
   function places() {
     const rank = { "step-free": 0, partly: 1, "not-checked": 2 }, eager = 4; let n = 0;
     const card = (p) => { const shut = A.date && c.shut(p, A.date), on_ = A.ids.includes(p.id), i = c.pic(p.id); return `<label class="card${shut ? " shut" : ""}" data-g="${Object.keys(GROUPS).find((g) => GROUPS[g].includes(p.type))}" data-a="${p.access.status}"${n < 0 ? " hidden" : ""}><input type="checkbox" name="place" value="${p.id}"${on_ ? " checked" : ""}${shut && !on_ ? " disabled" : ""}><span class="pic"${i ? ` style="background-color:${i.c}"` : ""}>${i ? `<picture><source type="image/avif" srcset="${i.at}-400.avif 400w, ${i.at}-800.avif 800w" sizes="(min-width: 1000px) 290px, (min-width: 640px) 33vw, 50vw"><img src="${i.at}-400.webp" srcset="${i.at}-400.webp 400w, ${i.at}-800.webp 800w" sizes="(min-width: 1000px) 290px, (min-width: 640px) 33vw, 50vw" width="400" height="300" alt="" decoding="async"${n++ < eager ? "" : ' loading="lazy"'}></picture>` : ""}<i class="tick">${ACC["step-free"]}</i>${shut ? `<span class="cant">${svg('<circle cx="12" cy="12" r="9"/><path d="M5.700 5.700l12.600 12.600"/>')}${esc(a.cant({ d: c.dt(A.date) }))}</span>` : ""}</span><span class="txt"><b>${esc(c.nm(p))}</b><small class="why">${esc(c.why(p))}</small><small class="acc ${p.access.status}">${ACC[p.access.status]}<span>${esc(c.acc(p))}</span></small>${c.tooSteep.includes(p.id) ? `<small class="hill">${esc(a.steep)}</small>` : ""}${shut ? `<small class="no">${esc(shut)}</small>` : ""}</span></label>`; };
     const kinds = Object.values(GROUPS), cant = (p) => (A.date && c.shut(p, A.date) ? 1 : 0), all = [...c.places].sort((x, y) => cant(x) - cant(y) || rank[x.access.status] - rank[y.access.status] || kinds.findIndex((k) => k.includes(x.type)) - kinds.findIndex((k) => k.includes(y.type)));
-    q.insertAdjacentHTML("beforeend", `<div class="chips"><div role="radiogroup" aria-label="${esc(a.filter)}">${[["free", a.free], ...Object.entries(a.groups), ["all", a.all({ n: all.length })]].map(([k, x]) => `<label><input type="radio" name="kind" value="${k}"${k === only ? " checked" : ""}><span>${esc(x)}</span></label>`).join("")}</div></div>${button("pickme", a.pick_me)}<div class="cards">${all.map(card).join("")}</div>${button("showall", a.show_all({ n: all.length }))}`); sift(); count();
+    q.insertAdjacentHTML("beforeend", `<div class="chips"><div><label class="only"><input type="checkbox" id="free"${free ? " checked" : ""}><span>${ACC["step-free"]}${esc(a.free)}</span></label><div role="radiogroup" aria-label="${esc(a.filter)}">${[["all", a.all], ...Object.entries(a.groups)].map(([k, x]) => `<label><input type="radio" name="kind" value="${k}"${k === only ? " checked" : ""}><span>${esc(x)}</span></label>`).join("")}</div></div></div>${button("pickme", a.pick_me)}<div class="cards">${all.map(card).join("")}</div><p id="nofree" class="help" hidden>${esc(a.no_free)}</p>${button("showall", "")}<p class="help">${esc(a.missing)} <a href="${a.missing_url}">${esc(a.missing_link)}</a></p>`); sift(); count();
   }
-  /** Eight places at first, the ones with a confirmed step-free way in: thirty pictures at once are too many to choose from. */
-  function sift() { for (const e of q.querySelectorAll(".card")) e.hidden = !(only === "all" || (only === "free" ? e.dataset.a === "step-free" : e.dataset.g === only)); $("#showall").hidden = only === "all"; }
+  /** At first the places with a confirmed step-free way in: thirty pictures at once are too many to choose from. That choice holds for every kind of place, until it is taken off. */
+  function sift() {
+    const l = [...q.querySelectorAll(".card")], mine = l.filter((e) => only === "all" || e.dataset.g === only), seen = mine.filter((e) => !free || e.dataset.a === "step-free"); for (const e of l) e.hidden = !seen.includes(e);
+    const b = $("#showall"); b.hidden = seen.length === l.length; b.textContent = free ? a.show_more({ n: mine.length }) : a.show_all({ n: l.length }); $("#nofree").hidden = seen.length > 0;
+  }
   const thumbs = () => { $("#ask-got").innerHTML = step !== 2 ? "" : A.ids.map((i) => { const p = c.places.find((x) => x.id === i), im = c.pic(i); return `<button type="button" data-drop="${i}" aria-label="${esc(a.drop({ p: c.nm(p) }))}">${im ? `<img src="${im.at}-400.webp" width="52" height="52" alt="">` : `<b>${esc(c.nm(p).slice(0, 2))}</b>`}${svg('<path d="M6 6l12 12M18 6L6 18"/>')}</button>`; }).join(""); };
   const count = () => { on.keep(); thumbs(); tell(A.ids.length ? a.count({ n: A.ids.length, places: A.ids.map((i) => c.nm(c.places.find((p) => p.id === i))) }) : a.count0); };
   function stay() {
@@ -57,8 +60,8 @@ export function makeSetup(d, { t, on }) {
   const steepNote = () => { const l = A.gentle ? A.ids.filter((i) => c.tooSteep.includes(i)) : []; tell(A.gentle && l.length ? a.gentle_out({ places: l.map((i) => c.nm(c.places.find((p) => p.id === i))) }) : "", A.gentle && l.length); };
   function show(n, { focus = true } = {}) {
     step = n; $("#ask-got").innerHTML = ""; d.dataset.step = n; $("#ask-n").hidden = !n; $("#ask-n").innerHTML = n ? [1, 2, 3].map((x) => `<i${x <= n ? ' class="on"' : ""}></i>`).join("") : "";
-    if (!n) { if (!q.querySelector(".lift")) q.innerHTML = welcome; words(); go.innerHTML = `${button("ask-next", a.plan, true)}${button("ask-ex", a.example)}`; tell(""); }
-    else { q.innerHTML = `<div class="qh"><h2 id="ask-h" tabindex="-1"><small>${esc(a.n({ n, of: 3 }))}</small> ${esc([a.day_h, a.see_h, a.stay_h][n - 1])}</h2><p class="help">${esc([a.day_tip({ a: c.dt(c.dates[0]), b: c.dt(c.dates.at(-1)) }), a.see_tip, a.stay_tip][n - 1])}</p></div>`; go.innerHTML = `${button("ask-back", a.back)}${button("ask-next", n === 3 ? a.show : a.next, true)}`; [day, places, stay][n - 1](); }
+    if (!n) { go.classList.remove("three"); if (!q.querySelector(".lift")) q.innerHTML = welcome; words(); go.innerHTML = `${button("ask-next", a.plan, true)}${button("ask-ex", a.example)}`; tell(""); }
+    else { q.innerHTML = `<div class="qh"><h2 id="ask-h" tabindex="-1"><small>${esc(a.n({ n, of: 3 }))}</small> ${esc([a.day_h, a.see_h, a.stay_h][n - 1])}</h2><p class="help">${esc([a.day_tip({ a: c.dt(c.dates[0]), b: c.dt(c.dates.at(-1)) }), a.see_tip, a.stay_tip][n - 1])}</p></div>`; go.innerHTML = `${button("ask-back", a.back)}${again && n < 3 ? button("ask-done", a.show) : ""}${button("ask-next", n === 3 ? a.show : a.next, true)}`; go.classList.toggle("three", again && n < 3); [day, places, stay][n - 1](); }
     q.scrollTop = d.scrollTop = 0; if (focus) $("#ask-h").focus({ preventScroll: true });
   }
   const words = () => { for (const e of q.querySelectorAll("[data-t]")) e.textContent = e.dataset.t.split(".").reduce((o, k) => o?.[k], t); };
@@ -67,9 +70,15 @@ export function makeSetup(d, { t, on }) {
   const turn = (n) => { turned = performance.now(); show(n); on.step(n); };
   function next() {
     if (!step) { if (!c) return wait("plan"); return turn(1); }
-    if (step === 1 && !A.date) { tell(a.need_day, true); $("[name=day]:enabled").focus(); return; }
-    if (step === 2 && !A.ids.length) { tell(a.need_place, true); $("#pickme").focus(); return; }
-    if (step < 3) turn(step + 1); else { hide(); on.done({ ...A, home: A.home === "?" ? c.home : A.home }); }
+    if (missing()) return;
+    if (step < 3) turn(step + 1); else finish();
+  }
+  const finish = () => { hide(); on.done({ ...A, home: A.home === "?" ? c.home : A.home }); };
+  /** Says what is not answered yet. */
+  function missing() {
+    if (step === 1 && !A.date) { tell(a.need_day, true); $("[name=day]:enabled").focus(); return true; }
+    if (step === 2 && !A.ids.length) { tell(a.need_place, true); $("#pickme").focus(); return true; }
+    return false;
   }
   function example() { if (!c) return wait("example"); hide(); on.example(); }
   function wait(w) { want = w; $(w === "plan" ? "#ask-next" : "#ask-ex").textContent = a.wait; tell(a.wait); }
@@ -80,12 +89,12 @@ export function makeSetup(d, { t, on }) {
   // A double tap must not answer the next question too.
   d.addEventListener("click", (e) => { if (finger && turned && performance.now() - turned < 350 && e.target.closest("#ask-end")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   d.addEventListener("click", ({ target: e }) => {
-    if (e.closest("#cal-prev")) turnMonth(-1, "#cal-prev"); else if (e.closest("#cal-next")) turnMonth(1, "#cal-next"); else if (e.closest("#ask-x")) d.close(); else if (e.closest("#ask-back")) { if (step === 1 && again) d.close(); else turn(step - 1); } else if (e.closest("#ask-ex")) example();
-    else if (e.closest("#showall")) { const more = [...q.querySelectorAll(".card[hidden]")][0]; only = "all"; $("[name=kind][value=all]").checked = true; sift(); (more ?? q.querySelector(".card")).querySelector("input").focus({ preventScroll: true }); } else if (e.closest("[data-drop]")) { const id = e.closest("[data-drop]").dataset.drop; A.ids = A.ids.filter((x) => x !== id); $(`[name=place][value="${id}"]`).checked = false; count(); ($("#ask-got button") ?? $("#pickme")).focus({ preventScroll: true }); } else if (e.closest("#pickme")) { const x = c.pick(A.date, picked++); if (x) { A.ids = [...x.ids]; for (const i of d.querySelectorAll("[name=place]")) i.checked = A.ids.includes(i.value); on.keep(); thumbs(); tell(a.picked({ p: x.name })); } else tell(a.pick_none, true); }
+    if (e.closest("#cal-prev")) turnMonth(-1, "#cal-prev"); else if (e.closest("#cal-next")) turnMonth(1, "#cal-next"); else if (e.closest("#ask-x")) d.close(); else if (e.closest("#ask-back")) { if (step === 1 && again) d.close(); else turn(step - 1); } else if (e.closest("#ask-ex")) example(); else if (e.closest("#ask-done")) { if (!missing()) finish(); }
+    else if (e.closest("#showall")) { const more = [...q.querySelectorAll(".card[hidden]")][0]; if (free) $("#free").checked = free = false; else { only = "all"; $("[name=kind][value=all]").checked = true; } sift(); (more?.hidden === false ? more : q.querySelector(".card:not([hidden])")).querySelector("input").focus({ preventScroll: true }); } else if (e.closest("[data-drop]")) { const id = e.closest("[data-drop]").dataset.drop; A.ids = A.ids.filter((x) => x !== id); $(`[name=place][value="${id}"]`).checked = false; count(); ($("#ask-got button") ?? $("#pickme")).focus({ preventScroll: true }); } else if (e.closest("#pickme")) { const x = c.pick(A.date, picked++); if (x) { A.ids = [...x.ids]; for (const i of d.querySelectorAll("[name=place]")) i.checked = A.ids.includes(i.value); on.keep(); thumbs(); tell(a.picked({ p: x.name })); } else tell(a.pick_none, true); }
   });
   d.addEventListener("change", ({ target: e }) => {
     if (e.name === "day") { A.date = e.value; dayNote(); } else if (e.id === "cal-month") { shownMonth = e.value; calendar("#cal-month"); }
-    else if (e.name === "kind") { only = e.value; sift(); }
+    else if (e.name === "kind") { only = e.value; sift(); } else if (e.id === "free") { free = e.checked; sift(); }
     else if (e.name === "place") { if (e.checked && A.ids.length >= 5) { e.checked = false; tell(a.full, true); return; } A.ids = e.checked ? [...A.ids, e.value] : A.ids.filter((x) => x !== e.value); count(); }
     else if (e.name === "home") A.home = e.value; else if (e.id === "leave") A.start = e.value; else if (e.id === "gentle") { A.gentle = e.checked; steepNote(); } else if (e.id === "slow" || e.id === "ramp") A[e.id] = e.checked;
   });

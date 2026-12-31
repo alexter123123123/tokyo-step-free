@@ -29,7 +29,7 @@ for (const f of files) {
     if (/href="[^"]*\.css"|src="\/?(first|boot|pages|app)\.js"/.test(s)) throw new Error(`${f}: a style or a script was not packed`); put(f, s); continue;
   }
   if (f === "_headers") { put(f, `${read(f).replace("script-src 'self'", `script-src 'self' ${sha}`)}/a/*\n  Cache-Control: public, max-age=31536000, immutable\n`); continue; }
-  if (LAZY.test(f)) { const b = f.endsWith(".json") ? JSON.stringify(JSON.parse(read(f))) : readFileSync(APP + f); put(A.slice(1) + f, b); if (f.startsWith("vendor/") || f.startsWith("img/")) continue; }
+  if (LAZY.test(f)) { const b = f.endsWith(".json") ? JSON.stringify(JSON.parse(read(f))) : readFileSync(APP + f); put(A.slice(1) + f, b); if (f.endsWith(".txt")) put(f, b); if (f.startsWith("vendor/") || f.startsWith("img/")) continue; }
   mkdirSync((OUT + f).replace(/[^/]*$/, ""), { recursive: true }); cpSync(APP + f, OUT + f);
 }
 console.log(`dist ${V}: ${outs.filter(([f]) => f.endsWith(".js")).map(([f, o]) => `${f.split("/").pop()} ${(o.bytes / 1024).toFixed(0)}K`).join(", ")}`);

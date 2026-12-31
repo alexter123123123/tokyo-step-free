@@ -542,3 +542,7 @@ body[data-kind=example] #works, body[data-kind=shared] #works { padding-top: 12p
 #guide .body :is(p.fine, small) { font-size: 1.125rem; }
 @media (max-width: 480px) { :lang(ja) .brand small { font-size: .8125rem; } :lang(ja) .bar .brand { padding-inline: 12px 4px; gap: 8px; } :lang(ja) :is(#lang, #menu) { font-size: 1rem; padding-inline: 8px; } :lang(ja) #menu { padding-right: 14px; } }
 @media (max-width: 380px) { :lang(ja) .brand small { display: none; } }
+#ask-go.three { grid-template-columns: auto 1fr 1fr; } #ask-go.three button { padding-inline: 12px; } @media (min-width: 1000px) { #ask-go.three { grid-template-columns: 8rem 14rem minmax(0, 18rem); } } .huge #ask-go.three { grid-template-columns: 1fr; }
+.chips [role] { display: flex; gap: 4px; } .chips .only { margin-right: 12px; } .chips .only span { grid-template-columns: auto auto; gap: 8px; } .chips .only svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; opacity: .25; } .chips .only :checked + span svg { opacity: 1; }
+body:has(#strip [data-s="unknown"][aria-pressed="true"]) #nomark { display: none; }
+#ask-q .help a { color: inherit; display: inline-block; padding-block: 12px; }

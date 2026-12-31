@@ -546,8 +546,8 @@
    "whyJa": "ガラス張りの大きな美術館で、企画展や公募展を鑑賞します。",
    "access": {
     "status": "step-free",
-    "note": "Nogizaka Station exit 6 connects directly by elevator. From Roppongi (Oedo line), use the exit 7 elevator. Museum elevators take wheelchairs; 15 loan chairs.",
-    "noteJa": "乃木坂駅6番出口からエレベーターで直結。大江戸線六本木駅は7番出口のエレベーターを利用。館内エレベーターは車いす対応、貸出15台。",
+    "note": "From Roppongi on the Oedo Line, use the exit 7 elevator. Nogizaka Station, on another line, connects directly by elevator at exit 6. Museum elevators take wheelchairs; 15 loan chairs.",
+    "noteJa": "大江戸線六本木駅は7番出口のエレベーターを利用。別の路線の乃木坂駅は6番出口からエレベーターで直結。館内エレベーターは車いす対応、貸出15台。",
     "url": "https://www.nact.jp/english/information/barrierfree/"
    },
    "toilet": true,
