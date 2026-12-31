@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { T, day, longDay, month, cardJa, bearing, describeMap, walkNote } from "../app/text.js";
 
 // One value per field name described at the top of text.js. Reading a field that isn't here fails the test.
@@ -63,4 +63,9 @@ test("dates, the staff card and the map in words", () => {
     stops: [{ name: "Tokyo Tower", at: [139.74556, 35.65861], station: "Akabanebashi", a: "12:21", b: "13:51", walk: { m: 707, min: 11 } }, { name: "Ameyoko", at: [139.7745, 35.7095], station: "Ueno-okachimachi", a: "16:50", b: "17:50" }] };
   for (const l of ["en", "ja"]) for (const x of [m, { ...m, closed: [] }, { ...m, closed: null }, { ...m, stops: [] }]) describeMap(l, x).forEach((s) => good("describe", s));
   assert.match(describeMap("en", m).join(" "), /Stop 1 is Tokyo Tower.*southeast of your start.*Stop 2 is Ameyoko.*northeast of the stop before/);
+});
+test("no page may be kept by a web archive", () => {
+  const app = new URL("../app/", import.meta.url), pages = readdirSync(app, { recursive: true }).filter((f) => f.endsWith(".html"));
+  for (const f of pages) { const h = readFileSync(new URL(f, app), "utf8"); if (!h.includes("<title>Moved</title>")) assert.match(h, /<meta name="robots" content="(noindex, )?noarchive">/, f); }
+  assert.match(readFileSync(new URL("_headers", app), "utf8"), /^\/\*\n(?:  .*\n)*  X-Robots-Tag: noarchive$/m); assert.match(readFileSync(new URL("robots.txt", app), "utf8"), /archive\.org_bot\n(?:User-agent.*\n)*Disallow: \/\n\nUser-agent: \*\nAllow: \//); assert.ok(pages.length > 40);
 });

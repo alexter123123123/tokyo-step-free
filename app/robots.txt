@@ -1,3 +1,8 @@
+User-agent: ia_archiver
+User-agent: archive.org_bot
+User-agent: ia_archiver-web.archive.org
+Disallow: /
+
 User-agent: *
 Allow: /
 Sitemap: https://tokyostepfree.com/sitemap.xml

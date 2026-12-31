@@ -61,7 +61,8 @@ function page(lang, path, { kind, title, desc, share: say, body, ld, data, head 
 <meta name="description" content="${esc(desc)}">
 ${index ? `<link rel="canonical" href="${SITE}${pre(lang)}${path}">
 ${altern(path)}
-${social(lang, path, title, say ?? desc)}` : '<meta name="robots" content="noindex">'}
+${social(lang, path, title, say ?? desc)}
+<meta name="robots" content="noarchive">` : '<meta name="robots" content="noindex, noarchive">'}
 <meta name="theme-color" content="#f8f7f3">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-180.png">
@@ -303,7 +304,7 @@ function about(lang) {
   else if (lang === "en") [src.network, src.height] = walks.meta.credits.slice(1);  // word for word as the owners ask
   const body = `<div class="night ab"><div class="in"><h1>${esc(t.ab_h)}</h1>${p(t.ab_lead)}
 <h2 class="sr">${esc(t.ab_states_h)}</h2><ul class="four">${["ok", "closed", "not-published", "uncovered", "no-path"].map((k) => `<li><figure class="shaft">${SHAFT[k]}</figure><h3>${esc(t.state[k])}</h3>${p(t.state_more[k])}</li>`).join("")}</ul></div></div>
-<section class="wide mine" id="why"><h2>${esc(t.ab_why_h)}</h2>${p(t.ab_why)}<p class="by">${esc(t.ab_why_by)}</p></section>
+<section class="wide mine" id="why"><h2>${esc(t.ab_why_h)}</h2>${t.ab_why.map((x) => p(x)).join("")}<p class="by">${esc(t.ab_why_by)}</p></section>
 ${try60(lang)}
 <section class="wide two"><div><h2>${esc(t.ab_who_h)}</h2>${p(t.ab_who)}${p(t.ab_test)}<h2>${esc(t.ab_ai_h)}</h2>${p(t.ab_ai)}</div><div><h2>${esc(t.ab_no_h)}</h2><ul>${Object.values(t.ab_no).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${p(t.ab_safe)}</div></section>
 <section class="wide" id="help"><h2>${esc(t.ab_help_h)}</h2><ul>${Object.values(t.ab_help).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>
@@ -367,7 +368,7 @@ for (const lang of ["en", "ja"]) {
 api(); await icons(chrome); put("ja/index.html", jaIndex()); put("about.html", moved("/about/")); put("about-ja.html", moved("/ja/about/"));
 const urls = ["/", ...SLUGS.map((s) => `/station/${s}/`), ...LISTED.map((x) => `/station/${slugOf(x.en)}/`), ...Object.values(PAGES)];
 put("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.flatMap((u) => ["", "/ja"].map((l) => `<url><loc>${SITE}${l}${u}</loc><lastmod>${cl.meta.fetched}</lastmod>${altern(u).replaceAll("<link ", "<xhtml:link ").replaceAll('">', '"/>').replaceAll("\n", "")}</url>`)).join("\n")}\n</urlset>\n`);
-put("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+put("robots.txt", `User-agent: ia_archiver\nUser-agent: archive.org_bot\nUser-agent: ia_archiver-web.archive.org\nDisallow: /\n\nUser-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 put("_redirects", `/about.html /about/ 301\n/about-ja.html /ja/about/ 301\n/about-ja /ja/about/ 301\n/ja.html /ja/ 301\n/feed /developers/ 302\n/feed/ /developers/ 302\n`);
 // Scripts only from our own files, no exceptions. Styles need 'unsafe-inline': the drawings are SVG with their own <style>. MapLibre starts its worker from a blob.
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api-public.odpt.org; worker-src 'self' blob:; child-src blob:; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'";
@@ -375,6 +376,7 @@ put("_headers", `/*
   Content-Security-Policy: ${CSP}
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
+  X-Robots-Tag: noarchive
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
