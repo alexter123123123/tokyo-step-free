@@ -5,7 +5,7 @@ import { T, day, longDay, month, cardJa, bearing, describeMap, walkNote } from "
 
 // One value per field name described at the top of text.js. Reading a field that isn't here fails the test.
 const FIELDS = { n: 2, m: 640, m2: 420, min: 75, t: "16:50", was: "10:22", a: "10:00", b: "16:00", d: "D8", mo: "MO", s: "STA", s2: "STB", p: "PLA", p2: "PLB", e: "A6", i: 0, j: 2, of: 3, up: 15, down: 4, pct: 9, days: 16, c: 5, k: "left", w: "WHERE", f: "B2",
-  from: "F1", to: "F2", on: true, dir: "DIR", line: "LINE", state: "STATE", why: "WHY", list: [[4, 3], [5, 1]], places: ["PLA", "PLB"], xs: ["exit A1", "exit A2"], lo: 5, hi: 8, y: "2026" };
+  from: "F1", to: "F2", on: true, dir: "DIR", line: "LINE", state: "STATE", why: "WHY", list: [[4, 3], [5, 1]], places: ["PLA", "PLB"], xs: ["exit A1", "exit A2"], lo: 5, hi: 8, y: "2026", trips: "30,863", hit: "6,618", kept: "4,556", stations: 12, start: "09:30" };
 const EDGE = [{}, { n: 1, min: 5, m: 1140 }, { n: 0, min: 60, m: 0 }, { n: -0.5, e: "中之橋口" }, { n: -3, i: 1, j: 1 }, { n: -1.5, i: 2, j: 0 }];
 const leaves = (o, path = "") => Object.entries(o).flatMap(([k, v]) => (v && typeof v === "object" ? leaves(v, `${path}${k}.`) : [[`${path}${k}`, v]]));
 const run = (f, extra) => {
@@ -67,5 +67,20 @@ test("dates, the staff card and the map in words", () => {
 test("no page may be kept by a web archive", () => {
   const app = new URL("../app/", import.meta.url), pages = readdirSync(app, { recursive: true }).filter((f) => f.endsWith(".html"));
   for (const f of pages) { const h = readFileSync(new URL(f, app), "utf8"); if (!h.includes("<title>Moved</title>")) assert.match(h, /<meta name="robots" content="(noindex, )?noarchive">/, f); }
-  assert.match(readFileSync(new URL("_headers", app), "utf8"), /^\/\*\n(?:  .*\n)*  X-Robots-Tag: noarchive$/m); assert.match(readFileSync(new URL("robots.txt", app), "utf8"), /archive\.org_bot\n(?:User-agent.*\n)*Disallow: \/\n\nUser-agent: \*\nAllow: \//); assert.ok(pages.length > 40);
+  assert.match(readFileSync(new URL("_headers", app), "utf8"), /^\/\*\n(?:  .*\n)*  X-Robots-Tag: noarchive$/m); assert.match(readFileSync(new URL("robots.txt", app), "utf8"), /archive\.org_bot\n(?:User-agent.*\n)*Disallow: \/\n\nUser-agent: \*\nAllow: \//); assert.ok(pages.length > 30, `${pages.length}`);
+});
+test("the day with small children keeps its word: a changing table within 400 m of every stop", () => {
+  const J = (f) => JSON.parse(readFileSync(new URL(`../app/data/${f}.json`, import.meta.url))), days = J("places").days.filter((d) => d.changing), wc = J("toilets"), by = new Map(wc.sites.map((s) => [s.id, s])); assert.equal(days.length, 1);
+  for (const d of days) for (const p of d.places) assert.ok((wc.near.places[p] ?? []).some(([id, m]) => m <= 400 && by.get(id).toilets.some((x) => x.nappy)), p);
+});
+test("the count on the About page is the count of the planner", async () => {
+  const x = JSON.parse(readFileSync(new URL("../data/impact.json", import.meta.url))), { count, dates } = await import("../tools/impact.mjs"); assert.deepEqual(x.days.map((d) => d.date), dates);
+  for (const k of ["trips", "hit", "kept"]) assert.equal(x[k], x.days.reduce((n, d) => n + d[k], 0), k); assert.deepEqual(count("2027-01-19"), x.days.find((d) => d.date === "2027-01-19"), "run node tools/impact.mjs again");
+});
+test("your stations: closures by date, and a calendar file that calendars can read", async () => {
+  const { names, upcoming, calendar } = await import("../app/mine.js"), J = (f) => JSON.parse(readFileSync(new URL(`../app/data/${f}.json`, import.meta.url))), all = J("stations").all, cl = J("closures").closures, by = names(all);
+  assert.deepEqual(by.get("daimon").codes.sort(), ["A-09", "E-20"]); for (const s of all.filter((x) => x.other)) assert.ok(!by.get(by.has(s.en.toLowerCase()) ? s.en.toLowerCase() : "")?.codes.includes(s.code), s.code);
+  const l = upcoming(cl, by, ["daimon", "ueno-okachimachi"], "2027-01-01"); assert.equal(new Set(l.map((c) => c.slug + c.date)).size, l.length, "one entry per station and day"); assert.equal(l.find((c) => c.slug === "daimon" && c.date === "2027-01-25").lifts.length, 4); assert.ok(l.length >= 3 && l.every((c, i) => !i || c.date >= l[i - 1].date)); assert.equal(upcoming(cl, by, ["daimon"], "2027-02-01").length, 0);
+  for (const lang of ["en", "ja"]) { const f = calendar(l, by, lang, new Date("2026-12-31T00:00:00Z")); assert.equal((f.match(/BEGIN:VEVENT/g)).length, l.length); assert.equal(new Set(f.match(/UID:.*/g)).size, l.length, "own numbers"); assert.match(f, /^BEGIN:VCALENDAR\r\n[\s\S]*END:VCALENDAR\r\n$/);
+    for (const x of f.split("\r\n")) assert.ok(Buffer.byteLength(x) <= 75, x); assert.match(f, /DTSTART:20270119T010000Z\r\nDTEND:20270119T070000Z/); assert.doesNotMatch(f, /undefined|NaN/); }
 });

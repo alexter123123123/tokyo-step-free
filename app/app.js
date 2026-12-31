@@ -559,7 +559,7 @@ function listView() {
     ${stationSection()}
     <details class="desc"><summary>${esc(t.describe_btn)}</summary><h3>${esc(t.describe_h)}</h3>${describeDay().map((x) => `<p>${esc(x)}</p>`).join("")}${legend()}</details>`;
 }
-const readyRows = () => pl.days.map((d) => `<li><button type="button" data-r="${d.id}"><span>${esc(ja ? d.ja : d.name)}<small>${esc(d.places.map((i) => nm(byId.get(i))).join(ja ? "、" : ", "))}</small></span><em data-re="${d.id}"></em></button></li>`).join("");
+const readyRows = () => pl.days.map((d) => `<li><button type="button" data-r="${d.id}"><span>${esc(ja ? d.ja : d.name)}<small>${esc(d.places.map((i) => nm(byId.get(i))).join(ja ? "、" : ", "))}${d.changing ? `<br>${esc(t.ready_kids)}` : ""}</small></span><em data-re="${d.id}"></em></button></li>`).join("");
 const stationSection = () => `<section><h2>${esc(t.st_h)}</h2><p>${esc(t.st_lead)}</p><div class="fix">${btn("data-find", t.nav_station, { c: "wideb" })}${btn("data-now", t.nav_now, { c: "wideb" })}</div></section>`;
 /** The steepest part of the day's streets, and whether all of them have height data. */
 const steepest = () => { const l = streets(), k = l.filter((w) => w.known && w.steepest != null), pct = Math.round(Math.max(0, ...k.map((w) => w.steepest))); return !k.length ? t.steepest_none : k.length < l.length ? t.steepest_known({ pct }) : t.steepest({ pct }); };

@@ -1603,7 +1603,8 @@
     "shinjuku-gyoen",
     "takashimaya-shinjuku"
    ]
-  }
+  },
+  {"id": "kids", "name": "With small children: fossils and Tokyo Tower", "ja": "小さな子どもと：化石の展示と東京タワー", "places": ["national-museum-nature-science", "tokyo-tower"], "changing": true}
  ],
  "pictures": {
   "akasaka-palace": {

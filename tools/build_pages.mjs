@@ -165,7 +165,7 @@ ${mapBox(img("near"), g.st_near_img({ s }), list.map(({ q }, i) => pin(f.near.mi
 <div><h2 id="near-h">${esc(t.st_near)}</h2>${p(list.some((x) => x.walk) ? t.walk_avoid : g.st_near)}<ol class="places">${nearHtml}</ol>${list.some((x) => sound(x.walk) && x.walk.up !== null) ? `<p class="small credit">${a(URLS.gsi, t.height_src)}</p>` : ""}</div>
 </section>` : ""}
 <section class="wide" aria-labelledby="all-h"><h2 id="all-h">${esc(g.st_all_h)}</h2>${rows.length ? table([t.st_date, t.st_which, t.pg.hours], rows) : p(g.st_all_none)}${rows.length ? p(g.tr, "small") : ""}${OTHER.filter((x) => x.en === sp.en).map((x) => p(t.st_uncovered({ s: lang === "ja" ? `${t.st_line[x.line]}の${x.ja}` : `${x.en} on the ${t.st_line[x.line]}` }))).join("")}${p(g.st_soon({ mo: month(lang, next) }))}${origin(lang, [...new Set(shut.map((c) => c.month))], a(`${pre(lang)}/closures/`, t.nav_closures))}</section>
-<section class="wide" aria-labelledby="q-h"><h2 id="q-h">${esc(t.st_q({ s }))}</h2>${p(e ? `${sum} ${alone ? t.st_only({ e }) : ""}` : sum)}${p(t.planned_only)}<p><button type="button" class="btn line" data-copy hidden>${esc(t.st_save)}</button></p></section>`;
+<section class="wide" aria-labelledby="q-h"><h2 id="q-h">${esc(t.st_q({ s }))}</h2>${p(e ? `${sum} ${alone ? t.st_only({ e }) : ""}` : sum)}${p(t.planned_only)}<p class="go">${a(`${pre(lang)}/closures/#my=${slug}`, t.my.link({ s }), ' class="btn"')}<button type="button" class="btn line" data-copy hidden>${esc(t.st_save)}</button></p></section>`;
   const c = shape.exits[e]?.at ?? sp.c, ld = { "@type": "SubwayStation", name: lang === "ja" ? `${s}駅` : `${s} Station`, alternateName: lang === "ja" ? sp.en : sp.ja, identifier: code, url: `${SITE}${pre(lang)}${path}`, geo: { "@type": "GeoCoordinates", latitude: sp.c[1], longitude: sp.c[0] }, address: { "@type": "PostalAddress", addressLocality: "Tokyo", addressCountry: "JP" } };
   return page(lang, path, { kind: "station", title: seo.title({ s }), desc: seo.desc({ s, e, n }), share: seo.share({ s }), body, ld, data: { slug, shape, data } });
 }
@@ -192,10 +192,11 @@ function closures(lang, picture) {
 <div id="net" class="nw">${picture.html}</div>
 <p class="go in">${a(`${pre(lang)}/#d=${next < SEASON ? SEASON : next}`, t.net_plan, ' class="btn" id="see"')}${a(LIST, t.proof)}</p>
 </div>
+<section class="wide" id="my" aria-labelledby="my-h" hidden><h2 id="my-h">${esc(t.my.h)}</h2>${p(t.my.p)}<form><label for="my-s">${esc(t.my.pick)}</label><div><select id="my-s"></select><button class="btn">${esc(t.my.add)}</button></div></form><ul class="mys" data-out></ul><p><button type="button" class="btn" data-cal hidden></button></p>${p(t.my.note, "small")}</section>
 <section class="wide" aria-labelledby="list-h"><h2 id="list-h">${esc(t.net_list)}</h2>${p(`${t.net_month({ ...count, mo })}${lang === "ja" ? "。" : "."} ${t.pg.cl_note}`)}${on ? p(t.pg.cl_weekdays({ mo }), "tip") : ""}${p(t.pg.cl_thanks)}<div class="lines">${lineTables(lang)}</div></section>
 <section class="wide two"><div><h2>${esc(t.pg.dev_lim_h)}</h2>${p(uncovered(lang))}${p(t.net_scope)}${p(t.planned_only)}${p(t.unpub({ mo: month(lang, plusMonth(LAST)) }))}</div><div><h2>${esc(t.ab_src_h)}</h2>${origin(lang, [...new Set(SOON.map((c) => c.month))])}<p>${a(`${pre(lang)}/developers/`, t.dev_h)}</p></div></section>`;
   const head = `<style id="nw-css">${picture.css}</style>\n<noscript><style>.nw .nw-bar,.nw .nw-days{display:none!important}</style></noscript>\n`;
-  return page(lang, "/closures/", { kind: "closures", title: t.seo.closures.title({ mo }), desc: t.seo.closures.desc({ mo }), share: t.seo.closures.share({ ...count, mo }), body, head, data: { pages: SLUGS } });
+  return page(lang, "/closures/", { kind: "closures", title: t.seo.closures.title({ mo }), desc: t.seo.closures.desc({ mo }), share: t.seo.closures.share({ ...count, mo }), body, head, data: { pages: [...SLUGS, ...LISTED.map((x) => slugOf(x.en))] } });
 }
 
 // ---------- open data ----------
@@ -278,17 +279,20 @@ function api() {
 function manifest(lang) { const t = T[lang]; return `${JSON.stringify({ name: lang === "ja" ? `${t.tagline} | ${t.brand}` : t.brand, short_name: lang === "ja" ? t.tagline : t.brand, description: t.seo.home.desc, lang, id: `${pre(lang)}/`, start_url: `${pre(lang)}/`, scope: "/", display: "standalone", background_color: "#f8f7f3", theme_color: "#1f40be", icons: [["any", 192], ["any", 512], ["maskable", 512]].map(([purpose, n]) => ({ src: `/icon-${purpose === "maskable" ? "mask-" : ""}${n}.png`, sizes: `${n}x${n}`, type: "image/png", purpose })) }, null, 1)}\n`; }
 
 // ---------- a station we only have Toei's list for ----------
-const LISTED = arg.listed === "all" ? st.all.filter((x) => x.lifts?.length && !Object.values(st.paths).some((q) => q.code === x.code)) : st.all.filter((x) => x.code === "A-18");
 const slugOf = (en) => en.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+/** Every other name in Toei's list gets a page (the founder's yes, 31 December). Daimon and Shinjuku stand on two lines: a name with a full page keeps that page. */
+const LISTED = st.all.filter((x, i, l) => x.lifts?.length && !SLUGS.includes(slugOf(x.en)) && l.findIndex((y) => y.lifts?.length && y.en === x.en) === i);
 function listed(lang, x) {
   const t = T[lang], g = t.pg, ja = lang === "ja", s = ja ? x.ja : x.en, path = `/station/${slugOf(x.en)}/`, codes = st.all.filter((y) => y.en === x.en).map((y) => y.code), mine = CLOSURES.filter((c) => codes.includes(c.code) && c.date >= NOW), exits = toeiExits(st.all, codes, ja), up = (v) => v[0].toUpperCase() + v.slice(1);
   const rows = codes.flatMap((c) => (st.all.find((y) => y.code === c).lifts ?? []).map((l) => { const off = mine.filter((q) => q.key === `${c}|${l.f.replaceAll("-", "～")}|${l.ja}`); return `<li>${ICON.lift}<span><strong${!ja && !l.en ? ' lang="ja"' : ""}>${esc(ja ? l.ja : l.en ? up(l.en) : l.ja)}</strong><small>${esc(t.st_floors({ from: l.f.split(/[-～]/)[0], to: l.f.split(/[-～]/).at(-1) }))}${codes.length > 1 ? `${ja ? "、" : ", "}${c}` : ""}</small>${off.length ? `<ul class="off">${off.map((q) => `<li>${esc(day(lang, q.date))}, ${esc(hours(lang, q))}</li>`.replace(/, (?=[^,]*$)/, ja ? "、" : ", ")).join("")}</ul>` : ""}</span></li>`; }));
   const other = st.all.filter((y) => codes.includes(y.code) && y.other), body = `<div class="first solo"><div class="head"><h1>${esc(g.ls_h1({ s }))}</h1><p class="answer"><strong>${esc(exits.length ? up(g.ls_exits({ xs: exits })) : t.st_toei)}</strong>${exits.length ? ` ${esc(t.st_toei)}` : ""}</p></div></div>
-<section class="wide" aria-labelledby="l-h"><h2 id="l-h">${esc(t.st_lifts_h)}</h2><ol class="tlifts">${rows.join("")}</ol>${p(`${t.st_lifts_note} ${g.tr}`, "small")}${mine.length ? "" : p(g.st_all_none)}${other.map((y) => p(t.st_uncovered({ s: ja ? `${t.st_line[y.line]}の${y.ja}` : `${y.en} on the ${t.st_line[y.line]}` }))).join("")}${p(g.st_soon({ mo: month(lang, plusMonth(LAST)) }))}<p class="go">${a(`${pre(lang)}/#station=${slugOf(x.en)}`, g.more_st({ s }), ' class="btn"')}</p>${origin(lang, [...new Set(mine.map((c) => c.month))], a(`${pre(lang)}/closures/`, t.nav_closures))}</section>`;
+<section class="wide" aria-labelledby="l-h"><h2 id="l-h">${esc(t.st_lifts_h)}</h2><ol class="tlifts">${rows.join("")}</ol>${p(`${t.st_lifts_note} ${g.tr}`, "small")}${mine.length ? "" : p(g.st_all_none)}${other.map((y) => p(t.st_uncovered({ s: ja ? `${t.st_line[y.line]}の${y.ja}` : `${y.en} on the ${t.st_line[y.line]}` }))).join("")}${p(g.st_soon({ mo: month(lang, plusMonth(LAST)) }))}<p class="go">${a(`${pre(lang)}/#station=${slugOf(x.en)}`, g.more_st({ s }), ' class="btn"')}${a(`${pre(lang)}/closures/#my=${slugOf(x.en)}`, t.my.link({ s }))}</p>${origin(lang, [...new Set(mine.map((c) => c.month))], a(`${pre(lang)}/closures/`, t.nav_closures))}</section>`;
   return page(lang, path, { kind: "listed", title: g.ls_title({ s }), desc: g.ls_desc({ s }), share: g.ls_desc({ s }), body });
 }
 
 // ---------- about ----------
+/** The count of tools/impact.mjs, rounded in words and given in full below them. */
+const matters = (lang) => { const t = T[lang], x = JSON.parse(read(new URL("data/impact.json", TOKYO), "utf8")), n = (v) => v.toLocaleString("en-US"); return `<section class="wide matters" aria-labelledby="im-h"><h2 id="im-h">${esc(t.im_h)}</h2><p class="big1">${esc(t.im({ of: Math.round(x.trips / x.hit) }))}</p><p class="big1 ok">${esc(t.im_kept({ n: Math.round(x.kept / x.hit * 10) }))}</p>${p(t.im_how({ trips: n(x.trips), hit: n(x.hit), kept: n(x.kept), places: x.places, stations: x.stations, days: x.days.length, start: x.start }), "small")}</section>`; };
 /** The four answers as four small shafts: whole, crossed out, dotted, missing. */
 const SHAFT = (() => {
   const ground = '<path class="g" d="M0 30h160v90H0z"/><path class="e" d="M0 30h160"/><path class="r" d="M40 98h80v10H40z"/>', cab = (y) => `<path class="cab" d="M66 ${y}h28v28H66z"/><path class="ar" d="M75.5 ${y + 6}l5 7h-10zM84.500 ${y + 22}l-5-7h10z"/>`;
@@ -305,6 +309,7 @@ function about(lang) {
   const body = `<div class="night ab"><div class="in"><h1>${esc(t.ab_h)}</h1>${p(t.ab_lead)}
 <h2 class="sr">${esc(t.ab_states_h)}</h2><ul class="four">${["ok", "closed", "not-published", "uncovered", "no-path"].map((k) => `<li><figure class="shaft">${SHAFT[k]}</figure><h3>${esc(t.state[k])}</h3>${p(t.state_more[k])}</li>`).join("")}</ul></div></div>
 <section class="wide mine" id="why"><h2>${esc(t.ab_why_h)}</h2>${t.ab_why.map((x) => p(x)).join("")}<p class="by">${esc(t.ab_why_by)}</p></section>
+${matters(lang)}
 ${try60(lang)}
 <section class="wide two"><div><h2>${esc(t.ab_who_h)}</h2>${p(t.ab_who)}${p(t.ab_test)}<h2>${esc(t.ab_ai_h)}</h2>${p(t.ab_ai)}</div><div><h2>${esc(t.ab_no_h)}</h2><ul>${Object.values(t.ab_no).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${p(t.ab_safe)}</div></section>
 <section class="wide" id="help"><h2>${esc(t.ab_help_h)}</h2><ul>${Object.values(t.ab_help).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>

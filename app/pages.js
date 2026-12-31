@@ -89,6 +89,7 @@ async function closuresPage(el, lang) {
   const open = () => { const d = document.getElementById(location.hash.slice(1)); if (d?.matches("details")) { d.open = true; d.scrollIntoView(); } };
   addEventListener("hashchange", open); open();
   const [{ mount }, net, closures, stations] = await Promise.all([import("./network.js"), get("network"), get("closures"), get("stations")]);
+  import("./mine.js").then(({ mountMine }) => mountMine(document.getElementById("my"), { all: stations.all, closures: closures.closures, months: closures.meta.months, lang, now, page: (k) => `${lang === "ja" ? "/ja/" : "/"}station/${k}/` })).catch(() => {});
   const next = closures.closures.map((c) => c.date).filter((d) => d >= now).sort()[0], built = JSON.parse(document.getElementById("data").textContent).pages;
   const link = (d) => { const a = document.getElementById("see"); if (a) a.href = `${a.pathname}${d.length > 7 ? `#d=${inSeason(d)}` : ""}`; };
   const slugOf = (c) => Object.keys(stations.paths).find((k) => stations.paths[k].code === c) ?? stations.all.find((s) => s.code === c).en.toLowerCase().replace(/[^a-z]+/g, "-");
