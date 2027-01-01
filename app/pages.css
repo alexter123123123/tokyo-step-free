@@ -162,7 +162,7 @@ figure.shaft svg .shut { fill: var(--bad); }
 .matters .big1 { font: 700 clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem)/1.2 var(--tight); max-width: 24em; margin: 0 0 14px; text-wrap: balance; } .matters .ok { color: var(--field); } .matters .small { max-width: 46em; }
 :lang(ja) .matters .big1 { word-break: auto-phrase; line-height: 1.35; } .mys small + small { margin-top: 4px; }
 /* ---------- languages: as in style.css ---------- */
-.lng { position: relative; display: flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; min-height: 52px; } .lng svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; flex: none; } .lng select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 1rem; cursor: pointer; } .lng select option { color: #000; background: #fff; } .lng:focus-within { outline: 3px solid var(--paper); outline-offset: -4px; }
+.lng { position: relative; display: flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; min-height: 52px; }  .lng select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 1rem; cursor: pointer; } .lng select option { color: #000; background: #fff; } .lng:focus-within { outline: 3px solid var(--paper); outline-offset: -4px; }
 footer .langs { gap: 0 20px; font: 500 1rem/1.2 var(--text); } footer .langs a { min-height: 44px; }
 html:is([lang=th], [lang=hi], [lang=ne], [lang=he], [lang=ko], [lang^=zh]) * { letter-spacing: 0 !important; }
 html:is([lang=th], [lang=hi], [lang=ne], [lang=vi]) :is(h1, h2, h3, b, strong, a, button, span, p, small, li, td, th) { line-height: 1.4; }

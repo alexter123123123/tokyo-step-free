@@ -1,6 +1,6 @@
 // The pages around the map: station, closures, open data, about. Their text is already in the HTML (tools/build_pages.mjs); this file makes the
 // date strip, the drawing and the copy buttons answer. The same functions write the strip and the state at build time, so nothing jumps on load.
-import { F, dress, glue, isLang, loc, orig, pre, use } from "./langs.js"; import { learnPages } from "./learnpages.js";
+import { F, dress, glue, isLang, loc, orig, pre, use } from "./langs.js"; import { learnPages } from "./learnpages.js"; import { picker } from "./picker.js";
 import { T, day, month } from "./text.js";
 import { liftWords } from "./words.js";
 export { liftWords };
@@ -17,6 +17,7 @@ export const plus = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86
 /** Today in Tokyo, wherever the visitor is. */
 export const today = (now = Date.now()) => new Date(now + 9 * 36e5).toISOString().slice(0, 10);
 const monday = (iso) => plus(iso, -((new Date(`${iso}T00:00:00Z`).getUTCDay() + 6) % 7));
+if (typeof document !== "undefined" && document.querySelector(".lng")) picker(document.querySelector(".lng"));
 if (typeof document !== "undefined") document.querySelector(".lng select")?.addEventListener("change", (e) => { const o = e.currentTarget.selectedOptions[0]; try { localStorage.setItem("lang", o.dataset.l); } catch { /* not kept */ } location.href = o.value + location.hash; });
 const intl = (lang, iso, o) => new Intl.DateTimeFormat(loc(lang), { timeZone: "UTC", ...o }).format(new Date(`${iso}T00:00:00Z`));
 

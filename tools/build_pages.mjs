@@ -11,7 +11,7 @@
 // link, picture and script the pages name. Needs Chromium through Playwright, for the closures page and the pictures.
 import { readFileSync as read, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { T, day, longDay, month, walkNote } from "../app/text.js"; import { HOLIDAYS, exitName } from "../app/words.js"; import { LANGS, F, dress, glue, kanji, loc, orig, pre, rtl, tr, use } from "../app/langs.js"; import { learnPages } from "../app/learnpages.js"; import { toeiExits, toeiCodes } from "./toei_list.mjs";
+import { T, day, longDay, month, walkNote } from "../app/text.js"; import { HOLIDAYS, T as WORDS, exitName } from "../app/words.js"; import { LANGS, F, dress, glue, kanji, loc, orig, pre, rtl, tr, use } from "../app/langs.js"; import { learnPages } from "../app/learnpages.js"; import { toeiExits, toeiCodes } from "./toei_list.mjs";
 import { cutaway, describe } from "../app/cutaway.js";
 import { follow, esc, ICON, strip, state, steps, drawing, verdict, today, liftWords } from "../app/pages.js";
 import { closedOn } from "../app/network.js";
@@ -48,7 +48,7 @@ const social = (lang, path, title, desc) => `<meta property="og:type" content="w
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">`;
 /** Links to the same page in every language, for readers without scripts and for search engines. */
-const languages = (at) => `<ul class="langs">${Object.entries(LANGS).map(([l, x]) => `<li><a href="${pre(l)}${at}" lang="${l}" hreflang="${l}">${x.name}</a></li>`).join("")}</ul>`;
+const languages = (at) => `<ul class="langs">${Object.entries(LANGS).map(([l, x]) => `<li><a href="${pre(l)}${at}" lang="${l}" hreflang="${l}"><i class="fl" data-f="${l}"></i>${x.name}</a></li>`).join("")}</ul>`;
 const LOGO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1f40be" d="M0 0h24v24H0z"/><path fill="#f8f7f3" d="M7 6.5 11.200 13.900H2.800zM17 17.5 12.800 10.100h8.400z"/></svg>';
 
 /** One page. path is the English address; data goes to pages.js; ld is structured data and says only what the page says. */
@@ -81,7 +81,7 @@ ${head}${all.map((x) => `<script type="application/ld+json">${JSON.stringify({ "
 <div class="bar">
 <a class="brand" href="${home}">${LOGO}<span>${t.brand}${lang === "ja" ? `<small>${esc(t.tagline)}</small>` : ""}</span></a>
 <nav aria-label="${esc(t.nav)}"><ul>${links}</ul></nav>
-<label class="lng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg><span>${LANGS[lang].name}</span><select aria-label="${esc(t.lang_label)}">${Object.entries(LANGS).map(([l, x]) => `<option value="${pre(l)}${at}" data-l="${l}" lang="${l}"${l === lang ? " selected" : ""}>${x.name}</option>`).join("")}</select></label>
+<label class="lng"><i class="fl" data-f="${lang}"></i><span>${LANGS[lang].name}</span><svg class="down" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9 9 9-9"/></svg><select aria-label="${esc(t.lang_label)}" data-x="${esc(WORDS[lang].ask.close)}">${Object.entries(LANGS).map(([l, x]) => `<option value="${pre(l)}${at}" data-l="${l}" lang="${l}"${l === lang ? " selected" : ""}>${x.name}</option>`).join("")}</select></label>
 <details class="menu"><summary>${esc(t.pg.menu)}</summary><nav aria-label="${esc(t.nav)}"><ul>${links}</ul></nav></details>
 </div>${lang === "en" ? "" : p(t.mt, "mt")}
 </header>
@@ -347,7 +347,7 @@ function index_(lang) {
     .replace(/>([^<>]*[A-Za-z][^<>]*)</g, (y, v) => { const s = dict.get(plain(v)); if (s) return `>${v.match(/^\s*/)[0]}${esc(s)}${v.match(/\s*$/)[0]}<`; if (!/^[\s©]*(OpenStreetMap|CC BY 4\.0|Tokyo Step-Free|JavaScript)?[\s]*$/.test(v) && !NAMES.has(plain(v)) && !/[ぁ-ん]/.test(v)) left.push(plain(v)); return y; })
     .replace(/href="(?:\.\/|\/)?(closures|developers|operators|about|station)\//g, `href="${at_}$1/`).replace(/href="(?:\.\/|\/)"/g, 'href="/JA/"').replaceAll('"/JA/"', `"${at_}"`)
     .replace(/href="\/?#/g, `href="${at_}#`)).join("");  // with a <base>, a bare #part would leave the page
-  h = h.replace(/<ul class="langs">[\s\S]*?<\/ul>/, languages("/")).replaceAll(' selected>', ">").replaceAll(`<option value="${lang}" lang="${lang}">`, `<option value="${lang}" lang="${lang}" selected>`).replaceAll(`</svg><span>${LANGS.en.name}</span><select`, `</svg><span>${LANGS[lang].name}</span><select`);
+  h = h.replace(/<ul class="langs">[\s\S]*?<\/ul>/, languages("/")).replaceAll(' selected>', ">").replaceAll(`<option value="${lang}" lang="${lang}">`, `<option value="${lang}" lang="${lang}" selected>`).replaceAll(`<i class="fl" data-f="en"></i><span>${LANGS.en.name}</span>`, `<i class="fl" data-f="${lang}"></i><span>${LANGS[lang].name}</span>`);
   if (left.length && /^(ja|ko|zh|th|hi|ne|he|ru)/.test(lang)) console.log(`${lang}/index.html: ${left.length} pieces of English in index.html are not in text.js:\n  ${[...new Set(left)].map((x) => x.slice(0, 90)).join("\n  ")}`);
   return h;
 }

@@ -388,7 +388,7 @@ body:not([data-watch]) :is(#show, #hours) { display: none; }
 .plate, .tile { position: absolute; } @media (max-width: 999.9px) { .pin.plate::after { content: ""; position: absolute; inset: -5px 0; } }
 @media (prefers-contrast: more) { :root { --soft: var(--ink); --mist: oklch(92% .006 90); --field: oklch(33% .19 266); --bad: oklch(44% .19 29); } }
 
-.card[hidden], #showall[hidden] { display: none; } #showall { width: 100%; margin-top: 20px; background: var(--tint); } #pickme { margin-bottom: 16px; }
+.card[hidden], #showall[hidden] { display: none; } #showall { width: auto; margin-top: 20px; background: var(--tint); } #pickme { margin-bottom: 16px; }
 #ask-got { display: flex; gap: 8px; } #ask-got:not(:empty) { padding-top: 8px; } #ask-got button { position: relative; width: 52px; height: 52px; background: var(--field); color: var(--paper); display: grid; place-items: center; overflow: hidden; } #ask-got img { width: 100%; height: 100%; object-fit: cover; } #ask-got svg { position: absolute; inset-inline-end: 0; bottom: 0; width: 22px; height: 22px; background: var(--ink); color: var(--paper); stroke-width: 3; padding: 3px; }
 .th { width: 96px; height: 72px; object-fit: cover; flex: none; background: var(--well); } #view figure { margin: 0 -16px 16px; } #view figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; } #view figcaption { font: 400 var(--s-0)/1.35 var(--text); color: var(--soft); padding: 8px 16px 0; }
 @media (max-width: 639.9px) { .txt .why { display: none; } .txt b { font-size: var(--s-1); } }
@@ -556,10 +556,10 @@ body:has(#strip [data-s="unknown"][aria-pressed="true"]) #nomark { display: none
 .food { list-style: none;  padding: 0; margin: 8px 0 0; display: grid; gap: 8px; summary { display: grid; gap: 2px; padding-block: 10px 10px; padding-inline: 12px 40px; min-height: 48px; text-decoration: none; background: var(--paper); position: relative; list-style: none; cursor: pointer; &::-webkit-details-marker { display: none; } &::after { content: ""; position: absolute; inset-inline-end: 16px; top: 50%; width: 9px; height: 9px; border: solid currentColor; border-width: 0 3px 3px 0; transform: translateY(-70%) rotate(45deg); } } details[open] summary::after { transform: translateY(-20%) rotate(225deg); } strong { font: 700 var(--s-1)/1.2 var(--tight); } details p { margin: 8px 12px; } .links { display: flex; flex-wrap: wrap; gap: 0 16px; } }
 section > .food summary { background: var(--mist); } .eat .fine { margin: 12px 0 0; }
 /* ---------- languages ---------- */
-/* The menu is the browser's own list, laid over a short label, so that it opens like every list on the reader's phone. */
-.lng { position: relative; gap: 6px; cursor: pointer; white-space: nowrap; } .lng svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; flex: none; } .lng span { text-decoration: underline; text-underline-offset: 5px; } .lng select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 1rem; cursor: pointer; } .lng select option { color: #000; background: #fff; } .lng:focus-within { outline: 3px solid currentColor; outline-offset: -4px; }
+/* The label shows the flag and the name; the list itself is in tokens.css and picker.js. */
+.lng { position: relative; gap: 6px; cursor: pointer; white-space: nowrap; }  .lng span { text-decoration: underline; text-underline-offset: 5px; } .lng select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 1rem; cursor: pointer; } .lng select option { color: #000; background: #fff; } .lng:focus-within { outline: 3px solid currentColor; outline-offset: -4px; }
 @media (max-width: 480px) { .lng span { max-width: 9em; overflow: hidden; text-overflow: ellipsis; padding-bottom: 3px; } }
-.langs { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 20px; } .langs a { display: inline-flex; align-items: center; min-height: 44px; }
+.langs { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 20px; } .langs a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
 /* Letters with marks above and below need room; joined letters must not be pulled apart or together. */
 html:is([lang=th], [lang=hi], [lang=ne], [lang=he], [lang=ko], [lang^=zh]) * { letter-spacing: 0 !important; }
 html:is([lang=th], [lang=hi], [lang=ne], [lang=vi]) :is(h1, h2, h3, b, strong, button, a, span, p, small, li) { line-height: 1.35; }
@@ -573,7 +573,7 @@ html[lang=ko] { word-break: keep-all; overflow-wrap: anywhere; }
 }
 /* The name of the site is always in its own letters. */
 .brand, #setup > header b { font-family: "Radio Canada Big", system-ui, sans-serif !important; letter-spacing: -.02em !important; } #menu, .lng, .rows .more { white-space: nowrap; }
-@media (max-width: 480px) { html:not([lang=en], [lang=ja]) #top .lng { min-width: 48px; justify-content: center; } html:not([lang=en], [lang=ja]) #top .lng span { display: none; } html:not([lang=en], [lang=ja]) #top .lng svg { width: 24px; height: 24px; } }
+@media (max-width: 480px) { #top .lng { min-width: 60px; justify-content: center; } :is(#top, #setup) .lng span { display: none; } :is(#top, #setup) .lng .fl { width: 32px; } }
 @media (max-width: 999.9px) and (max-height: 700px) { html:not([lang=en], [lang=ja]) [data-step="0"] #ask-h { font-size: min(2rem, 8.8vw); } html:not([lang=en], [lang=ja]) #setup[data-step="0"] .who { font-size: 1rem; line-height: 1.35; } html:not([lang=en], [lang=ja]) [data-step="0"] #ask-q { padding-bottom: 16px; } }
 [dir=rtl] svg text { unicode-bidi: plaintext; } [dir=rtl] .startb > svg { transform: scaleX(-1); }
 a[href*="maps/search"] { min-width: 44px; display: inline-block; }
@@ -623,3 +623,4 @@ body:not([data-mode=list]) #more, [data-mode=day] #sum #play { background: var(-
 .huge #start { order: 0; }
 .leg .show + .show { margin-inline-start: 24px; } .leg .show { margin-inline-end: 0; }
 #osm { z-index: 3; } #osm a { min-height: 26px; }
+#ask-q > :is(#showall, #ht-open, #hotel) { width: auto; justify-self: stretch; }

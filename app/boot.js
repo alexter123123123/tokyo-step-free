@@ -1,6 +1,6 @@
 // The first screen, by itself. The planner, the map and their data (app.js) wait until somebody touches the page, so the welcome is there at once on a slow phone.
 // It also changes the language in place: the other language's page is fetched quietly, and its words are put into this one. Nothing reloads, no answer is lost.
-import { LANGS, pre } from "./langs.js";
+import { LANGS, pre } from "./langs.js"; import { picker } from "./picker.js";
 const d = document, root = d.documentElement, $ = (s) => d.querySelector(s), setup = $("#setup"), linked = root.classList.contains("linked");
 const files = (root.dataset.files ?? "").split(" ").filter(Boolean);
 let app = null, taken = false;
@@ -34,10 +34,10 @@ async function swap(l) {
   history.replaceState(history.state, "", at + location.search + location.hash); await boot.lang?.(l);
 }
 /** Both menus show the language of the page. A browser may put back an old choice when someone returns to the page. */
-const shown = () => { for (const m of menus) { m.value = root.lang; m.parentNode.querySelector("span").textContent = LANGS[root.lang].name; } };
+const shown = () => { for (const m of menus) { m.value = root.lang; m.parentNode.querySelector("span").textContent = LANGS[root.lang].name; m.parentNode.querySelector(".fl").dataset.f = root.lang; } };
 /** Opening the menu already fetches the pages a reader is likely to pick: English, Japanese and the browser's own languages. */
 const likely = () => { for (const l of ["en", "ja", ...(navigator.languages ?? []).map((x) => Object.keys(LANGS).find((k) => k.toLowerCase() === x.toLowerCase().split("-")[0]))]) if (l && l !== root.lang) other(l).catch(() => {}); };
-for (const m of menus) for (const e of ["pointerenter", "pointerdown", "focus"]) m.addEventListener(e, likely, { once: true, passive: true });
+for (const b of menus.map((m) => picker(m.parentNode))) for (const e of ["pointerenter", "pointerdown", "focus"]) b.addEventListener(e, likely, { once: true, passive: true });
 for (const m of menus) m.addEventListener("change", () => swap(m.value).catch(() => { location.href = `${pre(m.value)}/${location.hash}`; })); shown(); addEventListener("pageshow", shown);
 
 // ---------- the elevator doors on the welcome: after everything that can be read or tapped ----------

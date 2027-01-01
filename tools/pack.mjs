@@ -16,10 +16,10 @@ const part = (n) => outs.find(([, o]) => o.entryPoint?.endsWith(`lang/${n}.js`))
 const isL = (o) => /(^|\/)lang\//.test(o.entryPoint ?? ""), js = outs.filter(([f]) => f.endsWith(".js")), shared = new Set(js.filter(([, o]) => o.entryPoint && !isL(o)).flatMap(([f]) => need(f))), spoken = new Set(js.filter(([, o]) => isL(o)).flatMap(([f]) => need(f)).filter((f) => !shared.has(f))), LANG = (f) => spoken.has(f), speech = (l, pages) => (l === "en" || l === "ja" || !part(`app-${l}`) ? [] : [part("keys"), part(`app-${l}`), part(`data-${l}`), ...(pages ? [part(`pages-${l}`)] : [])].flatMap((f) => need(f)).filter((f, k, a) => LANG(f) && a.indexOf(f) === k));
 const start = [...need(`${A}app.js`), ...["stations", "closures", "trains", "places", "walks", "oedo"].map((n) => `${A}data/${n}.json`)].join(" ");
 
-const more = [...outs.map(([f]) => f).filter((f) => f.endsWith(".js") && !start.includes(f) && !/pages|network/.test(f) && !LANG(f)), `${A}vendor/maplibre-gl.js`, `${A}vendor/maplibre-gl.css`, ...["shapes", "toilets", "escalators", "lunch"].map((n) => `${A}data/${n}.json`)].join(" ");
+const more = [...outs.map(([f]) => f).filter((f) => f.endsWith(".js") && !start.includes(f) && !/pages|network/.test(f) && !LANG(f)), `${A}vendor/maplibre-gl.js`, `${A}vendor/maplibre-gl.css`, `${A}img/flags.svg`, ...["shapes", "toilets", "escalators", "lunch"].map((n) => `${A}data/${n}.json`)].join(" ");
 
 // styles and the first script go into the page; everything else is copied
-const css = (f) => esbuild.transformSync(read(f), { loader: "css", minify: true, charset: "utf8" }).code.trim().replaceAll("url(fonts/", "url(/fonts/"), first = esbuild.transformSync(read("first.js"), { minify: true, charset: "utf8" }).code.trim(), sheets = {};
+const css = (f) => esbuild.transformSync(read(f), { loader: "css", minify: true, charset: "utf8" }).code.trim().replaceAll("url(fonts/", "url(/fonts/").replaceAll("url(img/", `url(${A}img/`), first = esbuild.transformSync(read("first.js"), { minify: true, charset: "utf8" }).code.trim(), sheets = {};
 const FONT = (n) => createHash("sha256").update(readFileSync(`${APP}fonts/${n}.woff2`)).digest("hex").slice(0, 8); for (const n of ["big", "text", "big-ext", "text-ext"]) put(`fonts/${n}.${FONT(n)}.woff2`, readFileSync(`${APP}fonts/${n}.woff2`));
 const sha = `'sha256-${createHash("sha256").update(first).digest("base64")}'`;
 for (const f of files) {

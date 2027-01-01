@@ -42,6 +42,7 @@ The packed folder is the site that goes online: the same pages, smaller. `app/` 
 - Toei train times and station paths: Bureau of Transportation, Tokyo Metropolitan Government / Association for Open Data of Public Transportation, CC BY 4.0, changed by us.
 - Closure dates: December 2026 from Toei's open data table, CC BY 4.0, changed by us. January 2027 (`data/lifts/2027-01.csv`, `data/lift-list.csv` and what is built from
   them, including the feed) was read from Toei's PDF schedules and is not covered by CC BY 4.0.
+- `app/img/flags.svg`: flags from flag-icons 7.10.0, (c) 2013 Panayiotis Lipiridis, MIT.
 - `app/data/walks.json`, `app/data/streets/`, `app/data/streets.json`, `app/data/oedo.json`, `app/tiles/`: © OpenStreetMap contributors, ODbL 1.0. Second source for walks: the pedestrian network data of the Ministry of
   Land, Infrastructure, Transport and Tourism (https://ckan.hokonavi.go.jp/), Public Data License 1.0. Heights: elevation tiles of the Geospatial Information Authority of
   Japan (https://maps.gsi.go.jp/development/ichiran.html), processed by us. Minato City's wheelchair map and Daredemo Tokyo: CC BY 4.0, changed by us.
