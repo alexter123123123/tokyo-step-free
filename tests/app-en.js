@@ -15,7 +15,7 @@ export const T = {
     // ── frame ──
     brand: "Tokyo Step-Free", tagline: "Tokyo by elevator", skip: "Skip to the map and the day", lang_label: "Language", nav: "Main",
     nav_day: "My day", nav_now: "Stations near me now", nav_station: "Check a station", nav_closures: "Closures by date", nav_dev: "Open data", nav_about: "About",
-    mt: "The Japanese version of this site is machine translated.",
+    mt: "The Japanese version of this site is machine translated and checked by a Japanese speaker.",
     noscript: "This page builds your day on your own device, so it needs JavaScript. You can still read which elevators are closed on the closures page.",
 
     // ── first screen ──
@@ -218,7 +218,7 @@ export const T = {
     foot: "Public transport data in this app comes from the Public Transportation Open Data Center and is based on data provided by the operators. Its accuracy and completeness are not guaranteed. Please do not contact the operators about this app.", unofficial: "This is not an official Toei service.", fetched: ({ d }) => `Data from ${d}`,
 
     // ── card for station staff: the card is always Japanese, this is what it means ──
-    card_btn: "Card to show staff", card_h: "Show this to station staff", card_any: "Show this to staff at your hotel or a shop", taxi_btn: "Long street: card to ask for a taxi", card_mean: "It says", card_next: "Another card", card_note: "The Japanese on the card is machine translated.", card_reply_h: "Staff can tap an answer", card_reply: { yes: "Yes", no: "No", come: "Staff will take you", wait: "Please wait" },
+    card_btn: "Card to show staff", card_h: "Show this to station staff", card_any: "Show this to staff at your hotel or a shop", taxi_btn: "Long street: card to ask for a taxi", card_mean: "It says", card_next: "Another card", card_note: "The Japanese on the card is machine translated and checked by a Japanese speaker.", card_reply_h: "Staff can tap an answer", card_reply: { yes: "Yes", no: "No", come: "Staff will take you", wait: "Please wait" },
     card: { elevator: ({ s }) => `Excuse me. I can't use stairs. Where is the elevator from the street into ${s} Station?`, exit: ({ e }) => `Excuse me. I can't use stairs. Please show me where the elevator to ${exitEn(e)} is.`, platform: ({ s, line }) => `Excuse me. I'm going to ${s} by train${onEn(line)}. I can't use stairs. Please show me the elevator to the right platform.`, ramp: ({ s, line }) => `Excuse me. I'm going to ${s} by train${onEn(line)}. Could you please get a ramp ready for me to get on and off?`, closed: "Excuse me. This elevator is closed. Is there a way without stairs or escalators?", restroom: "Excuse me. Where is the accessible restroom?", taxi: ({ p }) => `Excuse me. Could you please call a taxi that I can enter in my wheelchair? I'm going to ${p}.` },
 
     // ── share, save, print ──

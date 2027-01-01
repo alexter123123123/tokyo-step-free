@@ -3,7 +3,7 @@
 Pick your day in Tokyo. The app plans it from elevator to elevator along the Toei Oedo Line, and changes the plan when a station elevator is
 closed for maintenance that day. A static web app: no server of ours, no accounts. The browser asks the Public Transportation Open Data Center for live trains.
 
-Built with AI tools: research, code, the matching of elevators and the Japanese. Nobody has checked the station ways on site yet.
+Built with AI tools: research, code, the matching of elevators and the translations. A Japanese speaker checked the Japanese. Nobody has checked the station ways on site yet.
 
 - `app/` the site. `planner.js` is the engine (pure functions), `app.js` the page, `text.js` every sentence in English and Japanese.
 - `data/lifts/` the monthly official elevator lists, archived (the city's file holds one month at a time).

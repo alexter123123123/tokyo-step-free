@@ -223,7 +223,7 @@ export const T = {
     foot: "本应用的公共交通数据来自公共交通开放数据中心，以各运营公司提供的数据为基础。数据的准确性和完整性不作保证。有关本应用的问题，请不要联系各运营公司。", unofficial: "本站不是都营地铁（Toei）的官方服务。", fetched: ({ d }) => `数据截至${d}`,
 
     // ── card for station staff: the card is always Japanese, this is what it means ──
-    card_btn: "给工作人员看的卡片", card_h: "请出示给车站工作人员", card_any: "请出示给酒店或商店的工作人员", taxi_btn: "路程较长：请人叫出租车的卡片", card_mean: "卡片上写的是", card_next: "换一张卡片", card_note: "卡片上的日语由机器翻译。", card_reply_h: "工作人员可以点选回答", card_reply: { yes: "是", no: "否", come: "工作人员带您过去", wait: "请稍等" },
+    card_btn: "给工作人员看的卡片", card_h: "请出示给车站工作人员", card_any: "请出示给酒店或商店的工作人员", taxi_btn: "路程较长：请人叫出租车的卡片", card_mean: "卡片上写的是", card_next: "换一张卡片", card_note: "卡片上的日语由机器翻译，并由会日语的人核对过。", card_reply_h: "工作人员可以点选回答", card_reply: { yes: "是", no: "否", come: "工作人员带您过去", wait: "请稍等" },
     card: { elevator: ({ s }) => `不好意思，我不能走楼梯。请问从地面进${s}站的电梯在哪里？`, exit: ({ e }) => `不好意思，我不能走楼梯。请告诉我去${exit(e)}的电梯在哪里。`, platform: ({ s, line }) => `不好意思，我要${onLine(line)}去${s}站。我不能走楼梯，请告诉我去对应站台的电梯在哪里。`, ramp: ({ s, line }) => `不好意思，我要${onLine(line)}去${s}站。上下车时，能请您帮我准备渡板吗？`, closed: "不好意思，这部电梯停运了。有没有不走楼梯、也不用扶梯的路线？", restroom: "不好意思，请问无障碍卫生间在哪里？", taxi: ({ p }) => `不好意思，能请您帮我叫一辆可以坐着轮椅上车的出租车吗？我要去${p}。` },
 
     // ── share, save, print ──

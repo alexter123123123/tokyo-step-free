@@ -1,4 +1,4 @@
-// Every sentence the map page shows or speaks, in English and Japanese; text.js adds the ones only the other pages need. The Japanese is machine translated and the page says so (`mt`).
+// Every sentence the map page shows or speaks, in English and Japanese; text.js adds the ones only the other pages need. The Japanese is machine translated and was checked by a Japanese speaker on 1 January 2027; the page says both (`mt`).
 //
 // Rules for this file: T.en and T.ja have the same keys. A key is a string, a small group of keys, or a function.
 // Every function takes ONE object with named fields, and the field names mean the same thing everywhere:
@@ -38,7 +38,7 @@ export const T = {
     // ── frame ──
     brand: "Tokyo Step-Free", tagline: "Tokyo by elevator", skip: "Skip to the map and the day", lang_label: "Language", nav: "Main",
     nav_day: "My day", nav_now: "Stations near me now", nav_station: "Check a station", nav_closures: "Closures by date", nav_dev: "Open data", nav_about: "About",
-    mt: "The Japanese version of this site is machine translated.",
+    mt: "The Japanese version of this site is machine translated and checked by a Japanese speaker.",
     noscript: "This page builds your day on your own device, so it needs JavaScript. You can still read which elevators are closed on the closures page.",
 
     // ── first screen ──
@@ -247,7 +247,7 @@ export const T = {
     foot: "Public transport data in this app comes from the Public Transportation Open Data Center and is based on data provided by the operators. Its accuracy and completeness are not guaranteed. Please do not contact the operators about this app.", unofficial: "This is not an official Toei service.", fetched: ({ d }) => `Data from ${d}`,
 
     // ── card for station staff: the card is always Japanese, this is what it means ──
-    card_btn: "Card to show staff", card_h: "Show this to station staff", card_any: "Show this to staff at your hotel or a shop", taxi_btn: "Long street: card to ask for a taxi", card_mean: "It says", card_next: "Another card", card_note: "The Japanese on the card is machine translated.", card_reply_h: "Staff can tap an answer", card_reply: { yes: "Yes", no: "No", come: "Staff will take you", wait: "Please wait" },
+    card_btn: "Card to show staff", card_h: "Show this to station staff", card_any: "Show this to staff at your hotel or a shop", taxi_btn: "Long street: card to ask for a taxi", card_mean: "It says", card_next: "Another card", card_note: "The Japanese on the card is machine translated and checked by a Japanese speaker.", card_reply_h: "Staff can tap an answer", card_reply: { yes: "Yes", no: "No", come: "Staff will take you", wait: "Please wait" },
     card: { elevator: ({ s }) => `Excuse me. I can't use stairs. Where is the elevator from the street into ${s} Station?`, exit: ({ e }) => `Excuse me. I can't use stairs. Please show me where the elevator to ${exitEn(e)} is.`, platform: ({ s, line }) => `Excuse me. I'm going to ${s} by train${onEn(line)}. I can't use stairs. Please show me the elevator to the right platform.`, ramp: ({ s, line }) => `Excuse me. I'm going to ${s} by train${onEn(line)}. Could you please get a ramp ready for me to get on and off?`, closed: "Excuse me. This elevator is closed. Is there a way without stairs or escalators?", restroom: "Excuse me. Where is the accessible restroom?", taxi: ({ p }) => `Excuse me. Could you please call a taxi that I can enter in my wheelchair? I'm going to ${p}.` },
 
     // ── share, save, print ──
@@ -294,7 +294,7 @@ export const T = {
   ja: {
     brand: "Tokyo Step-Free", tagline: "エレベーターで行く東京", skip: "地図と予定へ進む", lang_label: "言語（Language）", nav: "メインメニュー",
     nav_day: "一日の予定", nav_now: "近くの駅の運行・点検状況", nav_station: "駅を調べる", nav_closures: "停止日一覧", nav_dev: "オープンデータ", nav_about: "このサイトについて",
-    mt: "この日本語は機械翻訳です。",
+    mt: "この日本語は機械翻訳で、日本語話者が確認しています。",
     noscript: "このページは端末上で予定を作るため、JavaScriptが必要です。エレベーターの停止日は「停止日一覧」のページでも読めます。",
 
     h1: "エレベーターが止まる日も、東京をめぐる", why1: "エレベーターが止まると、ホームから先へ進めなくなることがあります。",
@@ -482,7 +482,7 @@ export const T = {
     },
     foot: "本アプリの公共交通データは、公共交通オープンデータセンターにおいて提供されるもので、公共交通事業者により提供されたデータを元にしています。その正確性・完全性は保証されません。本アプリについて、公共交通事業者への直接のお問い合わせはご遠慮ください。お問い合わせは下記のメールアドレスまでお願いします。", unofficial: "都営地下鉄の公式サービスではありません。", fetched: ({ d }) => `データ取得日：${d}`,
 
-    card_btn: "駅係員に見せるカード", card_h: "駅係員にこの画面を見せてください", card_any: "ホテルやお店の方にこの画面を見せてください", taxi_btn: "長い道のり：タクシーを頼むカード", card_mean: "カードの内容", card_next: "ほかのカード", card_note: "カードの日本語は機械翻訳です。", card_reply_h: "駅係員の方へ：答えを押してください", card_reply: { yes: "はい", no: "いいえ", come: "係員がご案内します", wait: "少しお待ちください" },
+    card_btn: "駅係員に見せるカード", card_h: "駅係員にこの画面を見せてください", card_any: "ホテルやお店の方にこの画面を見せてください", taxi_btn: "長い道のり：タクシーを頼むカード", card_mean: "カードの内容", card_next: "ほかのカード", card_note: "カードの日本語は機械翻訳で、日本語話者が確認しています。", card_reply_h: "駅係員の方へ：答えを押してください", card_reply: { yes: "はい", no: "いいえ", come: "係員がご案内します", wait: "少しお待ちください" },
     card: { elevator: ({ s }) => `すみません。階段を使えません。${s}駅に入るための、地上のエレベーターはどこですか。`, exit: ({ e }) => `すみません。階段を使えません。${exitJa(e)}へ行くエレベーターの場所を教えてください。`, platform: ({ s, line }) => `すみません。${onJa(line)}${s}駅まで電車で行きます。階段を使えないので、その電車のホームへ行くエレベーターの場所を教えてください。`, ramp: ({ s, line }) => `すみません。${onJa(line)}${s}駅まで電車で行きます。乗るときと降りるときに、スロープの用意をお願いできますか。`, closed: "すみません。このエレベーターが止まっています。階段もエスカレーターも使わずに行く方法はありますか。", restroom: "すみません。バリアフリートイレ（多機能トイレ）はどこですか。", taxi: ({ p }) => `すみません。車いすに乗ったまま乗車できるタクシーを呼んでいただけませんか。行き先は${p}です。` },
 
     share: "この予定を共有", copy: "リンクをコピー", copied: "コピーしました", copy_fail: "コピーできませんでした。リンクはこちらです：", print: "印刷", share_note: "リンクに入るのは日付、場所、時刻だけです。個人の情報は入りません。",

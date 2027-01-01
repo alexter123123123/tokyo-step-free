@@ -222,7 +222,7 @@ export const T = {
     foot: "這個 App 的大眾運輸資料來自公共交通開放資料中心，以各營運公司提供的資料為基礎。資料的正確性和完整性不受保證。請不要就這個 App 聯絡營運公司。", unofficial: "這不是都營交通的官方服務。", fetched: ({ d }) => `資料日期：${d}`,
 
     // ── card for station staff ──
-    card_btn: "給站務人員看的卡片", card_h: "請給站務人員看", card_any: "請給飯店或商店的工作人員看", taxi_btn: "街道路程很長：請人叫計程車的卡片", card_mean: "卡片的意思", card_next: "其他卡片", card_note: "卡片上的日文是機器翻譯。", card_reply_h: "工作人員可以點選回答", card_reply: { yes: "是", no: "否", come: "工作人員會帶您去", wait: "請稍候" },
+    card_btn: "給站務人員看的卡片", card_h: "請給站務人員看", card_any: "請給飯店或商店的工作人員看", taxi_btn: "街道路程很長：請人叫計程車的卡片", card_mean: "卡片的意思", card_next: "其他卡片", card_note: "卡片上的日文是機器翻譯，並由會日文的人檢查過。", card_reply_h: "工作人員可以點選回答", card_reply: { yes: "是", no: "否", come: "工作人員會帶您去", wait: "請稍候" },
     card: { elevator: ({ s }) => `不好意思，我不能走樓梯。請問從地面進入${s}站的電梯在哪裡？`, exit: ({ e }) => `不好意思，我不能走樓梯。請告訴我到${ex(e)}的電梯在哪裡。`, platform: ({ s, line }) => `不好意思，我要${onLine(line)}去${s}站。我不能走樓梯，請告訴我到正確月台的電梯在哪裡。`, ramp: ({ s, line }) => `不好意思，我要${onLine(line)}去${s}站。可以請您準備上下車用的斜坡板嗎？`, closed: "不好意思，這部電梯停用了。有沒有不走樓梯、也不搭手扶梯的路線？", restroom: "不好意思，請問無障礙廁所在哪裡？", taxi: ({ p }) => `不好意思，可以請您幫我叫一輛能坐著輪椅直接上車的計程車嗎？我要去${p}。` },
 
     // ── share, save, print ──
