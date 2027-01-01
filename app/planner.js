@@ -219,6 +219,7 @@ const OUTDOOR = new Set(["park", "garden"]), DAYLIGHT = new Set(["park", "garden
 const moreTime = (stay) => Math.min(45, Math.round(stay / 2));  // spare time becomes a longer stay, up to half as long again
 const HOME = { id: "home" };
 
+/** `home` is a station, or "me": a point on the street whose walks the caller has put into walks.between ("me|<station or place>"). The day then starts and ends at that door. */
 /** Finds the day with the most places, then the easiest one. Knows nothing of dates: dates that look the same share the answer. */
 function solve(net, q) {
   const { places, home, walks, fixed, dusk } = q, N = places.length, limit = q.end ?? 1e4, paths = net.data.paths;
@@ -226,7 +227,7 @@ function solve(net, q) {
   const around = (x) => {
     const l = [], id = x === HOME ? home : x.id, add = (station, w, route) => net.usable(station.id) && l.push({ station, w, route });
     if (x === HOME) add({ id: home, walkMin: 0 }, 0, null); else for (const s of x.stations) { add(s, toDoor(walks, id, s), street(walks, id, s.id)); }
-    if (walks) for (const s of Object.keys(paths)) if (!l.some((o) => o.station.id === s)) { const r = street(walks, id, s); if (near(r)) add({ id: s, walkMin: Math.ceil(r.min) }, Math.ceil(r.min), r); }
+    if (walks) for (const s of Object.keys(paths)) if (!l.some((o) => o.station.id === s)) { const r = street(walks, id, s); if (near(r) || (r && x === HOME && !paths[home])) add({ id: s, walkMin: Math.ceil(r.min) }, Math.ceil(r.min), r); }
     return l;
   };
   const acc = new Map([HOME, ...places].map((x) => [x, around(x)])), seen = new Map(), num = new Map([HOME, ...places].map((x, i) => [x, i]));
@@ -323,9 +324,9 @@ export function planDay(data_, tt, ask_) {
     return keep(data.paths, key, () => solve(net, { places: x, home, walks, fixed, dusk, start: mins(start), end: end && mins(end) }));
   };
   const best = run(net, possible), byId = new Map(possible.map((p) => [p.id, p])), chain = []; for (let x = best?.h; x?.place; x = x.up) chain.unshift(x);
-  const stops = [], h = chain.at(-1), day = { stops, back: null, end: h ? h.b : mins(start), cost: best?.cost ?? 0, hit: [], spare: 0, lunch: null, late: 0, sunset: set, date, home, start, order };
+  const stops = [], h = chain.at(-1), day = { stops, back: null, end: h ? h.b : mins(start), cost: best?.cost ?? 0, hit: [], spare: 0, lunch: null, late: 0, left: mins(start), first: null, sunset: set, date, home, start, order };
   chain.forEach((x, i) => {
-    const s = stops.at(-1), r = x.r;
+    const s = stops.at(-1), r = x.r; if (!i) { day.left = r.leave; day.first = r.from?.station?.id ?? null; }
     if (s) { s.back = s.b + (x.mode === "after" ? x.lunch.at - s.b + x.lunch.min : 0) + (r.from?.w ?? 0); s.depart = r.from?.station ?? null; s.leaveAt = r.leave; s.spare = s.extra + x.wait + (x.mode === "after" ? x.lx : 0); if (x.mode === "after") s.lunch = x.lunch.at; } else if (r.leave > mins(start) + 15) day.late = r.leave - mins(start);
     if (x.lunch) day.lunch = { at: x.lunch.at, min: x.lunch.min, when: x.mode, place: x.lunch.place.id };
     day.hit.push(...r.hit.map((c) => ({ ...c, place: x.place.id }))); day.spare += x.wait + x.extra + x.lx;

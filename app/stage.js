@@ -105,8 +105,10 @@ export function makeStage({ box, over, oedo, lang = "en", label = "", pad, onTap
     };
     go(0, [], 0); tags.forEach((p, i) => { p.d = best.got[i].d; });
   }
+  let ring = null;  // how sure the device is about where you are: { at, m }
   function place() {
     let s = ""; for (const p of pins) { const gone = off(p); p.el.style.visibility = gone ? "hidden" : ""; if (gone) continue; const a = project(p.at), q = p.d && p.tag ? p.d : [0, 0]; p.el.style.transform = `translate(-50%,-50%) translate(${(a.x + q[0]).toFixed(1)}px,${(a.y + q[1]).toFixed(1)}px)${p.turn == null ? "" : ` rotate(${p.turn.toFixed(0)}deg)`}`; if (p.tag) s += `<path d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}l${q[0].toFixed(1)} ${q[1].toFixed(1)}"/><circle cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="5"/>`; }
+    if (ring?.m) { const a = project(ring.at), b = project([ring.at[0], ring.at[1] + ring.m / 110950]); s = `<circle class="doubt" cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="${Math.abs(a.y - b.y).toFixed(1)}"/>${s}`; }
     leads.innerHTML = s;
   }
   /** Area names never peek out from behind a label: the covered ones are switched off. */
@@ -116,7 +118,7 @@ export function makeStage({ box, over, oedo, lang = "en", label = "", pad, onTap
     const key = free.map(([n]) => n).join(); if (key !== shown) { shown = key; map.getSource("known").setData(fc(free.map(([en, ja, x, y]) => point([x, y], { name: kanji(lang) ? ja : tr(en), wet: en === "Tokyo Bay" })))); }
   }
   const moved = () => { spread = null; sketch(); place(); onMove(); }, settle = () => { spread = null; if (v.adding) push("dots"); solve(); place(); names(); sketch(); };
-  function tapAt(x, y) { const all = [...(v.adding ? dotted() : []), ...v.targets].filter((t) => t.key), near = all.map((t) => { const q = project(t.at); return { ...t, r: Math.hypot(q.x - x, q.y - y) }; }).filter((t) => t.r < 26).sort((a, b) => a.r - b.r)[0]; onTap(near ? near.key : null); }
+  function tapAt(x, y) { const all = [...(v.adding ? dotted() : []), ...v.targets].filter((t) => t.key), near = all.map((t) => { const q = project(t.at); return { ...t, r: Math.hypot(q.x - x, q.y - y) }; }).filter((t) => t.r < 26).sort((a, b) => a.r - b.r)[0]; onTap(near ? near.key : null, unproject(x, y)); }
 
   // ---------- the camera, the same for both grounds ----------
   function view(pts, maxZoom) {
@@ -207,7 +209,7 @@ export function makeStage({ box, over, oedo, lang = "en", label = "", pad, onTap
     setLang(l, name) {
       lang = l; label = name; shown = null; if (!map) return; map.getCanvas().setAttribute("aria-label", name);
       for (const x of style({ lang }).layers) if (x.layout?.["text-field"] && map.getLayer(x.id)) map.setLayoutProperty(x.id, "text-field", x.layout["text-field"]); map.setFilter("water-name", !kanji(lang) ? ["has", "name:en"] : ["has", "name"]); names();
-    }, upgrade: () => upgrade().catch(() => { box.querySelector(".gl")?.remove(); return false; }), setPins, solve() { solve(); place(); },
+    }, upgrade: () => upgrade().catch(() => { box.querySelector(".gl")?.remove(); return false; }), setPins, solve() { solve(); place(); }, sure(r) { ring = r; place(); },
     paint(sky) { if (sky === v.sky) return; v.sky = sky; box.dataset.sky = sky; push("sky"); },
     /** Shows the line up to a share of its length; with `rest` the part still ahead stays pale. */
     upTo(k, rest = false) { v.share = k; v.rest = rest; push("share"); },

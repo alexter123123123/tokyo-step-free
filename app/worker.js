@@ -3,7 +3,7 @@
 import { planDay, impact, swaps, repairs, hoursOn } from "./planner.js";
 
 /** run(job, reply) answers in batches; a newer job of the same kind stops the older one. */
-export function jobs({ data, tt, walks, places }) {
+export function jobs({ data, tt, walks, places }) {  // a job "walks" brings the walks of a start on the street
   const by = new Map(places.map((p) => [p.id, p])), turn = {}, D = { ...data, places };
   const full = (a) => ({ ...a, walks, places: a.ids.map((i) => by.get(i)), pool: places });
   const small = (p) => ({ end: p.end, spare: p.spare, order: p.stops.map((s) => s.place.id), out: p.out.map((o) => ({ id: o.place.id, why: o.why })) });
@@ -15,6 +15,7 @@ export function jobs({ data, tt, walks, places }) {
     repairs: (q) => [() => { const r = repairs(D, tt, full(q.ask), q.dates); return { start: r.start && { start: r.start.start, end: r.start.plan.end }, date: r.date && { date: r.date.date, end: r.date.plan.end } }; }],
   };
   return (q, reply) => {
+    if (q.job === "walks") { walks = q.walks; return; }
     const mine = turn[q.job] = (turn[q.job] ?? 0) + 1, list = WORK[q.job](q);
     const step = () => { if (mine !== turn[q.job]) return; const t0 = performance.now(), out = []; while (list.length && performance.now() - t0 < 24) out.push(list.shift()()); reply({ job: q.job, id: q.id_, out, done: !list.length }); if (list.length) setTimeout(step, 0); };
     setTimeout(step, 0);

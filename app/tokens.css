@@ -18,7 +18,7 @@
   --g-wall: oklch(52% .17 266); --g-floor: oklch(60% .13 266); --g-town: oklch(50% .18 266); --g-faint: oklch(75% .09 266); --g-1: oklch(40% .185 266); --g-2: oklch(36% .165 266); --g-3: oklch(32% .145 266); --g-grit: oklch(58% .15 266);
   --tight: "Radio Canada Big", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; --text: "Radio Canada", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; --jp: "Hiragino Sans", "Noto Sans JP", sans-serif;
   --s-0: .9375rem; --s-1: 1.0625rem; --s-2: 1.1875rem; --s-3: 1.375rem; --s-4: 1.75rem; --s-5: 2.25rem;
-  --bar: 60px; --side: 460px; --dur: 200ms; --ease: cubic-bezier(.2, .8, .2, 1);
+  --bar: 60px; --side: 460px; --goal: 0px; --dur: 200ms; --ease: cubic-bezier(.2, .8, .2, 1);
 }
 /* Scripts our typeface doesn't have use the reader's own system font for every letter, so that no word is mixed. */
 :lang(ko) { --tight: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; --text: var(--tight); }

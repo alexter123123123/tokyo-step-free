@@ -23,5 +23,7 @@ export function hotelMap(box, { ml, lang, t, stations, at = null, pick }) {
   map.on("click", (e) => put([e.lngLat.lng, e.lngLat.lat]));
   c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const q = map.getCenter(); put([q.lng, q.lat]); } });  // without a mouse: move the map with the arrow keys, Enter takes its middle
   if (at) put(at, false);
-  return { middle: () => { const q = map.getCenter(); put([q.lng, q.lat]); }, zoom: (n) => map.easeTo({ zoom: map.getZoom() + n, duration: calm() ? 0 : 250 }), get near() { return near; }, stop: () => map.remove() };
+  /** The point where the device says you are; false outside the area we plan in. */
+  const go = (p) => { if (p[0] < 139.6855 || p[0] > 139.812 || p[1] < 35.65 || p[1] > 35.735) return false; put(p); map.jumpTo({ center: p, zoom: Math.max(map.getZoom(), 14.5) }); return true; };
+  return { go, middle: () => { const q = map.getCenter(); put([q.lng, q.lat]); }, zoom: (n) => map.easeTo({ zoom: map.getZoom() + n, duration: calm() ? 0 : 250 }), get near() { return near; }, stop: () => map.remove() };
 }

@@ -43,6 +43,7 @@
   <div id="tools">
     <button type="button" id="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span data-t="act.add">Add a place</span></button>
     <button type="button" id="here"><span data-t="nav_now">Stations near me now</span></button>
+    <button type="button" id="locate"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.500"/><path d="M12 1.500v4M12 18.500v4M1.500 12h4M18.500 12h4"/></svg><span data-t="me.btn">Find me</span></button>
     <div class="zoom"><button type="button" id="zin" data-l="zoom_in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="zout" data-l="zoom_out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="whole" data-l="whole_day" aria-label="Show the whole day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.500 5.800M4 12l-1.500-3M4 12l3-1.500"/></svg></button></div>
   </div>
   <main id="dock" tabindex="-1">
@@ -50,6 +51,7 @@
     <div id="sum"><h2></h2><p></p>
       <button type="button" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.500v15l12.500-7.500z"/><path class="s" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg><span data-t="play">Watch the day</span></button>
       <button type="button" id="more" aria-controls="view"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div>
+    <button type="button" id="start" hidden></button>
     <div id="when">
       <div id="strip" role="group"></div>
       <p id="nomark" data-t="no_mark">No mark: your day stays the same.</p>

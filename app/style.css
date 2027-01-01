@@ -261,7 +261,7 @@ dialog { border: 0; padding: 20px 24px 24px; width: min(680px, 100% - 24px); max
   .plate { max-width: 230px; font-size: var(--s-2); min-height: 52px; } .plate.moved { max-width: 290px; } .plate small { font-size: var(--s-1); } .plate b { min-width: 46px; font-size: 1.9rem; } #osm { bottom: var(--dock, 290px); }
 }
 @media (min-width: 1000px) and (max-height: 780px) { :root { --bar: 60px; } #hours, #hours.depth { height: 180px; } #zin, #zout { display: none !important; } h1 { font-size: 2.1rem; padding-top: 12px; } #trip { font-size: var(--s-3); padding-bottom: 12px; } #cause { font-size: var(--s-2); padding-block: 8px 12px; } #say.cause #cause::before { top: 11px; width: 28px; height: 28px; } #back, #say.trip #back { font-size: var(--s-3); padding-top: 8px; } #tip { padding-block: 4px 8px; } #tools button { min-height: 48px; } }
-@media (min-width: 1000px) and (max-width: 1279.9px) { .days { grid-template-columns: repeat(3, 1fr); } .days .opt { min-height: 88px; padding: 12px; gap: 10px; } .days .d b { font-size: 2.6rem; } :root { --side: 420px; } #go { left: 0; right: auto; bottom: 0; width: var(--side); padding: 12px 28px 16px; background: var(--paper); } #go #main { width: 100%; } #panel { padding-bottom: 100px; } #tools .zoom { bottom: 0; } }
+@media (min-width: 1000px) and (max-width: 1279.9px) { .days { grid-template-columns: repeat(3, 1fr); } .days .opt { min-height: 88px; padding: 12px; gap: 10px; } .days .d b { font-size: 2.6rem; }  #tools .zoom { bottom: 0; } }
 
 /* ---------- text at about 200% on a phone: one scrolling column ---------- */
 .huge { overflow: auto; } .huge #stage { position: relative; inset: auto; display: flex; flex-direction: column; min-height: 100%; } .huge :is(#top, #tools, #dock, #when, #go, #osm) { position: static; } .huge .bar { height: auto; flex-wrap: wrap; min-height: 52px; } .huge #lang { min-height: 44px; } .huge #map { position: relative; inset: auto; height: 62vh; flex: none; } .huge #over { inset: auto; position: relative; height: 62vh; margin-top: -62vh; flex: none; } .huge #tools { flex-wrap: wrap; padding: 8px; background: var(--paper); } .huge #tools button { white-space: normal; } .huge .zoom { flex-direction: row; margin: 0; } .huge #dock { height: auto !important; max-height: none !important; } .huge #panel { overflow: visible; } .huge:not([data-mode=day]) #tools { display: none; }
@@ -579,3 +579,47 @@ html[lang=ko] { word-break: keep-all; overflow-wrap: anywhere; }
 a[href*="maps/search"] { min-width: 44px; display: inline-block; }
 @media (max-width: 480px) { html:not([lang=en], [lang=ja]) .story .good { font-size: .875rem; letter-spacing: -.01em; } }
 @media (max-width: 380px) { html:not([lang=en], [lang=ja]) #setup > header b { font-size: 1.0625rem; padding-inline-start: 8px; } html:not([lang=en], [lang=ja]) #ask-lang { padding-inline: 8px; } #ask-lang span { max-width: 6em; } #ask-x { width: 48px; } }
+
+/* ---------- the goal: one button, always on the screen, in a colour nothing else near it has ---------- */
+#start { width: 100%; min-height: 72px; flex: none; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; padding: 10px 16px; background: var(--field); color: var(--paper); position: relative; z-index: 2; text-align: start; transition: background-color var(--dur) var(--ease); }
+#start[hidden] { display: none; } #start b { display: block; font: 700 1.5rem/1.08 var(--tight); letter-spacing: -.02em; text-wrap: balance; } #start small { display: block; margin-top: 4px; font: 500 var(--s-0)/1.25 var(--text); }
+#start i { width: 52px; height: 52px; display: grid; place-items: center; background: var(--paper); color: var(--field); } #start i svg { width: 30px; height: 30px; stroke-width: 3; } [dir=rtl] #start i svg { transform: scaleX(-1); }
+@media (hover: hover) { #start:hover { background: var(--deep); } #start:hover i { color: var(--deep); } } #start:active { background: var(--deep); } #start:focus-visible { outline: 4px solid var(--paper); outline-offset: -8px; }
+/* it calls for 4.5 seconds: a ring of light runs out from the button and the arrow steps forward */
+@keyframes call { 0% { opacity: .55; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.035, 1.5); } } @keyframes step { 0%, 45%, 100% { transform: none; } 20% { transform: translateX(8px); } }
+#start::before { content: ""; position: absolute; inset: 0; background: var(--field); z-index: -1; opacity: 0; pointer-events: none; } #start.call::before { animation: call 1.5s var(--ease) 3; } #start.call i { animation: step 1.5s var(--ease) 3; } [dir=rtl] #start.call i { animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) { #start.call::before, #start.call i { animation: none; } #start { box-shadow: 0 0 0 4px var(--field-soft); } }
+@media (forced-colors: active) { #start { border: 3px solid ButtonText; } } @media print { #start { display: none !important; } } @media (scripting: none) { #start { display: none !important; } }
+body:is(.fresh, .broken) #start, body[data-watch] #start { display: none; }
+/* the rest steps back: secondary buttons are light, the example's other date is a line of text, not a button that competes */
+body:not([data-mode=list]) #more, [data-mode=day] #sum #play { background: var(--well); color: var(--ink); } @media (hover: hover) { body:not([data-mode=list]) #more:hover, [data-mode=day] #sum #play:hover { background: var(--rule); } }
+#go #main, #go #main.calm { min-height: 44px; width: auto; background: none; color: var(--ink); font: 500 1rem/1.2 var(--text); padding: 4px 8px; justify-content: flex-start; gap: 8px; span { text-decoration: underline; text-underline-offset: 5px; } svg { width: 18px; height: 18px; } } #go #main:hover { background: var(--mist); }
+:is([data-kind=example], [data-kind=shared]) #kind { background: var(--tint); color: var(--ink); } :is([data-kind=example], [data-kind=shared]) #kind :focus-visible { outline-color: var(--focus); }
+/* where you are */
+#locate { background: var(--paper) !important; color: var(--ink) !important; border: 2px solid var(--field) !important; } #locate svg { color: var(--field); stroke-width: 2.4; } @media (hover: hover) { #locate:hover { background: var(--tint) !important; } }
+.doubt { fill: var(--field); opacity: .16; stroke: none; } .tapit { font-weight: 700; } .htrow { margin-bottom: 8px; } .htrow .wideb { margin: 0; }
+#view .startb svg { width: 36px; height: 36px; } .plate.exit b svg, .tile.base svg { pointer-events: none; }
+/* what can be changed about one stop waits behind one word */
+.ch { margin-top: 8px; } .ch summary { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font: 500 var(--s-1)/1.2 var(--text); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; } .ch[open] summary { color: var(--soft); } .ch .acts { margin-top: 4px; }
+@media (max-width: 999.9px) {
+  body[data-mode=day]:not(.huge) #start { order: -1; } body[data-mode=day]:not(.huge, .fresh) #dock { display: flex; flex-direction: column; } body[data-mode=day] #sum button { min-height: 48px; } body[data-mode=day]:not(.huge) #go { padding-block: 0 max(4px, env(safe-area-inset-bottom)); }
+  #tools #here { display: none !important; } #tools > button { min-width: 48px; }
+  body:not([data-mode=day], .huge) #start { position: fixed; inset: auto 0 0; z-index: 4; padding-bottom: max(10px, env(safe-area-inset-bottom)); } body.goal:not([data-mode=day], .huge) #panel { padding-bottom: 120px; } body.goal[data-mode=list]:not(.huge) #say { bottom: 84px; } .side:not(.full) #start { left: 50% !important; }
+  body[data-mode=me]:not(.huge) { #tools { visibility: visible; } #tools > :not(#locate) { display: none; } #top { z-index: 3; } }
+}
+@media (max-width: 359.9px) { #start b { font-size: 1.3rem; } #start i { width: 44px; height: 44px; } #tools #locate span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #tools #locate { padding: 0; } }
+/* ---------- wide windows: the directions are the page, the map stands beside them ---------- */
+@media (min-width: 1000px) {
+  :root { --side: clamp(560px, 50vw, 800px); } body:is([data-mode=stop], [data-mode=station], [data-mode=me], [data-mode=now]) { --side: clamp(540px, 46vw, 760px); }
+  #dock { display: flex; flex-direction: column; } #start { order: 9; min-height: 84px; padding: 12px 28px; } #start b { font-size: 1.9rem; } #start small { font-size: var(--s-1); } #start i { width: 60px; height: 60px; }
+  .col { #panel { padding-top: 0; } #kind { margin: 0 -28px; width: calc(100% + 56px); min-height: 48px; } #say { margin: 0 -28px; width: calc(100% + 56px); } #say:not(.bad) #works { padding-top: 16px !important; font-size: 1.75rem !important; line-height: 1.15 !important; } #mt { margin: 0 -28px; width: calc(100% + 56px); } #view > section:first-child { margin-top: 20px; } }
+  #view .list { font-size: 1.125rem; } #view .list > li { grid-template-columns: 4.75rem minmax(0, 1fr); } .list time { font-size: 1.375rem; } .leg b, .leg .stn { font-size: 1.25rem; } .stop .name { font-size: 1.625rem; } .leg small, .walk { font-size: 1.0625rem; } .list .show { min-height: 48px; font-size: 1.125rem; }
+  .acts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #when > #go { position: static; padding: 0 12px 6px; }
+  #tools { align-items: center; flex-wrap: wrap; } #tools > #locate { order: -1; } #tools > button { white-space: nowrap; }
+}
+@media (min-width: 1000px) and (max-width: 1699.9px) { #tools #here { display: none !important; } }
+@media (min-width: 1000px) and (max-width: 1279.9px) { :root, body:is([data-mode=stop], [data-mode=station], [data-mode=me], [data-mode=now]) { --side: clamp(500px, 50vw, 600px); } }
+.huge #start { order: 0; }
+.leg .show + .show { margin-inline-start: 24px; } .leg .show { margin-inline-end: 0; }
+#osm { z-index: 3; } #osm a { min-height: 26px; }
