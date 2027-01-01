@@ -9,6 +9,7 @@
      place(t, track)   {c:[lon,lat], bearing} on app/data/oedo.json
      say(t, name, lang), summary(view, name, lang), toward(trains, code)   the same thing in words */
 
+import { EXTRA, loc } from "./langs.js";
 export const URL_TRAINS = "https://api-public.odpt.org/api/v4/odpt:Train?odpt:railway=odpt.Railway:Toei.Oedo";
 export const CREDIT = {
   en: "Live trains: Bureau of Transportation, Tokyo Metropolitan Government / Association for Open Data of Public Transportation, CC BY 4.0",
@@ -111,18 +112,20 @@ export function toward(list, code) {
   }).sort((a, b) => a.stops - b.stops);
 }
 
-const clock = (ms, lang) => new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Tokyo" }).format(ms);
+const clock = (ms, lang) => new Intl.DateTimeFormat(loc(lang), { hour: "numeric", minute: "2-digit", timeZone: "Asia/Tokyo" }).format(ms);
 
 /** One train in words. name(code) gives the station's name in the reader's language. */
 export function say(t, name, lang = "en") {
-  const m = t.delay == null ? null : Math.round(t.delay / 60);
+  const m = t.delay == null ? null : Math.round(t.delay / 60), X = EXTRA[lang]?.live;
+  if (X) return X.say({ dest: t.dest && name(t.dest), a: name(t.from), b: t.to && name(t.to), m });
   if (lang === "ja") return `${t.dest ? `${name(t.dest)}行き` : "行き先不明"}：${t.to ? `${name(t.from)}～${name(t.to)}間` : name(t.from)}${m ? `、約${m}分遅れ` : m === 0 ? "、遅れなし" : ""}`;
   return `${t.dest ? `To ${name(t.dest)}` : "Destination not given"}: ${t.to ? `between ${name(t.from)} and ${name(t.to)}` : `at ${name(t.from)}`}${m ? `, about ${m} min late` : m === 0 ? ", on time" : ""}`;
 }
 
 /** The one line under the map. */
 export function summary(v, name, lang = "en") {
-  const ja = lang === "ja", n = v.trains.length, late = v.trains.filter(t => t.delay >= 60), worst = Math.max(0, ...late.map(t => t.delay)), dumb = v.trains.filter(t => t.delay == null).length;
+  const ja = lang === "ja", n = v.trains.length, late = v.trains.filter(t => t.delay >= 60), worst = Math.max(0, ...late.map(t => t.delay)), dumb = v.trains.filter(t => t.delay == null).length, X = EXTRA[lang]?.live;
+  if (X) return v.state === "off" ? X.off : v.state === "none" ? X.none : X.summary({ n, late: late.length, worst: Math.round(worst / 60), dumb, t: clock(v.at, lang) });
   if (v.state === "off") return ja ? "現在、列車走行位置を取得できません。予定は時刻表をもとにしています。" : "Live train positions aren't available right now. Plans use the timetable.";
   if (v.state === "none") return ja ? "現在、大江戸線の電車は走っていません。" : "No Oedo Line trains are running right now.";
   return ja ? `大江戸線 ${n}本が運行中${late.length ? `、うち${late.length}本に遅れ（最大約${Math.round(worst / 60)}分）` : dumb ? "" : "、遅れなし"}${dumb ? "、遅れの情報なし" + (dumb < n ? `${dumb}本` : "") : ""}。${clock(v.at, lang)}時点`

@@ -1,8 +1,9 @@
 // The underground day line: its model and layout, on real plans (the drawing itself is looked at in a browser).
 import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
 import { planDay, closedLifts, mins } from "../app/planner.js"; import { between, closures, layout, moments, movedStops, platformFloor, say } from "../app/depth.js";
-const J = (n) => JSON.parse(readFileSync(new URL(`../app/data/${n}.json`, import.meta.url))), st = J("stations"), cl = J("closures"), tt = J("trains"), S = J("shapes").stations, places = J("places").places, by = new Map(places.map((p) => [p.id, p]));
-const data = { paths: st.paths, closures: cl.closures, months: cl.meta.months }, walks = JSON.parse(readFileSync(new URL("./fixtures/walks.json", import.meta.url))), home = "shinjuku-nishiguchi";
+import { withFar } from "../app/depth.js";
+const J = (n) => JSON.parse(readFileSync(new URL(`../app/data/${n}.json`, import.meta.url))), st = J("stations"), cl = J("closures"), tt = J("trains"), S = withFar(J("shapes"), st.far).stations, places = J("places").places, by = new Map(places.map((p) => [p.id, p]));
+const data = { paths: st.paths, far: st.far, closures: cl.closures, months: cl.meta.months }, walks = JSON.parse(readFileSync(new URL("./fixtures/walks.json", import.meta.url))), home = "shinjuku-nishiguchi";
 const day = (date, ids, more = {}) => planDay(data, tt, { date, start: "09:30", home, places: ids.map((i) => by.get(i)), ...more }), shutOn = (date) => closures(Object.fromEntries(Object.keys(st.paths).map((s) => [s, closedLifts(data, s, date)])), S);
 const tower = ["ameyoko", "kyu-shiba-rikyu-gardens", "tokyo-tower"];
 // a spread of days: 1 to 5 places, several dates, hotels and starts, with and without street routes
@@ -21,7 +22,7 @@ test("each part is wide enough to read and to press", () => { for (const [p, shu
 test("every visit is drawn at the times of the plan", () => { for (const [p, shut] of PLANS) { const M = moments(p, S, shut); p.stops.forEach((s, i) => { const j = M.findIndex((m) => m.k === "visit" && m.i === i); assert.equal(M[j].t, s.b); assert.equal(M[j - 1].t, s.a); }); } });
 test("platforms are at their real floors", () => {
   assert.equal(platformFloor(S, "daimon", null), -5); assert.equal(platformFloor(S, "akabanebashi", null), -2); assert.notEqual(platformFloor(S, "roppongi", "1"), platformFloor(S, "roppongi", "2"));
-  for (const [p, shut] of PLANS) for (const m of moments(p, S, shut)) if (["platform", "arrive", "pass"].includes(m.k)) assert.ok(Object.values(S[m.slug].platforms).some((x) => x.l === m.lv), `${m.slug} ${m.lv}`);
+  for (const [p, shut] of PLANS) for (const m of moments(p, S, shut)) if (["platform", "arrive", "pass"].includes(m.k)) assert.ok([...Object.values(S[m.slug].platforms).map((x) => x.l), ...Object.values(S[m.slug].side ?? {})].includes(m.lv), `${m.slug} ${m.lv}`);
 });
 test("stations between two others, over the joint at Tochomae too", () => {
   assert.deepEqual(between(S, "ueno-okachimachi", "ueno-okachimachi"), []); const a = between(S, "shinjuku-nishiguchi", "daimon").map((x) => x.slug); assert.ok(a.includes("ueno-okachimachi"), a.join()); assert.ok(!a.includes("roppongi"));

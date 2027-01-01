@@ -1,4 +1,5 @@
 // The map ground: vector tiles of central Tokyo served from this site (OpenStreetMap data, ODbL, cut by Protomaps). No third-party requests.
+import { kanji } from "./langs.js";
 export const BOUNDS = [139.60, 35.58, 139.88, 35.78];
 export const LIGHT = { land: "#eef1f3", green: "#cfe3c9", water: "#a9cfe6", road: "#ffffff", roadEdge: "#d5dce3", rail: "#b9c2cc", building: "#e2e7eb", text: "#46566f", halo: "#ffffff" };
 
@@ -15,7 +16,7 @@ const RANGES = ["0-255", "256-511", "7680-7935", "8192-8447", "8448-8703", "1228
 export const glyphs = (url, type) => type === "Glyphs" && !RANGES.some((r) => url.endsWith(`/${r}.pbf`)) ? { url: url.replace(/\d+-\d+\.pbf$/, "0-255.pbf") } : undefined;
 /** A quiet ground so that the day stands out. Colours can be themed; lang is "en" or "ja" (Japanese letters are drawn by the device's own font). */
 export function style({ lang = "en", c = LIGHT, font = new URL("glyphs/{fontstack}/{range}.pbf", document.baseURI).href.replaceAll("%7B", "{").replaceAll("%7D", "}") } = {}) {
-  const name = lang === "ja" ? ["coalesce", ["get", "name:ja"], ["get", "name"]] : ["coalesce", ["get", "name:en"], ["get", "name"]];
+  const name = kanji(lang) ? ["coalesce", ["get", "name:ja"], ["get", "name"]] : ["coalesce", ["get", "name:en"], ["get", "name"]];
   const src = { source: "t" }, k = (...v) => ["in", ["get", "kind"], ["literal", v]], w = (a, b, d) => ["interpolate", ["exponential", 1.6], ["zoom"], 11, a, 14, b, 18, d];
   const text = (id, layer, filter, size, extra = {}) => ({ id, type: "symbol", ...src, "source-layer": layer, filter, layout: { "text-field": name, "text-font": ["Noto Sans Medium"], "text-size": size, "text-max-width": 8, ...extra.layout }, paint: { "text-color": extra.color ?? c.text, "text-halo-color": c.halo, "text-halo-width": 1.6 }, minzoom: extra.min ?? 0 });
   return { version: 8, glyphs: font, sources: { t: { type: "vector", tiles: ["tok://{z}/{x}/{y}"], minzoom: 9, maxzoom: 14, bounds: BOUNDS, attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>' } }, layers: [

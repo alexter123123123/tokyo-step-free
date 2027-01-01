@@ -52,14 +52,23 @@ export function makeSetup(d, { t, on }) {
   }
   const thumbs = () => { $("#ask-got").innerHTML = step !== 2 ? "" : A.ids.map((i) => { const p = c.places.find((x) => x.id === i), im = c.pic(i); return `<button type="button" data-drop="${i}" aria-label="${esc(a.drop({ p: c.nm(p) }))}">${im ? `<img src="${im.at}-400.webp" width="52" height="52" alt="">` : `<b>${esc(c.nm(p).slice(0, 2))}</b>`}${svg('<path d="M6 6l12 12M18 6L6 18"/>')}</button>`; }).join(""); };
   const count = () => { on.keep(); thumbs(); tell(A.ids.length ? a.count({ n: A.ids.length, places: A.ids.map((i) => c.nm(c.places.find((p) => p.id === i))) }) : a.count0); };
+  // The hotel on a map: the tap picks the closest of the stations below. Nothing about it is stored or sent.
+  let hotel = null, hotelAt = null;
+  const near = (o) => { const text = a.hotel.near({ s: c.sn(o.slug), e: o.e, m: o.m }); $("#ht-say").textContent = o.m > 2000 ? `${text} ${a.hotel.far}` : text; };
+  async function openHotel() {
+    const box = $("#hotel"), b = $("#ht-open"); if (!box.hidden) { box.hidden = true; b.setAttribute("aria-expanded", "false"); hotel?.stop(); hotel = null; return; }
+    box.hidden = false; b.setAttribute("aria-expanded", "true"); $("#ht-say").textContent = a.wait;
+    try { hotel?.stop(); hotel = null; const h = await c.hotel($("#ht-map"), { at: hotelAt, t: a.hotel, pick: (o) => { hotelAt = o.at; A.home = o.slug; const r = $(`[name=home][value="${o.slug}"]`); if (r) r.checked = true; on.keep(); near(o); } }); if (box.isConnected && !box.hidden) { hotel = h; $("#ht-say").textContent = ""; if (h.near) near(h.near); box.scrollIntoView({ block: "nearest" }); } else h.stop(); }
+    catch { if (box.isConnected) $("#ht-say").textContent = a.hotel.fail; }
+  }
   function stay() {
-    q.insertAdjacentHTML("beforeend", `<div class="homes" role="radiogroup" aria-labelledby="ask-h">${opt("radio", "home", "?", A.home === "?", a.dont, `<small>${esc(a.dont_more({ s: c.sn(c.home) }))}</small>`, "all")}${c.homes.map((s) => { const x = A.date && c.closed(s, A.date); return opt("radio", "home", s, A.home === s, c.sn(s), `${a.near[s] ? `<small>${esc(a.near[s])}</small>` : ""}${x ? `<small class="no">${esc(a.closed(x))}</small>` : ""}`); }).join("")}</div>
+    q.insertAdjacentHTML("beforeend", `<button type="button" id="ht-open" class="wideb" aria-expanded="false" aria-controls="hotel">${esc(a.hotel.open)}</button><div id="hotel" hidden><p class="help">${esc(a.hotel.tip)}</p><div id="ht-box"><div id="ht-map"></div><div class="ht-z"><button type="button" data-hz="1" aria-label="${esc(a.hotel.zin)}">${svg('<path d="M12 5v14M5 12h14"/>')}</button><button type="button" data-hz="-1" aria-label="${esc(a.hotel.zout)}">${svg('<path d="M5 12h14"/>')}</button></div></div><p class="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></p><p id="ht-say" role="status"></p><p class="help">${esc(a.hotel.keep)}</p></div><div class="homes" role="radiogroup" aria-labelledby="ask-h">${opt("radio", "home", "?", A.home === "?", a.dont, `<small>${esc(a.dont_more({ s: c.sn(c.home) }))}</small>`, "all")}${c.homes.map((s) => { const x = A.date && c.closed(s, A.date); return opt("radio", "home", s, A.home === s, c.sn(s), `${a.near[s] ? `<small>${esc(a.near[s])}</small>` : ""}${x ? `<small class="no">${esc(a.closed(x))}</small>` : ""}`); }).join("")}</div>
       <label class="leave">${esc(a.time)}<select id="leave">${[...new Set([...c.times, A.start])].sort().map((x) => `<option${x === A.start ? " selected" : ""}>${x}</option>`).join("")}</select></label><div class="gentle">${["slow", "ramp", "gentle"].map((k) => `<label class="opt"><input type="checkbox" id="${k}"${A[k] ? " checked" : ""}><span>${esc(a[k])}<small>${esc(a[`${k}_note`])}</small></span></label>`).join("")}</div>${c.noShinjuku ? `<p class="help">${esc(a.no_shinjuku)}</p>` : ""}`); steepNote();
   }
   /** Said before the visitor chooses: which of their places the tick takes away. */
   const steepNote = () => { const l = A.gentle ? A.ids.filter((i) => c.tooSteep.includes(i)) : []; tell(A.gentle && l.length ? a.gentle_out({ places: l.map((i) => c.nm(c.places.find((p) => p.id === i))) }) : "", A.gentle && l.length); };
   function show(n, { focus = true } = {}) {
-    step = n; $("#ask-got").innerHTML = ""; d.dataset.step = n; $("#ask-n").hidden = !n; $("#ask-n").innerHTML = n ? [1, 2, 3].map((x) => `<i${x <= n ? ' class="on"' : ""}></i>`).join("") : "";
+    hotel?.stop(); hotel = null; step = n; $("#ask-got").innerHTML = ""; d.dataset.step = n; $("#ask-n").hidden = !n; $("#ask-n").innerHTML = n ? [1, 2, 3].map((x) => `<i${x <= n ? ' class="on"' : ""}></i>`).join("") : "";
     if (!n) { go.classList.remove("three"); if (!q.querySelector(".lift")) q.innerHTML = welcome; words(); go.innerHTML = `${button("ask-next", a.plan, true)}${button("ask-ex", a.example)}`; tell(""); }
     else { q.innerHTML = `<div class="qh"><h2 id="ask-h" tabindex="-1"><small>${esc(a.n({ n, of: 3 }))}</small> ${esc([a.day_h, a.see_h, a.stay_h][n - 1])}</h2><p class="help">${esc([a.day_tip({ a: c.dt(c.dates[0]), b: c.dt(c.dates.at(-1)) }), a.see_tip, a.stay_tip][n - 1])}</p></div>`; go.innerHTML = `${button("ask-back", a.back)}${again && n < 3 ? button("ask-done", a.show) : ""}${button("ask-next", n === 3 ? a.show : a.next, true)}`; go.classList.toggle("three", again && n < 3); [day, places, stay][n - 1](); }
     q.scrollTop = d.scrollTop = 0; if (focus) $("#ask-h").focus({ preventScroll: true });
@@ -82,14 +91,14 @@ export function makeSetup(d, { t, on }) {
   }
   function example() { if (!c) return wait("example"); hide(); on.example(); }
   function wait(w) { want = w; $(w === "plan" ? "#ask-next" : "#ask-ex").textContent = a.wait; tell(a.wait); }
-  const hide = () => { if (!d.open) return; silent = true; d.close(); };
+  const hide = () => { hotel?.stop(); hotel = null; if (!d.open) return; silent = true; d.close(); };
   d.addEventListener("close", () => { if (silent) silent = false; else on.close(); });
   $("form").addEventListener("submit", (e) => { e.preventDefault(); next(); });
   d.addEventListener("keydown", dayKey); d.addEventListener("pointerup", () => { finger = true; }); d.addEventListener("keydown", () => { finger = false; });
   // A double tap must not answer the next question too.
   d.addEventListener("click", (e) => { if (finger && turned && performance.now() - turned < 350 && e.target.closest("#ask-end")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   d.addEventListener("click", ({ target: e }) => {
-    if (e.closest("#cal-prev")) turnMonth(-1, "#cal-prev"); else if (e.closest("#cal-next")) turnMonth(1, "#cal-next"); else if (e.closest("#ask-x")) d.close(); else if (e.closest("#ask-back")) { if (step === 1 && again) d.close(); else turn(step - 1); } else if (e.closest("#ask-ex")) example(); else if (e.closest("#ask-done")) { if (!missing()) finish(); }
+    if (e.closest("#cal-prev")) turnMonth(-1, "#cal-prev"); else if (e.closest("#cal-next")) turnMonth(1, "#cal-next"); else if (e.closest("#ask-x")) d.close(); else if (e.closest("#ask-back")) { if (step === 1 && again) d.close(); else turn(step - 1); } else if (e.closest("#ask-ex")) example(); else if (e.closest("#ht-open")) openHotel(); else if (e.closest("[data-hz]")) hotel?.zoom(+e.closest("[data-hz]").dataset.hz); else if (e.closest("#ask-done")) { if (!missing()) finish(); }
     else if (e.closest("#showall")) { const more = [...q.querySelectorAll(".card[hidden]")][0]; if (free) $("#free").checked = free = false; else { only = "all"; $("[name=kind][value=all]").checked = true; } sift(); (more?.hidden === false ? more : q.querySelector(".card:not([hidden])")).querySelector("input").focus({ preventScroll: true }); } else if (e.closest("[data-drop]")) { const id = e.closest("[data-drop]").dataset.drop; A.ids = A.ids.filter((x) => x !== id); $(`[name=place][value="${id}"]`).checked = false; count(); ($("#ask-got button") ?? $("#pickme")).focus({ preventScroll: true }); } else if (e.closest("#pickme")) { const x = c.pick(A.date, picked++); if (x) { A.ids = [...x.ids]; for (const i of d.querySelectorAll("[name=place]")) i.checked = A.ids.includes(i.value); on.keep(); thumbs(); tell(a.picked({ p: x.name })); } else tell(a.pick_none, true); }
   });
   d.addEventListener("change", ({ target: e }) => {

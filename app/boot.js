@@ -1,5 +1,6 @@
 // The first screen, by itself. The planner, the map and their data (app.js) wait until somebody touches the page, so the welcome is there at once on a slow phone.
 // It also changes the language in place: the other language's page is fetched quietly, and its words are put into this one. Nothing reloads, no answer is lost.
+import { LANGS, pre } from "./langs.js";
 const d = document, root = d.documentElement, $ = (s) => d.querySelector(s), setup = $("#setup"), linked = root.classList.contains("linked");
 const files = (root.dataset.files ?? "").split(" ").filter(Boolean);
 let app = null, taken = false;
@@ -16,28 +17,28 @@ function load() {
 }
 
 // ---------- the language ----------
-let page = null;
-function other() {
-  page ??= fetch(root.lang === "ja" ? "/" : "/ja/").then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).catch((e) => { page = null; throw e; });
-  return page;
-}
-async function swap(e) {
-  if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
-  try { localStorage.setItem("lang", root.lang === "ja" ? "en" : "ja"); } catch { /* not kept */ }
-  e.preventDefault(); const href = e.currentTarget.href; let n;
-  try { n = new DOMParser().parseFromString(await other(), "text/html"); if (!n.querySelector("#setup")) throw new Error("not our page"); } catch { location.href = href + location.hash; return; }
+const pages = {}, menus = [...d.querySelectorAll(".lng select")];
+const other = (l) => (pages[l] ??= fetch(`${pre(l)}/`).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).catch((e) => { delete pages[l]; throw e; }));
+async function swap(l) {
+  try { localStorage.setItem("lang", l); } catch { /* not kept */ }
+  let n; try { n = new DOMParser().parseFromString(await other(l), "text/html"); if (!n.querySelector("#setup")) throw new Error("not our page"); } catch { location.href = `${pre(l)}/${location.hash}`; return; }
   const by = (a) => new Map([...n.querySelectorAll(`[${a}]`)].map((x) => [x.getAttribute(a), x])), words = by("data-t"), answers = by("data-q"), labels = by("data-l");
-  root.lang = n.documentElement.lang; d.title = n.title; page = null; const ja = root.lang === "ja", at = ja ? "/ja/" : "/";
+  root.lang = n.documentElement.lang; root.dir = n.documentElement.dir; d.title = n.title; const at = `${pre(l)}/`;
   for (const x of d.querySelectorAll("[data-t]")) {
     const y = words.get(x.dataset.t); if (!y) continue; x.textContent = y.textContent;
-    if (x.matches("a")) for (const k of ["href", "lang", "hreflang"]) if (y.hasAttribute(k)) x.setAttribute(k, y.getAttribute(k));
+    if (x.matches("a") && y.hasAttribute("href")) x.setAttribute("href", y.getAttribute("href"));
   }
   for (const x of d.querySelectorAll("[data-q]")) x.textContent = answers.get(x.dataset.q)?.textContent ?? x.textContent;
   for (const x of d.querySelectorAll("[data-l]")) { const y = labels.get(x.dataset.l); if (y) x.setAttribute("aria-label", y.getAttribute("aria-label")); }
-  $("#mt").hidden = $("#ask-mt").hidden = !ja; $(".brand").href = at;
-  history.replaceState(history.state, "", at + location.search + location.hash); boot.lang?.(root.lang); other().catch(() => {});
+  $("#mt").hidden = $("#ask-mt").hidden = l === "en"; $(".brand").href = at; shown();
+  history.replaceState(history.state, "", at + location.search + location.hash); await boot.lang?.(l);
 }
-for (const a of [$("#lang"), $("#ask-lang")]) { a.addEventListener("click", swap); for (const e of ["pointerenter", "focus"]) a.addEventListener(e, () => other().catch(() => {})); }
+/** Both menus show the language of the page. A browser may put back an old choice when someone returns to the page. */
+const shown = () => { for (const m of menus) { m.value = root.lang; m.parentNode.querySelector("span").textContent = LANGS[root.lang].name; } };
+/** Opening the menu already fetches the pages a reader is likely to pick: English, Japanese and the browser's own languages. */
+const likely = () => { for (const l of ["en", "ja", ...(navigator.languages ?? []).map((x) => Object.keys(LANGS).find((k) => k.toLowerCase() === x.toLowerCase().split("-")[0]))]) if (l && l !== root.lang) other(l).catch(() => {}); };
+for (const m of menus) for (const e of ["pointerenter", "pointerdown", "focus"]) m.addEventListener(e, likely, { once: true, passive: true });
+for (const m of menus) m.addEventListener("change", () => swap(m.value).catch(() => { location.href = `${pre(m.value)}/${location.hash}`; })); shown(); addEventListener("pageshow", shown);
 
 // ---------- the elevator doors on the welcome: after everything that can be read or tapped ----------
 let hero = null; const picture = () => { if (setup.open && setup.dataset.step === "0") (hero ??= import("./hero.js")).then((m) => m.mount(setup.querySelector(".lift"))).catch(() => {}); };

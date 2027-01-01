@@ -4,6 +4,8 @@
 
 export const mins = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
 export const clock = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(Math.round(m) % 60).padStart(2, "0")}`;
+/** A station with ways inside: one of the 12 on the Oedo Line, or one reached by changing to another line (`far`). */
+const at_ = (data, slug) => data.paths[slug] ?? data.far?.[slug];
 const DOW = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 export const weekday = (date) => DOW[new Date(`${date}T00:00:00Z`).getUTCDay()];
 const LUNCH = 60, CHANGE_SLACK = 2, LIMIT = 22 * 60;
@@ -16,7 +18,8 @@ export function paced(data, { slow = false, ramp = false } = {}) {
   if ((!slow && !ramp) || data.paced) return data;
   return keep(data.paths, `paced ${slow} ${ramp} ${idOf(data.closures)}`, () => {
     const way = (w) => ({ ...w, min: w.min + (slow ? Math.ceil(w.steps.reduce((a, s) => a + (s.k === "walk" ? s.m : 0), 0) / WALK * (SLOWER - 1)) : 0) }), each = (o, f) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v)]));
-    return { ...data, paced: true, early: slow ? EARLY * 2 : EARLY, ramp: ramp ? RAMP : 0, paths: each(data.paths, (st) => ({ ...st, ways: each(st.ways, (e) => ({ in: each(e.in, way), out: each(e.out, way) })), ...(st.change ? { change: each(st.change, way) } : {}) })) };
+    const both = (o) => each(o, (e) => ({ in: each(e.in, way), out: each(e.out, way) })), all = (o) => each(o, (st) => ({ ...st, ways: both(st.ways), ...(st.also ? { also: both(st.also), link: each(st.link, way) } : {}), ...(st.change ? { change: each(st.change, way) } : {}) }));
+    return { ...data, paced: true, early: slow ? EARLY * 2 : EARLY, ramp: ramp ? RAMP : 0, paths: all(data.paths), far: all(data.far ?? {}) };
   });
 }
 const slowed = new WeakMap();
@@ -27,20 +30,20 @@ function slower(walks) {
 
 /** Which lifts are closed on the date at one station: [{lift, from, to, a, b, refs}]; from and to are Toei's hours, a and b (minutes) the time no plan
  *  uses the lift, with the margins; refs = null when we can't say which lift it is. */
-export function closedLifts(data, slug, date) {
-  const st = data.paths[slug];
-  return data.closures.filter((c) => c.code === st.code && c.date === date).map((c) => {
-    const refs = st.lifts.filter((l) => l.official.includes(c.key)).map((l) => l.ref);
+export function closedLifts(data, slug, date, all = false) {  // all: also the elevators that Toei lists under the station's other line
+  const st = at_(data, slug), other = all ? st.lifts.flatMap((l) => l.also ?? []) : [];
+  return data.closures.filter((c) => c.date === date && (c.code === st.code || other.includes(c.key))).map((c) => {
+    const refs = st.lifts.filter((l) => l.official.includes(c.key) || (all && l.also?.includes(c.key))).map((l) => l.ref);
     return { ...c, a: mins(c.from) - (data.early ?? EARLY), b: mins(c.to) + OVERRUN, refs: refs.length ? refs : null };
   });
 }
 
 /** Works without an end date (blank in the official file) in the date's month. */
-const longWorks = (data, slug, date) => data.closures.filter((c) => c.code === data.paths[slug].code && !c.date && c.month === date.slice(0, 7));
+const longWorks = (data, slug, date) => data.closures.filter((c) => c.code === at_(data, slug).code && !c.date && c.month === date.slice(0, 7));
 
 /** "no-path" | "not-published" | "closed" | "ok" for a station on a date. Never "ok" because something is missing. */
 export function stationState(data, slug, date) {
-  const st = data.paths[slug];
+  const st = at_(data, slug);
   if (!Object.keys(st.ways).length) return "no-path";
   if (!data.months.includes(date.slice(0, 7))) return "not-published";
   return closedLifts(data, slug, date).length || longWorks(data, slug, date).length ? "closed" : "ok";
@@ -54,7 +57,7 @@ export function blocks(data, slug, date, way, from, to) {
   if (!used.length) return null;
   const w = longWorks(data, slug, date).find((c) => c.route !== false);
   if (w) return { ...w, a: 0, b: 1440, refs: null };
-  return closedLifts(data, slug, date).filter((c) => from < c.b && to > c.a && (c.refs ? c.refs.some((r) => used.includes(r)) : c.route !== false)).sort((x, y) => y.b - x.b)[0] ?? null;
+  return closedLifts(data, slug, date, true).filter((c) => from < c.b && to > c.a && (c.refs ? c.refs.some((r) => used.includes(r)) : c.route !== false)).sort((x, y) => y.b - x.b)[0] ?? null;
 }
 
 /** Service ids that run on the date (weekday, Saturday, Sunday and holiday timetables with their exceptions). */
@@ -71,10 +74,11 @@ const store = (o) => { let m = kept.get(o); if (!m) kept.set(o, (m = new Map([["
 const idOf = (o) => (o ? store(o).get("#") : 0);
 const keep = (o, key, make, max = 4000) => { const m = store(o); let v = m.get(key); if (v === undefined) { if (m.size > max) { const n = m.get("#"); m.clear(); m.set("#", n); } m.set(key, (v = make())); } return v; };
 
+const day2 = (o, on) => on.flatMap((s) => o[s] ?? []).sort((a, b) => a[0] - b[0]);
 /** The day's trains, each as [{s, p, m}] at our stations. Days with the same timetable share one array. */
 export function dayTrains(tt, date) {
   const on = [...services(tt, date)].filter((s) => tt.trains[s]).sort();
-  return keep(tt, `trains ${on}`, () => on.flatMap((s) => tt.trains[s].map((t) => { const l = []; for (let i = 0; i < t.length; i += 3) l.push({ s: tt.order[t[i]], p: String(t[i + 1]), m: t[i + 2] }); return l; })));
+  return keep(tt, `trains ${on}`, () => Object.assign(on.flatMap((s) => tt.trains[s].map((t) => { const l = []; for (let i = 0; i < t.length; i += 3) l.push({ s: tt.order[t[i]], p: String(t[i + 1]), m: t[i + 2] }); return l; })), { far: Object.fromEntries(Object.entries(tt.far ?? {}).map(([k, f]) => [k, { hub: f.hub, there: day2(f.there, on), back: day2(f.back, on) }])) }));
 }
 
 /** Sunset in Tokyo, minutes after midnight (the usual solar formula, right to a minute or two). */
@@ -94,15 +98,15 @@ const HUB = "tochomae", PLATFORM_WAIT = 20;
 /** The stations as they are on one date: every way with the times it is shut. Shared by dates with the same trains and closures. */
 function network(data, trains, date, esc = null) {
   const shut = {}; let sig = "";
-  for (const slug of Object.keys(data.paths)) {
-    const w = [...longWorks(data, slug, date).filter((c) => c.route !== false).map((c) => ({ ...c, a: 0, b: 1e5, refs: null })), ...closedLifts(data, slug, date).filter((c) => c.refs || c.route !== false)].map((c) => ({ ...c, at: slug }));
+  for (const slug of [...Object.keys(data.paths), ...Object.keys(data.far ?? {})]) {
+    const w = [...longWorks(data, slug, date).filter((c) => c.route !== false).map((c) => ({ ...c, a: 0, b: 1e5, refs: null })), ...closedLifts(data, slug, date, true).filter((c) => c.refs || c.route !== false)].map((c) => ({ ...c, at: slug }));
     shut[slug] = w; if (w.length) sig += `${date} ${slug} ${w.map((c) => `${c.a}-${c.b} ${c.refs}`)};`;
   }
   return keep(data.paths, `net ${idOf(trains)} ${idOf(esc)} ${sig}`, () => {
     const net = { trains, data, shut, sig, ins: {}, outs: {}, trips: new Map(), id: ++ids };
-    for (const [slug, st] of Object.entries(data.paths)) {
+    for (const [slug, st] of Object.entries({ ...data.paths, ...data.far })) {
       const ins = [], outs = [], add = (list, e, p, way, low) => { const used = liftsOf(way); list.push({ e, p, way, low, lifts: used.length, rank: way.min + low, shut: used.length ? shut[slug].filter((c) => !c.refs || c.refs.some((r) => used.includes(r))) : [] }); };
-      for (const [e, w] of Object.entries(st.ways)) { const low = startLevel(w) < 0 ? BELOW : 0; for (const [p, x] of Object.entries(w.in)) add(ins, e, p, x, low); for (const [p, x] of Object.entries(w.out)) add(outs, e, p, x, low); }
+      for (const [e, w] of [...Object.entries(st.ways), ...Object.entries(st.also ?? {})]) { const low = startLevel(w) < 0 ? BELOW : 0; for (const [p, x] of Object.entries(w.in)) add(ins, e, p, x, low); for (const [p, x] of Object.entries(w.out)) add(outs, e, p, x, low); }
       for (const [e, w] of Object.entries(esc?.paths?.[slug]?.ways ?? {})) { const low = w.level < 0 ? BELOW : 0; for (const [d, list] of [["in", ins], ["out", outs]]) for (const [p, l] of Object.entries(w[d] ?? {})) for (const x of l) add(list, e, p, x, low); }
       net.ins[slug] = ins.sort((x, y) => x.rank - y.rank); net.outs[slug] = outs.sort((x, y) => x.rank - y.rank);
     }
@@ -112,9 +116,19 @@ function network(data, trains, date, esc = null) {
 }
 const shutAt = (o, a, b) => o.shut.find((c) => a < c.b && b > c.a);
 
+/** Rides to or from a station on another line: the Oedo Line to the hub, the elevators between the platforms, the other line; or the same way back. */
+function farRides(net, A, B) {
+  const F = net.trains.far, there = !!F[B], f = F[there ? B : A], H = f.hub, link = net.data.paths[H].link, out = [], spare = CHANGE_SLACK + (net.data.ramp ?? 0);
+  if (there && A === H) return f.there.map(([dep, arr]) => ({ dep, arr, platform: "A2", out: "2", change: null, pen: 0, far: "there" }));
+  if (!there && B === H) return f.back.map(([dep, arr]) => ({ dep, arr, platform: "1", out: "A1", change: null, pen: 0, far: "back" }));
+  if (there) for (const x of rides(net, A, H)) { if (x.change) continue; const way = link[`${x.out}-A2`], n = f.there.find((y) => y[0] >= x.arr + way.min + spare); if (n) out.push({ dep: x.dep, platform: x.platform, arr: n[1], out: "2", change: { at: H, from: x.out, to: "A2", way, arr: x.arr, dep: n[0] }, pen: 0, far: "there" }); }
+  else { const on = rides(net, H, B).filter((x) => !x.change); for (const [dep, a] of f.back) { let b = null; for (const x of on) { if (b && x.dep > b.arr) break; if (x.dep >= a + link[`A1-${x.platform}`].min + spare && (!b || x.arr < b.arr)) b = x; } if (b) out.push({ dep, platform: "1", arr: b.arr, out: b.out, change: { at: H, from: "A1", to: b.platform, way: link[`A1-${b.platform}`], arr: a, dep: b.dep }, pen: 0, far: "back" }); } }
+  return out.sort((x, y) => x.dep - y.dep || x.arr - y.arr);
+}
 /** Every ride from A to B in a timetable, direct or with one change at Tochomae (where the loop meets the line's end), by departure. */
 function rides(net, A, B) {
   return keep(net.trains, `rides ${idOf(net.data.paths)} ${A} ${B}`, () => {
+    if (net.trains.far?.[A] || net.trains.far?.[B]) return farRides(net, A, B);
     const out = [], ch = net.data.paths[HUB]?.change, hub = {};
     if (ch && A !== HUB && B !== HUB) {
       for (const l of net.trains) for (let i = 0; i < l.length; i++) if (l[i].s === HUB) for (let j = i + 1; j < l.length; j++) if (l[j].s === B) { (hub[l[i].p] ??= []).push({ m: l[i].m, arr: l[j].m, out: l[j].p }); break; }
@@ -148,21 +162,21 @@ function goIn(o, dep, t, ramp = 0) {
 /** From the street at A to the street at B, leaving at t or later; goes in just in time for the train. */
 function trip(net, A, B, t) {
   const key = `${A} ${B} ${t}`; let r = net.trips.get(key); if (r !== undefined) return r;
-  const list = rides(net, A, B), ins = net.ins[A], outs = net.outs[B], hub = net.shut[HUB], ramp = net.data.ramp ?? 0; let best = null, lo = 0, hi = list.length; const hit = [];
+  const list = rides(net, A, B), ins = net.ins[A], outs = net.outs[B], ramp = net.data.ramp ?? 0; let best = null, lo = 0, hi = list.length; const hit = [];
   const quick = Math.min(...ins.map((o) => o.way.min)); while (lo < hi) { const m = (lo + hi) >> 1; list[m].dep < t + quick + 1 + ramp ? (lo = m + 1) : (hi = m); }
   const met = (c) => { if (!best && !hit.some((x) => x.at === c.at && x.key === c.key)) hit.push(c); };
   for (let i = lo; i < list.length; i++) {
     const x = list[i]; if (best && x.dep >= best.score) break;
     let g = null; for (const o of ins) if (o.p === x.platform) { const L = goIn(o, x.dep, t, ramp); if (L >= 0) { g = { o, L }; break; } if (x.dep - o.way.min - 1 - ramp >= t) o.shut.forEach((c) => x.dep - o.way.min - 1 < c.b && x.dep > c.a && met(c)); }
     if (!g) continue;
-    if (x.change?.way.steps.length) { const used = liftsOf(x.change.way), c = hub.find((c) => x.change.arr < c.b && x.change.arr + x.change.way.min > c.a && (!c.refs || c.refs.some((r) => used.includes(r)))); if (c) { met(c); continue; } }
+    if (x.change?.way.steps.length) { const used = liftsOf(x.change.way), c = net.shut[x.change.at].find((c) => x.change.arr < c.b && x.change.arr + x.change.way.min > c.a && (!c.refs || c.refs.some((r) => used.includes(r)))); if (c) { met(c); continue; } }
     let o = null; for (const q of outs) if (q.p === x.out) { const c = shutAt(q, x.arr, x.arr + q.way.min); if (!c) { o = q; break; } met(c); }
     if (!o) continue;
     const score = x.arr + o.rank + x.pen + g.o.low;
     if (!best || score < best.score || (score === best.score && g.L > best.g.L)) best = { x, g, o, score };
   }
   r = best && { mode: "train", from: A, to: B, leave: best.g.L, dep: best.x.dep, arr: best.x.arr, platform: best.x.platform, outPlatform: best.x.out, change: best.x.change, in: { entrance: best.g.o.e, way: best.g.o.way }, out: { entrance: best.o.e, way: best.o.way },
-    end: best.x.arr + best.o.way.min, lifts: best.g.o.lifts + best.o.lifts + (best.x.change ? liftsOf(best.x.change.way).length : 0), waited: best.g.L - t, hit };
+    end: best.x.arr + best.o.way.min, lifts: best.g.o.lifts + best.o.lifts + (best.x.change ? liftsOf(best.x.change.way).length : 0), waited: best.g.L - t, hit, ...(best.x.far ? { far: best.x.far } : {}) };
   if (net.trips.size > 60000) net.trips.clear();
   net.trips.set(key, r); return r;
 }
@@ -423,6 +437,6 @@ export function escape(data, tt, station, date, minute) {
 export function unlisted(data, legs) {
   const out = new Set();
   for (const l of legs) if (l && l.mode !== "walk") for (const [slug, way] of [[l.from, l.in.way], [l.to, l.out.way], ...(l.change ? [[l.change.at, l.change.way]] : [])])
-    for (const r of liftsOf(way)) if (!data.paths[slug].lifts.find((x) => x.ref === r)?.official.length) out.add(slug);
+    for (const r of liftsOf(way)) { const l = at_(data, slug).lifts.find((x) => x.ref === r); if (!l?.official.length && !l?.also?.length) out.add(slug); }
   return [...out];
 }

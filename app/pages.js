@@ -1,5 +1,6 @@
 // The pages around the map: station, closures, open data, about. Their text is already in the HTML (tools/build_pages.mjs); this file makes the
 // date strip, the drawing and the copy buttons answer. The same functions write the strip and the state at build time, so nothing jumps on load.
+import { F, dress, glue, isLang, loc, orig, pre, use } from "./langs.js"; import { learnPages } from "./learnpages.js";
 import { T, day, month } from "./text.js";
 import { liftWords } from "./words.js";
 export { liftWords };
@@ -16,8 +17,8 @@ export const plus = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86
 /** Today in Tokyo, wherever the visitor is. */
 export const today = (now = Date.now()) => new Date(now + 9 * 36e5).toISOString().slice(0, 10);
 const monday = (iso) => plus(iso, -((new Date(`${iso}T00:00:00Z`).getUTCDay() + 6) % 7));
-if (typeof document !== "undefined") document.querySelector(".lng")?.addEventListener("click", (e) => { try { localStorage.setItem("lang", e.currentTarget.lang); } catch { /* not kept */ } });
-const intl = (lang, iso, o) => new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", { timeZone: "UTC", ...o }).format(new Date(`${iso}T00:00:00Z`));
+if (typeof document !== "undefined") document.querySelector(".lng select")?.addEventListener("change", (e) => { const o = e.currentTarget.selectedOptions[0]; try { localStorage.setItem("lang", o.dataset.l); } catch { /* not kept */ } location.href = o.value + location.hash; });
+const intl = (lang, iso, o) => new Intl.DateTimeFormat(loc(lang), { timeZone: "UTC", ...o }).format(new Date(`${iso}T00:00:00Z`));
 
 /** Four weeks from this Monday. data = { code, closures, months, paths: { slug } } of one station. */
 export function strip(lang, data, slug, from, sel) {
@@ -39,14 +40,14 @@ export function verdict(data, slug, date) {
   return { exit: e, kind: !e ? "no-path" : !pub ? "unknown" : shut.length ? "closed" : "ok", shut, stop, open, refs, next: data.closures.find((c) => c.date > date) };
 }
 export function state(lang, data, slug, date) {
-  const t = T[lang], v = verdict(data, slug, date), s = data.paths[slug][lang], d = day(lang, date), mo = month(lang, date), out = [];
+  const t = T[lang], v = verdict(data, slug, date), s = data.paths[slug][F(lang)], d = day(lang, date), mo = month(lang, date), out = [];
   if (v.kind === "closed") { const { from: a, to: b } = v.shut[0]; out.push(`<b>${esc(t.st_closed({ s, d, a, b }))}</b>`, v.stop && !v.open ? t.st_blocked({ t: clock(v.stop.b) }) : v.open ? t.st_open_way({ e: v.open }) : ""); }
   else if (v.kind === "unknown") out.push(`<b>${esc(t.st_unknown({ mo }))}</b>`, t.state_more["not-published"]);
   else if (v.kind === "no-path") out.push(`<b>${esc(t.state["no-path"])}</b>`, t.state_more["no-path"]);
   else out.push(`<b>${esc(t.st_clear({ s, d }))}</b>`, v.next ? t.st_next({ d: day(lang, v.next.date), a: v.next.from, b: v.next.to }) : t.st_next_none({ mo: month(lang, data.months.at(-1)) }));
   return `<span class="tile ${v.kind}">${{ ok: ICON.lift, closed: ICON.x, unknown: ICON.q, "no-path": ICON.q }[v.kind]}</span><p>${out.filter(Boolean).map((x, i) => (i ? `<span>${esc(x)}</span>` : x)).join(" ")}</p>`;
 }
-const cutOpts = (lang, data, slug, date) => { const v = verdict(data, slug, date), c = v.shut[0]; return { lang, way: v.exit, closedRefs: v.refs, hours: c ? (lang === "ja" ? `${c.from}～${c.to}` : `${c.from} to ${c.to}`) : "" }; };
+const cutOpts = (lang, data, slug, date) => { const v = verdict(data, slug, date), c = v.shut[0]; return { lang, way: v.exit, closedRefs: v.refs, hours: c ? glue(lang).to(c.from, c.to) : "" }; };
 export const drawing = (lang, data, shape, slug, date, width, id) => cutaway(shape, { ...cutOpts(lang, data, slug, date), width, id });
 /** How to read the drawing on that day: follow it, or where it stops. */
 export function follow(lang, data, shape, slug, date) { const l = describe(shape, cutOpts(lang, data, slug, date)).steps, k = l.findIndex((s) => s.closed), t = T[lang]; return k < 0 ? t.cut_follow({ n: l.length }) : t.cut_breaks({ n: k + 1 }); }
@@ -59,7 +60,7 @@ const hash = () => Object.fromEntries(new URLSearchParams(location.hash.slice(1)
 const isDate = (d) => /^\d{4}-\d\d-\d\d$/.test(d ?? "") && !Number.isNaN(Date.parse(d));
 
 function stationPage(root, lang) {
-  const { data, shape, slug } = JSON.parse(document.getElementById("data").textContent), $ = (q) => root.querySelector(q), now = today();
+  const { data, shape, slug } = dress(JSON.parse(document.getElementById("data").textContent)), $ = (q) => root.querySelector(q), now = today();
   let sel = isDate(hash().d) ? hash().d : now;
   const px = () => { const root16 = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16; return $("#cut").clientWidth / root16; };
   const draw = () => { $("#cut").innerHTML = drawing(lang, data, shape, slug, sel, Math.max(300, px()), "cutaway"); };
@@ -84,18 +85,18 @@ function stationPage(root, lang) {
 }
 
 async function closuresPage(el, lang) {
-  const get = (f) => fetch(`${document.documentElement.dataset.a ?? "/"}data/${f}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json(); }), now = today();
+  const get = (f) => fetch(`${document.documentElement.dataset.a ?? "/"}data/${f}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json(); }).then(dress), now = today();
   for (const r of document.querySelectorAll("tr[data-date]")) r.hidden = r.dataset.date < now;
   const open = () => { const d = document.getElementById(location.hash.slice(1)); if (d?.matches("details")) { d.open = true; d.scrollIntoView(); } };
   addEventListener("hashchange", open); open();
   const [{ mount }, net, closures, stations] = await Promise.all([import("./network.js"), get("network"), get("closures"), get("stations")]);
-  import("./mine.js").then(({ mountMine }) => mountMine(document.getElementById("my"), { all: stations.all, closures: closures.closures, months: closures.meta.months, lang, now, page: (k) => `${lang === "ja" ? "/ja/" : "/"}station/${k}/` })).catch(() => {});
+  import("./mine.js").then(({ mountMine }) => mountMine(document.getElementById("my"), { all: stations.all, closures: closures.closures, months: closures.meta.months, lang, now, page: (k) => `${pre(lang)}/station/${k}/` })).catch(() => {});
   const next = closures.closures.map((c) => c.date).filter((d) => d >= now).sort()[0], built = JSON.parse(document.getElementById("data").textContent).pages;
   const link = (d) => { const a = document.getElementById("see"); if (a) a.href = `${a.pathname}${d.length > 7 ? `#d=${inSeason(d)}` : ""}`; };
-  const slugOf = (c) => Object.keys(stations.paths).find((k) => stations.paths[k].code === c) ?? stations.all.find((s) => s.code === c).en.toLowerCase().replace(/[^a-z]+/g, "-");
-  const date = isDate(hash().d) ? hash().d : next ?? now, pre = lang === "ja" ? "/ja/" : "/";
+  const slugOf = (c) => Object.keys(stations.paths).find((k) => stations.paths[k].code === c) ?? orig(stations.all.find((s) => s.code === c), "en").toLowerCase().replace(/[^a-z]+/g, "-");
+  const date = isDate(hash().d) ? hash().d : next ?? now, at_ = `${pre(lang)}/`;
   const m = mount(el, { net, closures, stations, lang, date, onDate: (d) => { link(d); history.replaceState(null, "", d.length > 7 ? `#d=${d}` : location.pathname); },
-    onStation: (c, d) => { const s = slugOf(c), at = d.length > 7 ? `d=${d}` : ""; location.href = built.includes(s) ? `${pre}station/${s}/${at && `#${at}`}` : `${pre}#station=${s}${at && `&${at}`}`; } });
+    onStation: (c, d) => { const s = slugOf(c), at = d.length > 7 ? `d=${d}` : ""; location.href = built.includes(s) ? `${at_}station/${s}/${at && `#${at}`}` : `${at_}#station=${s}${at && `&${at}`}`; } });
   later(el, lang, closures.meta.months); link(date);
   addEventListener("hashchange", () => { if (isDate(hash().d)) { m.set(hash().d); link(hash().d); } });
 }
@@ -107,7 +108,7 @@ export function later(el, lang, months) {
 }
 
 if (typeof document !== "undefined" && document.body.dataset.page) {
-  const lang = document.documentElement.lang === "ja" ? "ja" : "en", page = document.body.dataset.page;
+  const lang = isLang(document.documentElement.lang) ? document.documentElement.lang : "en", page = document.body.dataset.page; await learnPages(lang); use(lang);
   if (page === "station") stationPage(document.querySelector("main"), lang);
   if (page === "closures") closuresPage(document.getElementById("net"), lang).catch(() => {});  // the drawing and the tables in the HTML stay
   for (const b of document.querySelectorAll("[data-copy]")) {

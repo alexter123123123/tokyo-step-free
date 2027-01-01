@@ -6,11 +6,12 @@ import { style, glyphs } from "./basemap.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches, K = 111320;
+const plat = (p) => String(p).replace(/^A(?=\d)/, "");
 const RUN = 4800;  // no picture moves for longer than five seconds by itself
 
 /** The stations of the Oedo Line a train passes from a to b, both included, starting toward `next` when it is known. Its track is one line: Tochomae, 1 to 27, Tochomae again, 29 to 38. */
-export function ride(all, a, b, next) {
-  const by = new Map(all.filter((s) => s.line === "E").map((s) => [+s.code.slice(2), s])), seq = [28, ...Array.from({ length: 38 }, (_, i) => i + 1)].map((n) => by.get(n)), out = [];
+export function ride(all, a, b, next, line = "E") {
+  const by = new Map(all.filter((s) => s.line === line).map((s) => [+s.code.slice(2), s])), seq = (line === "E" ? [28] : []).concat( Array.from({ length: 38 }, (_, i) => i + 1)).map((n) => by.get(n)), out = [];
   seq.forEach((x, i) => { if (x?.en !== a) return; for (const d of [1, -1]) { if (next && seq[i + d]?.en !== next) continue; const l = [x]; for (let j = i + d; seq[j]; j += d) { l.push(seq[j]); if (seq[j].en === b) { out.push(l); break; } } } });
   return out.sort((x, y) => x.length - y.length)[0] ?? [];
 }
@@ -33,15 +34,15 @@ let map = null, holder = null;
 export function drop() { map?.remove(); map = holder = null; }
 export function sights({ lang, t, shapes, all }) {
   const g = t.guide, ja = lang === "ja", st = (s) => shapes.stations[s], nm = (s) => (ja ? s.ja : s.en), ICON = { go: "M12 21V4M6 10l6-6 6 6", left: "M18 21V11H5M10 5l-6 6 6 6", right: "M6 21V11h13M14 5l6 6-6 6", end: "M12 21c5-6 7-9 7-12a7 7 0 10-14 0c0 3 2 6 7 12zM12 11.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5" };
-  const row_ = (s) => ride(all, st(s.from).en, s.toEn, st(s.from).platforms[s.platform]?.next?.en), icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, again = calm() ? "" : `<button type="button" class="see-again" data-again>${icon("M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500")}<span>${esc(g.again_)}</span></button>`;
+  const row_ = (s) => ride(all, st(s.from).en, s.toEn, s.line ? null : st(s.from).platforms[s.platform]?.next?.en, s.line), icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, again = calm() ? "" : `<button type="button" class="see-again" data-again>${icon("M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500")}<span>${esc(g.again_)}</span></button>`;
   const opts = (s) => ({ way: { exit: s.exit, dir: s.dir, platform: s.platform }, closedRefs: [], lang, width: Math.min(560, s.width ?? 393), id: s.id ?? "gcut" });
   /** Which door: the smallest gap where you get on, and the elevator where you get off. */
   const doors = (s) => { const a = st(s.from)?.platforms[s.platform], b = st(s.to)?.platforms[s.out]; return { a, ok: a?.ok ?? [], lift: s.same ? [] : b?.lift ?? [] }; };
   const best = ({ ok, lift }) => (ok.length ? [...ok].sort((x, y) => Math.abs(x[0] - (lift[0]?.[0] ?? x[0])) - Math.abs(y[0] - (lift[0]?.[0] ?? y[0])))[0] : null);
 
   const VIEW = {
-    station: { html: (s) => { const x = st(s.slug); return x ? `<div class="see-cut cutbox">${cutaway(x, opts(s))}</div>${again}` : ""; }, lines: (s) => (st(s.slug) ? describe(st(s.slug), opts(s)).steps.map((x) => ({ h: x.h, s: x.s, no: true })) : []),
-      mount: (box) => { const svg = box.querySelector(".see-cut svg"); let stop = null; const go = () => { stop?.(); stop = play(svg, { ms: RUN }); }; go(); return { again: go, stop: () => stop?.() }; } },
+    station: { html: (s) => { const x = st(s.slug); return x && !x.far && x.platforms[s.platform] ? `<div class="see-cut cutbox">${cutaway(x, opts(s))}</div>${again}` : ""; }, lines: (s) => (st(s.slug) && !st(s.slug).far && st(s.slug).platforms[s.platform] ? describe(st(s.slug), opts(s)).steps.map((x) => ({ h: x.h, s: x.s, no: true })) : []),
+      mount: (box) => { const svg = box.querySelector(".see-cut svg"); if (!svg) return { again() {}, stop() {} }; let stop = null; const go = () => { stop?.(); stop = play(svg, { ms: RUN }); }; go(); return { again: go, stop: () => stop?.() }; } },
     train: {
       html: (s) => {
         const d = doors(s), to = best(d), first = (d.a?.train?.[0] - d.a?.train?.[1]) * d.a?.go > 0, order = [1, 2, 3, 4, 5, 6, 7, 8]; if (first) order.reverse();  // the train leaves to the right
@@ -49,10 +50,11 @@ export function sights({ lang, t, shapes, all }) {
         const lx = d.lift.length ? 6 + order.indexOf(d.lift[0][0]) * 48 + 22 : 0, right = lx > 200, liftAt = d.lift.length ? `<g class="gets"><path class="lf" d="M${lx - 9} 102h18v18h-18z"/><path class="lt" d="M${lx} 105l5 5.500h-10zM${lx} 117l5-4.500h-10z"/><text x="${right ? lx - 16 : lx + 16}" y="116" text-anchor="${right ? "end" : "start"}">${esc(g.lift_there)}</text></g>` : "";
         const k = to ? order.indexOf(to[0]) : -1, dn = to ? (first ? 3 - to[1] : to[1] - 1) : 0, px = 6 + k * 48 + 9 + dn * 13;
         const row = row_(s), mid = row.length - 2;
+        if (s.line) return `<div class="see-train other"><p class="toward">${esc(g.toward({ p: plat(s.platform), s: nm(row[1]) }))}</p><ol class="stops" style="--n:${row.length}">${row.map((x, i) => `<li${i === row.length - 1 ? ' class="off"' : i === mid && i ? ' class="prev"' : ""}><span>${i === 0 || i >= mid ? esc(nm(x)) : ""}</span></li>`).join("")}<i aria-hidden="true"></i></ol></div>${again}`;
         return `<div class="see-train"><p class="toward">${esc(g.toward({ p: s.platform, s: ja ? d.a?.next?.ja : d.a?.next?.en }))}</p><svg viewBox="0 0 396 128" role="img" aria-label="${esc(g.train_alt({ c: to?.[0], d: to?.[1] }))}"><g class="cars">${order.map(car).join("")}</g>${liftAt}${to ? `<g class="pin_"><path d="M${px} 38l-9-13h18z"/><text x="${Math.max(60, Math.min(336, px))}" y="17" text-anchor="middle">${esc(g.get_in({ c: to[0], d: to[1] }))}</text></g>` : ""}</svg><p class="front" aria-hidden="true">${esc(g.front)}${icon("M4 12h15M13 6l6 6-6 6")}</p>
           <ol class="stops" style="--n:${row.length}">${row.map((x, i) => `<li${i === row.length - 1 ? ' class="off"' : i === mid && i ? ' class="prev"' : ""}><span>${i === 0 || i >= mid ? esc(nm(x)) : ""}</span></li>`).join("")}<i aria-hidden="true"></i></ol></div>${again}`;
       },
-      lines: (s) => { const d = doors(s), to = best(d), row = row_(s), n = row.length - 1, prev = row.at(-2); return [{ s: to ? g.door({ c: to[0], d: to[1] }) : g.no_door, no: true }, d.lift.length ? { s: g.lift_at({ list: d.lift, s: ja ? st(s.to).ja : st(s.to).en }), no: true } : null, n > 0 ? { s: n === 1 ? g.next_stop : g.stops({ n, s: nm(prev) }), no: true } : null].filter(Boolean); },
+      lines: (s) => { const d = doors(s), to = best(d), row = row_(s), n = row.length - 1, prev = row.at(-2); return [s.line ? null : { s: to ? g.door({ c: to[0], d: to[1] }) : g.no_door, no: true }, d.lift.length ? { s: g.lift_at({ list: d.lift, s: ja ? st(s.to).ja : st(s.to).en }), no: true } : null, n > 0 ? { s: n === 1 ? g.next_stop : g.stops({ n, s: nm(prev) }), no: true } : null].filter(Boolean); },
       mount: (box) => { const q = box.querySelector(".see-train"), go = () => { q.classList.remove("run"); q.offsetWidth; q.classList.add("run"); }; go(); return { again: go, stop() {} }; },
     },
     street: {
@@ -66,11 +68,11 @@ export function sights({ lang, t, shapes, all }) {
     },
     change: {  // from one platform to the other: the elevators in their order, floors by name, not to scale
       html: (s) => {
-        const fl = st(s.slug)?.floors ?? {}, l = s.steps.filter((x) => x.k === "lift"), ls = [...new Set(l.flatMap((x) => [x.from, x.to]))].sort((a, b) => b - a), Y = (v) => (ls.length ? 54 + ls.indexOf(v) * 96 : 90), H = (ls.length ? Y(ls.at(-1)) : 90) + 62, xs = l.map((_, i) => 130 + i * 140), a = l[0]?.from, z = l.at(-1)?.to;
-        const pts = [[70, Y(a)], ...l.flatMap((x, i) => [[xs[i], Y(x.from)], [xs[i], Y(x.to)]]), [330, Y(z)]], name = (v) => String(fl[v] ?? "").replace(/F$/, ""), box_ = (x, y, w) => `<rect class="sh_" x="${x}" y="${y}" width="${w}" height="26"/>`;
-        return `<div class="see-change"><svg viewBox="0 0 392 ${H}" role="img" aria-label="${esc(g.change_alt({ a: s.from, b: s.to }))}">${(ls.length ? ls : [0]).map((v) => `<rect class="fl" x="44" y="${Y(v) + 8}" width="336" height="8"/><text x="8" y="${Y(v) + 16}">${esc(ls.length ? name(v) : "")}</text>`).join("")}${l.map((x, i) => `<rect class="sh_" x="${xs[i] - 17}" y="${Y(Math.max(x.from, x.to)) - 22}" width="34" height="${Math.abs(Y(x.to) - Y(x.from)) + 30}"/>`).join("")}<path class="wy" d="M${pts.map((q) => q.join(" ")).join("L")}"/>${l.map((x, i) => { const y = Y(Math.max(x.from, x.to)) - 40; return `<rect x="${xs[i] - 13}" y="${y}" width="26" height="30"/><path class="up_" d="M${xs[i]} ${y + 4}l7 9h-14zM${xs[i]} ${y + 26}l7-9h-14z"/>`; }).join("")}${[[70, a, s.from], [330, z, s.to]].map(([x, v, n]) => `<circle class="no_" cx="${x}" cy="${Y(v)}" r="13"/><text x="${x}" y="${Y(v) + 5}" text-anchor="middle">${esc(n)}</text><text x="${x}" y="${Y(v) + 38}" text-anchor="middle">${esc(g.plat({ p: n }))}</text>`).join("")}</svg></div>${again}`;
+        const fl = { ...st(s.slug)?.floors, ...s.floors }, l = s.steps.filter((x) => x.k === "lift"), ls = [...new Set(l.flatMap((x) => [x.from, x.to]))].sort((a, b) => b - a), Y = (v) => (ls.length ? 54 + ls.indexOf(v) * 96 : 90), H = (ls.length ? Y(ls.at(-1)) : 90) + 62, xs = l.map((_, i) => 130 + i * 140), a = l[0]?.from, z = l.at(-1)?.to;
+        const pts = [[70, Y(a)], ...l.flatMap((x, i) => [[xs[i], Y(x.from)], [xs[i], Y(x.to)]]), [330, Y(z)]], name = (v) => String(fl[v] ?? "").replace(/^B(\d)F$/, "B$1"), box_ = (x, y, w) => `<rect class="sh_" x="${x}" y="${y}" width="${w}" height="26"/>`;
+        return `<div class="see-change"><svg viewBox="0 0 392 ${H}" role="img" aria-label="${esc(s.plain ? s.name.join(" → ") : g.change_alt({ a: s.from, b: s.to }))}">${(ls.length ? ls : [0]).map((v) => `<rect class="fl" x="44" y="${Y(v) + 8}" width="336" height="8"/><text x="8" y="${Y(v) + 16}">${esc(ls.length ? name(v) : "")}</text>`).join("")}${l.map((x, i) => `<rect class="sh_" x="${xs[i] - 17}" y="${Y(Math.max(x.from, x.to)) - 22}" width="34" height="${Math.abs(Y(x.to) - Y(x.from)) + 30}"/>`).join("")}<path class="wy" d="M${pts.map((q) => q.join(" ")).join("L")}"/>${l.map((x, i) => { const y = Y(Math.max(x.from, x.to)) - 40; return `<rect x="${xs[i] - 13}" y="${y}" width="26" height="30"/><path class="up_" d="M${xs[i]} ${y + 4}l7 9h-14zM${xs[i]} ${y + 26}l7-9h-14z"/>`; }).join("")}${[[70, a, s.from, s.name?.[0]], [330, z, s.to, s.name?.[1]]].map(([x, v, n, called]) => `<circle class="no_" cx="${x}" cy="${Y(v)}" r="13"/><text x="${x}" y="${Y(v) + 5}" text-anchor="middle">${esc(n)}</text><text x="${x}" y="${Y(v) + 38}" text-anchor="middle">${esc(called ?? g.plat({ p: n }))}</text>`).join("")}</svg></div>${again}`;
       },
-      lines: (s) => { let m = 0; const fl = st(s.slug)?.floors ?? {}, o = [{ h: g.off_at({ p: s.from }) }]; for (const x of s.steps) { if (x.k === "walk") m += x.m; else if (x.k === "lift") { o.push({ h: g.lift_to({ f: String(fl[x.to] ?? "").replace(/F$/, ""), up: x.to > x.from }), s: m ? g.away({ m }) : "" }); m = 0; } } o.push({ h: g.on_at({ p: s.to, s: ja ? s.next?.ja : s.next?.en }), s: m ? g.away({ m }) : "" }); return o; },
+      lines: (s) => { if (s.plain) return []; let m = 0; const fl = { ...st(s.slug)?.floors, ...s.floors }, o = [{ h: g.off_at({ p: s.from }) }]; for (const x of s.steps) { if (x.k === "walk") m += x.m; else if (x.k === "lift") { o.push({ h: g.lift_to({ f: String(fl[x.to] ?? "").replace(/F$/, ""), up: x.to > x.from }), s: m ? g.away({ m }) : "" }); m = 0; } } o.push({ h: g.on_at({ p: s.to, s: ja ? s.next?.ja : s.next?.en }), s: m ? g.away({ m }) : "" }); return o; },
       mount: (box) => { const svg = box.querySelector(".see-change svg"); let stop = null; const go = () => { stop?.(); stop = play(svg, { ms: 3800 }); }; go(); return { again: go, stop: () => stop?.() }; },
     },
     place: { html: (s) => s.figure, lines: () => [], mount: () => ({ again() {}, stop() {} }) },

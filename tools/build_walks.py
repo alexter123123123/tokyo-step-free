@@ -356,7 +356,8 @@ def main():
     osm = json.loads(cached("osm.json", read_osm))
     second = Second([json.loads(cached(n + ".link.geojson", lambda: read_net(n))) for n in NETS])
     places = json.loads((ROOT / "app/data/places.json").read_text())["places"]
-    stations = json.loads((ROOT / "app/data/stations.json").read_text())["paths"]
+    st = json.loads((ROOT / "app/data/stations.json").read_text())
+    stations, far = st["paths"], st["far"]
     doors = defaultdict(dict)
     for r in csv.DictReader(open(ROOT / "data/doors.csv", encoding="utf-8")):
         doors[r["place"]][r["station"]] = r | {"at": (float(r["lon"]), float(r["lat"]))}
@@ -397,6 +398,8 @@ def main():
             if r["stop_id"].startswith(s["gtfs"] + "N") and exit_name(s["gtfs"], r["stop_name"]) in names and (sid, r["stop_name"]) not in NOT_THESE:
                 p = float(r["stop_lon"]), float(r["stop_lat"]); low = float(r["level_id"] or 0) < 0
                 exits[sid].append(dict(name=exit_name(s["gtfs"], r["stop_name"]), at=p, below=low, snap=snap(p, low)))
+    for sid, s in far.items():  # reached by another line: one exit, its place from OpenStreetMap
+        exits[sid].append(dict(name=s["exit"]["name"], at=tuple(s["exit"]["at"]), below=False, snap=snap(s["exit"]["at"])))
     for sid, up in STREET_LIFT.items():
         gap, n = snap(pos[up], True)
         cellar = G.edge_subgraph([(u, v) for u, v, k in G.edges(data=True) if below(k["t"])])

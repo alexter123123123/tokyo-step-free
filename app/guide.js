@@ -1,11 +1,13 @@
 // The directions one step at a time, for someone whose hands are on the wheels or on a stroller: large words, two buttons, a screen that stays on, and a voice for whoever wants it.
 // Every step has a picture made from the data (sights.js), what to do in order, and what is good to know. A picture moves once, for less than five seconds.
 // It never speaks by itself, never moves on by itself and doesn't follow anybody's position. Blind visitors have their own screen reader; this is not a replacement for it.
+import { loc } from "./langs.js";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 /** What a voice should say: units in words, times the way people say them. */
 export function spoken(s, lang) {
   if (lang === "ja") return s.replace(/(\d{1,2}):(\d\d)/g, (_, h, m) => `${+h}時${+m ? `${+m}分` : ""}`).replace(/(\d)\s?km\b/g, "$1キロ").replace(/(\d)\s?m\b/g, "$1メートル").replace(/(\d)%/g, "$1パーセント").replace(/～/g, "から");
+  if (lang !== "en") return s;
   return s.replace(/(\d) km\b/g, "$1 kilometers").replace(/(\d) m\b/g, "$1 meters").replace(/(\d) min\b/g, "$1 minutes").replace(/(\d)%/g, "$1 percent").replace(/\bexit ([A-Z])(\d)/g, "exit $1 $2").replace(/\b0(\d):(\d\d)/g, "$1:$2");
 }
 /** One sentence at a time, so Chrome's 15-second limit is never reached; stop means cancel, because Android can't pause. Only voices stored on the device: others would send the trip to a company's server. */
@@ -35,7 +37,7 @@ export function guide(d, { t, lang, steps, at = 0, on, icon, sight, drop }) {
   const g = t.guide; let i = Math.min(at, steps.length - 1), listening = false, awake = null, voice = null, pic = null;
   const $ = (s) => d.querySelector(s), words = () => [...d.querySelectorAll("[data-say]")].map((e) => e.dataset.say || e.textContent);
   const say = () => voice.play(words().map((x) => spoken(x, lang)));
-  voice = speaker(lang === "ja" ? "ja-JP" : "en-US", { onStep: (k) => { d.querySelectorAll("[data-say]").forEach((e, n) => e.classList.toggle("on", n === k)); }, onState: (s) => { if (s !== "on") for (const e of d.querySelectorAll("[data-say].on")) e.classList.remove("on"); if (s === "none" || s === "silent") listening = false; if (s === "stopped") return; const b = $("#g-say"); if (b) { b.setAttribute("aria-pressed", listening); b.lastElementChild.textContent = listening ? g.stop : g.listen; $("#g-note").textContent = s === "none" ? g.none : s === "silent" ? g.silent : listening ? g.hint : ""; } } });
+  voice = speaker(loc(lang).split("-u-")[0], { onStep: (k) => { d.querySelectorAll("[data-say]").forEach((e, n) => e.classList.toggle("on", n === k)); }, onState: (s) => { if (s !== "on") for (const e of d.querySelectorAll("[data-say].on")) e.classList.remove("on"); if (s === "none" || s === "silent") listening = false; if (s === "stopped") return; const b = $("#g-say"); if (b) { b.setAttribute("aria-pressed", listening); b.lastElementChild.textContent = listening ? g.stop : g.listen; $("#g-note").textContent = s === "none" ? g.none : s === "silent" ? g.silent : listening ? g.hint : ""; } } });
   async function light() { try { if (!awake && document.visibilityState === "visible") { awake = await navigator.wakeLock.request("screen"); awake.addEventListener("release", () => { awake = null; }); if (!d.open) awake.release(); else if ($("#g-on")) $("#g-on").hidden = false; } } catch { /* not every phone can: then nothing is promised */ } }
   function show(focus) {
     pic?.stop(); pic = null; const s = steps[i], last = i === steps.length - 1, v = s.see;

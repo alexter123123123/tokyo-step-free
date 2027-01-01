@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from "node:fs"; import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads"; import { fileURLToPath } from "node:url";
 import { planDay, explain } from "../app/planner.js";
 const J = (n) => JSON.parse(readFileSync(new URL(`../app/data/${n}.json`, import.meta.url))), st = J("stations"), cl = J("closures"), tt = J("trains"), pl = J("places"), walks = J("walks");
-const data = { paths: st.paths, closures: cl.closures, months: cl.meta.months }, homes = Object.keys(st.paths).filter((k) => Object.keys(st.paths[k].ways).length), codes = new Set(homes.map((h) => st.paths[h].code));
+const data = { paths: st.paths, far: st.far, closures: cl.closures, months: cl.meta.months }, homes = Object.keys(st.paths).filter((k) => Object.keys(st.paths[k].ways).length), codes = new Set(homes.map((h) => st.paths[h].code));
 export const MONTH = "2027-01", START = "09:30", dates = [...new Set(cl.closures.filter((c) => c.date?.startsWith(MONTH) && codes.has(c.code)).map((c) => c.date))].sort();
 /** One date. trips: both places fit when every elevator works. hit: that plan meets a closed one. kept: the real plan still has both places. */
 export function count(date, from = homes, step = 1) {

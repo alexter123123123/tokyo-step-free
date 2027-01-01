@@ -1,2 +1,4 @@
+/** The same exits by the name on the sign: "A3", "赤羽橋口". */
+export const toeiCodes = (all, codes) => [...new Set(all.filter((x) => codes.includes(x.code)).flatMap((x) => x.lifts ?? []).map((y) => y.ja.split("～").find((z) => z.includes("地上出入口"))?.replace(/地上出入口.*/, "")).filter(Boolean))];
 /** The exits with a street elevator on Toei's list, written the way the station signs write them. */
 export const toeiExits = (all, codes, ja) => [...new Set(all.filter((x) => codes.includes(x.code)).flatMap((x) => x.lifts ?? []).filter((y) => y.ja.includes("地上出入口")).map((y) => (ja ? y.ja.split("～").find((z) => z.includes("地上出入口")).replace(/地上出入口.*/, "出口").replace("口出口", "口") : (y.en ?? "").split(" to ").find((z) => /exit/.test(z))?.replace("street ", "").replace(/^([A-Z][a-z].*) (street )?exit$/, "the $1 exit"))).filter(Boolean))];

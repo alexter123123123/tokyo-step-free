@@ -9,6 +9,7 @@
 //
 // What the drawing claims: the order and the times. Widths and the depth of the tunnel are the same everywhere, and one shaft stands for all the elevators on the way
 // through a station (the directions count them). When the day is wider than the screen the strip slides, so that you stay in view.
+import { EXTRA, glue } from "./langs.js";
 import { T } from "./words.js";
 import { clock, mins } from "./planner.js";
 
@@ -23,16 +24,18 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const num = (st) => +st.code.slice(2), stationsOf = (shapes) => shapes.stations ?? shapes;
 
 // ---------- the model: no DOM, tested on its own ----------
+/** No file has the inside of a far station (Asakusa), nor of the other line's platforms at the hub: only their floors, from Toei's list. */
+export function withFar(x, far) { for (const [k, f] of Object.entries(far ?? {})) { x.stations[k] ??= { far: true, code: f.code, en: f.en, ja: f.ja, floors: {}, exits: {}, platforms: { 1: { l: -4 }, 2: { l: -4 } } }; x.stations[f.hub].side = { A1: -1, A2: -1 }; } return x; }
 /** Stations of ours that a direct train passes between two others: E-28 joins both E-27 and E-01. */
 export function between(S, a, b) {
-  let from = num(S[a]), to = num(S[b]); const by = new Map(Object.entries(S).map(([k, v]) => [num(v), k])), path = [];
+  if (S[a].far || S[b].far) return []; let from = num(S[a]), to = num(S[b]); const by = new Map(Object.entries(S).filter(([, v]) => !v.far).map(([k, v]) => [num(v), k])), path = [];
   if (from === 28 && to < 14) { path.push(28); from = 1; } const tail = to === 28 && from < 14; if (tail) to = 1;
   for (let i = from; from <= to ? i <= to : i >= to; i += from <= to ? 1 : -1) path.push(i); if (tail) path.push(28);
   return path.slice(1, -1).map((n, i) => ({ slug: by.get(n), k: (i + 1) / (path.length - 1) })).filter((x) => x.slug);
 }
 /** The floor of a platform. Roppongi has one platform above the other, so the next station decides which one. */
 export function platformFloor(S, slug, platform, toward) {
-  const P = S[slug].platforms, l = P[platform] ?? Object.values(P).find((p) => toward && p.next?.en === S[toward]?.en) ?? Object.values(P)[0];
+  if (S[slug].side?.[platform] != null) return S[slug].side[platform]; const P = S[slug].platforms, l = P[platform] ?? Object.values(P).find((p) => toward && p.next?.en === S[toward]?.en) ?? Object.values(P)[0];
   return l?.l ?? null;
 }
 /** "closed" in either form -> Map(slug -> {from, to, a, b}). Closures off the station's official step-free route don't count. */
@@ -107,12 +110,12 @@ export function movedStops(was, now) {
 }
 /** What is happening at a minute, in words. */
 export function say(plan, M, t, S, lang) {
-  const { b } = span(M, t), w = WORDS[lang], c = T[lang].clock_say, tt = clock(t), sn = (s) => (lang === "ja" ? S[s]?.ja : S[s]?.en) ?? s, pn = (p) => (lang === "ja" ? p.ja : p.name), s = plan.stops[b.i];
+  const { b } = span(M, t), w = WORDS[lang] ?? EXTRA[lang].depth, c = T[lang].clock_say, tt = clock(t), sn = (s) => (lang === "ja" ? S[s]?.ja : S[s]?.en) ?? s, pn = (p) => (lang === "ja" ? p.ja : p.name), s = plan.stops[b.i];
   if (t <= M[0].t || b.k === "hotel") return w.start({ t: tt, s: sn(plan.home) });
   if (t >= M.at(-1).t || b.home) return c.back({ t: tt, s: sn(plan.home) });
   switch (b.k) {
     case "visit": return c.place({ t: tt, p: pn(s.place) }); case "lunch": return w.eat({ t: tt, p: pn(s.place) }); case "free": return c.wait({ t: tt, s: sn((s.depart ?? s.station).id) });
-    case "walk": return b.back ? c.street({ t: tt, p: (lang === "ja" ? `${sn((s.depart ?? s.station).id)}駅` : `${sn((s.depart ?? s.station).id)} Station`) }) : c.street({ t: tt, p: pn(s.place) });
+    case "walk": return b.back ? c.street({ t: tt, p: lang === "en" ? `${sn((s.depart ?? s.station).id)} Station` : glue(lang).station(sn((s.depart ?? s.station).id)) }) : c.street({ t: tt, p: pn(s.place) });
     case "pass": case "arrive": return c.train({ t: tt, s: sn(b.to) }) + (b.shut ? w.past({ s: sn(b.slug) }) : ""); default: return c.inside({ t: tt, s: sn(b.slug) });
   }
 }
@@ -124,7 +127,7 @@ const train = (n) => { let s = ""; for (let j = 0; j < n; j++) { const x = j * (
 const cars = (w) => (w >= 150 ? 3 : 2), long = (n) => n * (CAR + GAP) - GAP;
 
 export function mount(el, { shapes, lang = "en", name, onScrub, onStation, onStop }) {
-  const S = stationsOf(shapes), w = WORDS[lang], sn = (s) => (lang === "ja" ? S[s].ja : S[s].en), pn = name ?? ((p) => (lang === "ja" ? p.ja : p.name)), calm = matchMedia("(prefers-reduced-motion: reduce)"), wide = (s, u = 8.8) => s.length * (lang === "ja" ? 16.5 : u) + 16;
+  const S = stationsOf(shapes), w = WORDS[lang] ?? EXTRA[lang].depth, sn = (s) => (lang === "ja" ? S[s].ja : S[s].en), pn = name ?? ((p) => (lang === "ja" ? p.ja : p.name)), calm = matchMedia("(prefers-reduced-motion: reduce)"), wide = (s, u = 8.8) => s.length * (lang === "ja" ? 16.5 : u) + 16;
   el.classList.add("depth"); el.setAttribute("role", "group"); el.setAttribute("aria-label", w.group);
   el.innerHTML = `<input class="d-clock" type="range" step="1" aria-label="${esc(T[lang].clock)}"><div class="d-slide" tabindex="-1"><div class="d-day"><svg class="d-cut" aria-hidden="true"></svg><div class="d-text" aria-hidden="true"></div><div class="d-keys"></div><b class="d-now" aria-hidden="true"></b></div></div>`;
   const $ = (q) => el.querySelector(q), svg = $(".d-cut"), input = $(".d-clock"), slide = $(".d-slide"), box = $(".d-day"), text = $(".d-text"), keys = $(".d-keys"), now = $(".d-now");

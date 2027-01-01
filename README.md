@@ -14,7 +14,7 @@ Built with AI tools: research, code, the matching of elevators and the Japanese.
 ## New month
     python3 tools/build_data.py && pip install gtfs-realtime-bindings && python3 tools/build_feed.py
     python3 tools/validate_feed.py <validator jar>      # writes data/feed-validated.json; build_pages.mjs refuses a feed it has not read
-    python3 tools/build_network.py && node tools/build_pages.mjs
+    python3 tools/build_network.py && node tools/build_lang.mjs && node tools/build_pages.mjs   # build_lang: the names and notes in 20 more languages, from data/lang
     node --test tests/*.test.mjs && node tests/page.mjs
 
 The official PDFs come out before the spreadsheet. Save the four files as `data/lifts/pdf/<month>_01..04.pdf` and run

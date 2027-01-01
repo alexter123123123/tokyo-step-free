@@ -120,6 +120,9 @@ by = defaultdict(list)
 for p in add_link(stops, g("pathways")):
     by[top(p["from_stop_id"])].append(p)
 paths = {}
+# One more station, off the Oedo Line: Asakusa, for Senso-ji, by the Asakusa Line from Daimon. Toei's list names all its elevators, but no file has the way between them.
+HUB2 = {"gtfs": "421", "split": 139.7546, "street": "A-09|1F～B1F|A1地上出入口～1番線改札口(浅草線)", "p1": "A-09|B1F～B3F|1番線改札口～連絡通路", "p2": "A-09|B1F～B3F|2番線改札口～連絡通路"}
+FAR = {"slug": "asakusa", "stop": "118", "code": "A-18", "hub": "daimon", "exit": "A2b", "at": [139.79614, 35.70856], "along": range(109, 119), "lifts": ["A-18|1F～B3F|A2b地上出入口～改札口", "A-18|B3F～B4F|改札口～1番線ホーム", "A-18|B3F～B4F|改札口～2番線ホーム"], "walk": [100, 60]}  # at: the exit in OpenStreetMap (ref A2b, wheelchair=yes); along: the stations from Daimon; walk: metres inside, our estimate, on the long side
 for sid, slug in IDS.items():
     ps = by[sid]
     par = {}
@@ -219,9 +222,24 @@ for sid, slug in IDS.items():
                 r = min((r for r in (route(n, nb) for n in sorted(na)) if r), key=lambda r: r["min"], default=None)
                 if a != b and r:
                     change[f"{a}-{b}"] = r
+    more = {}
+    if sid == HUB2["gtfs"]:  # where the Asakusa Line meets the Oedo Line: the file has the elevators up to its ticket gates, one for each platform
+        for l in info:
+            at = [float(stops[x]["stop_lon"]) for x in key if key[x] == l["ref"]]
+            l["also"] = [HUB2["street"] if l["levels"][0] == 0 and l["levels"][-1] == -1 else HUB2["p1"] if l["levels"] == [-1.0, -3.0] and at[0] > HUB2["split"] else HUB2["p2"] if l["levels"] == [-1.0, -3.0] else None]
+            l["also"] = [k for k in l["also"] if k]
+        gate = {p: {x for x in key if key[x] == next(l["ref"] for l in info if HUB2[f"p{p}"] in l["also"]) and float(stops[x]["level_id"]) == -1} for p in "12"}
+        last = [{"k": "gate"}, {"k": "walk", "m": 40}]  # the platforms of the other line are not in the file: the last metres are our estimate
+        def far(r, first):
+            return r and {"min": math.ceil(r["min"] + GATE_MIN + 40 / WALK), "steps": last[::-1] + r["steps"] if first else r["steps"] + last, "guess": True}
+        best = lambda rs: min((r for r in rs if r), key=lambda r: r["min"], default=None)
+        link = {**{f"{p}-A2": far(best(route(n, gate["2"]) for n in sorted(ns)), False) for p, ns in board.items()}, **{f"A1-{p}": far(best(route(n, ns) for n in sorted(gate["1"])), True) for p, ns in board.items()}}
+        also = {exit_name(sid, stops[e]["stop_name"]): {"in": {"A2": far(route(e, gate["2"]), False)}, "out": {"A1": far(best(route(n, {e}) for n in sorted(gate["1"])), True)}} for e in ent if exit_name(sid, stops[e]["stop_name"]) in way}
+        assert all(link.values()) and all(v for w in also.values() for d in w.values() for v in d.values())
+        more = {"link": link, "also": also}
     s = stops[sid]
     paths[slug] = {"code": CODE[sid], "en": en.get(s["stop_name"], s["stop_name"]), "ja": s["stop_name"], "gtfs": sid,
-                   "c": [round(float(s["stop_lon"]), 5), round(float(s["stop_lat"]), 5)], "lifts": info, "ways": way, **({"change": change} if change else {}), **({"inside": {**INSIDE[slug], "ways": {e: INSIDE[slug]["ways"][e] for e in way if e in INSIDE[slug]["ways"]}}} if slug in INSIDE else {})}
+                   "c": [round(float(s["stop_lon"]), 5), round(float(s["stop_lat"]), 5)], "lifts": info, "ways": way, **({"change": change} if change else {}), **({"inside": {**INSIDE[slug], "ways": {e: INSIDE[slug]["ways"][e] for e in way if e in INSIDE[slug]["ways"]}}} if slug in INSIDE else {}), **more}
 
 # ---------- trains between the 12 stations (Oedo line) ----------
 trips = {t["trip_id"]: t for t in g("trips") if t["route_id"] == OEDO}
@@ -238,6 +256,23 @@ for t, xs in seq.items():
     if len(leg) > 1:
         trains[trips[t]["service_id"]].append(leg)
 order = list(IDS.values())
+# the Asakusa Line between Daimon and Asakusa: [leaves, arrives] for each timetable
+line2 = {"there": defaultdict(list), "back": defaultdict(list)}; hub_far = defaultdict(list); trip2 = {t["trip_id"]: t for t in g("trips") if t["route_id"] == "1"}
+for r in g("stop_times"):
+    if r["trip_id"] in trip2 and top(r["stop_id"]) in ("109", FAR["stop"]):
+        hub_far[r["trip_id"]].append((int(r["stop_sequence"]), top(r["stop_id"]), tm(r["departure_time"]), tm(r["arrival_time"])))
+for t, xs in hub_far.items():
+    xs.sort()
+    if len(xs) == 2:
+        line2["there" if xs[0][1] == "109" else "back"][trip2[t]["service_id"]].append([xs[0][2], xs[1][3]])
+line2 = {k: {s: sorted(l) for s, l in v.items()} for k, v in line2.items()}
+a, b = FAR["walk"]; up = lambda n: {"k": "lift", "ref": n}
+names = {k for k in LIST if k[0] == FAR["code"]}; assert {tuple(k.split("|")) for k in FAR["lifts"]} == names or NO_PDF, names
+f = stops[FAR["stop"]]; m2 = math.ceil((a + b) / WALK + 2 * (LIFT_MIN + 1) + GATE_MIN)
+far_ = {FAR["slug"]: {"code": FAR["code"], "en": en.get(f["stop_name"], f["stop_name"]), "ja": f["stop_name"], "gtfs": FAR["stop"], "c": [round(float(f["stop_lon"]), 5), round(float(f["stop_lat"]), 5)], "exit": {"name": FAR["exit"], "at": FAR["at"]}, "track": [[round(float(stops[str(i)]["stop_lon"]), 5), round(float(stops[str(i)]["stop_lat"]), 5)] for i in reversed(FAR["along"])], "hub": FAR["hub"], "guess": True,
+    "lifts": [{"ref": f"L{i + 1}", "levels": [0, -3] if not i else [-3, -4], "official": [k]} for i, k in enumerate(FAR["lifts"])],
+    "ways": {FAR["exit"]: {"in": {"1": {"min": m2, "guess": True, "steps": [{**up("L1"), "from": 0, "to": -3}, {"k": "walk", "m": a}, {"k": "gate"}, {**up("L2"), "from": -3, "to": -4}, {"k": "walk", "m": b}]}},
+                             "out": {"2": {"min": m2, "guess": True, "steps": [{"k": "walk", "m": b}, {**up("L3"), "from": -4, "to": -3}, {"k": "gate"}, {"k": "walk", "m": a}, {**up("L1"), "from": -3, "to": 0}]}}}}}}
 trains = {s: [[x for a, p, m in l for x in (order.index(a), int(p), m)] for l in sorted(ls, key=lambda l: l[0][2])] for s, ls in trains.items()}
 cal = [[c["service_id"], [c[d] == "1" for d in ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")], c["start_date"], c["end_date"]] for c in g("calendar")]
 exc = [[c["service_id"], c["date"], c["exception_type"]] for c in g("calendar_dates")]
@@ -245,9 +280,9 @@ feed = g("feed_info")[0]
 
 meta = {"fetched": fetched, "timetable": feed["feed_version"], "timetableFrom": feed["feed_start_date"], "timetableTo": feed["feed_end_date"], "months": months, "sources": {m: SOURCE[m] for m in months}}
 dump = lambda n, o: (OUT / n).write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")) + "\n")
-dump("stations.json", {"meta": meta, "paths": paths, "all": sorted(stations.values(), key=lambda s: s["code"])})
+dump("stations.json", {"meta": meta, "paths": paths, "far": far_, "all": sorted(stations.values(), key=lambda s: s["code"])})
 dump("closures.json", {"meta": meta, "closures": closures})
-dump("trains.json", {"meta": meta, "order": order, "calendar": cal, "exceptions": exc, "trains": trains})
+dump("trains.json", {"meta": meta, "order": order, "calendar": cal, "exceptions": exc, "trains": trains, "far": {FAR["slug"]: {"hub": FAR["hub"], **line2}}})
 
 for k, p in paths.items():
     print(f"{p['code']} {p['en']:<22} step-free entrances: {', '.join(p['ways']) or 'NONE IN THE DATA'}  lifts {len(p['lifts'])}")

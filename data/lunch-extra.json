@@ -1,0 +1,220 @@
+{
+ "drop": {
+  "grill-mantenboshi-azabu-juban": "in a basement, and no source names an elevator"
+ },
+ "tips": {
+  "tokyo-tower-foot-town-food-court": [
+   "Some counters are high.",
+   "高いカウンターの店もあります。"
+  ],
+  "chinese-restaurant-youmeiden": [
+   "Lunch costs 4,500 yen or more.",
+   "ランチは4,500円からです。"
+  ],
+  "buffet-dining-porto": [
+   "Lunch costs 5,500 yen or more.",
+   "ランチは5,500円からです。"
+  ],
+  "lau-lau-azabu-juban": [
+   "Smoking is allowed at every seat.",
+   "全席で喫煙できます。"
+  ],
+  "restaurant-yurinoki": [
+   "You need a garden ticket.",
+   "庭園の入園料が必要です。"
+  ],
+  "takashimaya-restaurants-park": [
+   "Ask at the door before you choose.",
+   "店の入口でご確認ください。"
+  ],
+  "harakado-central-shokudo": [
+   "Best after you leave the shrine: it is about 1 km from the main shrine building.",
+   "本殿から約1km離れているため、参拝の後におすすめです。"
+  ],
+  "prince-marche-shinjuku": [
+   "Lunch costs 5,000 yen or more.",
+   "ランチは5,000円からです。"
+  ],
+  "the-station-cafe-bar-shinjuku-prince": [
+   "The space under the tables is 63 cm high, low for some wheelchairs.",
+   "テーブルの下の高さは63cmで、車いすによっては低めです。"
+  ],
+  "yamashita-honki-udon-kabukicho": [
+   "It is upstairs and the guide does not say how you get up, so call first: 03-5291-3002.",
+   "2階以上にあり、上がり方の案内がないため、先に電話でお確かめください（03-5291-3002）。"
+  ],
+  "morethan-tapas-lounge": [
+   "Book online: few seats are kept for people without a booking.",
+   "予約なしの席は少ないため、ネット予約をおすすめします。"
+  ],
+  "caffe-antonio-atre-yotsuya": [
+   "It is on 2F and no source says how to get up without stairs, so call first.",
+   "2階にあり、階段を使わない行き方の案内がないため、先に電話でお確かめください。"
+  ],
+  "five-rings-cafe": [
+   "Light snacks only.",
+   "軽食のみです。"
+  ],
+  "cafeteria-carre-nact": [
+   "The ground slopes about 7% just inside the west gate.",
+   "西門を入ってすぐの所に約7%の坂があります。"
+  ],
+  "kihachi-aoyama": [
+   "Some curbs near the avenue are about 10 cm high.",
+   "並木道の近くには約10cmの縁石があります。"
+  ],
+  "kujira-cafe-nature-science-museum": [
+   "You need a museum ticket.",
+   "博物館の入館料が必要です。"
+  ],
+  "saruyama-kitchen-ueno-zoo": [
+   "You need a zoo ticket. We don't know if an elevator goes to its upper floor.",
+   "動物園の入園料が必要です。2階へのエレベーターの有無は確認できていません。"
+  ],
+  "west-garden-rest-house-ueno-zoo": [
+   "You need a zoo ticket.",
+   "動物園の入園料が必要です。"
+  ],
+  "yayoiken-tokyo-university-hospital": [
+   "It is inside a working hospital.",
+   "病院の中にあります。"
+  ],
+  "tullys-coffee-tokyo-university-hospital": [
+   "It is inside a working hospital.",
+   "病院の中にあります。"
+  ],
+  "kadoya-terrace-tokyo-university-hospital": [
+   "It is inside a working hospital.",
+   "病院の中にあります。"
+  ],
+  "ueno-seiyoken-main-restaurant": [
+   "It stands on the hill of the park.",
+   "公園の高台にあります。"
+  ],
+  "azabu-no-hitsuji": [
+   "Heated tobacco is allowed at every seat.",
+   "全席で加熱式たばこが吸えます。"
+  ]
+ },
+ "closed": {
+  "shin-a-hanten-shibadaimon": [
+   "2027-01-01",
+   "2027-01-02",
+   "2027-01-03"
+  ],
+  "takashimaya-restaurants-park": [
+   "2027-01-01",
+   "2027-01-02"
+  ],
+  "kouji-and-ko-takashimaya": [
+   "2027-01-01",
+   "2027-01-02"
+  ],
+  "harakado-central-shokudo": [
+   "2027-01-01"
+  ],
+  "keio-dining-8f": [
+   "2027-01-01"
+  ],
+  "afternoon-tea-tearoom-keio-shinjuku": [
+   "2027-01-01"
+  ],
+  "golden-tiger-roppongi": [
+   "2027-01-01"
+  ],
+  "orange-tokyo-midtown": [
+   "2027-01-01"
+  ],
+  "shake-shack-gaien": [
+   "2027-01-01"
+  ],
+  "brasserie-paul-bocuse-musee": [
+   "2027-01-01",
+   "2027-01-02",
+   "2027-01-03",
+   "2027-01-04",
+   "2027-01-05"
+  ],
+  "cafeteria-carre-nact": [
+   "2027-01-01",
+   "2027-01-02",
+   "2027-01-03",
+   "2027-01-04",
+   "2027-01-05"
+  ],
+  "kihachi-aoyama": [
+   "2027-01-01",
+   "2027-01-05",
+   "2027-01-12",
+   "2027-01-18",
+   "2027-01-21",
+   "2027-01-25"
+  ],
+  "kyoto-ichinoden-roppongi-hills": [
+   "2027-01-01",
+   "2027-01-02",
+   "2027-01-03"
+  ],
+  "kujira-cafe-nature-science-museum": [
+   "2027-01-01",
+   "2027-01-12",
+   "2027-03-23"
+  ],
+  "cafe-suiren-western-art": [
+   "2027-01-01",
+   "2027-01-12",
+   "2027-03-23"
+  ],
+  "saruyama-kitchen-ueno-zoo": [
+   "2027-01-01",
+   "2027-01-12",
+   "2027-03-23"
+  ],
+  "west-garden-rest-house-ueno-zoo": [
+   "2027-01-01",
+   "2027-01-12",
+   "2027-03-23"
+  ],
+  "five-rings-cafe": [
+   "2027-01-01",
+   "2027-01-02",
+   "2027-01-03",
+   "2027-01-12",
+   "2027-03-23"
+  ],
+  "restaurant-yurinoki": [
+   "2027-01-01",
+   "2027-01-02",
+   "2027-01-03",
+   "2027-01-12",
+   "2027-03-23"
+  ],
+  "cafe-art-metropolitan-art-museum": [
+   "2027-01-01",
+   "2027-01-02",
+   "2027-01-03",
+   "2027-01-04",
+   "2027-01-18",
+   "2027-02-01",
+   "2027-02-15",
+   "2027-03-01",
+   "2027-03-15"
+  ]
+ },
+ "offHolidays": [
+  "the-tide-tokyo-grill-station",
+  "yayoiken-tokyo-university-hospital",
+  "kadoya-terrace-tokyo-university-hospital"
+ ],
+ "callFirst": [
+  "ipc-lounge-azabu-juban",
+  "yamashita-honki-udon-kabukicho",
+  "caffe-antonio-atre-yotsuya"
+ ],
+ "notes": {
+  "restaurant-yoyogi-meiji-jingu": "A travel writer who uses a wheelchair ate here in October 2024. The way in from the shrine path has a bit of a slope, and the main path is long with thin gravel and a paved strip."
+ },
+ "notesJa": {
+  "restaurant-yoyogi-meiji-jingu": "車いすを使う旅行作家が2024年10月に食事をしています。そばの休憩所へは少し坂があり、参道は長い砂利道ですが、脇に舗装された部分があります。"
+ }
+}

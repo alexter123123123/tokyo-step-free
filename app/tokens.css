@@ -4,6 +4,9 @@
 /* answered 24b · distances follow the 4px scale; the few others are the map's measured label and touch sizes */
 @font-face { font-family: "Radio Canada Big"; src: url(fonts/big.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Radio Canada"; src: url(fonts/text.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+/* The letters English doesn't have, for the other languages in the Latin alphabet: fetched only by pages that use one. */
+@font-face { font-family: "Radio Canada Big"; src: url(fonts/big-ext.woff2) format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+A1,U+AA-AB,U+BA-BB,U+BF-D6,U+D9-DF,U+E0-E8,U+EA-F6,U+F9-FB,U+FF,U+104-107,U+118-119,U+11E-11F,U+130-131,U+141-144,U+152-153,U+15A-15B,U+15E-15F,U+178-17C,U+1E9E,U+201A,U+201E; }
+@font-face { font-family: "Radio Canada"; src: url(fonts/text-ext.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+A1,U+AA-AB,U+BA-BB,U+BF-D6,U+D9-DF,U+E0-E8,U+EA-F6,U+F9-FB,U+FF,U+104-107,U+118-119,U+11E-11F,U+130-131,U+141-144,U+152-153,U+15A-15B,U+15E-15F,U+178-17C,U+1E9E,U+201A,U+201E; }
 :root {
   --paper: oklch(97.5% .005 90); --mist: oklch(94.2% .006 90); --well: oklch(90.5% .008 90); --rule: oklch(87.5% .008 90);
   --ink: oklch(19% .022 266); --ink-2: oklch(31% .02 266); --soft: oklch(47% .016 266);
@@ -17,3 +20,12 @@
   --s-0: .9375rem; --s-1: 1.0625rem; --s-2: 1.1875rem; --s-3: 1.375rem; --s-4: 1.75rem; --s-5: 2.25rem;
   --bar: 60px; --side: 460px; --dur: 200ms; --ease: cubic-bezier(.2, .8, .2, 1);
 }
+/* Scripts our typeface doesn't have use the reader's own system font for every letter, so that no word is mixed. */
+:lang(ko) { --tight: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; --text: var(--tight); }
+:lang(zh-Hant) { --tight: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, sans-serif; --text: var(--tight); }
+:lang(zh-Hans) { --tight: "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; --text: var(--tight); }
+:lang(th) { --tight: "Thonburi", "Noto Sans Thai", "Leelawadee UI", system-ui, sans-serif; --text: var(--tight); }
+:is(:lang(vi), :lang(uk)) { --tight: system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif; --text: var(--tight); }
+:is(:lang(hi), :lang(ne)) { --tight: "Kohinoor Devanagari", "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif; --text: var(--tight); }
+:lang(he) { --tight: "Arial Hebrew", "Noto Sans Hebrew", "Segoe UI", system-ui, sans-serif; --text: var(--tight); }
+[lang=ja] { --tight: "Radio Canada Big", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; --text: "Radio Canada", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; }

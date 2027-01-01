@@ -462,5 +462,21 @@
   ],
   "alt_en": "Cream Western-style mansion with two-storey verandas on a lawn",
   "alt_ja": "芝生の庭に立つ、二階建てベランダのあるクリーム色の洋館"
+ },
+ {
+  "id": "senso-ji",
+  "file_page": "https://www.pexels.com/photo/brown-and-red-temple-under-blue-sky-5598515/",
+  "title": "Explore the historic Sensoji Temple in Tokyo's vibrant Asakusa district under a bright blue sky.",
+  "author": "Ito Junichi",
+  "author_url": "https://www.pexels.com/@junpei",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "date_taken": null,
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "alt_en": "The wide roof of the Senso-ji main hall at the end of a paved court under a blue sky",
+  "alt_ja": "青空の下、石畳の先に見える浅草寺本堂の大きな屋根"
  }
 ]

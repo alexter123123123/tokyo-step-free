@@ -47,7 +47,7 @@ export async function stationMaps({ b, pages, at, root }, jobs, { size: [w, h], 
 export async function closuresHtml({ b, pages, at }, { lang, date, data }) {
   pages.set("/__net", `<!doctype html><html lang="${lang}"><meta charset="utf-8"><div id="net"></div></html>`); const page = await b.newPage(); await page.goto(`${at}/__net`);
   const out = await page.evaluate(async ([data, lang, date]) => {
-    const el = document.getElementById("net"), { mount } = await import("/network.js"), { later } = await import("/pages.js");
+    const el = document.getElementById("net"), { mount } = await import("/network.js"), { later } = await import("/pages.js"), { learnPages } = await import("/learnpages.js"), { use } = await import("/langs.js"); await learnPages(lang); use(lang);
     mount(el, { ...data, lang, date, onStation() {} }); later(el, lang, data.closures.meta.months); return { html: el.innerHTML, css: document.getElementById("nw-css").textContent };
   }, [data, lang, date]); await page.close(); return out;
 }
@@ -57,7 +57,7 @@ export async function share({ b, pages, at, root }, { page: from, st, cl, places
   const ctx = await b.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 }), page = await ctx.newPage();
   if (from) { await page.goto(`${at}${from}`); await page.waitForTimeout(6000); } else {
     const tt = JSON.parse(readFileSync(`${root}data/trains.json`)), by = Object.fromEntries(places.places.map((p) => [p.id, p])), ids = places.days.find((d) => d.id === "tower").places, dates = ["2027-01-20", "2027-01-19"];  // the day the front page opens with
-    const [open, plan] = dates.map((date) => planDay({ paths: st.paths, closures: cl.closures, months: cl.meta.months }, tt, { date, start: "10:00", home: "tochomae", places: ids.map((i) => by[i]), order: "best", ...(walks && { walks }) }));
+    const [open, plan] = dates.map((date) => planDay({ paths: st.paths, far: st.far, closures: cl.closures, months: cl.meta.months }, tt, { date, start: "10:00", home: "tochomae", places: ids.map((i) => by[i]), order: "best", ...(walks && { walks }) }));
     const num = (c) => +c.slice(2), used = new Set(), legs = [...plan.stops.map((s) => s.leg), plan.back].filter((l) => l?.mode === "train");
     for (const l of legs) used.add(l.from), used.add(l.to); if (!legs.length || plan.out.length || open.out.length || plan.end === open.end) throw new Error("the share image needs the whole sample day");
     const code = "E-09", c = st.paths["ueno-okachimachi"].c, stops = plan.stops.map((s, i) => ({ n: i + 1, name: s.place.name.replace(" Shopping Street", ""), t: clock(s.a), c: s.place.coords, hot: s.place.id === "ameyoko" }));

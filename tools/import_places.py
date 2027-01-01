@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 src = Path(sys.argv[1])
 norm = lambda s: re.sub(r"\s+", "", unicodedata.normalize("NFKC", s)).lower()
 texts = [norm(p.read_text(errors="ignore")) for p in src.glob("pages/*.txt")]
-stations = json.loads((ROOT / "app/data/stations.json").read_text())["paths"]
+st = json.loads((ROOT / "app/data/stations.json").read_text()); stations = st["paths"] | st["far"]
 extra = json.loads((ROOT / "data/places-extra.json").read_text())
 keep = "id name ja type coords stations visitMin hours lastEntry closedNote closedNoteJa closedDates priceAdultYen why whyJa access toilet url checked".split()
 bad, out = [], []

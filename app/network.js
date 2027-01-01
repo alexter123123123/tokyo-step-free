@@ -6,6 +6,7 @@
      closedOn(date, data)                                  -> [{code, en, ja, line, main, lifts:[...]}], main = the official step-free route is hit
      mount(el, {net, closures, stations, lang, date, onStation, onDate}) -> {set(date), destroy()}   the picture with its days, list and table */
 
+import { EXTRA, F, glue, loc, orig } from "./langs.js";
 const BG = "#0f141e", LAMP = "#f8f7f3", GUIDE = "#d3e1ff", DIM = "#c3c8d4";
 const T = {
   en: { all: m => `All of ${m}`, play: "Play the month", stop: "Stop", months: "Month", days: "Day", none: "No closures listed",
@@ -28,7 +29,7 @@ const T = {
     times: n => `${n}日`, elevators: n => `${n}基`, open: "停止予定の掲載なし", notIn: (o) => o.what === "elevators" ? `都営地下鉄の日程表に記載なし。エレベーターは${o.ja}の管理` : `都営地下鉄の日程表に記載なし。${o.ja}の管理駅`, nd: "停止日未公表", week: ["月", "火", "水", "木", "金", "土", "日"], notMap: "略図（縮尺なし）。公式の路線図ではありません。2路線が乗り入れる駅は、駅番号どおり路線ごとに数えています。", alt: "都営地下鉄4路線の略図。", unpub: "停止日は\n未公表" } };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const utc = d => new Date(`${d.length === 7 ? `${d}-01` : d}T00:00:00Z`);
-const fmt = (d, lang, o) => new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", { timeZone: "UTC", ...o }).format(utc(d));
+const fmt = (d, lang, o) => new Intl.DateTimeFormat(loc(lang), { timeZone: "UTC", ...o }).format(utc(d));
 const long = (d, lang) => d.length === 7 ? fmt(d, lang, { month: "long", year: "numeric" }) : fmt(d, lang, { weekday: "long", month: "long", day: "numeric" });
 const isMonth = d => d.length === 7;
 const pubd = (d, { closures }) => closures.meta.months.includes(d.slice(0, 7));
@@ -46,7 +47,7 @@ export function closedOn(date, data) {
 }
 
 export function describe(date, data, lang = "en") {
-  const t = T[lang];
+  const t = T[lang] ?? EXTRA[lang].net;
   if (!pubd(date, data)) return t.unknown(long(date, lang));
   const cs = closedOn(date, data);
   return isMonth(date) ? t.month(long(date, lang), rowsOf(date, data).length, cs.length, new Set(rowsOf(date, data).map(c => c.date)).size, listed(data)) : t.day(long(date, lang), cs.length, listed(data));
@@ -64,13 +65,13 @@ const css = `.nws{font-family:Atkinson,"Hiragino Sans","Noto Sans JP",sans-serif
 const state = (s, date, data, hit) => s.other ? "nolist" : !pubd(date, data) ? "nodata" : !hit.has(s.code) ? "" : isMonth(date) ? "many" : hit.get(s.code).main ? "main" : "other";
 
 function side(date, data, lang) { // the poster's own words, bottom right of the wide plan
-  const t = T[lang], cs = closedOn(date, data), ok = pubd(date, data), two = (s, y, c, z) => s.split("\n").map((l, i) => `<tspan x="0" y="${y + i * z}">${esc(l)}</tspan>`).join("");
+  const t = T[lang] ?? EXTRA[lang].net, cs = closedOn(date, data), ok = pubd(date, data), two = (s, y, c, z) => s.split("\n").map((l, i) => `<tspan x="0" y="${y + i * z}">${esc(l)}</tspan>`).join("");
   return `<text class="big" font-size="27">${esc(isMonth(date) ? long(date, lang) : fmt(date, lang, { weekday: "short", month: "long", day: "numeric" }))}</text>`
     + (ok ? `<text class="big" y="92" font-size="92" style="fill:${GUIDE}" textLength="${String(cs.length).length * 52}">${cs.length}</text><text class="big" font-size="21" transform="translate(${String(cs.length).length * 52 + 16} 0)">${two(t.dark(cs.length), 55, 0, 27)}</text>`
       : `<text class="big" font-size="30">${two(t.unpub, 50, 0, 36)}</text>`);
 }
 
-const legend = (date, lang) => `${T[lang].key.map((k, i) => [k, i]).filter(([, i]) => i === 3 || !isMonth(date)).map(([k, i], row) => `<g transform="translate(8 ${(row + (isMonth(date) ? 1 : 0)) * 25})" font-size="14">${i === 3 ? `<circle r="6.5" fill="${BG}" stroke="${DIM}" stroke-width="2.2"/><path d="M-3 0H3" stroke="${DIM}" stroke-width="2.2" stroke-linecap="round"/>` : i === 0 ? `<circle r="9.6" fill="${LAMP}" opacity=".16"/><circle r="4.6" fill="${LAMP}"/>` : `<circle r="8" class="disc" stroke-width="2.4"${i === 2 ? ' stroke-dasharray="4 3"' : ""}/>${i === 1 ? '<path class="x" stroke-width="2.4" d="M-3 -3L3 3M3 -3L-3 3"/>' : `<circle r="2.2" fill="${GUIDE}"/>`}`}<text class="sub" x="20" y="5">${esc(k)}</text></g>`).join("")}${isMonth(date) ? `<g transform="translate(8 0)" font-size="14"><circle r="9" class="disc" stroke-width="1.8"/><text class="n" y="4.2" font-size="12">2</text><text class="sub" x="20" y="5">${esc(T[lang].keyMonth)}</text></g>` : ""}`;
+const legend = (date, lang) => `${(T[lang] ?? EXTRA[lang].net).key.map((k, i) => [k, i]).filter(([, i]) => i === 3 || !isMonth(date)).map(([k, i], row) => `<g transform="translate(8 ${(row + (isMonth(date) ? 1 : 0)) * 25})" font-size="14">${i === 3 ? `<circle r="6.5" fill="${BG}" stroke="${DIM}" stroke-width="2.2"/><path d="M-3 0H3" stroke="${DIM}" stroke-width="2.2" stroke-linecap="round"/>` : i === 0 ? `<circle r="9.6" fill="${LAMP}" opacity=".16"/><circle r="4.6" fill="${LAMP}"/>` : `<circle r="8" class="disc" stroke-width="2.4"${i === 2 ? ' stroke-dasharray="4 3"' : ""}/>${i === 1 ? '<path class="x" stroke-width="2.4" d="M-3 -3L3 3M3 -3L-3 3"/>' : `<circle r="2.2" fill="${GUIDE}"/>`}`}<text class="sub" x="20" y="5">${esc(k)}</text></g>`).join("")}${isMonth(date) ? `<g transform="translate(8 0)" font-size="14"><circle r="9" class="disc" stroke-width="1.8"/><text class="n" y="4.2" font-size="12">2</text><text class="sub" x="20" y="5">${esc((T[lang] ?? EXTRA[lang].net).keyMonth)}</text></g>` : ""}`;
 
 const ENDS = { A: ["A-01", "A-20"], I: ["I-01", "I-27"], S: ["S-21"], E: ["E-38"] };
 export function network(date, { net, closures, stations, lang = "en", plan = "wide", go = false }) {
@@ -86,23 +87,23 @@ export function network(date, { net, closures, stations, lang = "en", plan = "wi
       + `<g class="days"><circle class="disc" r="${R}" stroke-width="${wide ? 1.8 : 1.1}"/><text class="n" y="${wide ? 4.2 : 3.1}" font-size="${wide ? 12 : 9}">${h && isMonth(date) ? h.days : ""}</text></g><circle class="halo" r="${R + 5}"/></g>`;
   }).join("");
   const mate = Object.fromEntries(net.links.filter(([, b]) => !by[b].label).map(([a, b]) => [a, b]).concat(net.links.filter(([a]) => !by[a].label).map(([a, b]) => [b, a])));
-  const labels = !wide ? net.stations.filter(s => s.labelTall).map(s => { const [a, dx, dy] = s.labelTall, [x, y] = at[s.code]; return `<text class="lb" style="font-size:11px" x="${x + dx}" y="${y + dy}" text-anchor="${{ s: "start", m: "middle", e: "end" }[a]}">${esc(s[lang])}</text>`; }).join("") : net.stations.filter(s => s.label).map(s => {
-    const [a, dx, dy] = s.label, [x, y] = at[s.code], on = !isMonth(date) && [s.code, mate[s.code]].some(c => hit.has(c)), ls = lang === "en" && s.enLines || [s[lang]];
+  const labels = !wide ? net.stations.filter(s => s.labelTall).map(s => { const [a, dx, dy] = s.labelTall, [x, y] = at[s.code]; return `<text class="lb" style="font-size:11px" x="${x + dx}" y="${y + dy}" text-anchor="${{ s: "start", m: "middle", e: "end" }[a]}">${esc(s[F(lang)])}</text>`; }).join("") : net.stations.filter(s => s.label).map(s => {
+    const [a, dx, dy] = s.label, [x, y] = at[s.code], on = !isMonth(date) && [s.code, mate[s.code]].some(c => hit.has(c)), ls = lang !== "ja" && s.en === orig(s, "en") && s.enLines || [s[F(lang)]];
     return `<text class="lb${on ? " hit" : ""}" data-lb="${s.code}${mate[s.code] ? ` ${mate[s.code]}` : ""}" ${a === "r" ? `transform="translate(${x + dx} ${y + dy}) rotate(-45)"` : `transform="translate(${x + dx} ${y + dy})" text-anchor="${{ s: "start", m: "middle", e: "end" }[a]}"`}>${ls.map((l, i) => `<tspan x="0" dy="${i ? 14 : 0}">${esc(l)}</tspan>`).join("")}</text>`;
   }).join("");
   const badge = (l, x, y, z) => `<g transform="translate(${x} ${y})"><circle r="${z}" fill="${col[l]}"/><text text-anchor="middle" y="${z * .36}" font-size="${z * 1.15}" font-weight="800" fill="${l === "A" || l === "S" ? BG : "#fff"}">${l}</text></g>`;
   const off = wide ? 24 : 13, ends = Object.entries(ENDS).flatMap(([l, cs]) => cs.map(c => { const [x, y] = at[c], e = { "A-01": [-off, 0], "A-20": [off * .72, -off * .72], "I-01": [-off, 0], "I-27": [-off, 0], "S-21": [0, -off], "E-38": [0, -off] }[c]; return badge(l, x + e[0], y + e[1], wide ? 12 : 6.5); })).join("");
   const words = !wide ? "" : `<g data-side transform="translate(872 660)">${side(date, data, lang)}</g><g data-legend transform="translate(872 806)">${legend(date, lang)}</g>`
-    + `<g transform="translate(872 74)">${net.lines.map((l, i) => `${badge(l.id, 12 + (i % 2) * 150, (i >> 1) * 36, 12)}<text class="sub" font-size="15" x="${32 + (i % 2) * 150}" y="${(i >> 1) * 36 + 5}">${esc(l[lang])}</text>`).join("")}</g>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="nws ${plan}" viewBox="${p.box.join(" ")}" role="img" lang="${lang}" aria-label="${esc(T[lang].alt + describe(date, data, lang))}"><style>${css}</style><rect y="${p.box[1]}" width="100%" height="100%" fill="${BG}"/>${track}${links}${dots}<g pointer-events="none">${labels}${ends}${words}</g></svg>`;
+    + `<g transform="translate(872 74)">${net.lines.map((l, i) => `${badge(l.id, 12 + (i % 2) * 150, (i >> 1) * 36, 12)}<text class="sub" font-size="15" x="${32 + (i % 2) * 150}" y="${(i >> 1) * 36 + 5}">${esc(l[F(lang)])}</text>`).join("")}</g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="nws ${plan}" viewBox="${p.box.join(" ")}" role="img" lang="${lang}" aria-label="${esc((T[lang] ?? EXTRA[lang].net).alt + describe(date, data, lang))}"><style>${css}</style><rect y="${p.box[1]}" width="100%" height="100%" fill="${BG}"/>${track}${links}${dots}<g pointer-events="none">${labels}${ends}${words}</g></svg>`;
 }
 
 const up = s => s[0].toUpperCase() + s.slice(1);
-const hoursOf = cs => [...new Set(cs.map(c => `${c.from} to ${c.to}`))].join(", ");
-const liftWords = (c, lang) => lang === "ja" ? `${c.where}（${c.floors}）` : `${c.whereEn || c.where} (${c.floors.replace("-", " to ")})`;
+const hoursOf = (cs, lang) => [...new Set(cs.map(c => glue(lang).to(c.from, c.to)))].join(glue(lang).sep);
+const liftWords = (c, lang) => lang === "ja" ? `${c.where}（${c.floors}）` : `${c.whereEn || c.where} (${c.floors.split("-").reduce(glue(lang).to)})`;
 function tip(s, date, data, lang, net) {
-  const t = T[lang], l = net.lines.find(l => l.id === s.code[0]), h = closedOn(date, data).find(x => x.code === s.code);
-  return `${s[lang]} ${s.code}, ${l[lang]}: ${s.other ? t.notIn(s.other) : !pubd(date, data) ? t.nd : !h ? t.open : isMonth(date) ? `${t.times(h.days)}, ${t.elevators(new Set(h.lifts.map(c => c.key)).size)}` : h.lifts.map(c => liftWords(c, lang)).join("; ")}`;
+  const t = T[lang] ?? EXTRA[lang].net, l = net.lines.find(l => l.id === s.code[0]), h = closedOn(date, data).find(x => x.code === s.code);
+  return `${s[F(lang)]} ${s.code}, ${l[F(lang)]}: ${s.other ? t.notIn(s.other) : !pubd(date, data) ? t.nd : !h ? t.open : isMonth(date) ? `${t.times(h.days)}, ${t.elevators(new Set(h.lifts.map(c => c.key)).size)}` : h.lifts.map(c => liftWords(c, lang)).join("; ")}`;
 }
 
 const page = `.nw{container-type:inline-size;background:${BG};color:#fff;font-size:1.125rem}.nw *{box-sizing:border-box}.nw-in{padding:clamp(16px,2.4cqi,32px);display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
@@ -115,9 +116,9 @@ const page = `.nw{container-type:inline-size;background:${BG};color:#fff;font-si
 .nw-key{display:grid;gap:6px;font-size:1rem;color:${DIM};list-style:none;margin:0;padding:0}.nw-key svg{width:22px;height:22px;vertical-align:-5px;margin-right:8px}
 .nw h3{font-size:1.2rem;margin:0 0 10px}.nw-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.nw-list>li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;border:1px solid #2c303b;border-radius:10px;padding:12px;align-items:start}
 .nw-list>li:is(:hover,:focus-within){border-color:#fff}.nw-no{width:30px;height:30px;border:2px solid ${GUIDE};border-radius:50%;color:${GUIDE};font-weight:800;display:grid;place-items:center;font-size:1rem}.nw-no.other{border-style:dashed}
-.nw-list b{display:block}.nw .nw-go{border:0;padding:0;min-height:44px;margin:-10px 0 -6px;text-align:left;font-size:1.125rem;text-decoration:underline;text-underline-offset:.18em}.nw-list small{display:block;font-size:1rem;color:${DIM};line-height:1.45}.nw-list small strong{color:#fff}
+.nw-list b{display:block}.nw .nw-go{border:0;padding:0;min-height:44px;margin:-10px 0 -6px;text-align:start;font-size:1.125rem;text-decoration:underline;text-underline-offset:.18em}.nw-list small{display:block;font-size:1rem;color:${DIM};line-height:1.45}.nw-list small strong{color:#fff}
 .nw-ln{display:inline-grid;place-items:center;width:1.35em;height:1.35em;border-radius:50%;font-weight:800;font-size:.9rem;margin-right:6px;vertical-align:1px}
-.nw details{border-top:1px solid #2c303b;padding-top:6px}.nw summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:.18em}.nw table{border-collapse:collapse;width:100%;font-size:1rem}.nw caption{text-align:left;color:${DIM};padding:0 0 8px}.nw :is(td,th){text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid #2c303b;overflow-wrap:anywhere}
+.nw details{border-top:1px solid #2c303b;padding-top:6px}.nw summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:.18em}.nw table{border-collapse:collapse;width:100%;font-size:1rem}.nw caption{text-align:start;color:${DIM};padding:0 0 8px}.nw :is(td,th){text-align:start;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid #2c303b;overflow-wrap:anywhere}
 .nw-foot{color:${DIM};font-size:.95rem}.nw [hidden]{display:none}
 @container (max-width:599px){.nw-say{min-height:3.75em}.nw thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nw tr{display:block;padding:10px 0;border-bottom:1px solid #2c303b}.nw :is(td,tbody th){display:block;border:0;padding:0}.nw-play{display:none}}
 @container (min-width:960px){.nw-pic .wide{display:block}.nw-pic .tall{display:none}.nw-key{display:none}.nw-wd{display:none}.nw-days{display:flex}.nw .nw-day{flex:1;height:92px;justify-content:flex-end;gap:4px;background:none;border-color:transparent;padding:4px 0}.nw .nw-day[data-n="0"]{border-color:transparent}.nw-day:hover{background:#2c303b!important}.nw .nw-day[aria-pressed=true]{background:#2c303b!important;color:#fff;box-shadow:inset 0 0 0 2px ${GUIDE}}
@@ -125,7 +126,7 @@ const page = `.nw{container-type:inline-size;background:${BG};color:#fff;font-si
 @media (forced-colors:active){.nw button[aria-pressed=true]{outline:3px solid Highlight}}`;
 
 export function mount(el, { net, closures, stations, lang = "en", date, onStation, onDate }) {
-  const t = T[lang], data = { net, closures, stations }, months = closures.meta.months, ln = Object.fromEntries(net.lines.map(l => [l.id, l]));
+  const t = T[lang] ?? EXTRA[lang].net, data = { net, closures, stations }, months = closures.meta.months, ln = Object.fromEntries(net.lines.map(l => [l.id, l]));
   let cur = date ?? months.at(-1), month = cur.slice(0, 7), timer = null;
   if (!document.getElementById("nw-css")) { const s = document.createElement("style"); s.id = "nw-css"; s.textContent = page; document.head.append(s); }
   const icon = i => `<svg viewBox="-11 -11 22 22" aria-hidden="true">${i === 3 ? `<circle r="7.5" fill="${BG}" stroke="${DIM}" stroke-width="2.4"/><path d="M-3.500 0H3.500" stroke="${DIM}" stroke-width="2.4" stroke-linecap="round"/>` : i === 0 ? `<circle r="10" fill="${LAMP}" opacity=".2"/><circle r="5" fill="${LAMP}"/>` : `<circle r="8.5" fill="${BG}" stroke="${GUIDE}" stroke-width="2.4"${i === 2 ? ' stroke-dasharray="4 3"' : ""}/>`}</svg>`;
@@ -146,14 +147,14 @@ export function mount(el, { net, closures, stations, lang = "en", date, onStatio
     det.hidden = $("[data-play]").hidden = !pubd(month, data); det.open = false; $("summary").textContent = t.table(fmt(month, lang, { month: "long", year: "numeric" })); $("[data-table]").innerHTML = "";
   }
   function table() {
-    const rows = [...rowsOf(month, data)].sort((a, b) => a.date.localeCompare(b.date) || a.code.localeCompare(b.code)), name = Object.fromEntries(net.stations.map(s => [s.code, s[lang]]));
-    $("[data-table]").innerHTML = `<table><caption>${esc(describe(month, data, lang))}</caption><thead><tr>${t.cols.map(c => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${rows.map(c => `<tr><td>${esc(fmt(c.date, lang, { weekday: "short", month: "short", day: "numeric" }))}</td><th scope="row">${esc(name[c.code])} ${c.code}</th><td>${esc(ln[c.code[0]][lang])}</td><td>${esc(liftWords(c, lang))}</td><td>${c.from}${lang === "ja" ? "～" : "–"}${c.to}</td></tr>`).join("")}</tbody></table>`;
+    const rows = [...rowsOf(month, data)].sort((a, b) => a.date.localeCompare(b.date) || a.code.localeCompare(b.code)), name = Object.fromEntries(net.stations.map(s => [s.code, s[F(lang)]]));
+    $("[data-table]").innerHTML = `<table><caption>${esc(describe(month, data, lang))}</caption><thead><tr>${t.cols.map(c => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${rows.map(c => `<tr><td>${esc(fmt(c.date, lang, { weekday: "short", month: "short", day: "numeric" }))}</td><th scope="row">${esc(name[c.code])} ${c.code}</th><td>${esc(ln[c.code[0]][F(lang)])}</td><td>${esc(liftWords(c, lang))}</td><td>${lang === "en" ? `${c.from}–${c.to}` : glue(lang).span(c.from, c.to)}</td></tr>`).join("")}</tbody></table>`;
   }
   const badge = l => `<span class="nw-ln" aria-hidden="true" style="background:${ln[l].color};color:${l === "A" || l === "S" ? BG : "#fff"}">${l}</span>`;
   function list() {
     let cs = closedOn(cur, data); const m = isMonth(cur);
     if (m) cs = cs.toSorted ? cs.toSorted((a, b) => b.days - a.days).slice(0, 12) : [...cs].sort((a, b) => b.days - a.days).slice(0, 12);
-    $("[data-list]").innerHTML = !cs.length ? "" : `<h3>${m ? t.listMonth : t.list}</h3><ol class="nw-list">${cs.map((s, i) => `<li data-code="${s.code}"><span class="nw-no${m || s.main ? "" : " other"}" aria-hidden="true">${m ? s.days : i + 1}</span><div>${onStation ? `<button class="nw-go" data-go="${s.code}">${esc(s[lang])}</button>` : `<b>${esc(s[lang])}</b>`}<small>${badge(s.line)}${esc(ln[s.line][lang])} ${s.code}${m ? `. ${t.times(s.days)}: ${[...new Set(s.lifts.map(c => c.date))].sort().map(d => +d.slice(8)).join(", ")}` : ""}</small>${m ? "" : `<small><strong>${s.main ? t.main : s.lifts.every(c => c.route === false) ? t.other : t.unsure}</strong></small>${s.lifts.map(c => `<small>${esc(up(liftWords(c, lang)))}</small>`).join("")}`}</div></li>`).join("")}</ol>`;
+    $("[data-list]").innerHTML = !cs.length ? "" : `<h3>${m ? t.listMonth : t.list}</h3><ol class="nw-list">${cs.map((s, i) => `<li data-code="${s.code}"><span class="nw-no${m || s.main ? "" : " other"}" aria-hidden="true">${m ? s.days : i + 1}</span><div>${onStation ? `<button class="nw-go" data-go="${s.code}">${esc(s[F(lang)])}</button>` : `<b>${esc(s[F(lang)])}</b>`}<small>${badge(s.line)}${esc(ln[s.line][F(lang)])} ${s.code}${m ? `. ${t.times(s.days)}: ${[...new Set(s.lifts.map(c => c.date))].sort().map(d => +d.slice(8)).join(", ")}` : ""}</small>${m ? "" : `<small><strong>${s.main ? t.main : s.lifts.every(c => c.route === false) ? t.other : t.unsure}</strong></small>${s.lifts.map(c => `<small>${esc(up(liftWords(c, lang)))}</small>`).join("")}`}</div></li>`).join("")}</ol>`;
   }
   function draw() { // same nodes, new classes: that is what lets the lights fade instead of jump
     const hit = new Map(closedOn(cur, data).map(s => [s.code, s])), no = new Map([...hit.keys()].map((c, i) => [c, i + 1])), by = Object.fromEntries(net.stations.map(s => [s.code, s]));
@@ -167,7 +168,7 @@ export function mount(el, { net, closures, stations, lang = "en", date, onStatio
       const w = svg.querySelector("[data-side]"); if (w) { w.innerHTML = side(cur, data, lang); svg.querySelector("[data-legend]").innerHTML = legend(cur, lang); }
     }
     $(".nw-say").textContent = describe(cur, data, lang);
-    $("[data-more]").textContent = !pubd(cur, data) ? t.unknownLong : hit.size && !isMonth(cur) ? t.when(hoursOf(rowsOf(cur, data))) : "";
+    $("[data-more]").textContent = !pubd(cur, data) ? t.unknownLong : hit.size && !isMonth(cur) ? t.when(hoursOf(rowsOf(cur, data), lang)) : "";
     for (const b of bar.querySelectorAll("[data-m]")) b.setAttribute("aria-pressed", b.dataset.m === cur);
     const ds = [...days.querySelectorAll("[data-d]")]; for (const b of ds) { b.setAttribute("aria-pressed", b.dataset.d === cur); b.tabIndex = -1; }
     (ds.find(b => b.dataset.d === cur) ?? ds[0]).tabIndex = 0;

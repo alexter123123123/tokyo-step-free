@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { closedLifts, planDay, explain, impact, swaps, repairs, nextTrains, stationState, leg, dayTrains, blocks, services, mins, clock, sunset, street, hoursOn, escape, islands } from "../app/planner.js";
 const J = (n, dir = "../app/data") => JSON.parse(readFileSync(new URL(`${dir}/${n}.json`, import.meta.url)));
 const st = J("stations"), cl = J("closures"), tt = J("trains"), pl = J("places"), esc = J("escalators"), walks = J("walks", "fixtures");
-const data = { paths: st.paths, closures: cl.closures, months: cl.meta.months }, by = new Map(pl.places.map((p) => [p.id, p]));
+const data = { paths: st.paths, far: st.far, closures: cl.closures, months: cl.meta.months }, by = new Map(pl.places.map((p) => [p.id, p]));
 const all = Object.fromEntries(["mon", "tue", "wed", "thu", "fri", "sat", "sun"].map((d) => [d, "09:00-21:00"]));
 const P = (id, stations, visitMin = 75) => ({ id, name: id, stations: stations.map(([i, w]) => ({ id: i, walkMin: w })), visitMin, hours: all, lastEntry: null });
 const day = { start: "09:30", home: "shinjuku-nishiguchi", places: [P("garden", [["daimon", 10]]), P("market", [["ueno-okachimachi", 5]]), P("tower", [["akabanebashi", 6]])] };
@@ -18,8 +18,8 @@ function honest(plan, ask) {
   assert.deepEqual([...ids(plan), ...plan.out.map((o) => o.place.id)].sort(), ask.places.map((p) => p.id).sort(), `silent deletion ${tag}`);
   for (const o of plan.out) assert.ok(["closed-day", "unsure-day", "no-path", "no-fit"].includes(o.why) && (o.why !== "no-fit" || ["lift", "hours", "time"].includes(o.because)) && (o.because !== "lift" || o.closure?.from), `no reason ${tag}`);
   for (const l of legs) if (l.mode === "train") for (const [slug, way, a] of [[l.from, l.in.way, l.leave], [l.to, l.out.way, l.arr], ...(l.change ? [[l.change.at, l.change.way, l.change.arr]] : [])]) {
-    const used = way.steps.filter((s) => s.k === "lift").map((s) => st.paths[slug].lifts.find((x) => x.ref === s.ref));
-    for (const c of cl.closures) if (c.code === st.paths[slug].code && c.date === ask.date && used.some((u) => u.official.includes(c.key))) assert.ok(a + way.min <= mins(c.from) || a >= mins(c.to) + 30, `closed lift at ${slug} ${clock(a)} ${tag}`);
+    const at = st.paths[slug] ?? st.far[slug], used = way.steps.filter((s) => s.k === "lift").map((s) => at.lifts.find((x) => x.ref === s.ref));
+    for (const c of cl.closures) if (c.date === ask.date && used.some((u) => [...u.official, ...(u.also ?? [])].includes(c.key))) assert.ok(a + way.min <= mins(c.from) || a >= mins(c.to) + 30, `closed lift at ${slug} ${clock(a)} ${tag}`);
     assert.ok(l.leave + l.in.way.min < l.dep && l.dep < l.arr && l.arr + l.out.way.min === l.end, `leg times ${tag}`);
   }
   let t = mins(ask.start), at = "hotel";
@@ -253,4 +253,32 @@ test("a place lost to a closed elevator names the station that costs it: with th
 test("About says for how many stations slopes are missing, and it matches the data", async () => {
   const { TEXT } = await import("../app/text.js").then((m) => ({ TEXT: m.T ?? m.default ?? Object.values(m).find((x) => x?.en) })), n = homes.filter((h) => st.paths[h].inside).length;
   assert.match(TEXT.en.ab_no.slope, new RegExp(`\\b${homes.length - n} of our ${homes.length}\\b.*\\b${n}\\b`)); assert.match(TEXT.ja.ab_no.slope, new RegExp(`${homes.length}駅のうち${homes.length - n}駅.*${n}駅`));
+});
+
+// ---------- Asakusa, reached by changing at Daimon ----------
+const temple = P("temple", [["asakusa", 15]], 60), trip = (home, date, more = {}) => planDay(data, tt, { date, start: "09:30", home, places: [temple], ...more });
+test("a trip to Asakusa changes at Daimon, with time for the elevators both ways", () => {
+  for (const h of homes) {
+    const p = trip(h, "2027-01-20"); assert.deepEqual(ids(p), ["temple"], h); const a = p.stops[0].leg, b = p.back;
+    for (const l of [a, b]) { assert.ok(l.far); if (h === "daimon") { assert.equal(l.change, null); continue; } const c = l.change; assert.equal(c.at, "daimon"); assert.ok(l.dep < c.arr && c.dep >= c.arr + c.way.min && c.dep < l.arr, `${h} ${clock(c.arr)} ${clock(c.dep)}`); assert.ok(c.way.guess); }
+    assert.equal(a.to, "asakusa"); assert.equal(a.outPlatform, "2"); assert.equal(b.from, "asakusa"); assert.equal(b.platform, "1");
+    assert.ok(tt.far.asakusa.there["0"].some(([d, z]) => d === (a.change?.dep ?? a.dep) && z === a.arr), "a train that exists");
+  }
+});
+test("an elevator to the Asakusa Line that is closed at Daimon keeps the change out of its hours", () => {
+  let n = 0; for (const d of jan) for (const h of ["tochomae", "ueno-okachimachi", "daimon"]) {
+    const shut = closedLifts(data, "daimon", d, true).filter((c) => c.refs), p = trip(h, d); if (!shut.length) continue;
+    for (const l of [p.stops[0]?.leg, p.back]) if (l) for (const [w, a] of [...(l.change ? [[l.change.way, l.change.arr]] : []), ...(l.from === "daimon" ? [[l.in.way, l.leave]] : []), ...(l.to === "daimon" ? [[l.out.way, l.arr]] : [])]) for (const c of shut) if (w.steps.some((x) => c.refs.includes(x.ref))) { n++; assert.ok(a + w.min <= mins(c.from) || a >= mins(c.to), `${d} ${h} ${clock(a)} ${c.from}`); }
+  }
+  assert.ok(n > 0); const early = { places: [{ ...temple, hours: Object.fromEntries(Object.keys(all).map((d) => [d, "06:30-17:00"])) }] }, p = trip("tochomae", "2027-01-25", early); assert.equal(p.stops.length, 0, "25 January: the elevators at Daimon are closed until it is too late for a temple"); assert.equal(p.out[0].because, "lift");
+});
+test("the Asakusa Line's elevators change nothing for a day that only uses the Oedo Line", () => {
+  assert.deepEqual(closedLifts(data, "daimon", "2027-01-15"), []); assert.ok(closedLifts(data, "daimon", "2027-01-15", true).length > 0);
+  const a = { ...day, date: "2027-01-15" }, plain = { ...data, far: undefined }; assert.deepEqual(planDay(data, tt, a), planDay(plain, { ...tt, far: undefined }, a));
+});
+
+test("every sight has at least two places to eat, each with a source, hours and a distance", async () => {
+  const { venues } = JSON.parse(readFileSync(new URL("../app/data/lunch.json", import.meta.url))), { places } = JSON.parse(readFileSync(new URL("../app/data/places.json", import.meta.url)));
+  for (const p of places) assert.ok(venues.filter((v) => p.id in v.for).length >= 2, p.id);
+  for (const v of venues) { assert.match(v.src, /^https:/, v.id); assert.match(v.url, /^https?:/, v.id); assert.ok(v.note && v.noteJa && v.name && v.ja && v.by, v.id); for (const [d, h] of Object.entries(v.hours)) assert.match(h, /^(closed|\d\d:\d\d-\d\d:\d\d)$/, `${v.id} ${d}`); for (const m of Object.values(v.for)) assert.ok(m === null || m <= 1000, v.id); }
 });

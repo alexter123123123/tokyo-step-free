@@ -7,6 +7,7 @@
 // text keeps its size (13 to 16 units), the station stretches. For bigger text pass a smaller width than the box; the SVG always fills its box.
 // Every colour is a CSS variable (--cut-*) with a default, so the page can restyle it.
 
+import { EXTRA, glue } from "./langs.js";
 const T = {
   en: {
     title: (s, a, b) => `Inside ${s} station: ${a} to ${b}`, exit: (e) => `Exit ${e}`, platform: (p) => `Platform ${p}`, street: "Street", gates: "Gates", elevator: "Elevator",
@@ -44,31 +45,31 @@ export const lonlat = (st, [x, y]) => [st.o[0] + (x * st.ax[0] - y * st.ax[1]) /
 
 /** Fills in what the caller left out and finds the legs, the closed lifts on them and the first break. */
 function resolve(st, { way = {}, closedRefs = [], lang = "en", hours = "" } = {}) {
-  const w = typeof way === "string" ? { exit: way } : { ...way }, t = T[lang] ?? T.en;
+  const w = typeof way === "string" ? { exit: way } : { ...way }, t = T[lang] ?? EXTRA[lang]?.cut ?? T.en;
   const exit = st.ways[w.exit] ? w.exit : Object.keys(st.ways)[0], known = exit !== "?", dir = w.dir === "out" && known ? "out" : "in";
   const codes = Object.keys(st.ways[exit][dir]), platform = codes.includes(String(w.platform)) ? String(w.platform) : codes[0];
   const legs = st.ways[exit][dir][platform], shut = new Set(closedRefs);
   for (const [r, l] of Object.entries(st.lifts)) if (l.also?.some((a) => shut.has(a))) shut.add(r);
   const cut = legs.findIndex((s) => s.k === "lift" && shut.has(s.ref));
-  const exitName = known ? (lang === "ja" ? t.exit(exit) : NAMED[exit] ?? t.exit(exit)) : t.gates, name = lang === "ja" ? st.ja : st.en;
+  const exitName = known ? (lang === "en" ? NAMED[exit] ?? t.exit(exit) : t.exit(exit)) : t.gates, name = lang === "ja" ? st.ja : st.en;
   const next = (p) => (st.platforms[p].next ? t.next(st.platforms[p].next[lang] || st.platforms[p].next.en) : t.endOfLine);
   return { st, t, lang, hours, exit, known, dir, platform, legs, shut, cut, exitName, name, next, plat: st.platforms[platform], entry: known ? st.exits[exit] : null };
 }
 const floorName = (r, l) => (l === 0 ? r.t.streetLevel : r.t.floor(st1(r.st.floors[l]) || `B${Math.ceil(-l)}`));
-const lang_ = (r) => (r.lang === "ja" ? "　" : ": ");
+const lang_ = (r) => (r.lang === "ja" ? "　" : glue(r.lang).colon);
 const st1 = (f) => f && f.replace(/F$/, "");
 
 export function describe(station, opts) {
   let lost = false, away = null;  // lost: after the first closed lift; away: the walk to the next step
-  const r = resolve(station, opts), { t, st, legs, dir, exitName, plat } = r, steps = [], P = t.platform(r.platform), below = r.entry && r.entry.level < 0, stop = r.lang === "ja" ? "。" : ".";
-  const add = (k, h, more = "", x) => { steps.push({ k, h, s: [away == null ? "" : t.s.near(away), more].filter(Boolean).join(r.lang === "ja" ? "" : " "), ...x, ...(lost && { lost }) }); away = null; };
-  if (dir === "out") add("start", t.s.startPlat(P), (plat.ok.length ? t.ride([...new Set(plat.ok.map((d) => d[0]))]) + stop + (r.lang === "ja" ? "" : " ") : "") + t.s.liftCar(plat.lift.map((d) => d[0]).join(t.or))); else if (!r.known) add("start", t.s.startGate); else if (below) add("start", t.s.startBelow(exitName, floorName(r, r.entry.level)), t.s.belowIn); else add("start", t.s.start(exitName));
+  const r = resolve(station, opts), { t, st, legs, dir, exitName, plat } = r, steps = [], P = t.platform(r.platform), below = r.entry && r.entry.level < 0, stop = glue(r.lang).full;
+  const add = (k, h, more = "", x) => { steps.push({ k, h, s: [away == null ? "" : t.s.near(away), more].filter(Boolean).join(glue(r.lang).sp), ...x, ...(lost && { lost }) }); away = null; };
+  if (dir === "out") add("start", t.s.startPlat(P), (plat.ok.length ? t.ride([...new Set(plat.ok.map((d) => d[0]))]) + stop + glue(r.lang).sp : "") + t.s.liftCar(plat.lift.map((d) => d[0]).join(t.or))); else if (!r.known) add("start", t.s.startGate); else if (below) add("start", t.s.startBelow(exitName, floorName(r, r.entry.level)), t.s.belowIn); else add("start", t.s.start(exitName));
   legs.forEach((s, i) => {
     if (s.k === "walk") away = s.m; else if (s.k === "gate") { if (i || r.known) add("gate", t.s.gate, "", { leg: i }); }
     else { const closed = r.shut.has(s.ref), a = floorName(r, s.from), b = floorName(r, s.to); add("lift", closed ? t.s.liftClosed(r.hours) : t.s.lift(b, s.to < s.from ? t.down : t.up), closed ? t.s.broken(a, b) : "", { leg: i, closed }); lost ||= closed; }
   });
-  if (dir === "in") add("end", t.s.endPlat(P), [r.next(r.platform) + stop, plat.ok.length ? t.ride([...new Set(plat.ok.map((d) => d[0]))]) + stop : ""].join(r.lang === "ja" ? "" : " ")); else if (below) add("end", t.s.endBelow(exitName, floorName(r, r.entry.level)), t.s.belowOut); else add("end", t.s.endStreet(exitName));
-  const notes = [], names = (f) => Object.keys(st.exits).filter(f).map((e) => (r.lang === "ja" ? e : NAMED[e] ?? e)).sort((a, b) => a.localeCompare(b, "en", { numeric: true })).join(t.and);
+  if (dir === "in") add("end", t.s.endPlat(P), [r.next(r.platform) + stop, plat.ok.length ? t.ride([...new Set(plat.ok.map((d) => d[0]))]) + stop : ""].join(glue(r.lang).sp)); else if (below) add("end", t.s.endBelow(exitName, floorName(r, r.entry.level)), t.s.belowOut); else add("end", t.s.endStreet(exitName));
+  const notes = [], names = (f) => Object.keys(st.exits).filter(f).map((e) => (r.lang === "en" ? NAMED[e] ?? e : /口$/.test(e) && r.lang !== "ja" ? t.exit(e) : e)).sort((a, b) => a.localeCompare(b, "en", { numeric: true })).join(t.and);
   if (!r.known) notes.push(t.noWay, t.listed);
   if (r.known && legs.some((s) => s.k === "lift" && !st.lifts[s.ref].listed)) notes.push(t.unlisted);
   notes.push(plat.ok.length ? t.doors(P, plat.ok.map((d) => t.door(...d)).join(t.or)) : t.noDoors(P), t.lift(plat.lift.map((d) => d[0]).join(t.or), P));
@@ -247,7 +248,7 @@ export function cutaway(station, opts = {}) {
   for (const l of levels) o.push(text(4, yf[l] - D / 2 + 5, fl(l), own.has(l) ? "lv" : "lv q"));
   o.push(text(GL, H - 5, t.simple, "q"));
 
-  const desc = [...d.steps.filter((s) => !s.lost || s.closed).map((s, i) => `${i + 1}. ${s.h}${r.lang === "ja" ? "。" : "."} ${s.s}`), ...d.notes].join(" ");
+  const desc = [...d.steps.filter((s) => !s.lost || s.closed).map((s, i) => `${i + 1}. ${s.h}${glue(r.lang).full} ${s.s}`), ...d.notes].join(" ");
   return `<svg class="cut" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${n1(H)}" role="img" aria-labelledby="${id}t ${id}d" lang="${r.lang}"${cut >= 0 ? ' data-broken="1"' : ""}><title id="${id}t">${esc(d.title)}</title><desc id="${id}d">${esc(desc)}</desc><style>${CSS}</style><clipPath id="${id}c"><path d="M${GL} 0H${W}V${bottom}H${GL}z"/></clipPath>${o.join("")}</svg>`;
 }
 

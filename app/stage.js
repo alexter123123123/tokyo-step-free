@@ -1,9 +1,10 @@
 // The stage: the day's line, walks and pins with leaders. It knows nothing about planning.
 // Two grounds, one picture: a small drawing in SVG that is there at once (and stays if the street map can't load), then MapLibre takes over at the
 // same camera, so nothing moves. Every setter writes to `v`; whichever ground is up draws from it.
+import { kanji, tr } from "./langs.js";
 import { addTiles, glyphs, style, BOUNDS } from "./basemap.js";
 export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-const LINE = "#cf3366", PAPER = "#f8f7f3", INK = "#0f141e", SHUT = "#d01f17", FAINT = "#e79db5";
+const LINE = "#cf3366", LINE_A = "#ff535f", PAPER = "#f8f7f3", INK = "#0f141e", SHUT = "#d01f17", FAINT = "#e79db5";
 const SKY = {
   day: { land: "#f2f0ec", green: "#d0e5d0", water: "#b5cdeb", road: "#ffffff", roadEdge: "#dfdcd6", rail: "#c6c4c0", building: "#e6e3dd", text: "#3f434d", halo: "#f8f7f3", wet: "#1b3f7a", leaf: "#2c5535" },
   dusk: { land: "#f0ddd0", green: "#dccfae", water: "#b9a9c9", road: "#fbf0e8", roadEdge: "#dcc3b3", rail: "#c5ab9c", building: "#e5cdbe", text: "#4a3038", halo: "#f7e9df", wet: "#46305c", leaf: "#55481d" },
@@ -30,7 +31,7 @@ const lonOf = (x) => x * 360 - 180, latOf = (y) => Math.atan(Math.sinh(Math.PI *
 /** pad() -> {top, bottom, left, right, free: {left, right, top, bottom}, blocks: [[x0, y0, x1, y1]]}: where the day may be drawn, where labels may stand, what they must miss. */
 export function makeStage({ box, over, oedo, lang = "en", label = "", pad, onTap, onMove = () => {}, onGrab = () => {} }) {
   const simple = document.createElementNS("http://www.w3.org/2000/svg", "svg"); simple.id = "simple"; simple.setAttribute("aria-hidden", "true"); box.append(simple);
-  const v = { day: [], walks: [], ghost: [], dots: [], stops: [], adding: false, share: 1, rest: null, sky: "day", avoid: null, targets: [] };
+  const v = { day: [], other: [], walks: [], ghost: [], dots: [], stops: [], adding: false, share: 1, rest: null, sky: "day", avoid: null, targets: [] };
   const net = Object.values(oedo.track), holder = over.querySelector("#pins"), leads = over.querySelector("#leads");
   let map = null, cam = { x: mx(139.745), y: my(35.683), z: 11 }, pins = [], W = 0, H = 0, stopCam = () => {}, shown = null, cover = true, aim = null, lifted = 0;  // cover: the drawing is on the screen; aim: where its camera is going
   const size = () => { W = box.clientWidth; H = box.clientHeight; }; size();
@@ -50,7 +51,7 @@ export function makeStage({ box, over, oedo, lang = "en", label = "", pad, onTap
     const w = grow(11, 5.6, 14, 9), day = beside(px(v.day), grow(11, 3.1, 14, 5)), L = d(day), dash = v.share < 1 ? ` pathLength="1" stroke-dasharray="${v.share} 1"` : "";
     let h = `<path class="net" d="${net.map((c) => d(px(c))).join("")}"/>`;
     h += v.ghost.map((c) => { const p = d(px(c)); return `<path class="gh-c" d="${p}"/><path class="gh" d="${p}"/>`; }).join("");
-    if (L) h += `<path class="dc" d="${L}" stroke-width="${w + 4.5}"${v.rest ? "" : dash}/>${v.rest && dash ? `<path class="dr" d="${L}" stroke-width="${w}"/>` : ""}<path class="dl" d="${L}" stroke-width="${w}"${dash}/>`;
+    if (L) h += `<path class="dc" d="${L}" stroke-width="${w + 4.5}"${v.rest ? "" : dash}/>${v.rest && dash ? `<path class="dr" d="${L}" stroke-width="${w}"/>` : ""}<path class="dl" d="${L}" stroke-width="${w}"${dash}/>${v.share >= 1 ? v.other.map(([a, b]) => `<path class="dl" style="stroke:${LINE_A}" d="${d(day.slice(a, b + 1))}" stroke-width="${w}"/>`).join("") : ""}`;
     h += v.walks.map((x) => { const p = d(px(x.line)); return `<path class="wk-c" d="${p}"/><path class="wk ${x.sure}" d="${p}"/>${(x.hard ?? []).map((y) => `<path class="st${y.v}" d="${d(px(y.line))}"/>`).join("")}`; }).join("");
     h += dotted().map((x) => { const p = project(x.at); return `<circle class="${v.adding ? "dt add" : "dt"}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${v.adding ? 8 : grow(11, 2.8, 14, 7)}"/>`; }).join("");
     h += v.stops.map((x) => { const p = project(x.at); return `<circle class="${x.ok ? "sp ok" : "sp"}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${grow(11, 4.5, 14, 9)}"/>`; }).join("");
@@ -111,8 +112,8 @@ export function makeStage({ box, over, oedo, lang = "en", label = "", pad, onTap
   /** Area names never peek out from behind a label: the covered ones are switched off. */
   function names() {
     if (!map) return; const f = pad().free, on = v.day.filter((_, i) => i % 3 === 0).map((c) => map.project(c));
-    const free = KNOWN.filter(([en, ja, x, y]) => { const q = map.project([x, y]), w = (lang === "ja" ? ja.length * 9 : en.length * 5.6), b = [q.x - w, q.y - 10, q.x + w, q.y + 10]; return b[1] > f.top && b[3] < H - f.bottom && b[2] < W - 4 && !on.some((o) => o.x > b[0] - 4 && o.x < b[2] + 4 && o.y > b[1] - 4 && o.y < b[3] + 4) && !pins.some((p) => { const a = map.project(p.at), e = p.tag && p.d ? p.d : [0, 0], X = a.x + e[0], Y = a.y + e[1], w2 = p.el.offsetWidth / 2 + 3, h2 = p.el.offsetHeight / 2 + 3; return b[0] < X + w2 && b[2] > X - w2 && b[1] < Y + h2 && b[3] > Y - h2; }); });
-    const key = free.map(([n]) => n).join(); if (key !== shown) { shown = key; map.getSource("known").setData(fc(free.map(([en, ja, x, y]) => point([x, y], { name: lang === "ja" ? ja : en, wet: en === "Tokyo Bay" })))); }
+    const free = KNOWN.filter(([en, ja, x, y]) => { const q = map.project([x, y]), w = (kanji(lang) ? ja.length * 9 : en.length * 5.6), b = [q.x - w, q.y - 10, q.x + w, q.y + 10]; return b[1] > f.top && b[3] < H - f.bottom && b[2] < W - 4 && !on.some((o) => o.x > b[0] - 4 && o.x < b[2] + 4 && o.y > b[1] - 4 && o.y < b[3] + 4) && !pins.some((p) => { const a = map.project(p.at), e = p.tag && p.d ? p.d : [0, 0], X = a.x + e[0], Y = a.y + e[1], w2 = p.el.offsetWidth / 2 + 3, h2 = p.el.offsetHeight / 2 + 3; return b[0] < X + w2 && b[2] > X - w2 && b[1] < Y + h2 && b[3] > Y - h2; }); });
+    const key = free.map(([n]) => n).join(); if (key !== shown) { shown = key; map.getSource("known").setData(fc(free.map(([en, ja, x, y]) => point([x, y], { name: kanji(lang) ? ja : tr(en), wet: en === "Tokyo Bay" })))); }
   }
   const moved = () => { spread = null; sketch(); place(); onMove(); }, settle = () => { spread = null; if (v.adding) push("dots"); solve(); place(); names(); sketch(); };
   function tapAt(x, y) { const all = [...(v.adding ? dotted() : []), ...v.targets].filter((t) => t.key), near = all.map((t) => { const q = project(t.at); return { ...t, r: Math.hypot(q.x - x, q.y - y) }; }).filter((t) => t.r < 26).sort((a, b) => a.r - b.r)[0]; onTap(near ? near.key : null); }
@@ -144,10 +145,15 @@ export function makeStage({ box, over, oedo, lang = "en", label = "", pad, onTap
 
   // ---------- both grounds draw from v ----------
   const RAMP = (k, c, rest) => (k >= 1 ? ["step", ["line-progress"], c, 1, c] : k <= 0 ? ["step", ["line-progress"], rest, 1, rest] : ["step", ["line-progress"], c, k, rest]), CLEAR = "rgba(0,0,0,0)";
+  /** The same with the parts on the other line in its own colour. */
+  const TWO = (k, rest) => {
+    if (!v.other.length || k <= 0) return RAMP(k, LINE, rest); const L = [0]; for (let i = 1; i < v.day.length; i++) L.push(L[i - 1] + Math.hypot(mx(v.day[i][0]) - mx(v.day[i - 1][0]), my(v.day[i][1]) - my(v.day[i - 1][1])));
+    const cut = v.other.map(([a, b]) => [L[a] / L.at(-1), L[b] / L.at(-1)]), at = [...new Set([0, ...cut.flat(), Math.min(1, k)])].filter((x) => x <= k && x < 1).sort((a, b) => a - b), of = (x) => (x >= k ? rest : cut.some(([a, b]) => x >= a && x < b) ? LINE_A : LINE); return ["step", ["line-progress"], of(0), ...at.slice(1).flatMap((x) => [x, of(x)]), ...(at.length < 2 ? [1, of(0)] : [])];
+  };
   const set = (id, data) => map.getSource(id).setData(data), P = (l, k, x) => map.setPaintProperty(l, k, x);
   const PUSH = {
     day() { set("day", v.day.length > 1 ? line(v.day) : EMPTY); }, walks() { set("walks", fc(v.walks.map((w) => line(w.line, { sure: w.sure, name: w.name ?? "" })))); set("steep", fc(v.walks.flatMap((w) => (w.hard ?? []).map((x) => line(x.line, { v: x.v }))))); }, ghost() { set("ghost", fc(v.ghost.map((c) => line(c)))); },
-    share() { P("day", "line-gradient", RAMP(v.share, LINE, v.rest ? FAINT : CLEAR)); P("day-c", "line-gradient", RAMP(v.share, PAPER, v.rest ? PAPER : CLEAR)); P("way", "icon-opacity", v.share >= 1 || v.rest ? 1 : 0); },
+    share() { P("day", "line-gradient", TWO(v.share, v.rest ? FAINT : CLEAR)); P("day-c", "line-gradient", RAMP(v.share, PAPER, v.rest ? PAPER : CLEAR)); P("way", "icon-opacity", v.share >= 1 || v.rest ? 1 : 0); },
     stops() { set("stops", fc(v.stops.map((x) => point(x.at, { ok: x.ok })))); P("stops", "circle-radius", ["interpolate", ["linear"], ["zoom"], 11, 4.5, 14, 9]); P("stops", "circle-color", ["case", ["get", "ok"], "#1f40be", PAPER]); P("stops", "circle-stroke-color", ["case", ["get", "ok"], PAPER, LINE]); P("stops", "circle-stroke-width", 2); },
     dots() { set("dots", fc(dotted().map((x) => point(x.at, { name: x.name })))); const a = v.adding; P("dots", "circle-radius", a ? 8 : ["interpolate", ["linear"], ["zoom"], 11, 2.6, 14, 8]); P("dots", "circle-color", a ? PAPER : ["step", ["zoom"], INK, 12.8, PAPER]); P("dots", "circle-stroke-color", a ? INK : ["step", ["zoom"], PAPER, 12.8, INK]); P("dots", "circle-stroke-width", a ? 2.5 : ["step", ["zoom"], 1.5, 12.8, 2]); },
     sky() { const c = SKY[v.sky]; for (const [l, k, x] of [["land", "background-color", c.land], ["green", "fill-color", c.green], ["water", "fill-color", c.water], ["buildings", "fill-color", c.building], ["minor", "line-color", c.road], ["major", "line-color", c.road], ["major-edge", "line-color", c.roadEdge], ["rail", "line-color", c.rail]]) P(l, k, x);
@@ -160,7 +166,7 @@ export function makeStage({ box, over, oedo, lang = "en", label = "", pad, onTap
   async function upgrade() {
     const ml = window.maplibregl ?? await new Promise((ok, no) => { const s = document.createElement("script"); s.src = `${lib}.js`; s.onload = () => ok(window.maplibregl); s.onerror = no; document.head.append(s); document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: `${lib}.css` })); });
     addTiles(ml); const base = style({ lang, c: SKY.day }); base.transition = { duration: 700, delay: 0 }; base.sources.t.attribution = "";
-    for (const l of base.layers) if (l.id === "water-name") { l.minzoom = 13.8; if (lang === "en") l.filter = ["has", "name:en"]; } else if (l.id === "area") Object.assign(l, { minzoom: 13.2, layout: { ...l.layout, "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11.5, 12, 13.5, 14, 16], "text-padding": 8, "text-transform": "uppercase", "text-letter-spacing": .1 } });
+    for (const l of base.layers) if (l.id === "water-name") { l.minzoom = 13.8; if (!kanji(lang)) l.filter = ["has", "name:en"]; } else if (l.id === "area") Object.assign(l, { minzoom: 13.2, layout: { ...l.layout, "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11.5, 12, 13.5, 14, 16], "text-padding": 8, "text-transform": "uppercase", "text-letter-spacing": .1 } });
     const under = document.createElement("div"); under.className = "gl"; box.prepend(under);
     const m = new ml.Map({ container: under, style: base, transformRequest: glyphs, center: [lonOf(cam.x), latOf(cam.y)], zoom: cam.z, maxBounds: [BOUNDS[0] - .3, BOUNDS[1] - .5, BOUNDS[2] + .3, BOUNDS[3] + .3], minZoom: 9.5, maxZoom: 18.5, attributionControl: false, dragRotate: false, pitchWithRotate: false, fadeDuration: calm() ? 0 : 250 });
     m.touchZoomRotate.disableRotation(); m.keyboard.disableRotation(); m.getCanvas().setAttribute("aria-label", label);
@@ -200,7 +206,7 @@ export function makeStage({ box, over, oedo, lang = "en", label = "", pad, onTap
     ahead() { if (map || api.asked) return; api.asked = true; for (const f of [`${lib}.js`, ...["11/1818/806", "11/1819/806", "11/1818/805", "11/1819/805"].map((x) => `/tiles/${x}.bin`)]) document.head.append(Object.assign(document.createElement("link"), f.endsWith(".js") ? { rel: "prefetch", href: f } : { rel: "prefetch", as: "fetch", crossOrigin: "anonymous", href: f })); },
     setLang(l, name) {
       lang = l; label = name; shown = null; if (!map) return; map.getCanvas().setAttribute("aria-label", name);
-      for (const x of style({ lang }).layers) if (x.layout?.["text-field"] && map.getLayer(x.id)) map.setLayoutProperty(x.id, "text-field", x.layout["text-field"]); map.setFilter("water-name", lang === "en" ? ["has", "name:en"] : ["has", "name"]); names();
+      for (const x of style({ lang }).layers) if (x.layout?.["text-field"] && map.getLayer(x.id)) map.setLayoutProperty(x.id, "text-field", x.layout["text-field"]); map.setFilter("water-name", !kanji(lang) ? ["has", "name:en"] : ["has", "name"]); names();
     }, upgrade: () => upgrade().catch(() => { box.querySelector(".gl")?.remove(); return false; }), setPins, solve() { solve(); place(); },
     paint(sky) { if (sky === v.sky) return; v.sky = sky; box.dataset.sky = sky; push("sky"); },
     /** Shows the line up to a share of its length; with `rest` the part still ahead stays pale. */
@@ -210,7 +216,8 @@ export function makeStage({ box, over, oedo, lang = "en", label = "", pad, onTap
     dots(l, adding = false) { v.dots = l; v.adding = adding; spread = null; push("dots"); },
     targets(l) { v.targets = l; }, avoid(l) { v.avoid = l; },
     /** The day's line and its street walks. `ghost` = the parts of the old line that the new one no longer uses. */
-    day(coords, walks, ghost) {
+    day(coords, walks, ghost, other = []) {
+      v.other = other;
       v.day = coords; v.walks = walks; v.ghost = ghost ?? []; v.rest = null; v.share = 1; push("day", "walks", "ghost", "share"); if (map && !simple.classList.contains("under")) lift();
     },
     walks(l) { v.walks = l; push("walks"); }, ghost(on) { if (map) for (const l of ["ghost", "ghost-c"]) map.setLayoutProperty(l, "visibility", on ? "visible" : "none"); },

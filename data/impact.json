@@ -2,52 +2,52 @@
  "month": "2027-01",
  "start": "09:30",
  "stations": 12,
- "places": 30,
+ "places": 31,
  "days": [
   {
    "date": "2027-01-06",
-   "trips": 4532,
-   "hit": 902,
-   "kept": 902
+   "trips": 4868,
+   "hit": 944,
+   "kept": 944
   },
   {
    "date": "2027-01-07",
-   "trips": 4867,
-   "hit": 670,
-   "kept": 670
+   "trips": 5215,
+   "hit": 710,
+   "kept": 710
   },
   {
    "date": "2027-01-13",
-   "trips": 4208,
-   "hit": 565,
-   "kept": 563
+   "trips": 4532,
+   "hit": 591,
+   "kept": 589
   },
   {
    "date": "2027-01-15",
-   "trips": 4872,
-   "hit": 792,
-   "kept": 509
+   "trips": 5220,
+   "hit": 822,
+   "kept": 527
   },
   {
    "date": "2027-01-19",
-   "trips": 4536,
-   "hit": 1940,
-   "kept": 639
+   "trips": 4872,
+   "hit": 2021,
+   "kept": 670
   },
   {
    "date": "2027-01-22",
-   "trips": 4536,
-   "hit": 877,
-   "kept": 865
+   "trips": 4872,
+   "hit": 912,
+   "kept": 900
   },
   {
    "date": "2027-01-25",
-   "trips": 3312,
-   "hit": 872,
-   "kept": 408
+   "trips": 3600,
+   "hit": 1160,
+   "kept": 413
   }
  ],
- "trips": 30863,
- "hit": 6618,
- "kept": 4556
+ "trips": 33179,
+ "hit": 7160,
+ "kept": 4753
 }

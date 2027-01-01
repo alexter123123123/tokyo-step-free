@@ -65,6 +65,17 @@ EN = dict(l.split("=") for l in """ふれあいの湯=Fureai-no-yu Public Bath
 東京都庁第一本庁舎=Tokyo Government Building No. 1
 東京都庁第二本庁舎=Tokyo Government Building No. 2
 東京都水道局港営業所=Waterworks Bureau, Minato office
+東京都立産業貿易センター台東館=Tokyo Metropolitan Industrial Trade Center Taito
+台東区雷門地区センター=Taito City Kaminarimon District Center
+台東区立台東区民会館=Taito Civic Hall
+浅草保健相談センター=Asakusa Health Center
+江戸たいとう伝統工芸館=Edo Taito Traditional Crafts Center
+台東区立浅草公会堂=Asakusa Public Hall
+台東区立　花川戸公園=Hanakawado Park
+台東区立　隅田公園=Sumida Park
+浅草文化観光センター=Asakusa Culture Tourist Information Center
+駒形橋際公衆トイレ=Public toilet by Komagata Bridge
+木馬館前公衆トイレ=Public toilet in front of the Mokubakan theater
 東京都立産業貿易センター浜松町館=Tokyo Metropolitan Industrial Trade Center Hamamatsucho
 東京都美術館=Tokyo Metropolitan Art Museum
 東京都議会議事堂=Tokyo Metropolitan Assembly Building
@@ -98,8 +109,8 @@ EN = dict(l.split("=") for l in """ふれあいの湯=Fureai-no-yu Public Bath
 飯倉公園=Iikura Park
 麻布十番公共駐車場=Azabu-juban public parking garage""".splitlines())
 RAIL = {"東京地下鉄": ("Tokyo Metro", "東京メトロ"), "東日本旅客鉄道": ("JR East", "JR東日本"), "小田急電鉄": ("Odakyu", "小田急"), "京成電鉄": ("Keisei", "京成"),
-        "京王電鉄": ("Keio", "京王"), "ゆりかもめ": ("Yurikamome", "ゆりかもめ"), "西武鉄道": ("Seibu", "西武"), "東京モノレール": ("Tokyo Monorail", "東京モノレール")}
-STA = dict(x.split("=") for x in "汐留=Shiodome 京成上野=Keisei-Ueno 新宿=Shinjuku 南新宿=Minami-Shinjuku モノレール浜松町=Hamamatsucho 上野=Ueno 上野広小路=Ueno-hirokoji 乃木坂=Nogizaka 仲御徒町=Naka-okachimachi "
+        "京王電鉄": ("Keio", "京王"), "ゆりかもめ": ("Yurikamome", "ゆりかもめ"), "東武鉄道": ("Tobu", "東武"), "首都圏新都市鉄道": ("Tsukuba Express", "つくばエクスプレス"), "西武鉄道": ("Seibu", "西武"), "東京モノレール": ("Tokyo Monorail", "東京モノレール")}
+STA = dict(x.split("=") for x in "浅草=Asakusa 田原町=Tawaramachi 汐留=Shiodome 京成上野=Keisei-Ueno 新宿=Shinjuku 南新宿=Minami-Shinjuku モノレール浜松町=Hamamatsucho 上野=Ueno 上野広小路=Ueno-hirokoji 乃木坂=Nogizaka 仲御徒町=Naka-okachimachi "
            "六本木=Roppongi 新宿三丁目=Shinjuku-sanchome 東新宿=Higashi-shinjuku 湯島=Yushima 青山一丁目=Aoyama-itchome 麻布十番=Azabu-juban 代々木=Yoyogi 千駄ケ谷=Sendagaya 御徒町=Okachimachi 浜松町=Hamamatsucho 西武新宿=Seibu-Shinjuku "
            "芝公園=Shibakoen 上野御徒町=Ueno-okachimachi 国立競技場=Kokuritsu-kyogijo 大門=Daimon 新宿西口=Shinjuku-nishiguchi 西新宿五丁目=Nishi-shinjuku-gochome 赤羽橋=Akabanebashi 都庁前=Tochomae".split())
 LINE = {"浅草線": ("Asakusa Line", "A"), "三田線": ("Mita Line", "I"), "新宿線": ("Shinjuku Line", "S"), "大江戸線": ("Oedo Line", "E")}
@@ -253,7 +264,7 @@ if not offline:
     for f in FILES: (RAW / f).write_bytes(get(BASE + f))
 places = json.loads((OUT / "places.json").read_text())
 places = (places[0] if isinstance(places, list) else places)["places"]
-stations = json.loads((OUT / "stations.json").read_text())["paths"]
+stations = json.loads((OUT / "stations.json").read_text()); stations = {**stations["paths"], **stations["far"]}
 points = [("stations", k, v["c"]) for k, v in stations.items()] + [("places", p["id"], p["coords"]) for p in places]
 
 rows = []

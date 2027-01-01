@@ -1562,6 +1562,48 @@
    "toilet": true,
    "url": "https://www.tokyo-park.or.jp/park/kyu-iwasaki-tei/",
    "checked": "2026-12-29"
+  },
+  {
+   "id": "senso-ji",
+   "name": "Senso-ji Temple",
+   "ja": "浅草寺",
+   "type": "temple",
+   "coords": [
+    139.79669,
+    35.71477
+   ],
+   "stations": [
+    {
+     "id": "asakusa",
+     "walkMin": 19
+    }
+   ],
+   "visitMin": 60,
+   "hours": {
+    "mon": "06:30-17:00",
+    "tue": "06:30-17:00",
+    "wed": "06:30-17:00",
+    "thu": "06:30-17:00",
+    "fri": "06:30-17:00",
+    "sat": "06:30-17:00",
+    "sun": "06:30-17:00"
+   },
+   "lastEntry": null,
+   "closedNote": "Hours are for the main hall; from April to September it opens at 06:00. Very crowded in the first days of January.",
+   "closedNoteJa": "時間は本堂のものです。4月～9月は6:00から。正月の数日はとても混雑します。",
+   "closedDates": [],
+   "priceAdultYen": 0,
+   "why": "See the big temple hall, the red gates and the shopping street in front of them.",
+   "whyJa": "大きな本堂と赤い門、門前の商店街を見て回ります。",
+   "access": {
+    "status": "step-free",
+    "note": "The main hall has an elevator on its left side as you face it. The grounds are flat. The shopping street gets crowded; the paths behind its shops are quieter.",
+    "noteJa": "本堂に向かって左側にエレベーターあり。境内は平坦です。仲見世は混雑するため、店の裏側の道のほうが通りやすいです。",
+    "url": "https://www.senso-ji.jp/faq/"
+   },
+   "toilet": true,
+   "url": "https://www.senso-ji.jp/",
+   "checked": "2026-12-31"
   }
  ],
  "days": [
@@ -1604,7 +1646,16 @@
     "takashimaya-shinjuku"
    ]
   },
-  {"id": "kids", "name": "With small children: fossils and Tokyo Tower", "ja": "小さな子どもと：化石の展示と東京タワー", "places": ["national-museum-nature-science", "tokyo-tower"], "changing": true}
+  {
+   "id": "kids",
+   "name": "With small children: fossils and Tokyo Tower",
+   "ja": "小さな子どもと：化石の展示と東京タワー",
+   "places": [
+    "national-museum-nature-science",
+    "tokyo-tower"
+   ],
+   "changing": true
+  }
  ],
  "pictures": {
   "akasaka-palace": {
@@ -1741,6 +1792,15 @@
    "lic": "CC BY-SA 3.0",
    "url": "https://creativecommons.org/licenses/by-sa/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:Nogi-Shrine-Tokyo-01.jpg"
+  },
+  "senso-ji": {
+   "c": "#858d99",
+   "alt": "The wide roof of the Senso-ji main hall at the end of a paved court under a blue sky",
+   "altJa": "青空の下、石畳の先に見える浅草寺本堂の大きな屋根",
+   "by": "Ito Junichi",
+   "lic": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/brown-and-red-temple-under-blue-sky-5598515/"
   },
   "shiba-park": {
    "c": "#7197a4",
