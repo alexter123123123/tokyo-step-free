@@ -46,5 +46,7 @@
  "city_h": "Probado con otra ciudad",
  "city": "El metro municipal de Yokohama publica los días de revisión de sus ascensores en un calendario en PDF. Con el mismo método leímos enero de 2027: {n} horarios de revisión previstos en {s} estaciones. El calendario no dice de qué ascensor se trata ni si queda otro camino sin escalones. Por eso esas fechas no están en nuestros planes ni en nuestro feed. Con una columna más sería posible.",
  "city_src": "Calendario de revisiones de Yokohama (en japonés)",
- "who_n": "En {mo} hay {n} cierres diurnos de ascensores previstos en el metro Toei."
+ "who_n": "En {mo} hay {n} cierres diurnos de ascensores previstos en el metro Toei.",
+ "el_assume": "Cuando dos ascensores encajan con una entrada de la lista, tratamos los dos como cerrados. El archivo dice entonces \"assumed\": true.",
+ "rail_more": "Si una estación tiene más de un día de cierre, usamos el que deja menos entradas. En {s}, dos ascensores encajan con la entrada de Toei, así que contamos los dos como cerrados. El porcentaje es la parte de los viajes posibles de ese día."
 }

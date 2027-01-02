@@ -1,7 +1,7 @@
 // Words of the pages around the map in Simplified Chinese. Machine translated; no person has checked it yet.
 import { dur, list, exit } from "./app-zh-Hans.js";
 export default {
-    dev_h: "都营地铁电梯停运开放数据", dev_lead: "都营地铁以表格和PDF公布计划内的电梯停运。我们把它们转换成行程规划软件可以读取的GTFS-Realtime数据源。无需密钥，无需注册。",
+    dev_h: "都营地铁电梯停运数据源", dev_lead: "都营地铁以表格和PDF公布计划内的电梯停运。我们把它们转换成行程规划软件可以读取的GTFS-Realtime数据源。无需密钥，无需注册。",
     dev_pb: "GTFS-Realtime数据源", dev_json: "同一数据源的JSON版", dev_match: "对照表：停运清单与GTFS-Pathways电梯", dev_code: "源代码", dev_copy: "复制", dev_try: "三行代码试一试", dev_what: ({ n, mo }) => `数据源现有${n}条提醒，截至${mo}`, dev_effect: "每条提醒包含effect值ACCESSIBILITY_ISSUE、车站的stop_id、停运时间，以及是哪部电梯，用英文和日文写明。", dev_limits: "仅包括计划内的日间停运。不含故障、夜间作业和没有结束日期的施工。", dev_updated: ({ d }) => `数据源生成于${d}`, dev_valid: ({ n, d }) => (n ? `${d}的验证结果：${n}个错误` : `${d}的验证结果：没有错误`),
     dev_license: "再次使用前，请先确认各月份的来源。来自都营地铁开放数据表的日期适用CC BY 4.0。我们从都营地铁PDF日程表读取的日期不适用该许可。", dev_month_csv: ({ mo }) => `${mo}：来自开放数据表，CC BY 4.0`, dev_month_pdf: ({ mo }) => `${mo}：由我们从都营地铁的PDF日程表读取`, dev_ask: "正在使用，或发现了错误？请写信给我们。",
     ab_h: "我们知道什么，不知道什么", ab_lead: "在东京，一部电梯停运，就可能让行程在站台上中断。都营地铁会提前公布哪些电梯将因检修停运。我们把这些日期放进您的行程。",
@@ -20,7 +20,7 @@ export default {
       // ── closures: one true number, the tip about weekdays, a thank you ──
       cl_count: ({ n, days, mo, on }) => `${mo}，都营地铁计划了${n}次日间电梯停运，涉及${days}${on ? "个工作日" : "天"}。`, cl_weekdays: ({ mo }) => `都营地铁清单中，${mo}的停运都在工作日。`, cl_thanks: "检修让这些电梯保持安全。本站帮您安排行程，避开检修时间。",
       // ── the site in a minute ──
-      try_h: "60秒体验", try_1: "停运前一天", try_1p: "先去东京塔，再去新宿御苑。路上没有电梯停运。", try_2: "停运当天", try_2p: "国立竞技场站的电梯10:00开始停运。还是这两个地点，顺序对调。", try_3: "停运数据源", try_3p: "同样的停运信息，以行程规划软件可读取的格式开放。",
+      try_h: "60秒体验", try_1: "停运前一天", try_1p: "先去东京塔，再去新宿御苑。路上没有电梯停运。", try_2: "停运当天", try_2p: "国立竞技场站的电梯10:00开始停运。还是这两个地点，顺序对调。", try_3: "停运数据源", try_3p: "同样的停运信息，以行程规划软件可读取的格式公开发布。",
       // ── how the data fits together ──
       mix_h: "五个来源，一份行程，一个数据源", mix_in: "输入", mix_out: "输出", mix: { times: ["时刻表和站内路线", "都营地铁，GTFS和GTFS-Pathways"], dates: ["停运日期", "都营地铁的电梯表和日程表"], slopes: ["站内坡道和宽度", "国土交通省，HokoNavi"], streets: ["道路和高度", "OpenStreetMap和国土地理院"], places: ["入口和卫生间", "东京都"] },
       mix_plan: "依然可行的一天", mix_plan_p: "电梯停运时，地点的顺序会改变。", mix_feed: "开放的停运数据源", mix_feed_p: "GTFS-Realtime，任何行程规划软件都能用。", mix_see: "全部来源和许可",

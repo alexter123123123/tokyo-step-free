@@ -83,14 +83,14 @@ def main():
         before = entrances(r["stop_id"])
         if before:  # no way found with every elevator open means the file doesn't know, not "none left"
             closed = {p for x in rows if x["stop_id"] == r["stop_id"] and x["start"] < r["end"] and x["end"] > r["start"] for p in x["pathway_ids"] or []}
-            r["step_free_entrances"] = {"before": before, "during": entrances(r["stop_id"], closed)}
+            r["step_free_entrances"] = {"before": before, "during": entrances(r["stop_id"], closed), "assumed": any(x["match"] == "either" for x in rows if x["stop_id"] == r["stop_id"] and x["start"] < r["end"] and x["end"] > r["start"])}
     assert {r["alert_id"] for r in rows} == feed, "the feed and the elevator file differ: run build_feed.py first"
     out = {"gtfs": {"url": GTFS_URL, "feed_version": table("feed_info.txt")[0]["feed_version"], "sha256": hashlib.sha256((ROOT / "build/gtfs.zip").read_bytes()).hexdigest()}, "closures": rows}
     (ROOT / "app/feed/elevators.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     ids = [r for r in rows if r["pathway_ids"]]
     print(f"elevators: {len(rows)} closures, {len(ids)} with pathway ids, {sum(r['on_step_free_route'] is True for r in rows)} on a step-free route")
     for r in ids:
-        print(r["start"][:10], r["alert_id"][:4], r["elevator_id"], r["match"], r["step_free_entrances"] and {k: [STOPS[x]["stop_name"] for x in v] for k, v in r["step_free_entrances"].items()})
+        print(r["start"][:10], r["alert_id"][:4], r["elevator_id"], r["match"], r["step_free_entrances"] and {k: [STOPS[x]["stop_name"] for x in v] for k, v in r["step_free_entrances"].items() if k != "assumed"})
 
 
 def alert_id(c):

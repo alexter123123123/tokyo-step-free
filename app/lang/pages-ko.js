@@ -1,7 +1,7 @@
 // 지도 밖 페이지의 문구. 기계 번역이며 아직 사람이 확인하지 않았습니다.
 import { s_, durKo, list, exitKo, eul } from "./app-ko.js";
 export default {
-    dev_h: "오픈데이터로 보는 Toei 엘리베이터 운행 중단", dev_lead: "Toei는 엘리베이터 운행 중단 예정을 표와 PDF로 공개합니다. 저희는 이를 경로 안내 앱이 읽을 수 있는 GTFS-Realtime 피드로 바꿉니다. 키도 가입도 필요 없습니다.",
+    dev_h: "Toei 엘리베이터 운행 중단 피드", dev_lead: "Toei는 엘리베이터 운행 중단 예정을 표와 PDF로 공개합니다. 저희는 이를 경로 안내 앱이 읽을 수 있는 GTFS-Realtime 피드로 바꿉니다. 키도 가입도 필요 없습니다.",
     dev_pb: "GTFS-Realtime 피드", dev_json: "같은 피드의 JSON 버전", dev_match: "표: 운행 중단 목록과 GTFS-Pathways 엘리베이터 대응", dev_code: "소스 코드", dev_copy: "복사", dev_try: "세 줄로 시험해 보기", dev_what: ({ n, mo }) => `현재 피드에 알림 ${s_(n, "건")}, ${mo}까지`, dev_effect: "각 알림에는 effect 값 ACCESSIBILITY_ISSUE, 역의 stop_id, 시간, 해당 엘리베이터가 영어와 일본어로 들어 있습니다.", dev_limits: "예정된 낮 시간 운행 중단만 있습니다. 고장, 야간 작업, 끝나는 날짜가 없는 공사는 없습니다.", dev_updated: ({ d }) => `피드 생성일: ${d}`, dev_valid: ({ n, d }) => (n ? `${d} 검사 결과: 오류 ${s_(n, "건")}` : `${d} 검사 결과: 오류 없음`),
     dev_license: "재사용하기 전에 달마다 출처를 확인하세요. Toei의 오픈데이터 표에서 가져온 날짜는 CC BY 4.0을 따릅니다. Toei의 PDF 일정표에서 저희가 읽은 날짜에는 그 라이선스가 적용되지 않습니다.", dev_month_csv: ({ mo }) => `${mo}: 오픈데이터 표에서 가져옴, CC BY 4.0`, dev_month_pdf: ({ mo }) => `${mo}: Toei의 PDF 일정표에서 저희가 읽음`, dev_ask: "사용하고 계시거나 잘못된 점을 찾으셨나요? 저희에게 알려 주세요.",
     ab_h: "아는 것과 모르는 것", ab_lead: "도쿄에서는 엘리베이터 하나가 멈추면 여행이 승강장에서 끝날 수 있습니다. Toei는 점검을 위해 어느 엘리베이터의 운행을 중단할지 미리 알립니다. 저희는 그 날짜를 하루 일정에 반영합니다.",
@@ -20,7 +20,7 @@ export default {
       // ── closures: one true number, the tip about weekdays, a thank you ──
       cl_count: ({ n, days, mo, on }) => `${mo}에는 Toei의 낮 시간 엘리베이터 운행 중단이 ${on ? "평일 " : ""}${s_(days, "일간")}에 걸쳐 총 ${s_(n, "건")} 예정되어 있습니다.`, cl_weekdays: ({ mo }) => `Toei 목록에 있는 ${mo} 운행 중단은 모두 평일입니다.`, cl_thanks: "점검은 엘리베이터를 안전하게 지켜 줍니다. 이 사이트는 점검을 피해 계획하도록 돕습니다.",
       // ── the site in a minute ──
-      try_h: "60초 만에 써 보기", try_1: "전날", try_1p: "도쿄 타워에 먼저 가고 그다음 신주쿠교엔에 갑니다. 가는 길에 운행 중단이 없습니다.", try_2: "운행 중단일", try_2p: "고쿠리쓰쿄기조역의 엘리베이터 운행이 10:00에 중단됩니다. 같은 두 곳의 순서가 바뀝니다.", try_3: "운행 중단 피드", try_3p: "같은 운행 중단 정보를 경로 안내 앱이 읽는 형식의 오픈데이터로 제공합니다.",
+      try_h: "60초 만에 써 보기", try_1: "전날", try_1p: "도쿄 타워에 먼저 가고 그다음 신주쿠교엔에 갑니다. 가는 길에 운행 중단이 없습니다.", try_2: "운행 중단일", try_2p: "고쿠리쓰쿄기조역의 엘리베이터 운행이 10:00에 중단됩니다. 같은 두 곳의 순서가 바뀝니다.", try_3: "운행 중단 피드", try_3p: "같은 운행 중단 정보를 경로 안내 앱이 읽는 형식의 공개 피드로 제공합니다.",
       // ── how the data fits together ──
       mix_h: "다섯 가지 출처, 하나의 일정, 하나의 피드", mix_in: "들어가는 것", mix_out: "나오는 것", mix: { times: ["시간표와 역 안 경로", "Toei, GTFS와 GTFS-Pathways"], dates: ["운행 중단 날짜", "Toei의 엘리베이터 표와 일정표"], slopes: ["역 안의 경사와 폭", "국토교통성, HokoNavi"], streets: ["길과 높이", "OpenStreetMap과 국토지리원"], places: ["입구와 화장실", "도쿄도"] },
       mix_plan: "그래도 갈 수 있는 하루", mix_plan_p: "엘리베이터 운행이 중단되면 방문 순서가 바뀝니다.", mix_feed: "공개된 운행 중단 피드", mix_feed_p: "GTFS-Realtime 형식으로, 어떤 경로 안내 앱에서도 쓸 수 있습니다.", mix_see: "모든 출처와 라이선스",

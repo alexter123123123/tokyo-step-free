@@ -46,5 +46,7 @@
  "city_h": "Sinubukan sa ibang lungsod",
  "city": "Inilalabas ng subway ng lungsod ng Yokohama ang mga araw ng inspeksyon ng mga elevator nito bilang kalendaryong PDF. Sa parehong paraan, binasa namin ang Enero 2027: {n} nakaplanong oras ng inspeksyon sa {s} istasyon. Hindi sinasabi ng kalendaryo kung aling elevator iyon, o kung may natitira pang ibang daan na walang baitang. Kaya wala ang mga petsang ito sa mga plano namin o sa feed namin. Magiging posible iyon kung may isa pang column.",
  "city_src": "Kalendaryo ng inspeksyon ng Yokohama (sa Japanese)",
- "who_n": "Sa {mo}, {n} pagsasara ng elevator sa araw (hindi sa gabi) ang nakaplano sa Toei subway."
+ "who_n": "Sa {mo}, {n} pagsasara ng elevator sa araw (hindi sa gabi) ang nakaplano sa Toei subway.",
+ "el_assume": "Kapag dalawang elevator ang tugma sa isang tala sa listahan, itinuturing naming sarado ang dalawa. Nakasulat sa file ang \"assumed\": true.",
+ "rail_more": "Kung higit sa isa ang araw ng pagsasara ng istasyon, ginamit namin ang araw na mas kaunti ang natitirang pasukan. Sa {s}, dalawang elevator ang tugma sa tala ng Toei, kaya binilang naming sarado ang dalawa. Ang porsiyento ay bahagi ng mga posibleng biyahe sa araw na iyon."
 }

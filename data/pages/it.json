@@ -46,5 +46,7 @@
  "city_h": "Provato con un'altra città",
  "city": "La metropolitana comunale di Yokohama pubblica i giorni di ispezione dei suoi ascensori in un calendario PDF. Con lo stesso metodo abbiamo letto gennaio 2027: {n} orari di ispezione previsti in {s} stazioni. Il calendario non dice di quale ascensore si tratta, né se resta un altro percorso senza gradini. Per questo quelle date non sono nei nostri piani né nel nostro feed. Con una colonna in più sarebbe possibile.",
  "city_src": "Calendario delle ispezioni di Yokohama (in giapponese)",
- "who_n": "Per {mo} sono previste {n} chiusure diurne di ascensori nella metropolitana Toei."
+ "who_n": "Per {mo} sono previste {n} chiusure diurne di ascensori nella metropolitana Toei.",
+ "el_assume": "Quando due ascensori corrispondono a una voce dell’elenco, li consideriamo entrambi fuori servizio. Il file riporta allora \"assumed\": true.",
+ "rail_more": "Se una stazione ha più giorni di chiusura, abbiamo usato quello che lascia meno ingressi. A {s} due ascensori corrispondono alla voce di Toei, quindi li abbiamo contati entrambi fuori servizio. La percentuale è la quota dei viaggi possibili quel giorno."
 }

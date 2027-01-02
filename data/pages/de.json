@@ -46,5 +46,7 @@
  "city_h": "Mit einer anderen Stadt ausprobiert",
  "city": "Die städtische U-Bahn von Yokohama veröffentlicht die Wartungstage ihrer Aufzüge als PDF-Kalender. Mit derselben Methode haben wir den Januar 2027 gelesen: {n} geplante Wartungszeiten an {s} Stationen. Im Kalender steht nicht, um welchen Aufzug es geht und ob es noch einen anderen stufenlosen Weg gibt. Deshalb sind diese Termine nicht in unseren Tagesplänen und nicht in unserem Feed. Mit einer Spalte mehr wäre das möglich.",
  "city_src": "Wartungskalender von Yokohama (auf Japanisch)",
- "who_n": "Im {mo} sind in der Toei-U-Bahn tagsüber {n} Aufzugsperrungen geplant."
+ "who_n": "Im {mo} sind in der Toei-U-Bahn tagsüber {n} Aufzugsperrungen geplant.",
+ "el_assume": "Wenn zwei Aufzüge zu einem Eintrag der Liste passen, gelten beide als gesperrt. In der Datei steht dann \"assumed\": true.",
+ "rail_more": "Hat ein Bahnhof mehrere Sperrtage, haben wir den genommen, an dem weniger Eingänge bleiben. An {s} passen zwei Aufzüge zum Eintrag von Toei, deshalb haben wir beide als gesperrt gezählt. Der Prozentwert ist der Anteil an den möglichen Fahrten dieses Tages."
 }

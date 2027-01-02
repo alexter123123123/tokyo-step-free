@@ -46,5 +46,7 @@
  "city_h": "Başka bir şehirle denendi",
  "city": "Yokohama'nın belediye metrosu, asansör bakım günlerini PDF takvim olarak yayımlıyor. Aynı yöntemle Ocak 2027'yi okuduk: {s} istasyonda {n} planlı bakım saati. Takvim, hangi asansör olduğunu ya da basamaksız başka bir yol kalıp kalmadığını söylemiyor. Bu yüzden bu tarihler planlarımızda ve akışımızda yok. Bir sütun daha olsa bu mümkün olurdu.",
  "city_src": "Yokohama'nın bakım takvimi (Japonca)",
- "who_n": "{mo} için Toei metrosunda {n} gündüz asansör kapatması planlanıyor."
+ "who_n": "{mo} için Toei metrosunda {n} gündüz asansör kapatması planlanıyor.",
+ "el_assume": "Listedeki bir kayda iki asansör uyuyorsa ikisini de kapalı sayarız. Dosyada o zaman \"assumed\": true yazar.",
+ "rail_more": "Bir istasyonun birden çok kapatma günü varsa daha az giriş bırakan günü kullandık. {s} istasyonunda Toei kaydına iki asansör uyuyor, bu yüzden ikisini de kapalı saydık. Yüzde, o günkü olası yolculukların içindeki paydır."
 }

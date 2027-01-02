@@ -8,46 +8,63 @@
    "date": "2027-01-06",
    "trips": 4868,
    "hit": 944,
-   "kept": 944
+   "kept": 944,
+   "sure_hit": 119,
+   "sure_kept": 119
   },
   {
    "date": "2027-01-07",
    "trips": 5215,
    "hit": 710,
-   "kept": 710
+   "kept": 710,
+   "sure_hit": 36,
+   "sure_kept": 36
   },
   {
    "date": "2027-01-13",
    "trips": 4532,
    "hit": 591,
-   "kept": 589
+   "kept": 589,
+   "sure_hit": 32,
+   "sure_kept": 32
   },
   {
    "date": "2027-01-15",
    "trips": 5220,
    "hit": 822,
-   "kept": 527
+   "kept": 527,
+   "sure_hit": 29,
+   "sure_kept": 29
   },
   {
    "date": "2027-01-19",
    "trips": 4872,
    "hit": 2021,
-   "kept": 670
+   "kept": 670,
+   "sure_hit": 121,
+   "sure_kept": 24
   },
   {
    "date": "2027-01-22",
    "trips": 4872,
    "hit": 912,
-   "kept": 900
+   "kept": 900,
+   "sure_hit": 32,
+   "sure_kept": 32
   },
   {
    "date": "2027-01-25",
    "trips": 3600,
    "hit": 1160,
-   "kept": 413
+   "kept": 413,
+   "sure_hit": 122,
+   "sure_kept": 24
   }
  ],
  "trips": 33179,
  "hit": 7160,
- "kept": 4753
+ "kept": 4753,
+ "sure_places": 10,
+ "sure_hit": 491,
+ "sure_kept": 296
 }

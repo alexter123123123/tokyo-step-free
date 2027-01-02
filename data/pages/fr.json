@@ -46,5 +46,7 @@
  "city_h": "Essai avec une autre ville",
  "city": "Le métro municipal de Yokohama publie les jours d’inspection de ses ascenseurs dans un calendrier PDF. La même méthode a permis de lire janvier 2027 : {n} créneaux d’inspection prévus dans {s} stations. Le calendrier ne dit pas de quel ascenseur il s’agit, ni s’il reste un autre chemin sans marche. Ces dates ne sont donc ni dans nos plans ni dans notre flux. Une colonne de plus rendrait cela possible.",
  "city_src": "Calendrier des inspections de Yokohama (en japonais)",
- "who_n": "En {mo}, {n} fermetures d’ascenseur sont prévues en journée dans le métro Toei."
+ "who_n": "En {mo}, {n} fermetures d’ascenseur sont prévues en journée dans le métro Toei.",
+ "el_assume": "Quand deux ascenseurs correspondent à une ligne de la liste, nous considérons les deux comme fermés. Le fichier indique alors \"assumed\": true.",
+ "rail_more": "Si une station a plusieurs jours de fermeture, nous avons pris celui qui laisse le moins d’entrées. À {s}, deux ascenseurs correspondent à la ligne de Toei : nous avons compté les deux comme fermés. Le pourcentage est la part des trajets possibles ce jour-là."
 }

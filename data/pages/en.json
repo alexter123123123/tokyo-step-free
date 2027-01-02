@@ -46,5 +46,7 @@
  "city_h": "Tried with another city",
  "city": "Yokohama's city subway publishes its elevator inspection days as a PDF calendar. The same method read January 2027: {n} planned inspection times at {s} stations. The calendar doesn't say which elevator it is, or if another step-free way is left. So these dates are not in our plans or our feed. One more column would make that possible.",
  "city_src": "Yokohama's inspection calendar (in Japanese)",
- "who_n": "In {mo}, {n} daytime elevator closures are planned on the Toei subway."
+ "who_n": "In {mo}, {n} daytime elevator closures are planned on the Toei subway.",
+ "el_assume": "Where two elevators fit an entry in the list, we treat both as closed. The file then says \"assumed\": true.",
+ "rail_more": "If a station has more than one closure day, we used the one that leaves fewer entrances. At {s}, two elevators fit Toei's entry, so we counted both as closed. The percentage is the share of the possible trips that day."
 }

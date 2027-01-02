@@ -46,5 +46,7 @@
  "city_h": "Dicuba dengan bandar lain",
  "city": "Kereta api bawah tanah bandar Yokohama menerbitkan hari pemeriksaan lifnya sebagai kalendar PDF. Dengan kaedah yang sama, kami membaca Januari 2027: {n} waktu pemeriksaan yang dirancang di {s} stesen. Kalendar itu tidak menyatakan lif yang mana, atau sama ada masih ada laluan lain tanpa tangga. Jadi tarikh ini tiada dalam rancangan kami atau suapan kami. Satu lajur lagi akan membolehkannya.",
  "city_src": "Kalendar pemeriksaan Yokohama (dalam bahasa Jepun)",
- "who_n": "Pada {mo}, {n} penutupan lif pada siang hari dirancang di stesen kereta api bawah tanah Toei."
+ "who_n": "Pada {mo}, {n} penutupan lif pada siang hari dirancang di stesen kereta api bawah tanah Toei.",
+ "el_assume": "Jika dua lif sepadan dengan satu entri dalam senarai, kami menganggap kedua-duanya ditutup. Fail itu kemudian menulis \"assumed\": true.",
+ "rail_more": "Jika sebuah stesen mempunyai lebih daripada satu hari penutupan, kami menggunakan hari yang meninggalkan lebih sedikit pintu masuk. Di {s}, dua lif sepadan dengan entri Toei, jadi kami mengira kedua-duanya ditutup. Peratusan ialah bahagian daripada perjalanan yang mungkin pada hari itu."
 }

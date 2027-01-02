@@ -309,6 +309,10 @@
                                 "items": {
                                   "type": "string"
                                 }
+                              },
+                              "assumed": {
+                                "type": "boolean",
+                                "description": "true: two elevators fit Toei's entry, so both are treated as closed"
                               }
                             }
                           },
@@ -356,7 +360,8 @@
                             ],
                             "during": [
                               "402N0020"
-                            ]
+                            ],
+                            "assumed": false
                           },
                           "source": "pdf"
                         }

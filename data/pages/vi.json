@@ -46,5 +46,7 @@
  "city_h": "Đã thử với một thành phố khác",
  "city": "Tàu điện ngầm của thành phố Yokohama công bố những ngày kiểm tra bảo dưỡng thang máy dưới dạng lịch PDF. Bằng cùng cách đó, chúng tôi đã đọc lịch tháng 1 năm 2027: {n} khung giờ kiểm tra theo kế hoạch tại {s} ga. Lịch không cho biết đó là thang máy nào, hay có còn lối đi khác không có bậc hay không. Vì vậy, những ngày này không có trong lịch trình và feed của chúng tôi. Chỉ cần thêm một cột là có thể làm được.",
  "city_src": "Lịch kiểm tra bảo dưỡng của Yokohama (tiếng Nhật)",
- "who_n": "Trong {mo}, có {n} đợt ngừng thang máy ban ngày theo kế hoạch trên tàu điện ngầm Toei."
+ "who_n": "Trong {mo}, có {n} đợt ngừng thang máy ban ngày theo kế hoạch trên tàu điện ngầm Toei.",
+ "el_assume": "Khi có hai thang máy khớp với một mục trong danh sách, chúng tôi coi cả hai đều ngừng. Khi đó tệp ghi \"assumed\": true.",
+ "rail_more": "Nếu một ga có nhiều ngày ngừng thang máy, chúng tôi dùng ngày còn ít lối vào hơn. Ở ga {s}, hai thang máy khớp với mục của Toei nên chúng tôi tính cả hai đều ngừng. Phần trăm là tỷ lệ trong số chuyến đi có thể có ngày hôm đó."
 }

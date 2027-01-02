@@ -46,5 +46,7 @@
  "city_h": "Testado com outra cidade",
  "city": "O metrô municipal de Yokohama publica os dias de inspeção dos elevadores em um calendário em PDF. Com o mesmo método, lemos janeiro de 2027: {n} horários de inspeção planejados em {s} estações. O calendário não diz qual é o elevador, nem se resta outro caminho sem degraus. Por isso, essas datas não estão nos nossos planos nem no nosso feed. Com mais uma coluna, isso seria possível.",
  "city_src": "Calendário de inspeções de Yokohama (em japonês)",
- "who_n": "Em {mo}, estão planejadas {n} interrupções de elevador durante o dia no metrô da Toei."
+ "who_n": "Em {mo}, estão planejadas {n} interrupções de elevador durante o dia no metrô da Toei.",
+ "el_assume": "Quando dois elevadores combinam com um item da lista, consideramos os dois parados. O arquivo traz então \"assumed\": true.",
+ "rail_more": "Se uma estação tem mais de um dia de interrupção, usamos o que deixa menos entradas. Em {s}, dois elevadores combinam com o item da Toei, então contamos os dois como parados. A porcentagem é a parte das viagens possíveis naquele dia."
 }

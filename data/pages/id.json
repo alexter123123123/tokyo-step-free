@@ -46,5 +46,7 @@
  "city_h": "Dicoba dengan kota lain",
  "city": "Subway kota Yokohama menerbitkan hari pemeriksaan liftnya sebagai kalender PDF. Dengan metode yang sama, kami membaca Januari 2027: {n} jadwal pemeriksaan di {s} stasiun. Kalender itu tidak menyebutkan lift yang mana, atau apakah masih ada jalan lain tanpa tangga. Jadi, tanggal-tanggal ini tidak ada di rencana kami maupun di feed kami. Satu kolom tambahan akan membuatnya mungkin.",
  "city_src": "Kalender pemeriksaan Yokohama (dalam bahasa Jepang)",
- "who_n": "Pada {mo}, ada {n} penutupan lift di siang hari yang direncanakan di subway Toei."
+ "who_n": "Pada {mo}, ada {n} penutupan lift di siang hari yang direncanakan di subway Toei.",
+ "el_assume": "Jika dua lift cocok dengan satu entri di daftar, kami menganggap keduanya ditutup. Berkas itu lalu menulis \"assumed\": true.",
+ "rail_more": "Jika sebuah stasiun punya lebih dari satu hari penutupan, kami memakai hari yang menyisakan lebih sedikit pintu masuk. Di {s}, dua lift cocok dengan entri Toei, jadi kami menghitung keduanya ditutup. Persentase adalah bagian dari perjalanan yang mungkin pada hari itu."
 }

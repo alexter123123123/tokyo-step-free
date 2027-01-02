@@ -1,7 +1,7 @@
 // Words of the pages around the map. Machine translated; no person has checked it yet.
 import { dur, list, exitZh, ex } from "./app-zh-Hant.js";
 export default {
-    dev_h: "都營地下鐵電梯停用開放資料", dev_lead: "都營交通以表格和 PDF 公布預定的電梯停用日。我們把它們轉成行程規劃工具可以讀取的 GTFS-Realtime feed。不需要金鑰，也不用註冊。",
+    dev_h: "都營地下鐵電梯停用資料 feed", dev_lead: "都營交通以表格和 PDF 公布預定的電梯停用日。我們把它們轉成行程規劃工具可以讀取的 GTFS-Realtime feed。不需要金鑰，也不用註冊。",
     dev_pb: "GTFS-Realtime feed", dev_json: "同一份 feed 的 JSON 版本", dev_match: "對照表：停用清單與 GTFS-Pathways 電梯", dev_code: "原始碼", dev_copy: "複製", dev_try: "三行程式碼試用", dev_what: ({ n, mo }) => `feed 目前有 ${n} 則警示，涵蓋到${mo}`, dev_effect: "每則警示都有 ACCESSIBILITY_ISSUE 影響類型、車站的 stop_id、停用時間，以及是哪一部電梯，附英文和日文。", dev_limits: "只有預定的日間停用。不包括故障、夜間作業，以及沒有結束日期的工程。", dev_updated: ({ d }) => `feed 產生日期：${d}`, dev_valid: ({ n, d }) => (n ? `${d}驗證工具檢查：${n} 個錯誤` : `${d}驗證工具檢查：沒有錯誤`),
     dev_license: "再利用之前，請先查看每個月份的資料來源。來自都營交通開放資料表的日期採用 CC BY 4.0。我們從都營交通 PDF 日程表讀取的日期，不在該授權範圍內。", dev_month_csv: ({ mo }) => `${mo}：來自開放資料表，CC BY 4.0`, dev_month_pdf: ({ mo }) => `${mo}：由我們從都營交通的 PDF 日程表讀取`, dev_ask: "正在使用這份資料，或發現錯誤？請寫信給我們。",
     ab_h: "我們知道的，和我們不知道的", ab_lead: "在東京，一部電梯停用，就可能讓旅程卡在月台上。都營交通會事先公布哪些電梯將因檢修停用。我們把這些日期納入您的行程。",
@@ -20,7 +20,7 @@ export default {
       // ── closures ──
       cl_count: ({ n, days, mo, on }) => `在${mo}，都營交通預定 ${n} 次日間電梯停用，分布在 ${days} ${on ? "個平日" : "天"}。`, cl_weekdays: ({ mo }) => `在${mo}，都營交通清單上的停用都在平日。`, cl_thanks: "定期檢修讓這些電梯保持安全。本站幫您避開檢修時間來安排行程。",
       // ── the site in a minute ──
-      try_h: "60 秒試用", try_1: "前一天", try_1p: "先去東京鐵塔，再去新宿御苑。途中沒有停用。", try_2: "停用當天", try_2p: "國立競技場站的電梯 10:00 起停用。同樣兩個景點，順序對調。", try_3: "停用資料 feed", try_3p: "同樣的停用資料，以開放資料提供，採用行程規劃工具能讀取的格式。",
+      try_h: "60 秒試用", try_1: "前一天", try_1p: "先去東京鐵塔，再去新宿御苑。途中沒有停用。", try_2: "停用當天", try_2p: "國立競技場站的電梯 10:00 起停用。同樣兩個景點，順序對調。", try_3: "停用資料 feed", try_3p: "同樣的停用資料，以公開資料源提供，採用行程規劃工具能讀取的格式。",
       // ── how the data fits together ──
       mix_h: "五種來源，一個行程，一份 feed", mix_in: "輸入的資料", mix_out: "得到的結果", mix: { times: ["時刻表和站內路徑", "都營交通，GTFS 和 GTFS-Pathways"], dates: ["停用日期", "都營交通的電梯表格和日程表"], slopes: ["站內坡度和寬度", "日本國土交通省，HokoNavi"], streets: ["街道和高度", "OpenStreetMap 和日本國土地理院"], places: ["入口和廁所", "東京都"] },
       mix_plan: "仍然可行的一天", mix_plan_p: "電梯停用時，景點的順序會改變。", mix_feed: "開放的停用資料 feed", mix_feed_p: "GTFS-Realtime，任何行程規劃工具都能用。", mix_see: "所有資料來源與授權",

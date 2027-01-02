@@ -46,5 +46,7 @@
  "city_h": "Geprobeerd met een andere stad",
  "city": "De stadsmetro van Yokohama publiceert de controledagen van de liften als pdf-kalender. Met dezelfde methode lazen we januari 2027: {n} geplande controletijden op {s} stations. De kalender zegt niet om welke lift het gaat, of dat er nog een andere drempelvrije route is. Daarom staan deze data niet in onze dagplannen en niet in onze feed. Met één kolom extra zou dat wel kunnen.",
  "city_src": "Controlekalender van Yokohama (in het Japans)",
- "who_n": "In {mo} gaan in de Toei-metro overdag {n} keer liften buiten gebruik, volgens de planning."
+ "who_n": "In {mo} gaan in de Toei-metro overdag {n} keer liften buiten gebruik, volgens de planning.",
+ "el_assume": "Passen er twee liften bij één regel in de lijst, dan rekenen we beide als buiten gebruik. In het bestand staat dan \"assumed\": true.",
+ "rail_more": "Heeft een station meer dan één dag met een lift buiten gebruik, dan namen we de dag waarop minder ingangen overblijven. Op {s} passen twee liften bij de regel van Toei, dus telden we beide als buiten gebruik. Het percentage is het deel van de mogelijke ritten op die dag."
 }

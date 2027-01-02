@@ -4,7 +4,7 @@ export * from "./words.js";
 
 const PAGES = {
   en: {
-    dev_h: "Toei elevator closures as open data", dev_lead: "Toei publishes planned elevator closures as tables and PDFs. We turn them into a GTFS-Realtime feed that trip planners can read. No key, no sign-up.",
+    dev_h: "Toei elevator closures as a feed", dev_lead: "Toei publishes planned elevator closures as tables and PDFs. We turn them into a GTFS-Realtime feed that trip planners can read. No key, no sign-up.",
     dev_pb: "GTFS-Realtime feed", dev_json: "The same feed as JSON", dev_match: "Table: closure list to GTFS-Pathways elevators", dev_code: "Source code", dev_copy: "Copy", dev_try: "Three lines to try it", dev_what: ({ n, mo }) => `${s_(n, "alert")} now in the feed, through ${mo}`, dev_effect: "Each alert has the effect ACCESSIBILITY_ISSUE, the station's stop_id, the hours, and which elevator it is, in English and Japanese.", dev_limits: "Planned daytime closures only. No breakdowns, no night work, and no works without an end date.", dev_updated: ({ d }) => `Feed built on ${d}`, dev_valid: ({ n, d }) => (n ? `Validator check on ${d}: ${s_(n, "error")}` : `Validator check on ${d}: no errors`),
     dev_license: "Check the source of each month before you reuse it. Dates from Toei's open data table are under CC BY 4.0. Dates we read from Toei's PDF schedules are not covered by that license.", dev_month_csv: ({ mo }) => `${mo}: from the open data table, CC BY 4.0`, dev_month_pdf: ({ mo }) => `${mo}: read by us from Toei's PDF schedules`, dev_ask: "Using it, or found a mistake? Write to us.",
     ab_h: "What we know, and what we don't", ab_lead: "In Tokyo, a closed elevator can end a trip on the platform. Toei says ahead of time which elevators it will close for inspection. We put those dates into your day.",
@@ -23,7 +23,7 @@ const PAGES = {
       // ── closures: one true number, the tip about weekdays, a thank you ──
       cl_count: ({ n, days, mo, on }) => `In ${mo}, Toei plans ${s_(n, "daytime elevator closure")}, on ${s_(days, on ? "weekday" : "day")}.`, cl_weekdays: ({ mo }) => `In ${mo}, every closure on Toei's list is on a weekday.`, cl_thanks: "Inspections keep these elevators safe. This site helps you plan around them.",
       // ── the site in a minute ──
-      try_h: "Try it in 60 seconds", try_1: "The day before", try_1p: "Tokyo Tower first, then Shinjuku Gyoen. No closure on the way.", try_2: "The closure day", try_2p: "Elevators at Kokuritsu-kyogijo close at 10:00. The same two places change order.", try_3: "The closure feed", try_3p: "The same closures as open data, in the format trip planners read.",
+      try_h: "Try it in 60 seconds", try_1: "The day before", try_1p: "Tokyo Tower first, then Shinjuku Gyoen. No closure on the way.", try_2: "The closure day", try_2p: "Elevators at Kokuritsu-kyogijo close at 10:00. The same two places change order.", try_3: "The closure feed", try_3p: "The same closures as a public feed, in the format trip planners read.",
       // ── how the data fits together ──
       mix_h: "Five sources, one plan, one feed", mix_in: "What goes in", mix_out: "What comes out", mix: { times: ["Timetable and station pathways", "Toei, GTFS and GTFS-Pathways"], dates: ["Closure dates", "Toei's elevator table and schedules"], slopes: ["Slopes and widths in stations", "Land ministry, HokoNavi"], streets: ["Streets and heights", "OpenStreetMap and the Geospatial Information Authority"], places: ["Entrances and restrooms", "Tokyo Metropolitan Government"] },
       mix_plan: "A day that still works", mix_plan_p: "The order of places changes when an elevator closes.", mix_feed: "An open closure feed", mix_feed_p: "GTFS-Realtime, for any trip planner.", mix_see: "All sources and licenses",
@@ -57,7 +57,7 @@ const PAGES = {
     nf_h: "This page isn't here", nf: "Go to the map to see a day, or check a station.", nf_btn: "Open the map",
   },
   ja: {
-    dev_h: "都営地下鉄のエレベーター停止日オープンデータ", dev_lead: "都営地下鉄は、エレベーターの停止予定を表とPDFで公表しています。このサイトでは、その情報を経路検索サービスで利用できるGTFS-RT（GTFS Realtime）形式のオープンデータにしました。APIキーも利用登録も不要です。",
+    dev_h: "都営地下鉄のエレベーター停止日データ", dev_lead: "都営地下鉄は、エレベーターの停止予定を表とPDFで公表しています。このサイトでは、その情報を経路検索サービスで利用できるGTFS-RT（GTFS Realtime）形式のデータにしました。APIキーも利用登録も不要です。",
     dev_pb: "GTFS-RTフィード", dev_json: "同じ内容のJSON", dev_match: "停止日一覧とGTFS-Pathwaysのエレベーター対応表", dev_code: "ソースコード", dev_copy: "コピー", dev_try: "3行のコードで試す", dev_what: ({ n, mo }) => `現在${n}件のお知らせを収録（${mo}まで）`, dev_effect: "各お知らせに、影響の種類（ACCESSIBILITY_ISSUE）、駅の stop_id、停止時間、対象のエレベーターを日本語と英語で収録しています。", dev_limits: "日中に予定されている停止だけです。故障、夜間の作業、終了日のない工事は含みません。", dev_updated: ({ d }) => `フィード作成日：${d}`, dev_valid: ({ n, d }) => (n ? `検証ツールの結果（${d}）：エラー${n}件` : `検証ツールの結果（${d}）：エラーなし`),
     dev_license: "再利用の前に、月ごとの出典をご確認ください。オープンデータの表から取得した日付はCC BY 4.0です。PDFの日程表から読み取った日付は、このライセンスの対象ではありません。", dev_month_csv: ({ mo }) => `${mo}：オープンデータの表（CC BY 4.0）`, dev_month_pdf: ({ mo }) => `${mo}：都営地下鉄のPDF日程表から読み取り`, dev_ask: "ご利用の連絡や間違いのご指摘はこちらへ",
     ab_h: "分かること、分からないこと", ab_lead: "エレベーターが止まると、ホームから先へ進めなくなることがあります。都営地下鉄は、点検で止める日を前もって公表しています。その日付を一日の予定に組み込みました。",
@@ -74,9 +74,9 @@ const PAGES = {
     ab_private_h: "プライバシー", ab_private: "予定は端末上で作ります。お名前などはお聞きしません。登録は不要で、追跡も広告もありません。列車走行位置は、公共交通オープンデータセンターから直接読み込みます。", ab_contact_h: "お問い合わせ",
     pg: {
       cl_count: ({ n, days, mo, on }) => `${mo}、都営地下鉄では日中のエレベーター停止が${n}件、${on ? "平日の" : ""}計${days}日に予定されています。`, cl_weekdays: ({ mo }) => `${mo}の停止予定は、すべて平日です。`, cl_thanks: "点検は、エレベーターの安全を守る大切な作業です。このサイトは、点検の時間を避けて出かけられるようにお手伝いします。",
-      try_h: "60秒で試す", try_1: "前の日", try_1p: "東京タワー、新宿御苑の順に回ります。経路に停止予定はありません。", try_2: "エレベーターが止まる日", try_2p: "国立競技場駅のエレベーターが10:00に止まります。同じ2か所の順番が変わります。", try_3: "停止予定のデータ", try_3p: "同じ停止予定を、経路検索サービスで利用できる形式のオープンデータにしています。",
-      mix_h: "5種類のデータから、一日の予定とオープンデータへ", mix_in: "使うデータ", mix_out: "できるもの", mix: { times: ["時刻表と駅構内の経路", "都営地下鉄のGTFS、GTFS-Pathways"], dates: ["エレベーターの停止日", "都営地下鉄の一覧表と日程表"], slopes: ["駅構内の勾配と幅", "国土交通省、ほこナビ"], streets: ["道路と高さ", "OpenStreetMap、国土地理院"], places: ["入口とトイレ", "東京都"] },
-      mix_plan: "エレベーターが止まる日も回れる一日の予定", mix_plan_p: "エレベーターが止まると、回る順番を変えます。", mix_feed: "停止予定のオープンデータ", mix_feed_p: "GTFS-RT形式。経路検索サービスで利用できます。", mix_see: "すべての出典とライセンス",
+      try_h: "60秒で試す", try_1: "前の日", try_1p: "東京タワー、新宿御苑の順に回ります。経路に停止予定はありません。", try_2: "エレベーターが止まる日", try_2p: "国立競技場駅のエレベーターが10:00に止まります。同じ2か所の順番が変わります。", try_3: "停止予定のデータ", try_3p: "同じ停止予定を、経路検索サービスで利用できる形式で公開しています。",
+      mix_h: "5種類のデータから、一日の予定と公開フィードへ", mix_in: "使うデータ", mix_out: "できるもの", mix: { times: ["時刻表と駅構内の経路", "都営地下鉄のGTFS、GTFS-Pathways"], dates: ["エレベーターの停止日", "都営地下鉄の一覧表と日程表"], slopes: ["駅構内の勾配と幅", "国土交通省、ほこナビ"], streets: ["道路と高さ", "OpenStreetMap、国土地理院"], places: ["入口とトイレ", "東京都"] },
+      mix_plan: "エレベーターが止まる日も回れる一日の予定", mix_plan_p: "エレベーターが止まると、回る順番を変えます。", mix_feed: "停止予定の公開フィード", mix_feed_p: "GTFS-RT形式。経路検索サービスで利用できます。", mix_see: "すべての出典とライセンス",
       api_h: "APIとしての説明", api: "データと対応表の仕様を、OpenAPIファイルとPostmanコレクションにまとめました。日本語の応答例が付いています。", api_open: "OpenAPIファイル", api_post: "Postmanコレクション", feed_tr: "データの英語の説明は、このサイトによる翻訳です。日本語の場所の表記は、都営地下鉄の一覧のとおりです。",
       found_h: "駅のデータで気づいたこと", found: "データを管理されている方のお役に立つように、駅番号とともにまとめました。", found_l: { ids: "全駅：停止の一覧表にはエレベーターの番号がありますが、駅の経路データでは使われていません。一覧表の緯度と経度の列は、空欄です。", e27: "E-27 新宿：駅の経路データで、A1出口とエレベーターがつながっていないため、地上からのエレベーター経路が見つかりません。隣の扉の地点はつながっているので、このサイトで両者を結んでいます。", e24: "E-24 青山一丁目：B1FとB4Fを結ぶエレベーターが2基あります。一覧表では方面でしか区別されていないため、2基とも停止として扱います。", e25: "E-25 国立競技場：経路データでは2基が並び、一覧表の記載は1件です。2基とも停止として扱います。", e28: "E-28 都庁前：一覧表はホームの番号で書かれ、経路データではホームごとに1基です。どちらの停止か判断できないため、2基とも停止として扱います。" },
       op_link: "鉄道事業者の方へ：エレベーター停止予定を公開する方法", op_h1: "エレベーター停止予定を公開する方法", op_lead: "都営地下鉄は、エレベーターの停止予定を表で公開しています。同じ項目の表があれば、経路検索サービスは、利用者が出かける前に停止を知らせることができます。", op_cols_h: "必要な項目（列）", op_cols: ["列", "例", "役に立つ理由"], op_rows: { code: "どの駅か", id: "どのエレベーターか。毎月同じ番号を使う", floors: "どの階を結ぶか", place: "どこを結ぶか（言葉で）", date: "停止する日", from: "停止が始まる時刻", to: "停止が終わる時刻", route: "バリアフリー1ルートのエレベーターかどうか" },

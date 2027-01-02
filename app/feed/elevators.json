@@ -1508,7 +1508,8 @@
     ],
     "during": [
      "402N0020"
-    ]
+    ],
+    "assumed": false
    },
    "source": "pdf"
   },
@@ -1530,7 +1531,8 @@
     "before": [
      "403N0020"
     ],
-    "during": []
+    "during": [],
+    "assumed": false
    },
    "source": "pdf"
   },
@@ -1552,7 +1554,8 @@
     "before": [
      "403N0020"
     ],
-    "during": []
+    "during": [],
+    "assumed": false
    },
    "source": "pdf"
   },
@@ -1756,7 +1759,8 @@
     "before": [
      "410N0201"
     ],
-    "during": []
+    "during": [],
+    "assumed": false
    },
    "source": "pdf"
   },
@@ -1778,7 +1782,8 @@
     "before": [
      "410N0201"
     ],
-    "during": []
+    "during": [],
+    "assumed": false
    },
    "source": "pdf"
   },
@@ -2010,7 +2015,8 @@
      "421N0143",
      "421N0215"
     ],
-    "during": []
+    "during": [],
+    "assumed": false
    },
    "source": "pdf"
   },
@@ -2034,7 +2040,8 @@
      "421N0143",
      "421N0215"
     ],
-    "during": []
+    "during": [],
+    "assumed": false
    },
    "source": "pdf"
   },
@@ -2056,7 +2063,8 @@
     "before": [
      "423N0181"
     ],
-    "during": []
+    "during": [],
+    "assumed": false
    },
    "source": "pdf"
   },
@@ -2078,7 +2086,8 @@
     "before": [
      "423N0181"
     ],
-    "during": []
+    "during": [],
+    "assumed": false
    },
    "source": "pdf"
   },
@@ -2104,7 +2113,8 @@
     ],
     "during": [
      "425N0214"
-    ]
+    ],
+    "assumed": true
    },
    "source": "pdf"
   },
@@ -2130,7 +2140,8 @@
      "425N0146",
      "425N0214"
     ],
-    "during": []
+    "during": [],
+    "assumed": true
    },
    "source": "pdf"
   },
@@ -2155,7 +2166,8 @@
     "before": [
      "426N0139"
     ],
-    "during": []
+    "during": [],
+    "assumed": true
    },
    "source": "pdf"
   },
@@ -2180,7 +2192,8 @@
     "before": [
      "426N0139"
     ],
-    "during": []
+    "during": [],
+    "assumed": true
    },
    "source": "pdf"
   },

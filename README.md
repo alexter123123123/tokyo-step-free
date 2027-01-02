@@ -1,6 +1,6 @@
 # Tokyo Step-Free
 
-**[tokyostepfree.com](https://tokyostepfree.com)** · [A day that a closure changes](https://tokyostepfree.com/#d=2027-01-22&from=tochomae&t=0900&p=tokyo-tower,shinjuku-gyoen&m=1) · [Open data](https://tokyostepfree.com/developers/) · [For railways](https://tokyostepfree.com/operators/)
+**[tokyostepfree.com](https://tokyostepfree.com)** · [A day that a closure changes](https://tokyostepfree.com/#d=2027-01-22&from=tochomae&t=0900&p=tokyo-tower,shinjuku-gyoen&x=1) · [Open data](https://tokyostepfree.com/developers/) · [For railways](https://tokyostepfree.com/operators/)
 
 Pick your day in Tokyo. The app plans it from elevator to elevator along the Toei Oedo Line, and changes the plan when a station elevator is
 closed for maintenance that day. A static web app: no server of ours, no accounts. The browser asks the Public Transportation Open Data Center for live trains.
