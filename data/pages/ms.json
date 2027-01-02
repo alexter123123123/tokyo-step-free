@@ -1,0 +1,50 @@
+{
+ "why_2": "Pada tahun 2026 kami naik metro untuk menonton persembahan, dan stesennya tiada lif. Kami terpaksa mendukungnya naik eskalator. Dia tidak mahu didukung. Baginya, hari itu rosak.",
+ "test": "Belum ada pengguna kerusi roda yang menguji laman ini untuk kami. Seorang kurang upaya di Jepun telah mencubanya dan memberitahu kami bahawa tetingkap yang paling berguna terlalu kecil, jadi kami menjadikannya jauh lebih besar. Jika anda menggunakan kerusi roda, sila beritahu kami apa yang tidak kena.",
+ "count": "Pada {days} hari dalam bulan Januari apabila salah satu daripada {stations} stesen kami ada lif yang ditutup, kira-kira 1 daripada {of} perjalanan sehari yang mungkin dibuat akan terjejas olehnya.",
+ "day_h": "Hari demi hari",
+ "day_cols": [
+  "Hari",
+  "Perjalanan yang akan terjejas oleh lif yang ditutup",
+  "Perjalanan yang masih sampai ke kedua-dua tempat"
+ ],
+ "day_worst": "Tidak semua hari dapat diselamatkan. Pada {d}, {kept} daripada {hit} perjalanan masih sampai ke kedua-dua tempat pada hari itu. Untuk yang lain, perancang ini menawarkan hari lain atau tempat lain.",
+ "need_h": "Mengapa orang memerlukannya",
+ "need_route": "Pada {mo}, Toei merancang {n} penutupan lif pada siang hari. {route} daripadanya berada pada laluan rasmi tanpa tangga di stesen.",
+ "need_toei": "Semasa kerja lif yang lama di sebuah stesen Laluan Oedo pada tahun 2026, Toei meminta penumpang menggunakan stesen berhampiran jika boleh. Sesetengah kerusi roda elektrik melebihi had kenderaan pendaki tangga dan tidak dapat menggunakannya.",
+ "need_toei_src": "Notis Toei, Disember 2025 (PDF, dalam bahasa Jepun)",
+ "need_mlit": "Garis panduan kebangsaan Jepun untuk stesen menyatakan bahawa jalan lain perlu difikirkan lebih awal, dan bahawa orang ramai perlu tahu tentang pemeriksaan sebelum ia dibuat.",
+ "need_mlit_src": "Kementerian Tanah, Infrastruktur, Pengangkutan dan Pelancongan, September 2025, halaman 20 (PDF, dalam bahasa Jepun)",
+ "need_parents": "Dalam satu tinjauan kebangsaan terhadap ibu bapa, 56.7% berkata lif stesen kadangkala tidak dapat digunakan apabila mereka mahu. Ini mengambil kira semua sebab, seperti barisan panjang.",
+ "need_parents_src": "Tinjauan kementerian, November 2025 (PDF, dalam bahasa Jepun)",
+ "rail_h": "Sebelum anda memilih hari penutupan",
+ "rail": "Penutupan yang sama boleh menggagalkan banyak perjalanan pada satu hari dan sedikit pada hari lain. Kami meletakkan penutupan {mo} bagi setiap stesen pada setiap hari dari Isnin hingga Jumaat, dari {a} hingga {b}, dan mengira perjalanan sehari yang tidak lagi sampai ke kedua-dua tempat.",
+ "rail_cols": [
+  "Stesen",
+  "Hari pilihan Toei",
+  "Perjalanan yang gagal pada hari itu",
+  "Paling sedikit gagal",
+  "Paling banyak gagal"
+ ],
+ "rail_better": "{s}: pada {d1}, penutupan ini menggagalkan {n1} perjalanan. Pada {d2}, jumlahnya akan menjadi {n2}, kerana zoo dan muzium sains berhampiran ditutup pada hari Isnin.",
+ "rail_good": "{s}: {d1} ialah pilihan yang baik. Penutupan ini menggagalkan {n1} perjalanan. Pada {d2}, jumlahnya akan menjadi {n2}, kerana {p} dibuka pada hari itu.",
+ "rail_zero": "Sifar bermakna ada laluan lif lain berhampiran, jadi semua perjalanan yang kami kira masih boleh dibuat.",
+ "rail_how": "Kami mengira perjalanan ke dua daripada {places} tempat kami, dari setiap satu daripada {stations} stesen kami, bermula pukul {start}, dengan penutupan di satu stesen sahaja setiap kali. Ini perjalanan yang mungkin dibuat, bukan penumpang sebenar. Syarikat kereta api juga perlu memikirkan kakitangan dan kerjanya sendiri.",
+ "el_h": "Lif yang mana, dan pintu masuk mana yang tinggal",
+ "el": "Makluman GTFS-Realtime boleh menamakan stesen, tetapi bukan lif. Jadi kami menerbitkan fail kedua dengan ID makluman yang sama. Untuk setiap penutupan, fail ini memberikan:",
+ "el_l": [
+  "nombor lif daripada Toei, jika ada dalam senarai",
+  "sama ada lif itu berada pada laluan rasmi tanpa tangga di stesen: ya, tidak atau tidak diketahui",
+  "ID pathway lif itu dalam GTFS-Pathways Toei, dan sejauh mana padanannya pasti",
+  "pintu masuk yang ada laluan tanpa tangga sebelum dan semasa penutupan"
+ ],
+ "el_cover": "{n} daripada {of} penutupan ada ID pathway, kerana Toei menerbitkan laluan di dalam stesen untuk 12 stesen sahaja. Untuk yang lain, fail ini menyatakannya.",
+ "el_ver": "ID ini untuk versi {v} bagi GTFS dengan Pathways daripada Toei. Toei menawarkan fail itu untuk tempoh pertandingan, jadi ID pathway mungkin tidak kekal. ID stesen juga berfungsi dengan GTFS biasa Toei.",
+ "el_btn": "Fail lif (JSON)",
+ "feed_static": "Suapan ini ialah fail, bukan perkhidmatan masa nyata. Kami membinanya semula apabila tarikh baharu dikeluarkan. Ia menggunakan medan masa yang ditambah pada GTFS-Realtime pada Jun 2026, dan mengekalkan medan lama untuk aplikasi yang belum mengenalinya.",
+ "ai_ja": "Beberapa ayat bahasa Jepun lebih baharu daripada semakan itu, yang dibuat pada 1 Januari 2027.",
+ "city_h": "Dicuba dengan bandar lain",
+ "city": "Kereta api bawah tanah bandar Yokohama menerbitkan hari pemeriksaan lifnya sebagai kalendar PDF. Dengan kaedah yang sama, kami membaca Januari 2027: {n} waktu pemeriksaan yang dirancang di {s} stesen. Kalendar itu tidak menyatakan lif yang mana, atau sama ada masih ada laluan lain tanpa tangga. Jadi tarikh ini tiada dalam rancangan kami atau suapan kami. Satu lajur lagi akan membolehkannya.",
+ "city_src": "Kalendar pemeriksaan Yokohama (dalam bahasa Jepun)",
+ "who_n": "Pada {mo}, {n} penutupan lif pada siang hari dirancang di stesen kereta api bawah tanah Toei."
+}

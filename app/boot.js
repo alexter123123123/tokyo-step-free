@@ -30,7 +30,7 @@ async function swap(l) {
   }
   for (const x of d.querySelectorAll("[data-q]")) x.textContent = answers.get(x.dataset.q)?.textContent ?? x.textContent;
   for (const x of d.querySelectorAll("[data-l]")) { const y = labels.get(x.dataset.l); if (y) x.setAttribute("aria-label", y.getAttribute("aria-label")); }
-  $("#mt").hidden = $("#ask-mt").hidden = l === "en"; $(".brand").href = at; shown();
+  $("#mt").hidden = $("#ask-mt").hidden = l === "en" || l === "ja"; $("#mt-foot").hidden = l !== "ja"; $(".brand").href = at; shown();
   history.replaceState(history.state, "", at + location.search + location.hash); await boot.lang?.(l);
 }
 /** Both menus show the language of the page. A browser may put back an old choice when someone returns to the page. */

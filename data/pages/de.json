@@ -1,0 +1,50 @@
+{
+ "why_2": "2026 sind wir mit der U-Bahn zu einer Vorstellung gefahren, und an der Station gab es keinen Aufzug. Wir mussten ihn die Rolltreppe hinauftragen. Er wollte nicht getragen werden. Für ihn war der Tag verdorben.",
+ "test": "Bisher hat noch niemand, der einen Rollstuhl benutzt, diese Website für uns getestet. Ein Mensch mit Behinderung in Japan hat sie ausprobiert und uns gesagt, dass das nützlichste Fenster zu klein war. Deshalb haben wir es viel größer gemacht. Wenn Sie einen Rollstuhl benutzen, sagen Sie uns bitte, was nicht gestimmt hat.",
+ "count": "An den {days} Januartagen, an denen an einer unserer {stations} Stationen ein Aufzug gesperrt ist, würde etwa 1 von {of} möglichen Ausflügen auf ihn treffen.",
+ "day_h": "Tag für Tag",
+ "day_cols": [
+  "Tag",
+  "Ausflüge, die auf einen gesperrten Aufzug treffen würden",
+  "Ausflüge, die trotzdem beide Ziele erreichen"
+ ],
+ "day_worst": "Nicht jeder Tag lässt sich retten. Am {d} erreichen {kept} von {hit} Ausflügen trotzdem beide Ziele am selben Tag. Für die anderen schlägt der Planer einen anderen Tag oder ein anderes Ziel vor.",
+ "need_h": "Warum Menschen das brauchen",
+ "need_route": "Im {mo} plant Toei tagsüber {n} Aufzugsperrungen. {route} davon liegen auf dem offiziellen stufenlosen Weg einer Station.",
+ "need_toei": "Während langer Arbeiten an Aufzügen einer Station der Oedo-Linie im Jahr 2026 bat Toei die Fahrgäste, wenn möglich eine Nachbarstation zu nutzen. Einige Elektrorollstühle lagen über den Grenzwerten des Treppensteiggeräts und konnten es nicht nutzen.",
+ "need_toei_src": "Mitteilung von Toei, Dezember 2025 (PDF, auf Japanisch)",
+ "need_mlit": "Die nationale Leitlinie Japans für Stationen sagt, dass man im Voraus an einen anderen Weg denken soll und dass die Menschen vorher von Wartungen erfahren müssen.",
+ "need_mlit_src": "Ministerium für Land, Infrastruktur, Verkehr und Tourismus, September 2025, Seite 20 (PDF, auf Japanisch)",
+ "need_parents": "In einer landesweiten Umfrage unter Eltern sagten 56,7 %, dass sie einen Aufzug an einer Station manchmal nicht nutzen können, wenn sie ihn brauchen. Das zählt alle Gründe mit, zum Beispiel lange Schlangen.",
+ "need_parents_src": "Umfrage des Ministeriums, November 2025 (PDF, auf Japanisch)",
+ "rail_h": "Bevor Sie einen Tag für die Sperrung wählen",
+ "rail": "Dieselbe Sperrung kann an einem Tag viele Ausflüge unmöglich machen und an einem anderen nur wenige. Wir haben die für {mo} geplante Sperrung jeder Station auf jeden Werktag vom {a} bis {b} gelegt und gezählt, welche Ausflüge dann nicht mehr beide Ziele erreichen würden.",
+ "rail_cols": [
+  "Station",
+  "Tag laut Toei",
+  "Verlorene Ausflüge an diesem Tag",
+  "Wenigste verlorene",
+  "Meiste verlorene"
+ ],
+ "rail_better": "{s}: Am {d1} macht die Sperrung {n1} Ausflüge unmöglich. Am {d2} wären es {n2}, weil der Zoo und das Naturwissenschaftsmuseum in der Nähe montags geschlossen sind.",
+ "rail_good": "{s}: Der {d1} ist eine gute Wahl. Die Sperrung macht {n1} Ausflüge unmöglich. Am {d2} wären es {n2}, weil dann {p} geöffnet ist.",
+ "rail_zero": "Eine Null bedeutet, dass ein anderer Weg per Aufzug in der Nähe alle gezählten Ausflüge möglich macht.",
+ "rail_how": "Wir haben Ausflüge zu zwei unserer {places} Ziele gezählt, von jeder unserer {stations} Stationen, Start um {start}, mit jeweils nur einer gesperrten Station. Das sind mögliche Ausflüge, keine echten Fahrgäste. Eine Bahngesellschaft muss auch an ihr Personal und ihre Arbeiten denken.",
+ "el_h": "Welcher Aufzug, und welcher Eingang noch bleibt",
+ "el": "Eine GTFS-Realtime-Meldung kann eine Station nennen, aber keinen Aufzug. Deshalb veröffentlichen wir eine zweite Datei mit denselben Meldungs-IDs. Sie enthält für jede Sperrung:",
+ "el_l": [
+  "die Nummer, die Toei dem Aufzug gibt, falls sie in der Liste steht",
+  "ob der Aufzug auf dem offiziellen stufenlosen Weg der Station liegt: ja, nein oder nicht bekannt",
+  "die Pathway-IDs des Aufzugs in den GTFS-Pathways von Toei und wie sicher die Zuordnung ist",
+  "die Eingänge mit stufenlosem Weg vor und während der Sperrung"
+ ],
+ "el_cover": "{n} von {of} Sperrungen haben Pathway-IDs, weil Toei nur für 12 Stationen Wege veröffentlicht. Bei den anderen steht das in der Datei.",
+ "el_ver": "Die IDs gehören zur Version {v} der GTFS-Daten mit Pathways von Toei. Toei bietet diese Datei für die Dauer des Wettbewerbs an, die Pathway-IDs bleiben also vielleicht nicht bestehen. Die Stations-IDs passen auch zu den normalen GTFS-Daten von Toei.",
+ "el_btn": "Aufzugdatei (JSON)",
+ "feed_static": "Der Feed ist eine Datei, kein Live-Dienst. Wir erstellen ihn neu, wenn neue Termine erscheinen. Er nutzt die Zeitfelder, die im Juni 2026 zu GTFS-Realtime hinzukamen, und behält das ältere Feld für Programme, die die neuen noch nicht kennen.",
+ "ai_ja": "Einige japanische Sätze sind neuer als diese Prüfung. Sie war am 1. Januar 2027.",
+ "city_h": "Mit einer anderen Stadt ausprobiert",
+ "city": "Die städtische U-Bahn von Yokohama veröffentlicht die Wartungstage ihrer Aufzüge als PDF-Kalender. Mit derselben Methode haben wir den Januar 2027 gelesen: {n} geplante Wartungszeiten an {s} Stationen. Im Kalender steht nicht, um welchen Aufzug es geht und ob es noch einen anderen stufenlosen Weg gibt. Deshalb sind diese Termine nicht in unseren Tagesplänen und nicht in unserem Feed. Mit einer Spalte mehr wäre das möglich.",
+ "city_src": "Wartungskalender von Yokohama (auf Japanisch)",
+ "who_n": "Im {mo} sind in der Toei-U-Bahn tagsüber {n} Aufzugsperrungen geplant."
+}

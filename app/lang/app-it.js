@@ -42,15 +42,15 @@ export const T = {
     day_h: ({ d }) => `La tua giornata, ${d}`,
     sum: ({ n, a, b }) => `${places_(n)}, partenza alle ${a}, ritorno alle ${b}`,
     facts: ({ n, m }) => `${s_(n, "corsa", "corse")} in ascensore, ${dist(m)} in strada`,
-    try_day: ({ d }) => `E se un ascensore è fuori servizio? Guarda ${d}`, back_day: ({ d }) => `Torna a ${d}`, day_before: "Guarda il giorno prima",
+    try_day: ({ d }) => `E se un ascensore è fuori servizio? Guarda ${d}`, back_day: ({ d }) => `Torna a ${d}`, day_before: "Guarda il giorno prima", sw: { ok: "Nessuna chiusura sul percorso", shut: "Ascensore fuori servizio" },
     sample: "Questo è il nostro esempio. Puoi cambiarne ogni parte.",
 
     // ── the setup window ──
     who: "Per chi usa una sedia a rotelle e per i genitori con il passeggino. Rispondi a 3 domande veloci e ricevi una giornata che in metropolitana usa solo ascensori.",
     ask: {
-      plan: "Crea la mia giornata", example: "Mostrami un esempio", wait: "Un momento", up: "Luogo successivo", down: "Luogo precedente", cant: ({ d }) => `Non si può scegliere per ${d}`, steps: { day: "Il giorno", see: "Che cosa vedere", stay: "Dove alloggi" },
+      plan: "Crea la mia giornata", example: "Guarda come una chiusura cambia la giornata", wait: "Un momento", up: "Luogo successivo", down: "Luogo precedente", cant: ({ d }) => `Non si può scegliere per ${d}`, steps: { day: "Il giorno", see: "Che cosa vedere", stay: "Dove alloggi" },
       n: ({ n, of }) => `Domanda ${n} di ${of}`, back: "Indietro", next: "Avanti", show: "Mostra la mia giornata", close: "Chiudi questa finestra",
-      day_h: "Che giorno vai?", day_tip: ({ a, b }) => `Puoi scegliere qualsiasi giorno, da ${a} a ${b}.`, cal: { prev: "Mese precedente", next: "Mese successivo", month: "Mese" },
+      day_h: "Che giorno vai?", day_tip: ({ a, b }) => `Puoi scegliere qualsiasi giorno, da ${a} a ${b}.`, cal: { key: "Giorni con chiusure di ascensori previste", prev: "Mese precedente", next: "Mese successivo", month: "Mese" },
       unknown: ({ mo }) => `La società della metropolitana non ha ancora detto quali ascensori fermerà ${ad(mo)}. Puoi pianificare già ora, ma ricontrolla poco prima della gita.`,
       see_h: "Che cosa vuoi vedere?", see_tip: "Tocca da 1 a 5 luoghi. Li mettiamo noi nell'ordine migliore.", pick_me: "Scegli per me", picked: ({ p }) => `Scelto per te: ${p}. Tocca Avanti, oppure cambia.`, pick_none: "In quella data nessuna giornata pronta è possibile. Tocca tu i luoghi.",
       count0: "Ancora nessuna scelta. Scegline da 1 a 5.", count: ({ n, places }) => `${s_(n, "scelto", "scelti")}, massimo 5: ${list(places)}`, full: "Sono già 5, il massimo per un giorno. Prima togline uno.",
@@ -316,7 +316,7 @@ export const X = {
   depth: { closed: "Nessun ascensore", lunch: "Pranzo", start_at: "Partenza", back: "Ritorno", lift: "Ascensore", ride: (m) => `Treno, ${m} min`, till: (a, b) => `${a}-${b}`, start: ({ t, s }) => `${t}, prima di partire da ${s}`, eat: ({ t, p }) => `${t}, pranzo vicino ${to(p)}`, past: ({ s }) => `, oltre ${s}, dove gli ascensori sono fuori servizio`,
     stop: ({ i, a, b, p }) => `${i}. ${p}, dalle ${a} alle ${b}`, shut: ({ s, a, b }) => `Stazione di ${s}, ascensori fuori servizio dalle ${a} alle ${b}. Il tuo treno passa oltre.`, group: "La tua giornata, sopra e sotto terra" },
   // the picture on the welcome window, very short labels; "a" and "b" are places
-  hero: { street: "Strada", platform: "Banchina", shut: "Fuori servizio", open: "In funzione", day: "La tua giornata", good: "Ora il piano funziona", a: "Tokyo Tower", b: "Giardino Gyoen", alt: "Disegno: il percorso dalla strada alla banchina si interrompe a un ascensore fuori servizio, quindi la giornata cambia ordine: prima il giardino Shinjuku Gyoen, poi la Tokyo Tower. Ora, quando arrivi, l'ascensore è in funzione e raggiungi il treno.",
+  hero: { net: "chiusure di ascensori previste", street: "Strada", platform: "Banchina", shut: "Fuori servizio", open: "In funzione", day: "La tua giornata", good: "Ora il piano funziona", a: "Tokyo Tower", b: "Giardino Gyoen", alt: "Disegno: il percorso dalla strada alla banchina si interrompe a un ascensore fuori servizio, quindi la giornata cambia ordine: prima il giardino Shinjuku Gyoen, poi la Tokyo Tower. Ora, quando arrivi, l'ascensore è in funzione e raggiungi il treno.",
     places: ["Quando un ascensore è fuori servizio", "Terrazza Tokyo City View", "Giardini Hamarikyu", "Tempio Zojoji", "Laghetto Shinobazu nel Parco di Ueno"] },
   // live trains. dest: where the train goes (or undefined) · a, b: stations; b is null when the train stands at a · m: minutes late, 0 on time, null unknown · n trains, late how many are late, worst minutes, dumb how many give no delay, t time of the reading
   live: {

@@ -1,0 +1,14 @@
+{
+ "operator": "横浜市交通局 (Yokohama Municipal Subway)",
+ "page": "https://www.city.yokohama.lg.jp/kotsu/sub/kouji/ev_esc.html",
+ "page_updated": "2026-12-21",
+ "fetched": "2027-01-02 (UTC)",
+ "terms": "https://www.city.yokohama.lg.jp/aboutweb/sitepolicy.html",
+ "credit": "Dates: City of Yokohama, Transportation Bureau (横浜市交通局), elevator and escalator inspection schedule, January 2027. Converted by us; not an official feed.",
+ "files": {
+  "yokohama-2027-01.csv, line B": {"url": "https://www.city.yokohama.lg.jp/kotsu/sub/kouji/ev_esc.files/0201_20261221.pdf", "sha256": "4011249079029a9278adf359c5479f66bf55e34567bee36d5cbd18e4eaeb458e"},
+  "yokohama-2027-01.csv, line G": {"url": "https://www.city.yokohama.lg.jp/kotsu/sub/kouji/ev_esc.files/0202_20261221.pdf", "sha256": "1ed7e2536d755c57e358c4bc7820724b9b2034852d22e8495df1715350983a28"},
+  "test only, December 2026, line B": {"url": "https://www.city.yokohama.lg.jp/kotsu/sub/kouji/ev_esc.files/0204_20261221.pdf", "sha256": "a9e144e8a991943739eea15b17c0684c944906ad3195befe882e8f2e59f0f1b8"},
+  "test only, December 2026, line G": {"url": "https://www.city.yokohama.lg.jp/kotsu/sub/kouji/ev_esc.files/0203_20261221.pdf", "sha256": "70e1f017a28294e2594526984144a5949a4eeae45d17a90dbf63ab0a55f3b18c"}
+ }
+}

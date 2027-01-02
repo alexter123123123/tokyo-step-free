@@ -34,7 +34,8 @@
                       "header": {
                         "gtfs_realtime_version": "2.0",
                         "incrementality": "FULL_DATASET",
-                        "timestamp": "1798559941"
+                        "timestamp": "1798853867",
+                        "feed_version": "20261208"
                       },
                       "entity": [
                         {
@@ -46,10 +47,20 @@
                                 "end": "1799391600"
                               }
                             ],
+                            "communication_period": [
+                              {
+                                "start": "1798853867",
+                                "end": "1799391600"
+                              }
+                            ],
+                            "impact_period": [
+                              {
+                                "start": "1799370000",
+                                "end": "1799391600"
+                              }
+                            ],
                             "informed_entity": [
                               {
-                                "agency_id": "toei",
-                                "route_id": "1",
                                 "stop_id": "101"
                               }
                             ],
@@ -58,11 +69,11 @@
                             "url": {
                               "translation": [
                                 {
-                                  "text": "https://www.kotsu.metro.tokyo.jp/subway/kanren/inspection.html",
+                                  "text": "https://tokyostepfree.com/station/nishi-magome/",
                                   "language": "en"
                                 },
                                 {
-                                  "text": "https://www.kotsu.metro.tokyo.jp/subway/kanren/inspection.html",
+                                  "text": "https://tokyostepfree.com/ja/station/nishi-magome/",
                                   "language": "ja"
                                 }
                               ]
@@ -70,7 +81,7 @@
                             "header_text": {
                               "translation": [
                                 {
-                                  "text": "西馬込駅：エレベーター停止 10:00～16:00",
+                                  "text": "西馬込駅：エレベーター（2番線ホーム～連絡通路）停止 10:00～16:00",
                                   "language": "ja"
                                 }
                               ]
@@ -94,7 +105,8 @@
                       "header": {
                         "gtfs_realtime_version": "2.0",
                         "incrementality": "FULL_DATASET",
-                        "timestamp": "1798559941"
+                        "timestamp": "1798853867",
+                        "feed_version": "20261208"
                       },
                       "entity": [
                         {
@@ -106,10 +118,20 @@
                                 "end": "1799391600"
                               }
                             ],
+                            "communication_period": [
+                              {
+                                "start": "1798853867",
+                                "end": "1799391600"
+                              }
+                            ],
+                            "impact_period": [
+                              {
+                                "start": "1799370000",
+                                "end": "1799391600"
+                              }
+                            ],
                             "informed_entity": [
                               {
-                                "agency_id": "toei",
-                                "route_id": "1",
                                 "stop_id": "101"
                               }
                             ],
@@ -118,11 +140,11 @@
                             "url": {
                               "translation": [
                                 {
-                                  "text": "https://www.kotsu.metro.tokyo.jp/subway/kanren/inspection.html",
+                                  "text": "https://tokyostepfree.com/station/nishi-magome/",
                                   "language": "en"
                                 },
                                 {
-                                  "text": "https://www.kotsu.metro.tokyo.jp/subway/kanren/inspection.html",
+                                  "text": "https://tokyostepfree.com/ja/station/nishi-magome/",
                                   "language": "ja"
                                 }
                               ]
@@ -130,11 +152,11 @@
                             "header_text": {
                               "translation": [
                                 {
-                                  "text": "Nishi-magome: elevator closed 10:00-16:00",
+                                  "text": "Nishi-magome: elevator (platform 2 to passage) closed 10:00-16:00",
                                   "language": "en"
                                 },
                                 {
-                                  "text": "西馬込駅：エレベーター停止 10:00～16:00",
+                                  "text": "西馬込駅：エレベーター（2番線ホーム～連絡通路）停止 10:00～16:00",
                                   "language": "ja"
                                 }
                               ]
@@ -142,7 +164,7 @@
                             "description_text": {
                               "translation": [
                                 {
-                                  "text": "Elevator (B3F-B4F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: platform 2 to passage.",
+                                  "text": "Elevator (B3F-B4F) is closed for inspection or works on 2027-01-08, 10:00 to 16:00. Location: platform 2 to passage. The list does not say if it is on the step-free route.",
                                   "language": "en"
                                 },
                                 {
@@ -175,6 +197,172 @@
                 "schema": {
                   "type": "string",
                   "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feed/elevators.json": {
+      "get": {
+        "operationId": "getElevators",
+        "summary": "Which elevator each alert is about, and which entrances are left / 停止するエレベーターと残る出入口",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "gtfs": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        },
+                        "feed_version": {
+                          "type": "string"
+                        },
+                        "sha256": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "closures": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "alert_id",
+                          "stop_id",
+                          "start",
+                          "end",
+                          "match"
+                        ],
+                        "properties": {
+                          "alert_id": {
+                            "type": "string",
+                            "description": "id of the alert in /feed/lift-alerts"
+                          },
+                          "elevator_id": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Toei's elevator number"
+                          },
+                          "stop_id": {
+                            "type": "string"
+                          },
+                          "floors": {
+                            "type": "string"
+                          },
+                          "start": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "end": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "on_step_free_route": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "null: the list does not say"
+                          },
+                          "match": {
+                            "type": "string",
+                            "enum": [
+                              "exact",
+                              "either",
+                              "none"
+                            ]
+                          },
+                          "pathway_ids": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "step_free_entrances": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "description": "stop_ids of entrances with a way to a platform without stairs. null: not known",
+                            "properties": {
+                              "before": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "during": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          },
+                          "source": {
+                            "type": "string",
+                            "enum": [
+                              "open",
+                              "pdf"
+                            ],
+                            "description": "open: Toei's open data table, CC BY 4.0. pdf: read from Toei's published schedule"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "one": {
+                    "summary": "One closure",
+                    "value": {
+                      "gtfs": {
+                        "url": "https://api-public.odpt.org/api/v4/files/Toei/data/Toei-Train-GTFS-Pathway.zip",
+                        "feed_version": "20261208",
+                        "sha256": "9ef08568d398588f61133cbad4c9da44bb04c4c3123c5a7c51cfad5cf84bffb5"
+                      },
+                      "closures": [
+                        {
+                          "alert_id": "E-01_03-2027-01-07",
+                          "elevator_id": "E-01_03",
+                          "stop_id": "402",
+                          "floors": "B1F-B1F",
+                          "start": "2027-01-07T10:00:00+09:00",
+                          "end": "2027-01-07T16:00:00+09:00",
+                          "on_step_free_route": false,
+                          "match": "exact",
+                          "pathway_ids": [
+                            "402L0037",
+                            "402L0047",
+                            "402L0048"
+                          ],
+                          "step_free_entrances": {
+                            "before": [
+                              "402N0017",
+                              "402N0020"
+                            ],
+                            "during": [
+                              "402N0020"
+                            ]
+                          },
+                          "source": "pdf"
+                        }
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -217,6 +405,10 @@
               "gtfs_realtime_version": {
                 "type": "string"
               },
+              "feed_version": {
+                "type": "string",
+                "description": "Version of Toei's static GTFS that the stop_ids belong to"
+              },
               "incrementality": {
                 "type": "string"
               },
@@ -241,6 +433,36 @@
                 "alert": {
                   "type": "object",
                   "properties": {
+                    "impact_period": {
+                      "type": "array",
+                      "description": "When the elevator is closed",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "type": "string"
+                          },
+                          "end": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "communication_period": {
+                      "type": "array",
+                      "description": "When to tell people",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "start": {
+                            "type": "string"
+                          },
+                          "end": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
                     "active_period": {
                       "type": "array",
                       "items": {
@@ -262,12 +484,6 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "agency_id": {
-                            "type": "string"
-                          },
-                          "route_id": {
-                            "type": "string"
-                          },
                           "stop_id": {
                             "type": "string",
                             "description": "stop_id of Toei's GTFS"

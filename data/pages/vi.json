@@ -1,0 +1,50 @@
+{
+ "why_2": "Năm 2026, chúng tôi đi tàu điện ngầm để xem một buổi biểu diễn, và nhà ga không có thang máy. Chúng tôi phải khiêng anh lên bằng thang cuốn. Anh không muốn được khiêng đi. Với anh, ngày hôm ấy thế là hỏng.",
+ "test": "Chưa có người dùng xe lăn nào thử trang này cho chúng tôi. Một người khuyết tật ở Nhật Bản đã dùng thử và cho biết cửa sổ hữu ích nhất lại quá nhỏ, nên chúng tôi đã làm nó lớn hơn nhiều. Nếu bạn dùng xe lăn, hãy cho chúng tôi biết điều gì chưa đúng.",
+ "count": "Vào {days} ngày trong tháng 1 có thang máy tạm ngừng ở một trong {stations} ga của chúng tôi, cứ khoảng {of} chuyến đi trong ngày có thể có thì 1 chuyến gặp thang máy tạm ngừng.",
+ "day_h": "Kết quả từng ngày",
+ "day_cols": [
+  "Ngày",
+  "Chuyến đi gặp thang máy tạm ngừng",
+  "Chuyến đi vẫn đến được cả hai địa điểm"
+ ],
+ "day_worst": "Không phải ngày nào cũng cứu được. {d}: {kept} trên {hit} chuyến đi vẫn đến được cả hai địa điểm trong ngày đó. Với các chuyến còn lại, công cụ này gợi ý một ngày khác hoặc một địa điểm khác.",
+ "need_h": "Vì sao mọi người cần trang này",
+ "need_route": "Trong {mo}, Toei có kế hoạch cho {n} đợt ngừng thang máy ban ngày. Trong đó, {route} đợt là ở thang máy thuộc lộ trình chính thức không có bậc của ga.",
+ "need_toei": "Trong đợt thi công thang máy kéo dài ở một ga tuyến Oedo năm 2026, Toei đề nghị hành khách dùng ga lân cận nếu có thể. Một số xe lăn điện vượt quá giới hạn của xe leo cầu thang nên không dùng được xe này.",
+ "need_toei_src": "Thông báo của Toei, tháng 12 năm 2025 (PDF, tiếng Nhật)",
+ "need_mlit": "Hướng dẫn quốc gia của Nhật Bản dành cho nhà ga nêu rằng cần nghĩ trước đến một cách đi khác, và mọi người cần được báo trước về việc kiểm tra bảo dưỡng.",
+ "need_mlit_src": "Bộ Đất đai, Hạ tầng, Giao thông và Du lịch Nhật Bản, tháng 9 năm 2025, trang 20 (PDF, tiếng Nhật)",
+ "need_parents": "Trong một khảo sát toàn quốc ở Nhật Bản với các bậc cha mẹ, 56,7% cho biết đôi khi không dùng được thang máy ở ga vào lúc họ cần. Con số này tính mọi lý do, chẳng hạn như hàng chờ dài.",
+ "need_parents_src": "Khảo sát của Bộ, tháng 11 năm 2025 (PDF, tiếng Nhật)",
+ "rail_h": "Trước khi chọn ngày ngừng thang máy",
+ "rail": "Cùng một đợt tạm ngừng có thể làm lỡ nhiều chuyến đi vào ngày này nhưng chỉ vài chuyến vào ngày khác. Chúng tôi thử đặt đợt tạm ngừng trong {mo} của mỗi ga vào từng ngày trong tuần, từ thứ Hai đến thứ Sáu ({a} đến {b}), và đếm số chuyến đi trong ngày không còn đến được cả hai địa điểm.",
+ "rail_cols": [
+  "Ga",
+  "Ngày Toei chọn",
+  "Số chuyến bị lỡ trong ngày đó",
+  "Ít nhất",
+  "Nhiều nhất"
+ ],
+ "rail_better": "Ga {s}. {d1}: đợt tạm ngừng làm lỡ {n1} chuyến đi. {d2}: con số sẽ là {n2}, vì sở thú và bảo tàng khoa học gần đó đóng cửa vào thứ Hai.",
+ "rail_good": "Ga {s}. {d1}: đây là lựa chọn tốt, đợt tạm ngừng làm lỡ {n1} chuyến đi. {d2}: con số sẽ là {n2}, vì hôm đó {p} mở cửa.",
+ "rail_zero": "Số 0 nghĩa là nhờ một lối đi bằng thang máy khác gần đó, mọi chuyến đi chúng tôi đếm vẫn đi được.",
+ "rail_how": "Chúng tôi đếm các chuyến đi đến hai trong số {places} địa điểm của trang này, từ mỗi ga trong {stations} ga của chúng tôi, bắt đầu lúc {start}, mỗi lần chỉ tính đợt tạm ngừng của một ga. Đây là những chuyến đi có thể có, không phải hành khách thật. Công ty đường sắt còn phải tính đến nhân viên và công việc của mình.",
+ "el_h": "Thang máy nào tạm ngừng, và còn lối vào nào",
+ "el": "Một cảnh báo GTFS-Realtime có thể nêu tên ga, nhưng không nêu được thang máy. Vì vậy chúng tôi công bố thêm một tệp thứ hai với cùng ID cảnh báo. Với mỗi đợt tạm ngừng, tệp cho biết:",
+ "el_l": [
+  "mã số thang máy của Toei, nếu danh sách có ghi",
+  "thang máy có thuộc lộ trình chính thức không có bậc của ga hay không: có, không hoặc chưa rõ",
+  "các ID đường đi của thang máy trong GTFS-Pathways của Toei, và mức độ chắc chắn của việc ghép",
+  "các lối vào có đường đi không có bậc trước và trong đợt tạm ngừng"
+ ],
+ "el_cover": "{n} trên {of} đợt tạm ngừng có ID đường đi, vì Toei chỉ công bố đường đi trong ga cho 12 ga. Với các đợt còn lại, tệp ghi rõ là không có.",
+ "el_ver": "Các ID này thuộc phiên bản {v} của GTFS có Pathways của Toei. Toei cung cấp tệp đó trong thời gian cuộc thi, nên các ID đường đi có thể không dùng được lâu dài. Các ID ga cũng dùng được với GTFS thông thường của Toei.",
+ "el_btn": "Tệp thang máy (JSON)",
+ "feed_static": "Feed là một tệp, không phải dịch vụ trực tiếp. Chúng tôi tạo lại khi có ngày mới được công bố. Feed dùng các trường thời gian được thêm vào GTFS-Realtime tháng 6 năm 2026, và giữ trường cũ cho những chương trình chưa biết các trường mới.",
+ "ai_ja": "Một số câu tiếng Nhật mới hơn lần kiểm tra đó, vào ngày 1 tháng 1 năm 2027.",
+ "city_h": "Đã thử với một thành phố khác",
+ "city": "Tàu điện ngầm của thành phố Yokohama công bố những ngày kiểm tra bảo dưỡng thang máy dưới dạng lịch PDF. Bằng cùng cách đó, chúng tôi đã đọc lịch tháng 1 năm 2027: {n} khung giờ kiểm tra theo kế hoạch tại {s} ga. Lịch không cho biết đó là thang máy nào, hay có còn lối đi khác không có bậc hay không. Vì vậy, những ngày này không có trong lịch trình và feed của chúng tôi. Chỉ cần thêm một cột là có thể làm được.",
+ "city_src": "Lịch kiểm tra bảo dưỡng của Yokohama (tiếng Nhật)",
+ "who_n": "Trong {mo}, có {n} đợt ngừng thang máy ban ngày theo kế hoạch trên tàu điện ngầm Toei."
+}

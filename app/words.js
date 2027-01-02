@@ -48,15 +48,15 @@ export const T = {
     day_h: ({ d }) => `Your day, ${d}`,
     sum: ({ n, a, b }) => `${s_(n, "place")}, leave at ${a}, back at ${b}`,
     facts: ({ n, m }) => `${s_(n, "elevator ride")}, ${distEn(m)} on the street`,
-    try_day: ({ d }) => `What if an elevator is closed? See ${d}`, back_day: ({ d }) => `Go back to ${d}`, day_before: "See the day before",
+    try_day: ({ d }) => `What if an elevator is closed? See ${d}`, back_day: ({ d }) => `Go back to ${d}`, day_before: "See the day before", sw: { ok: "No closure on the way", shut: "Elevator closed" },
     sample: "This is our example. Every part of it can change.",
 
     // ── the setup window ──
     who: "For wheelchair users and parents with strollers. Answer 3 quick questions and get a day that uses only elevators in the subway.",
     ask: {
-      plan: "Plan my day", example: "Show me an example", wait: "One moment", up: "Next place", down: "Previous place", cant: ({ d }) => `Can't be picked for ${d}`, steps: { day: "Your day", see: "What you want to see", stay: "Where you're staying" },
+      plan: "Plan my day", example: "See a closure change a day", wait: "One moment", up: "Next place", down: "Previous place", cant: ({ d }) => `Can't be picked for ${d}`, steps: { day: "Your day", see: "What you want to see", stay: "Where you're staying" },
       n: ({ n, of }) => `Question ${n} of ${of}`, back: "Back", next: "Next", show: "Show my day", close: "Close this window",
-      day_h: "What day are you going?", day_tip: ({ a, b }) => `You can plan any day from ${a} to ${b}.`, cal: { prev: "Earlier month", next: "Later month", month: "Month" },
+      day_h: "What day are you going?", day_tip: ({ a, b }) => `You can plan any day from ${a} to ${b}.`, cal: { key: "Days with planned elevator closures", prev: "Earlier month", next: "Later month", month: "Month" },
       unknown: ({ mo }) => `The subway company hasn't said yet which elevators it will close in ${mo}. You can plan now, but check again close to your trip.`,
       see_h: "What do you want to see?", see_tip: "Tap 1 to 5 places. We put them in the best order.", pick_me: "Pick for me", picked: ({ p }) => `Picked for you: ${p}. Tap Next, or change it.`, pick_none: "No ready day is open on that date. Please tap the places yourself.",
       count0: "Nothing picked yet. Pick 1 to 5.", count: ({ n, places }) => `${n} picked, 5 at most: ${list(places, "and")}`, full: "That is 5, the most for one day. Untap one first.",
@@ -294,7 +294,7 @@ export const T = {
   ja: {
     brand: "Tokyo Step-Free", tagline: "エレベーターで行く東京", skip: "地図と予定へ進む", lang_label: "言語（Language）", nav: "メインメニュー",
     nav_day: "一日の予定", nav_now: "近くの駅の運行・点検状況", nav_station: "駅を調べる", nav_closures: "停止日一覧", nav_dev: "オープンデータ", nav_about: "このサイトについて",
-    mt: "この日本語は機械翻訳で、日本語話者が確認しています。",
+    mt: "この日本語は機械翻訳です。2027年1月1日時点の文章は、日本語話者が確認しました。",
     noscript: "このページは端末上で予定を作るため、JavaScriptが必要です。エレベーターの停止日は「停止日一覧」のページでも読めます。",
 
     h1: "エレベーターが止まる日も、東京をめぐる", why1: "エレベーターが止まると、ホームから先へ進めなくなることがあります。",
@@ -303,15 +303,15 @@ export const T = {
     day_h: ({ d }) => `${d}の予定`,
     sum: ({ n, a, b }) => `${n}か所。${a}に出発し、${b}ごろ戻ります`,
     facts: ({ n, m }) => `エレベーターを${n}回利用、屋外の移動${distJa(m)}`,
-    try_day: ({ d }) => `エレベーターが止まる日は？ ${d}を見る`, back_day: ({ d }) => `${d}に戻る`, day_before: "前の日の予定を見る",
+    try_day: ({ d }) => `エレベーターが止まる日は？ ${d}を見る`, back_day: ({ d }) => `${d}に戻る`, day_before: "前の日の予定を見る", sw: { ok: "経路に停止なし", shut: "エレベーター停止" },
     sample: "これは一例です。内容は自由に変えられます。",
 
     // ── the setup window ──
     who: "車いすやベビーカーをご利用の方へ。3つの質問に答えると、駅でエレベーターだけを使う一日の予定ができます。",
     ask: {
-      plan: "予定を作る", example: "例を見る", wait: "少しお待ちください", up: "次の場所", down: "前の場所", cant: ({ d }) => `${d}は選べません`, steps: { day: "出かける日", see: "行きたい場所", stay: "宿泊先の最寄り駅" },
+      plan: "予定を作る", example: "停止で変わる一日を見る", wait: "少しお待ちください", up: "次の場所", down: "前の場所", cant: ({ d }) => `${d}は選べません`, steps: { day: "出かける日", see: "行きたい場所", stay: "宿泊先の最寄り駅" },
       n: ({ n, of }) => `質問 ${n}／${of}`, back: "戻る", next: "次へ", show: "予定を見る", close: "この画面を閉じる",
-      day_h: "いつ出かけますか", day_tip: ({ a, b }) => `${a}から${b}まで選べます。`, cal: { prev: "前の月", next: "次の月", month: "月" },
+      day_h: "いつ出かけますか", day_tip: ({ a, b }) => `${a}から${b}まで選べます。`, cal: { key: "エレベーターの停止予定がある日", prev: "前の月", next: "次の月", month: "月" },
       unknown: ({ mo }) => `${mo}のエレベーター停止予定は、まだ公表されていません。一日の予定は作れますが、出かける前にもう一度ご確認ください。`,
       see_h: "どこへ行きたいですか", see_tip: "1～5か所を選んでください。回る順番は自動で決まります。", pick_me: "おまかせで選ぶ", picked: ({ p }) => `選びました：${p}。「次へ」を押すか、選び直してください。`, pick_none: "その日のおすすめはありません。行きたい場所を選んでください。",
       count0: "まだ選んでいません。1～5か所を選んでください。", count: ({ n, places }) => `${n}か所を選択（5か所まで）：${places.join("、")}`, full: "一日に選べるのは5か所までです。先に1つ外してください。",

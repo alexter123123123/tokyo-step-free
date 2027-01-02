@@ -95,10 +95,11 @@ async function closuresPage(el, lang) {
   const next = closures.closures.map((c) => c.date).filter((d) => d >= now).sort()[0], built = JSON.parse(document.getElementById("data").textContent).pages;
   const link = (d) => { const a = document.getElementById("see"); if (a) a.href = `${a.pathname}${d.length > 7 ? `#d=${inSeason(d)}` : ""}`; };
   const slugOf = (c) => Object.keys(stations.paths).find((k) => stations.paths[k].code === c) ?? orig(stations.all.find((s) => s.code === c), "en").toLowerCase().replace(/[^a-z]+/g, "-");
-  const date = isDate(hash().d) ? hash().d : next ?? now, at_ = `${pre(lang)}/`;
+  const date = isDate(hash().d) ? hash().d : (next ?? now).slice(0, 7), at_ = `${pre(lang)}/`;
   const m = mount(el, { net, closures, stations, lang, date, onDate: (d) => { link(d); history.replaceState(null, "", d.length > 7 ? `#d=${d}` : location.pathname); },
     onStation: (c, d) => { const s = slugOf(c), at = d.length > 7 ? `d=${d}` : ""; location.href = built.includes(s) ? `${at_}station/${s}/${at && `#${at}`}` : `${at_}#station=${s}${at && `&${at}`}`; } });
   later(el, lang, closures.meta.months); link(date);
+  if (date.length === 7 && !matchMedia("(prefers-reduced-motion: reduce)").matches) new IntersectionObserver((x, o) => { if (x[0].isIntersecting) { o.disconnect(); m.play(); } }, { threshold: .4 }).observe(el.querySelector(".nw-pic"));  // the month plays once; Stop and every tap end it
   addEventListener("hashchange", () => { if (isDate(hash().d)) { m.set(hash().d); link(hash().d); } });
 }
 /** The first month Toei has not published gets a button too: "not known yet" must be something you can see, not a gap. */

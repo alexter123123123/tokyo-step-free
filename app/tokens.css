@@ -11,7 +11,7 @@
   --paper: oklch(97.5% .005 90); --mist: oklch(94.2% .006 90); --well: oklch(90.5% .008 90); --rule: oklch(87.5% .008 90);
   --ink: oklch(19% .022 266); --ink-2: oklch(31% .02 266); --soft: oklch(47% .016 266);
   --field: oklch(44% .2 266); --deep: oklch(33% .15 266); --tint: oklch(91% .045 266); --field-soft: oklch(88% .05 266);
-  --bad: oklch(55% .21 29); --line: #cf3366; --land: oklch(95.5% .006 90); --water: oklch(84% .05 255); --park: oklch(90% .035 145);
+  --bad: oklch(55% .21 29); --alarm: oklch(71% .19 27); --line: #cf3366; --land: oklch(95.5% .006 90); --water: oklch(84% .05 255); --park: oklch(90% .035 145);
   --plate: var(--field); --blue: var(--field); --focus: oklch(46% .2 266); --veil: oklch(19% .022 266 / .6);
   --land-dusk: #f0ddd0; --water-dusk: #b9a9c9; --park-dusk: #dccfae; --land-night: #1f2635; --water-night: #090f1d; --park-night: #203930;
   --line-a: #ff535f; --line-i: #0067b0; --line-s: #9fb01c; --line-e: #cf3366;  /* Toei's own line colours: never change them */

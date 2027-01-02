@@ -1,20 +1,25 @@
 # Tokyo Step-Free
 
+**[tokyostepfree.com](https://tokyostepfree.com)** · [A day that a closure changes](https://tokyostepfree.com/#d=2027-01-22&from=tochomae&t=0900&p=tokyo-tower,shinjuku-gyoen&m=1) · [Open data](https://tokyostepfree.com/developers/) · [For railways](https://tokyostepfree.com/operators/)
+
 Pick your day in Tokyo. The app plans it from elevator to elevator along the Toei Oedo Line, and changes the plan when a station elevator is
 closed for maintenance that day. A static web app: no server of ours, no accounts. The browser asks the Public Transportation Open Data Center for live trains.
 
-Built with AI tools: research, code, the matching of elevators and the translations. A Japanese speaker checked the Japanese. Nobody has checked the station ways on site yet.
+Built with AI tools: research, code, the matching of elevators and the translations. A Japanese speaker checked the Japanese text as of 1 January 2027. Nobody has checked the station ways on site yet.
 
 - `app/` the site. `planner.js` is the engine (pure functions), `app.js` the page, `text.js` every sentence in English and Japanese.
 - `data/lifts/` the monthly official elevator lists, archived (the city's file holds one month at a time).
 - `data/lift-matching.csv` which elevator in the closure list is which elevator in the GTFS-Pathways file. Matched by us with AI help, each with a confidence and a reason. Not checked on site.
 - `data/not-listed.csv` the 6 of Toei's 106 station numbers that its closure list leaves out, because another railway runs the station or its elevators.
-- `app/feed/` elevator closures as GTFS-Realtime Service Alerts (`ACCESSIBILITY_ISSUE`) and JSON.
+- `app/feed/` elevator closures as GTFS-Realtime Service Alerts (`ACCESSIBILITY_ISSUE`) and JSON. `elevators.json` adds what an alert can't say: which elevator, the pathway IDs, and which entrances are left.
+- `data/closure-days.json` for railways: how many possible day trips each weekday would break, per station (`tools/closure_days.mjs`).
+- `data/second-city/` the same reading step for Yokohama's published inspection calendar. A test of the method: not in the plans or the feed.
+- `data/pages/` the sentences of the About, Open data and operators pages in 22 languages.
 
 ## New month
-    python3 tools/build_data.py && pip install gtfs-realtime-bindings && python3 tools/build_feed.py
+    python3 tools/build_data.py && pip install gtfs-realtime-bindings && python3 tools/build_feed.py && python3 tools/build_elevators.py
     python3 tools/validate_feed.py <validator jar>      # writes data/feed-validated.json; build_pages.mjs refuses a feed it has not read
-    python3 tools/build_network.py && node tools/build_lang.mjs && node tools/build_pages.mjs   # build_lang: the names and notes in 20 more languages, from data/lang
+    python3 tools/build_network.py && node tools/build_hero_net.mjs && node tools/build_lang.mjs && node tools/build_pages.mjs   # build_lang: the names and notes in 20 more languages, from data/lang
     node --test tests/*.test.mjs && node tests/page.mjs
 
 The official PDFs come out before the spreadsheet. Save the four files as `data/lifts/pdf/<month>_01..04.pdf` and run

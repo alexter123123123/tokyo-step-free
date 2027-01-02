@@ -1,0 +1,50 @@
+{
+ "why_2": "In 2026 gingen we met de metro naar een voorstelling, en het station had geen lift. We moesten hem de roltrap op dragen. Hij wilde niet gedragen worden. Voor hem was de dag verpest.",
+ "test": "Nog geen enkele rolstoelgebruiker heeft deze site voor ons getest. Iemand met een beperking in Japan heeft hem geprobeerd en zei dat het nuttigste venster te klein was. Daarom hebben we het veel groter gemaakt. Gebruik je een rolstoel? Laat ons dan weten wat er niet klopte.",
+ "count": "Op de {days} dagen in januari dat er op een van onze {stations} stations een lift buiten gebruik is, zou ongeveer 1 op de {of} mogelijke dagtochten die lift treffen.",
+ "day_h": "Dag voor dag",
+ "day_cols": [
+  "Dag",
+  "Dagtochten die een lift treffen die buiten gebruik is",
+  "Dagtochten die toch beide plekken halen"
+ ],
+ "day_worst": "Niet elke dag is te redden. Op {d} halen {kept} van de {hit} dagtochten toch beide plekken op die dag. Voor de andere stelt de planner een andere dag of een andere plek voor.",
+ "need_h": "Waarom mensen dit nodig hebben",
+ "need_route": "In {mo} is volgens de planning van Toei overdag {n} keer een lift buiten gebruik. In {route} van die gevallen ligt de lift op de officiële route zonder trappen van een station.",
+ "need_toei": "Tijdens lang werk aan liften op een station van de Oedo-lijn in 2026 vroeg Toei reizigers om waar mogelijk een station in de buurt te gebruiken. Sommige elektrische rolstoelen gingen over de grenzen van de trappenklimmer heen en konden er geen gebruik van maken.",
+ "need_toei_src": "Bericht van Toei, december 2025 (pdf, in het Japans)",
+ "need_mlit": "De landelijke richtlijn van Japan voor stations zegt dat je vooraf aan een andere route moet denken, en dat mensen van tevoren over controles moeten horen.",
+ "need_mlit_src": "Ministerie van Land, Infrastructuur, Transport en Toerisme, september 2025, pagina 20 (pdf, in het Japans)",
+ "need_parents": "In een landelijke enquête onder ouders zei 56,7% dat ze een lift op een station soms niet kunnen gebruiken wanneer ze dat willen. Dit telt alle redenen mee, zoals lange rijen.",
+ "need_parents_src": "Enquête van het ministerie, november 2025 (pdf, in het Japans)",
+ "rail_h": "Voordat je een dag kiest om een lift buiten gebruik te stellen",
+ "rail": "Dezelfde lift buiten gebruik kan op de ene dag veel dagtochten onmogelijk maken en op een andere dag weinig. Voor elk station hebben we het geplande werk van {mo} op elke doordeweekse dag gezet, van {a} tot en met {b}, en geteld welke dagtochten dan niet meer beide plekken zouden halen.",
+ "rail_cols": [
+  "Station",
+  "Dag van Toei",
+  "Verloren dagtochten op die dag",
+  "Minste verloren",
+  "Meeste verloren"
+ ],
+ "rail_better": "{s}: op {d1} maakt het werk {n1} dagtochten onmogelijk. Op {d2} zouden het er {n2} zijn, omdat de dierentuin en het wetenschapsmuseum in de buurt op maandag dicht zijn.",
+ "rail_good": "{s}: {d1} is een goede keuze. Het werk maakt dan {n1} dagtochten onmogelijk. Op {d2} zouden het er {n2} zijn, omdat deze plek dan open is: {p}.",
+ "rail_zero": "Een nul betekent dat alle getelde dagtochten mogelijk blijven via een andere route met liften in de buurt.",
+ "rail_how": "We hebben dagtochten geteld naar twee van onze {places} plekken, vanaf elk van onze {stations} stations, met vertrek om {start}, met steeds op één station liften buiten gebruik. Dit zijn mogelijke dagtochten, geen echte reizigers. Een spoorbedrijf moet ook aan zijn eigen personeel en werk denken.",
+ "el_h": "Welke lift, en welke ingang er overblijft",
+ "el": "Een GTFS-Realtime-melding kan een station noemen, maar geen lift. Daarom publiceren we een tweede bestand met dezelfde meldings-ID's. Voor elke keer dat een lift buiten gebruik is, staat daarin:",
+ "el_l": [
+  "het nummer dat Toei de lift geeft, als dat in de lijst staat",
+  "of de lift op de officiële route zonder trappen van het station ligt: ja, nee of niet bekend",
+  "de pathway-ID's van de lift in de GTFS-Pathways van Toei, en hoe zeker de koppeling is",
+  "de ingangen met een drempelvrije route voordat en terwijl de lift buiten gebruik is"
+ ],
+ "el_cover": "{n} van de {of} keren dat een lift buiten gebruik is, hebben pathway-ID's, omdat Toei maar van 12 stations de routes publiceert. Bij de andere staat dat in het bestand.",
+ "el_ver": "De ID's horen bij versie {v} van Toei's GTFS met Pathways. Toei biedt dat bestand aan voor de duur van de wedstrijd, dus de pathway-ID's blijven misschien niet bestaan. De station-ID's werken ook met de gewone GTFS van Toei.",
+ "el_btn": "Liftbestand (JSON)",
+ "feed_static": "De feed is een bestand, geen livedienst. We maken hem opnieuw als er nieuwe data bekend zijn. Hij gebruikt de tijdvelden die in juni 2026 aan GTFS-Realtime zijn toegevoegd, en houdt het oudere veld voor programma's die de nieuwe nog niet kennen.",
+ "ai_ja": "Sommige Japanse zinnen zijn nieuwer dan die controle. Die was op 1 januari 2027.",
+ "city_h": "Geprobeerd met een andere stad",
+ "city": "De stadsmetro van Yokohama publiceert de controledagen van de liften als pdf-kalender. Met dezelfde methode lazen we januari 2027: {n} geplande controletijden op {s} stations. De kalender zegt niet om welke lift het gaat, of dat er nog een andere drempelvrije route is. Daarom staan deze data niet in onze dagplannen en niet in onze feed. Met één kolom extra zou dat wel kunnen.",
+ "city_src": "Controlekalender van Yokohama (in het Japans)",
+ "who_n": "In {mo} gaan in de Toei-metro overdag {n} keer liften buiten gebruik, volgens de planning."
+}

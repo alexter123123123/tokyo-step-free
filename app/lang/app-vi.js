@@ -30,15 +30,15 @@ export const T = {
     day_h: ({ d }) => `Lịch trình của bạn, ${low(d)}`,
     sum: ({ n, a, b }) => `${num(n, "địa điểm")}, đi lúc ${a}, về lúc ${b}`,
     facts: ({ n, m }) => `${num(n, "lượt đi thang máy")}, ${dist(m)} trên đường phố`,
-    try_day: ({ d }) => `Nếu có thang máy tạm ngừng thì sao? Xem ${low(d)}`, back_day: ({ d }) => `Quay lại ${low(d)}`, day_before: "Xem ngày hôm trước",
+    try_day: ({ d }) => `Nếu có thang máy tạm ngừng thì sao? Xem ${low(d)}`, back_day: ({ d }) => `Quay lại ${low(d)}`, day_before: "Xem ngày hôm trước", sw: { ok: "Không có thang máy ngừng trên đường đi", shut: "Thang máy tạm ngừng" },
     sample: "Đây là ví dụ của chúng tôi. Phần nào cũng có thể thay đổi.",
 
     // ── the setup window ──
     who: "Dành cho người dùng xe lăn và cha mẹ có xe đẩy trẻ em. Trả lời 3 câu hỏi ngắn để có lịch trình một ngày chỉ dùng thang máy trong ga tàu điện ngầm.",
     ask: {
-      plan: "Lập lịch trình", example: "Xem một ví dụ", wait: "Chờ một chút", up: "Địa điểm sau", down: "Địa điểm trước", cant: ({ d }) => `Không chọn được cho ${low(d)}`, steps: { day: "Ngày đi", see: "Nơi bạn muốn xem", stay: "Nơi bạn nghỉ" },
+      plan: "Lập lịch trình", example: "Xem thang máy ngừng làm đổi lịch trình", wait: "Chờ một chút", up: "Địa điểm sau", down: "Địa điểm trước", cant: ({ d }) => `Không chọn được cho ${low(d)}`, steps: { day: "Ngày đi", see: "Nơi bạn muốn xem", stay: "Nơi bạn nghỉ" },
       n: ({ n, of }) => `Câu hỏi ${n} trên ${of}`, back: "Quay lại", next: "Tiếp", show: "Xem lịch trình", close: "Đóng cửa sổ này",
-      day_h: "Bạn đi vào ngày nào?", day_tip: ({ a, b }) => `Bạn có thể lập lịch trình cho bất kỳ ngày nào từ ${low(a)} đến ${low(b)}.`, cal: { prev: "Tháng trước", next: "Tháng sau", month: "Tháng" },
+      day_h: "Bạn đi vào ngày nào?", day_tip: ({ a, b }) => `Bạn có thể lập lịch trình cho bất kỳ ngày nào từ ${low(a)} đến ${low(b)}.`, cal: { key: "Ngày có thang máy ngừng theo kế hoạch", prev: "Tháng trước", next: "Tháng sau", month: "Tháng" },
       unknown: ({ mo }) => `Công ty tàu điện ngầm chưa thông báo sẽ ngừng thang máy nào trong ${low(mo)}. Bạn có thể lập lịch trình ngay bây giờ, nhưng hãy kiểm tra lại khi gần đến ngày đi.`,
       see_h: "Bạn muốn xem gì?", see_tip: "Chạm vào 1 đến 5 địa điểm. Chúng tôi sẽ xếp theo thứ tự tốt nhất.", pick_me: "Chọn giúp tôi", picked: ({ p }) => `Đã chọn giúp bạn: ${p}. Chạm vào Tiếp, hoặc đổi lại.`, pick_none: "Không có lịch trình soạn sẵn nào phù hợp với ngày đó. Hãy tự chọn địa điểm.",
       count0: "Chưa chọn địa điểm nào. Hãy chọn 1 đến 5.", count: ({ n, places }) => `Đã chọn ${n}, tối đa 5: ${list(places)}`, full: "Đã đủ 5, mức tối đa cho một ngày. Hãy bỏ chọn một địa điểm trước.",
@@ -301,7 +301,7 @@ export const X = {
   depth: { closed: "Thang máy ngừng", lunch: "Ăn trưa", start_at: "Bắt đầu", back: "Trở về", lift: "Thang máy", ride: (m) => `Tàu, ${m} phút`, till: (a, b) => `${a} đến ${b}`, start: ({ t, s }) => `${t}, trước khi bạn rời ga ${s}`, eat: ({ t, p }) => `${t}, ăn trưa gần ${p}`, past: ({ s }) => `, đi qua ga ${s}, nơi các thang máy tạm ngừng`,
     stop: ({ i, a, b, p }) => `${i}. ${p}, ${a} đến ${b}`, shut: ({ s, a, b }) => `Ga ${s}, thang máy tạm ngừng từ ${a} đến ${b}. Tàu của bạn chạy qua ga này.`, group: "Lịch trình của bạn, trên và dưới mặt đất" },
   // the picture on the welcome window, very short labels
-  hero: { street: "Mặt đất", platform: "Sân ga", shut: "Tạm ngừng", open: "Hoạt động", day: "Lịch trình", good: "Đổi lịch, vẫn đi được", a: "Tháp Tokyo", b: "Vườn Gyoen", alt: "Hình vẽ: đường đi từ mặt đất đến sân ga bị gián đoạn ở một thang máy tạm ngừng, nên lịch trình đổi thứ tự: vườn Shinjuku Gyoen trước, rồi đến Tháp Tokyo. Giờ đây khi bạn đến thì thang máy hoạt động, và bạn lên được tàu.",
+  hero: { net: "đợt ngừng thang máy theo kế hoạch", street: "Mặt đất", platform: "Sân ga", shut: "Tạm ngừng", open: "Hoạt động", day: "Lịch trình", good: "Đổi lịch, vẫn đi được", a: "Tháp Tokyo", b: "Vườn Gyoen", alt: "Hình vẽ: đường đi từ mặt đất đến sân ga bị gián đoạn ở một thang máy tạm ngừng, nên lịch trình đổi thứ tự: vườn Shinjuku Gyoen trước, rồi đến Tháp Tokyo. Giờ đây khi bạn đến thì thang máy hoạt động, và bạn lên được tàu.",
     places: ["Khi một thang máy tạm ngừng", "Đài quan sát Tokyo City View", "Vườn Hamarikyu", "Chùa Zojoji", "Hồ Shinobazu trong Công viên Ueno"] },
   // live trains
   live: {

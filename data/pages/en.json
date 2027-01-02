@@ -1,0 +1,50 @@
+{
+ "why_2": "In 2026 we took the metro to see a show, and the station had no elevator. We had to carry him up the escalator. He didn't want to be carried. For him, the day was ruined.",
+ "test": "No wheelchair user has tested this site for us yet. A disabled person in Japan tried it and told us that the most useful window was too small, so we made it much bigger. If you use a wheelchair, please tell us what was wrong.",
+ "count": "On the {days} days in January when one of our {stations} stations has a closed elevator, about 1 in {of} possible day trips would meet it.",
+ "day_h": "Day by day",
+ "day_cols": [
+  "Day",
+  "Trips that would meet a closed elevator",
+  "Trips that still reach both places"
+ ],
+ "day_worst": "Not every day can be saved. On {d}, {kept} of {hit} trips still reach both places that day. For the others, the planner offers another day or another place.",
+ "need_h": "Why people need this",
+ "need_route": "In {mo}, Toei plans {n} daytime elevator closures. {route} of them are on a station's official step-free route.",
+ "need_toei": "During long elevator works at an Oedo Line station in 2026, Toei asked passengers to use a neighboring station where possible. Some power wheelchairs were over the limits of the stair-climbing vehicle and could not use it.",
+ "need_toei_src": "Toei notice, December 2025 (PDF, in Japanese)",
+ "need_mlit": "Japan's national guideline for stations says to think about another way in advance, and that people need to hear about inspections beforehand.",
+ "need_mlit_src": "Ministry of Land, Infrastructure, Transport and Tourism, September 2025, page 20 (PDF, in Japanese)",
+ "need_parents": "In a national survey of parents, 56.7% said that a station elevator sometimes can't be used when they want it. This counts every reason, such as long lines.",
+ "need_parents_src": "Ministry survey, November 2025 (PDF, in Japanese)",
+ "rail_h": "Before you choose a closure day",
+ "rail": "The same closure can break many trips on one day and few on another. We put each station's {mo} closure on every weekday from {a} to {b}, and counted the day trips that would no longer reach both places.",
+ "rail_cols": [
+  "Station",
+  "Toei's day",
+  "Trips lost on that day",
+  "Fewest lost",
+  "Most lost"
+ ],
+ "rail_better": "{s}: on {d1} the closure breaks {n1} trips. On {d2} it would break {n2}, because the zoo and the science museum nearby are closed on Mondays.",
+ "rail_good": "{s}: {d1} is a good choice. It breaks {n1} trips. On {d2} it would break {n2}, because {p} is open that day.",
+ "rail_zero": "A zero means that another elevator way nearby keeps every trip we counted.",
+ "rail_how": "We counted trips to two of our {places} places, from each of our {stations} stations, starting at {start}, with one station's closure at a time. These are possible trips, not real passengers. A railway also has to think about its own staff and work.",
+ "el_h": "Which elevator, and which entrance is left",
+ "el": "A GTFS-Realtime alert can name a station, but not an elevator. So we publish a second file with the same alert IDs. For each closure it gives:",
+ "el_l": [
+  "Toei's number for the elevator, if the list has one",
+  "whether the elevator is on the station's official step-free route: yes, no or not known",
+  "the elevator's pathway IDs in Toei's GTFS-Pathways, and how sure the match is",
+  "the entrances with a step-free way before and during the closure"
+ ],
+ "el_cover": "{n} of {of} closures have pathway IDs, because Toei publishes station paths for 12 stations only. For the others the file says so.",
+ "el_ver": "The IDs belong to version {v} of Toei's GTFS with Pathways. Toei offers that file for the contest period, so the pathway IDs may not last. The station IDs also work with Toei's ordinary GTFS.",
+ "el_btn": "Elevator file (JSON)",
+ "feed_static": "The feed is a file, not a live service. We build it again when new dates come out. It uses the time fields that GTFS-Realtime added in June 2026, and keeps the older one for readers that don't know them yet.",
+ "ai_ja": "Some Japanese sentences are newer than that check, which was on January 1, 2027.",
+ "city_h": "Tried with another city",
+ "city": "Yokohama's city subway publishes its elevator inspection days as a PDF calendar. The same method read January 2027: {n} planned inspection times at {s} stations. The calendar doesn't say which elevator it is, or if another step-free way is left. So these dates are not in our plans or our feed. One more column would make that possible.",
+ "city_src": "Yokohama's inspection calendar (in Japanese)",
+ "who_n": "In {mo}, {n} daytime elevator closures are planned on the Toei subway."
+}

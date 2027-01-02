@@ -1,0 +1,20 @@
+# Tokyo Step-Free
+
+> Plans a day in Tokyo for people who can't use stairs, around the days when station elevators are closed. It joins Toei's planned elevator closure dates with Toei's timetable and station paths, and gives the result back as open data. Free, no account, no API key. Independent, not a Toei service.
+
+## Data
+- [GTFS-Realtime service alerts](https://tokyostepfree.com/feed/lift-alerts.pb): planned elevator closures at Toei subway stations
+- [The same alerts as JSON](https://tokyostepfree.com/feed/lift-alerts.json)
+- [Which elevator each alert is about](https://tokyostepfree.com/feed/elevators.json): step-free route flag, GTFS pathway IDs, entrances left
+- [OpenAPI description](https://tokyostepfree.com/developers/openapi.json)
+- [How to use it, with an example](https://tokyostepfree.com/developers/)
+
+## Know before use
+- Planned closures only, no breakdowns. Dates can change, and work can run late.
+- Station ways are not checked on site.
+- January 2027 was read from Toei's published schedules and is not under the open license. Those records say "pdf" as their source.
+
+## Pages
+- [Closures by date](https://tokyostepfree.com/closures/)
+- [For railway operators](https://tokyostepfree.com/operators/)
+- [About, sources and licenses](https://tokyostepfree.com/about/)

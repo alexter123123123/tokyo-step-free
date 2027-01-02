@@ -250,7 +250,7 @@ test("a place lost to a closed elevator names the station that costs it: with th
   assert.ok(n > 5, `${n}`);
 });
 
-test("About says for how many stations slopes are missing, and it matches the data", async () => {
+test("About says for how many stations slopes are missing, and it matches the data", { skip: !homes.some((h) => st.paths[h].inside) && "the public copy has no slopes and widths" }, async () => {
   const { TEXT } = await import("../app/text.js").then((m) => ({ TEXT: m.T ?? m.default ?? Object.values(m).find((x) => x?.en) })), n = homes.filter((h) => st.paths[h].inside).length;
   assert.match(TEXT.en.ab_no.slope, new RegExp(`\\b${homes.length - n} of our ${homes.length}\\b.*\\b${n}\\b`)); assert.match(TEXT.ja.ab_no.slope, new RegExp(`${homes.length}駅のうち${homes.length - n}駅.*${n}駅`));
 });
@@ -281,4 +281,29 @@ test("every sight has at least two places to eat, each with a source, hours and 
   const { venues } = JSON.parse(readFileSync(new URL("../app/data/lunch.json", import.meta.url))), { places } = JSON.parse(readFileSync(new URL("../app/data/places.json", import.meta.url)));
   for (const p of places) assert.ok(venues.filter((v) => p.id in v.for).length >= 2, p.id);
   for (const v of venues) { assert.match(v.src, /^https:/, v.id); assert.match(v.url, /^https?:/, v.id); assert.ok(v.note && v.noteJa && v.name && v.ja && v.by, v.id); for (const [d, h] of Object.entries(v.hours)) assert.match(h, /^(closed|\d\d:\d\d-\d\d:\d\d)$/, `${v.id} ${d}`); for (const m of Object.values(v.for)) assert.ok(m === null || m <= 1000, v.id); }
+});
+
+// ---------- the feed and its elevator file ----------
+const feedJson = JSON.parse(readFileSync(new URL("../app/feed/lift-alerts.json", import.meta.url))), liftFile = JSON.parse(readFileSync(new URL("../app/feed/elevators.json", import.meta.url)));
+test("every alert has its elevator record, with the same hours, and says when it holds", () => {
+  const by = new Map(liftFile.closures.map((c) => [c.alert_id, c])); assert.equal(by.size, feedJson.entity.length); assert.equal(feedJson.header.feed_version, liftFile.gtfs.feed_version);
+  for (const { id, alert: a } of feedJson.entity) { const c = by.get(id); assert.ok(c, id); assert.equal(Date.parse(c.start) / 1000, +a.impact_period[0].start); assert.equal(Date.parse(c.end) / 1000, +a.impact_period[0].end); assert.deepEqual(a.active_period, a.impact_period); assert.equal(a.informed_entity[0].stop_id, c.stop_id); assert.ok(+a.communication_period[0].start <= +a.impact_period[0].start); }
+});
+test("two alerts for the same hours never read the same", () => {
+  const seen = feedJson.entity.map(({ alert: a }) => `${a.impact_period[0].start} ${a.header_text.translation[0].text}`); assert.equal(new Set(seen).size, seen.length);
+});
+test("the elevator file agrees with the planner on which stations keep an elevator way", () => {
+  for (const c of liftFile.closures.filter((x) => x.step_free_entrances)) { const h = homes.find((k) => st.paths[k].gtfs === c.stop_id), date = c.start.slice(0, 10), d = { ...st, closures: cl.closures, months: cl.meta.months }, left = Object.keys(st.paths[h].ways).filter((e) => Object.values(st.paths[h].ways[e].in).some((w) => !blocks(d, h, date, w, mins(c.start.slice(11, 16)), mins(c.end.slice(11, 16)))));
+    if (!left.length) continue; assert.ok(c.step_free_entrances.during.length, `${h} ${date}: the planner has ${left}, the file has none`); }
+});
+test("nothing unknown is published as a fact", () => {
+  for (const c of liftFile.closures) { if (c.match === "none") { assert.equal(c.pathway_ids, null); assert.equal(c.step_free_entrances, null); } else assert.ok(c.pathway_ids.length); assert.ok([true, false, null].includes(c.on_step_free_route)); assert.ok(["open", "pdf"].includes(c.source)); }
+});
+test("the count for railways is the planner's own", async () => {
+  const d = JSON.parse(readFileSync(new URL("../data/closure-days.json", import.meta.url))), x = d.days.find((r) => r.date === "2027-01-19"); if (d.month !== "2027-01") return;
+  assert.equal(x.lost["ueno-okachimachi"], JSON.parse(readFileSync(new URL("../data/impact.json", import.meta.url))).days.find((r) => r.date === "2027-01-19").hit - JSON.parse(readFileSync(new URL("../data/impact.json", import.meta.url))).days.find((r) => r.date === "2027-01-19").kept);
+});
+test("every built text is there in every language, with the same numbers to fill in", async () => {
+  const { readdirSync } = await import("node:fs"), dir = new URL("../data/pages/", import.meta.url), en = JSON.parse(readFileSync(new URL("en.json", dir))), holes = (v) => [...JSON.stringify(v).matchAll(/\{\w+\}/g)].map((m) => m[0]).sort().join();
+  const files = readdirSync(dir); assert.equal(files.length, 22); for (const f of files) { const o = JSON.parse(readFileSync(new URL(f, dir))); assert.deepEqual(Object.keys(o).sort(), Object.keys(en).sort(), f); for (const k of Object.keys(en)) { assert.equal(holes(o[k]), holes(en[k]), `${f} ${k}`); if (Array.isArray(en[k])) assert.equal(o[k].length, en[k].length, `${f} ${k}`); } }
 });

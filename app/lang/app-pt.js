@@ -35,15 +35,15 @@ export const T = {
     day_h: ({ d }) => `Seu dia, ${d}`,
     sum: ({ n, a, b }) => `${places_(n)}, saída às ${a}, volta às ${b}`,
     facts: ({ n, m }) => `${s_(n, "viagem", "viagens")} de elevador, ${dist(m)} na rua`,
-    try_day: ({ d }) => `E se um elevador estiver fora de serviço? Veja: ${d}`, back_day: ({ d }) => `Voltar para: ${d}`, day_before: "Ver o dia anterior",
+    try_day: ({ d }) => `E se um elevador estiver fora de serviço? Veja: ${d}`, back_day: ({ d }) => `Voltar para: ${d}`, day_before: "Ver o dia anterior", sw: { ok: "Sem interrupção no caminho", shut: "Elevador parado" },
     sample: "Este é o nosso exemplo. Você pode mudar tudo nele.",
 
     // ── the setup window ──
     who: "Para quem usa cadeira de rodas ou leva carrinho de bebê. Responda a 3 perguntas rápidas e receba um dia que só usa elevadores no metrô.",
     ask: {
-      plan: "Planejar meu dia", example: "Ver um exemplo", wait: "Um momento", up: "Próximo lugar", down: "Lugar anterior", cant: ({ d }) => `Não dá para escolher nesta data: ${d}`, steps: { day: "Seu dia", see: "O que você quer ver", stay: "Onde você vai ficar" },
+      plan: "Planejar meu dia", example: "Veja uma interrupção mudar o dia", wait: "Um momento", up: "Próximo lugar", down: "Lugar anterior", cant: ({ d }) => `Não dá para escolher nesta data: ${d}`, steps: { day: "Seu dia", see: "O que você quer ver", stay: "Onde você vai ficar" },
       n: ({ n, of }) => `Pergunta ${n} de ${of}`, back: "Voltar", next: "Avançar", show: "Mostrar meu dia", close: "Fechar esta janela",
-      day_h: "Em que dia você vai?", day_tip: ({ a, b }) => `Você pode planejar qualquer dia de ${a} a ${fim(b)}.`, cal: { prev: "Mês anterior", next: "Mês seguinte", month: "Mês" },
+      day_h: "Em que dia você vai?", day_tip: ({ a, b }) => `Você pode planejar qualquer dia de ${a} a ${fim(b)}.`, cal: { key: "Dias com interrupções de elevador planejadas", prev: "Mês anterior", next: "Mês seguinte", month: "Mês" },
       unknown: ({ mo }) => `A empresa do metrô ainda não informou quais elevadores vão ficar fora de serviço em ${mo}. Você já pode planejar, mas confira de novo perto do passeio.`,
       see_h: "O que você quer ver?", see_tip: "Toque em 1 a 5 lugares. Nós colocamos na melhor ordem.", pick_me: "Escolher por mim", picked: ({ p }) => `Escolhemos para você: ${p}. Toque em Avançar ou mude a escolha.`, pick_none: "Nenhum dia pronto funciona nessa data. Escolha os lugares na lista.",
       count0: "Nada escolhido ainda. Escolha de 1 a 5.", count: ({ n, places }) => `${n} de no máximo 5: ${list(places)}`, full: "Já são 5, o máximo para um dia. Desmarque um primeiro.",
@@ -76,7 +76,7 @@ export const T = {
     trip_tip: "Toque em um lugar para mudar a ordem ou tirá-lo do dia.", kind: { own: "Seu passeio", example: "Dia de exemplo", shared: "Dia compartilhado" }, redo: "Mudar minhas respostas", clear: "Limpar e planejar o meu", under: "Seu dia, passo a passo",
 
     // ── date strip ──
-    me: { btn: "Encontrar minha posição", h: "Comece daqui", here: "Seu ponto de partida", street: "Rua até o seu ponto de partida", toward: "A caminho do seu ponto de partida", back: ({ t }) => `${t} De volta ao seu ponto de partida`, leave: ({ t }) => `Você sai do seu ponto de partida às ${t}.`,
+    me: { btn: "Me localizar", h: "Comece daqui", here: "Seu ponto de partida", street: "Rua até o seu ponto de partida", toward: "A caminho do seu ponto de partida", back: ({ t }) => `${t} De volta ao seu ponto de partida`, leave: ({ t }) => `Você sai do seu ponto de partida às ${t}.`,
       busy: "Procurando o caminho mais fácil", near: ({ s, e }) => `Estação mais próxima a partir da qual podemos planejar: ${s}, elevador da ${exitPt(e)}`, start: "Começar meu dia daqui", start_note: "Planejamos o caminho pelas ruas e os trens a partir deste ponto", did: "Agora seu dia começa e termina neste ponto.",
       out: "Você não está no centro de Tóquio agora. Toque no mapa onde você vai começar, por exemplo, no seu hotel.", out_tap: "Não temos dados das ruas ali. Toque em um ponto mais perto do centro de Tóquio.", none: ({ s, m }) => `Não encontramos um caminho sem escadas daqui até uma das nossas estações. A mais próxima é ${s}, a cerca de ${dist(m)} em linha reta.`,
       denied: "Seu navegador não compartilhou sua localização. Você pode permitir isso nas configurações do navegador ou tocar no mapa onde você está.", fail: "Não conseguimos encontrar sua localização. Toque no mapa onde você está.", acc: ({ m }) => `A localização do seu aparelho pode ter um erro de cerca de ${dist(m)}. Se o ponto estiver errado, toque no lugar certo no mapa.`,
@@ -303,7 +303,7 @@ export const X = {
     times: n => s_(n, "dia"), elevators: n => lifts(n), open: "Nenhuma interrupção listada", notIn: (o) => o.what === "elevators" ? `fora da lista da Toei, operador dos elevadores: ${o.en}` : `fora da lista da Toei, operador da estação: ${o.en}`, nd: "Datas não publicadas", week: ["S", "T", "Q", "Q", "S", "S", "D"], notMap: "Esquema, fora de escala. Não é um mapa oficial. Uma estação em duas linhas conta uma vez por linha, como nos números de estação da Toei.", alt: "Mapa esquemático das quatro linhas de metrô da Toei. ", unpub: "Datas ainda\nnão publicadas" },
   depth: { closed: "Sem elevador", lunch: "Almoço", start_at: "Início", back: "Volta", lift: "Elevador", ride: (m) => `Trem, ${m} min`, till: (a, b) => `das ${a} às ${b}`, start: ({ t, s }) => `${t}, antes de sair da estação ${s}`, eat: ({ t, p }) => `${t}, almoço perto ${de(p)}`, past: ({ s }) => `, passando pela estação ${s}, onde os elevadores estão fora de serviço`,
     stop: ({ i, a, b, p }) => `${i}. ${p}, das ${a} às ${b}`, shut: ({ s, a, b }) => `Estação ${s}, elevadores fora de serviço das ${a} às ${b}. Seu trem só passa por ela.`, group: "Seu dia, acima e abaixo do chão" },
-  hero: { street: "Rua", platform: "Plataforma", shut: "Parado", open: "Funcionando", day: "Seu dia", good: "Seu novo dia dá certo", a: "Torre de Tóquio", b: "Jardim Gyoen", alt: "Desenho: o caminho da rua até a plataforma é interrompido por um elevador fora de serviço, então o dia muda de ordem: primeiro o Jardim Shinjuku Gyoen, depois a Torre de Tóquio. Agora o elevador funciona quando você chega, e você alcança o trem.",
+  hero: { net: "interrupções de elevador planejadas", street: "Rua", platform: "Plataforma", shut: "Parado", open: "Funcionando", day: "Seu dia", good: "Seu novo dia dá certo", a: "Torre de Tóquio", b: "Jardim Gyoen", alt: "Desenho: o caminho da rua até a plataforma é interrompido por um elevador fora de serviço, então o dia muda de ordem: primeiro o Jardim Shinjuku Gyoen, depois a Torre de Tóquio. Agora o elevador funciona quando você chega, e você alcança o trem.",
     places: ["Quando um elevador não funciona", "Mirante Tokyo City View", "Jardim Hamarikyu", "Templo Zojoji", "Lago Shinobazu, no Parque Ueno"] },
   live: {
     off: "A posição dos trens ao vivo não está disponível agora. Os planos usam a tabela de horários.", none: "Nenhum trem da Linha Oedo está circulando agora.",

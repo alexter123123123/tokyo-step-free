@@ -179,10 +179,10 @@ export function mount(el, { net, closures, stations, lang = "en", date, onStatio
     cur = d; draw(); if (!quiet) onDate?.(d);
   }
   function halt() { if (!timer) return; clearInterval(timer); timer = null; const b = $("[data-play]"); b.textContent = t.play; $(".nw-say").setAttribute("role", "status"); }
-  function play() {
+  function play(ms = 1100, quiet = false) {
     const ds = [...new Set(rowsOf(month, data).map(c => c.date))].sort(); let i = 0;
-    $(".nw-say").removeAttribute("role"); $("[data-play]").textContent = t.stop; set(ds[0]);
-    timer = setInterval(() => { if (++i < ds.length) set(ds[i]); else { halt(); set(month); } }, 1100);
+    $(".nw-say").removeAttribute("role"); $("[data-play]").textContent = t.stop; set(ds[0], quiet);
+    timer = setInterval(() => { if (++i < ds.length) set(ds[i], quiet); else { halt(); set(month, quiet); } }, ms);
   }
   const on = (e, f) => el.addEventListener(e, f), light = (c, yes) => { for (const g of el.querySelectorAll(`.st[data-code="${c}"]`)) g.classList.toggle("on", yes); };
   const click = e => {
@@ -201,5 +201,5 @@ export function mount(el, { net, closures, stations, lang = "en", date, onStatio
   const open = () => { if (det.open && !$("[data-table]").firstChild) table(); };
   on("click", click); on("keydown", keys); for (const e of ["pointerover", "pointerout", "focusin", "focusout"]) on(e, over); det.addEventListener("toggle", open);
   monthBar(); dayStrip(); draw();
-  return { set: d => { halt(); set(d, true); }, destroy() { halt(); el.removeEventListener("click", click); el.removeEventListener("keydown", keys); for (const e of ["pointerover", "pointerout", "focusin", "focusout"]) el.removeEventListener(e, over); el.replaceChildren(); } };
+  return { play: () => $(".nw-play").offsetParent && play(650, true), set: d => { halt(); set(d, true); }, destroy() { halt(); el.removeEventListener("click", click); el.removeEventListener("keydown", keys); for (const e of ["pointerover", "pointerout", "focusin", "focusout"]) el.removeEventListener(e, over); el.replaceChildren(); } };
 }

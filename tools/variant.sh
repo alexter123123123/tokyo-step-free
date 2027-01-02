@@ -13,6 +13,7 @@ sed -i "s/Toei hasn't published the closures for \${mo} yet/The closures for \${
 python3 tools/build_shapes.py
 python3 tools/build_escalators.py
 python3 tools/build_feed.py
+python3 tools/build_elevators.py
 [ -n "${2:-}" ] && python3 tools/validate_feed.py "$2" || echo "check the feed before this goes online: python3 tools/validate_feed.py <validator.jar>"
 node tools/build_pages.mjs || true  # it complains until the feed has been checked
 python3 - <<'P'

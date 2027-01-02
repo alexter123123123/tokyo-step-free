@@ -25,15 +25,15 @@ export const T = {
     day_h: ({ d }) => `Ang araw ninyo, ${d}`,
     sum: ({ n, a, b }) => `${s_(n, "lugar")}, alis nang ${a}, balik nang ${b}`,
     facts: ({ n, m }) => `${s_(n, "sakay sa elevator")}, ${distFil(m)} sa kalye`,
-    try_day: ({ d }) => `Paano kung may saradong elevator? Tingnan ang ${d}`, back_day: ({ d }) => `Bumalik sa ${d}`, day_before: "Tingnan ang araw bago nito",
+    try_day: ({ d }) => `Paano kung may saradong elevator? Tingnan ang ${d}`, back_day: ({ d }) => `Bumalik sa ${d}`, day_before: "Tingnan ang araw bago nito", sw: { ok: "Walang sarado sa daan", shut: "Sarado ang elevator" },
     sample: "Halimbawa namin ito. Puwedeng baguhin ang bawat bahagi nito.",
 
     // ── the setup window ──
     who: "Para sa mga gumagamit ng wheelchair at mga magulang na may stroller. Sagutin ang 3 maikling tanong at makakuha ng plano para sa isang araw na elevator lang ang gamit sa subway.",
     ask: {
-      plan: "Planuhin ang araw ko", example: "Magpakita ng halimbawa", wait: "Sandali lang", up: "Susunod na lugar", down: "Naunang lugar", cant: ({ d }) => `Hindi mapipili para sa ${d}`, steps: { day: "Araw ninyo", see: "Gusto ninyong makita", stay: "Tinutuluyan ninyo" },
+      plan: "Planuhin ang araw ko", example: "Tingnan kung paano nagbabago ang araw", wait: "Sandali lang", up: "Susunod na lugar", down: "Naunang lugar", cant: ({ d }) => `Hindi mapipili para sa ${d}`, steps: { day: "Araw ninyo", see: "Gusto ninyong makita", stay: "Tinutuluyan ninyo" },
       n: ({ n, of }) => `Tanong ${n} sa ${of}`, back: "Bumalik", next: "Susunod", show: "Ipakita ang araw ko", close: "Isara ang window na ito",
-      day_h: "Anong araw kayo pupunta?", day_tip: ({ a, b }) => `Puwedeng planuhin ang kahit anong araw mula ${a} hanggang ${b}.`, cal: { prev: "Naunang buwan", next: "Susunod na buwan", month: "Buwan" },
+      day_h: "Anong araw kayo pupunta?", day_tip: ({ a, b }) => `Puwedeng planuhin ang kahit anong araw mula ${a} hanggang ${b}.`, cal: { key: "Mga araw na may nakaplanong pagsasara ng elevator", prev: "Naunang buwan", next: "Susunod na buwan", month: "Buwan" },
       unknown: ({ mo }) => `Hindi pa sinasabi ng kompanya ng subway kung aling mga elevator ang isasara nito sa ${mo}. Puwede na kayong magplano ngayon, pero tingnan ulit kapag malapit na ang biyahe.`,
       see_h: "Ano ang gusto ninyong makita?", see_tip: "Mag-tap ng 1 hanggang 5 lugar. Kami ang mag-aayos sa pinakamagandang pagkakasunod-sunod.", pick_me: "Piliin para sa akin", picked: ({ p }) => `Pinili para sa inyo: ${p}. I-tap ang Susunod, o palitan ito.`, pick_none: "Walang handang plano na bukas ang lahat ng lugar sa petsang iyon. Kayo na ang mag-tap ng mga lugar.",
       count0: "Wala pang napipili. Pumili ng 1 hanggang 5.", count: ({ n, places }) => `${n} ang napili, hanggang 5 lang: ${list(places)}`, full: "5 na iyan, ang pinakamarami para sa isang araw. Mag-alis muna ng isa.",
@@ -301,7 +301,7 @@ export const X = {
   depth: { closed: "Walang elevator", lunch: "Tanghalian", start_at: "Simula", back: "Balik", lift: "Elevator", ride: (m) => `Tren, ${m} min`, till: (a, b) => `${a} hanggang ${b}`, start: ({ t, s }) => `${t}, bago kayo umalis mula sa ${s}`, eat: ({ t, p }) => `${t}, tanghalian malapit sa ${p}`, past: ({ s }) => `, lampas sa ${s}, kung saan sarado ang mga elevator`,
     stop: ({ i, a, b, p }) => `${i}. ${p}, ${a} hanggang ${b}`, shut: ({ s, a, b }) => `Istasyon ng ${s}, sarado ang mga elevator ${a} hanggang ${b}. Lalampas dito ang tren ninyo.`, group: "Ang araw ninyo, sa ibabaw at sa ilalim ng lupa" },
   // the picture on the welcome window, very short labels; "a" and "b" are places
-  hero: { street: "Kalye", platform: "Platform", shut: "Sarado", open: "Gumagana", day: "Araw ninyo", good: "Kaya ang bagong plano", a: "Tokyo Tower", b: "Hardin ng Gyoen", alt: "Drowing: napuputol sa saradong elevator ang daan mula sa kalye papunta sa platform, kaya nagbabago ang pagkakasunod-sunod ng araw: hardin ng Shinjuku Gyoen muna, saka Tokyo Tower. Gumagana na ang elevator pagdating ninyo roon, at makakarating kayo sa tren.",
+  hero: { net: "nakaplanong pagsasara ng elevator", street: "Kalye", platform: "Platform", shut: "Sarado", open: "Gumagana", day: "Araw ninyo", good: "Kaya ang bagong plano", a: "Tokyo Tower", b: "Hardin ng Gyoen", alt: "Drowing: napuputol sa saradong elevator ang daan mula sa kalye papunta sa platform, kaya nagbabago ang pagkakasunod-sunod ng araw: hardin ng Shinjuku Gyoen muna, saka Tokyo Tower. Gumagana na ang elevator pagdating ninyo roon, at makakarating kayo sa tren.",
     places: ["Kapag nagsasara ang isang elevator", "Tokyo City View, tanawan", "Hamarikyu Gardens (hardin)", "Templo ng Zojoji", "Shinobazu Pond sa Ueno Park"] },
   // live trains. dest: where the train goes (or undefined) · a, b: stations; b is null when the train stands at a · m: minutes late, 0 on time, null unknown · n trains, late how many are late, worst minutes, dumb how many give no delay, t time of the reading
   live: {

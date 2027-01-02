@@ -35,7 +35,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"header\": {\n    \"gtfs_realtime_version\": \"2.0\",\n    \"incrementality\": \"FULL_DATASET\",\n    \"timestamp\": \"1798559941\"\n  },\n  \"entity\": [\n    {\n      \"id\": \"A-01-f381eb1e-2027-01-08\",\n      \"alert\": {\n        \"active_period\": [\n          {\n            \"start\": \"1799370000\",\n            \"end\": \"1799391600\"\n          }\n        ],\n        \"informed_entity\": [\n          {\n            \"agency_id\": \"toei\",\n            \"route_id\": \"1\",\n            \"stop_id\": \"101\"\n          }\n        ],\n        \"cause\": \"MAINTENANCE\",\n        \"effect\": \"ACCESSIBILITY_ISSUE\",\n        \"url\": {\n          \"translation\": [\n            {\n              \"text\": \"https://www.kotsu.metro.tokyo.jp/subway/kanren/inspection.html\",\n              \"language\": \"en\"\n            },\n            {\n              \"text\": \"https://www.kotsu.metro.tokyo.jp/subway/kanren/inspection.html\",\n              \"language\": \"ja\"\n            }\n          ]\n        },\n        \"header_text\": {\n          \"translation\": [\n            {\n              \"text\": \"西馬込駅：エレベーター停止 10:00～16:00\",\n              \"language\": \"ja\"\n            }\n          ]\n        },\n        \"description_text\": {\n          \"translation\": [\n            {\n              \"text\": \"2番線ホーム～連絡通路（B3F-B4F）のエレベーターは、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。\",\n              \"language\": \"ja\"\n            }\n          ]\n        }\n      }\n    }\n  ]\n}"
+          "body": "{\n  \"header\": {\n    \"gtfs_realtime_version\": \"2.0\",\n    \"incrementality\": \"FULL_DATASET\",\n    \"timestamp\": \"1798853867\",\n    \"feed_version\": \"20261208\"\n  },\n  \"entity\": [\n    {\n      \"id\": \"A-01-f381eb1e-2027-01-08\",\n      \"alert\": {\n        \"active_period\": [\n          {\n            \"start\": \"1799370000\",\n            \"end\": \"1799391600\"\n          }\n        ],\n        \"communication_period\": [\n          {\n            \"start\": \"1798853867\",\n            \"end\": \"1799391600\"\n          }\n        ],\n        \"impact_period\": [\n          {\n            \"start\": \"1799370000\",\n            \"end\": \"1799391600\"\n          }\n        ],\n        \"informed_entity\": [\n          {\n            \"stop_id\": \"101\"\n          }\n        ],\n        \"cause\": \"MAINTENANCE\",\n        \"effect\": \"ACCESSIBILITY_ISSUE\",\n        \"url\": {\n          \"translation\": [\n            {\n              \"text\": \"https://tokyostepfree.com/station/nishi-magome/\",\n              \"language\": \"en\"\n            },\n            {\n              \"text\": \"https://tokyostepfree.com/ja/station/nishi-magome/\",\n              \"language\": \"ja\"\n            }\n          ]\n        },\n        \"header_text\": {\n          \"translation\": [\n            {\n              \"text\": \"西馬込駅：エレベーター（2番線ホーム～連絡通路）停止 10:00～16:00\",\n              \"language\": \"ja\"\n            }\n          ]\n        },\n        \"description_text\": {\n          \"translation\": [\n            {\n              \"text\": \"2番線ホーム～連絡通路（B3F-B4F）のエレベーターは、点検・工事のため、2027年1月8日 10:00～16:00に運転を停止します。\",\n              \"language\": \"ja\"\n            }\n          ]\n        }\n      }\n    }\n  ]\n}"
         }
       ]
     },
@@ -47,6 +47,34 @@
         "url": "{{base}}/feed/lift-alerts.pb"
       },
       "response": []
+    },
+    {
+      "name": "Which elevator each alert is about, and which entrances are left / 停止するエレベーターと残る出入口",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/feed/elevators.json"
+      },
+      "response": [
+        {
+          "name": "日本語の応答例",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base}}/feed/elevators.json"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"gtfs\": {\n    \"url\": \"https://api-public.odpt.org/api/v4/files/Toei/data/Toei-Train-GTFS-Pathway.zip\",\n    \"feed_version\": \"20261208\",\n    \"sha256\": \"9ef08568d398588f61133cbad4c9da44bb04c4c3123c5a7c51cfad5cf84bffb5\"\n  },\n  \"closures\": [\n    {\n      \"alert_id\": \"E-01_03-2027-01-07\",\n      \"elevator_id\": \"E-01_03\",\n      \"stop_id\": \"402\",\n      \"floors\": \"B1F-B1F\",\n      \"start\": \"2027-01-07T10:00:00+09:00\",\n      \"end\": \"2027-01-07T16:00:00+09:00\",\n      \"on_step_free_route\": false,\n      \"match\": \"exact\",\n      \"pathway_ids\": [\n        \"402L0037\",\n        \"402L0047\",\n        \"402L0048\"\n      ],\n      \"step_free_entrances\": {\n        \"before\": [\n          \"402N0017\",\n          \"402N0020\"\n        ],\n        \"during\": [\n          \"402N0020\"\n        ]\n      },\n      \"source\": \"pdf\"\n    }\n  ]\n}"
+        }
+      ]
     },
     {
       "name": "Which elevator in Toei's list is which in the station path file / 対応表",

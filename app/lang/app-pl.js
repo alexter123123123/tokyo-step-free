@@ -43,15 +43,15 @@ export const T = {
     day_h: ({ d }) => `Twój dzień: ${d}`,
     sum: ({ n, a, b }) => `${s_(n, ...PLACE)}, wyjazd o ${a}, powrót o ${b}`,
     facts: ({ n, m }) => `${s_(n, "przejazd", "przejazdy", "przejazdów")} windą, ${dist(m)} ulicą`,
-    try_day: ({ d }) => `A jeśli winda jest nieczynna? Zobacz: ${d}`, back_day: ({ d }) => `Wróć do: ${d}`, day_before: "Zobacz dzień wcześniej",
+    try_day: ({ d }) => `A jeśli winda jest nieczynna? Zobacz: ${d}`, back_day: ({ d }) => `Wróć do: ${d}`, day_before: "Zobacz dzień wcześniej", sw: { ok: "Brak wyłączeń na trasie", shut: "Winda nieczynna" },
     sample: "To nasz przykład. Wszystko możesz w nim zmienić.",
 
     // ── the setup window ──
     who: "Dla osób na wózkach inwalidzkich i rodziców z wózkami dziecięcymi. Odpowiedz na 3 krótkie pytania, a dostaniesz plan dnia, który w metrze prowadzi tylko windami.",
     ask: {
-      plan: "Zaplanuj mój dzień", example: "Pokaż przykład", wait: "Chwileczkę", up: "Następne miejsce", down: "Poprzednie miejsce", cant: ({ d }) => `Nie można wybrać na ${dAcc(d)}`, steps: { day: "Twój dzień", see: "Co chcesz zobaczyć", stay: "Gdzie nocujesz" },
+      plan: "Zaplanuj mój dzień", example: "Zobacz, jak wyłączenie windy zmienia dzień", wait: "Chwileczkę", up: "Następne miejsce", down: "Poprzednie miejsce", cant: ({ d }) => `Nie można wybrać na ${dAcc(d)}`, steps: { day: "Twój dzień", see: "Co chcesz zobaczyć", stay: "Gdzie nocujesz" },
       n: ({ n, of }) => `Pytanie ${n} z ${of}`, back: "Wstecz", next: "Dalej", show: "Pokaż mój dzień", close: "Zamknij to okno",
-      day_h: "Którego dnia jedziesz?", day_tip: ({ a, b }) => `Możesz zaplanować dowolny dzień od ${a} do ${b}.`, cal: { prev: "Wcześniejszy miesiąc", next: "Późniejszy miesiąc", month: "Miesiąc" },
+      day_h: "Którego dnia jedziesz?", day_tip: ({ a, b }) => `Możesz zaplanować dowolny dzień od ${a} do ${b}.`, cal: { key: "Dni z planowanymi wyłączeniami wind", prev: "Wcześniejszy miesiąc", next: "Późniejszy miesiąc", month: "Miesiąc" },
       unknown: ({ mo }) => `Przewoźnik jeszcze nie podaje, które windy metra będą nieczynne ${moIn(mo)}. Możesz planować już teraz, ale sprawdź ponownie tuż przed wycieczką.`,
       see_h: "Co chcesz zobaczyć?", see_tip: "Wybierz od 1 do 5 miejsc. Ułożymy je w najlepszej kolejności.", pick_me: "Wybierz za mnie", picked: ({ p }) => `Wybraliśmy dla ciebie: ${p}. Dotknij „Dalej” albo zmień wybór.`, pick_none: "Żaden gotowy plan nie pasuje do tej daty, bo nie wszystko jest wtedy otwarte. Wybierz miejsca samodzielnie.",
       count0: "Nic jeszcze nie wybrano. Wybierz od 1 do 5 miejsc.", count: ({ n, places }) => `Wybrano ${n}, najwyżej 5: ${list(places)}`, full: "To już 5 miejsc, więcej nie zmieści się w jednym dniu. Najpierw odznacz któreś.",
@@ -315,7 +315,7 @@ export const X = {
   depth: { closed: "Winda nieczynna", lunch: "Obiad", start_at: "Wyjazd", back: "Powrót", lift: "Winda", ride: (m) => `Pociąg, ${m} min`, till: (a, b) => `${a}-${b}`, start: ({ t, s }) => `${t}, przed wyjazdem ze stacji ${s}`, eat: ({ t, p }) => `${t}, obiad w pobliżu: ${p}`, past: ({ s }) => `, mijasz stację ${s}, gdzie windy są nieczynne`,
     stop: ({ i, a, b, p }) => `${i}. ${p}, od ${a} do ${b}`, shut: ({ s, a, b }) => `Stacja ${s}, windy nieczynne od ${a} do ${b}. Twój pociąg ją mija.`, group: "Twój dzień nad ziemią i pod ziemią" },
   // the picture on the welcome window, very short labels; "a" and "b" are places
-  hero: { street: "Ulica", platform: "Peron", shut: "Nieczynna", open: "Czynna", day: "Twój dzień", good: "Nowy plan działa", a: "Tokyo Tower", b: "Ogród Shinjuku Gyoen", alt: "Rysunek: droga z ulicy na peron urywa się przy nieczynnej windzie, więc zmienia się kolejność dnia: najpierw ogród Shinjuku Gyoen, potem Tokyo Tower. Teraz winda jest czynna, gdy się tam zjawiasz, i docierasz do pociągu.",
+  hero: { net: "Planowane wyłączenia wind", street: "Ulica", platform: "Peron", shut: "Nieczynna", open: "Czynna", day: "Twój dzień", good: "Nowy plan działa", a: "Tokyo Tower", b: "Ogród Shinjuku Gyoen", alt: "Rysunek: droga z ulicy na peron urywa się przy nieczynnej windzie, więc zmienia się kolejność dnia: najpierw ogród Shinjuku Gyoen, potem Tokyo Tower. Teraz winda jest czynna, gdy się tam zjawiasz, i docierasz do pociągu.",
     places: ["Gdy winda jest nieczynna", "Taras Tokyo City View", "Ogrody Hamarikyu", "Świątynia Zojoji", "Staw Shinobazu w parku Ueno"] },
   // live trains. dest: where the train goes (or undefined) · a, b: stations; b is null when the train stands at a · m: minutes late, 0 on time, null unknown · n trains, late how many are late, worst minutes, dumb how many give no delay, t time of the reading
   live: {

@@ -1,0 +1,50 @@
+{
+ "why_2": "Pada tahun 2026 kami naik metro untuk menonton pertunjukan, dan stasiunnya tidak punya lift. Kami terpaksa menggendongnya naik eskalator. Ia tidak ingin digendong. Baginya, hari itu rusak.",
+ "test": "Belum ada pengguna kursi roda yang menguji situs ini untuk kami. Seorang penyandang disabilitas di Jepang mencobanya dan mengatakan bahwa jendela yang paling berguna terlalu kecil, jadi kami membuatnya jauh lebih besar. Jika Anda memakai kursi roda, beri tahu kami apa yang kurang.",
+ "count": "Pada {days} hari di bulan Januari saat salah satu dari {stations} stasiun kami punya lift yang ditutup, sekitar 1 dari {of} kemungkinan perjalanan sehari akan terhalang lift itu.",
+ "day_h": "Hari demi hari",
+ "day_cols": [
+  "Hari",
+  "Perjalanan yang akan terhalang lift yang ditutup",
+  "Perjalanan yang tetap mencapai kedua tempat"
+ ],
+ "day_worst": "Tidak semua hari bisa diselamatkan. Pada {d}, {kept} dari {hit} perjalanan tetap mencapai kedua tempat pada hari itu. Untuk yang lain, perencana ini menawarkan hari lain atau tempat lain.",
+ "need_h": "Mengapa orang membutuhkan ini",
+ "need_route": "Pada {mo}, Toei merencanakan {n} penutupan lift di siang hari. {route} di antaranya ada di rute resmi tanpa tangga di stasiun.",
+ "need_toei": "Selama pekerjaan lift yang lama di sebuah stasiun Jalur Oedo pada tahun 2026, Toei meminta penumpang memakai stasiun terdekat lainnya jika memungkinkan. Beberapa kursi roda elektrik melebihi batas kendaraan pemanjat tangga sehingga tidak bisa memakainya.",
+ "need_toei_src": "Pengumuman Toei, Desember 2025 (PDF, dalam bahasa Jepang)",
+ "need_mlit": "Pedoman nasional Jepang untuk stasiun menyebutkan bahwa jalan lain perlu dipikirkan sejak awal, dan bahwa orang perlu tahu tentang pemeriksaan sebelum dilakukan.",
+ "need_mlit_src": "Kementerian Pertanahan, Infrastruktur, Transportasi, dan Pariwisata, September 2025, halaman 20 (PDF, dalam bahasa Jepang)",
+ "need_parents": "Dalam survei nasional terhadap orang tua, 56,7% mengatakan bahwa lift stasiun kadang tidak bisa dipakai saat mereka mau. Ini mencakup semua alasan, misalnya antrean panjang.",
+ "need_parents_src": "Survei kementerian, November 2025 (PDF, dalam bahasa Jepang)",
+ "rail_h": "Sebelum Anda memilih hari penutupan",
+ "rail": "Penutupan yang sama bisa menggagalkan banyak perjalanan pada satu hari dan sedikit pada hari lain. Kami menempatkan penutupan {mo} di setiap stasiun pada setiap hari kerja dari {a} sampai {b}, lalu menghitung perjalanan sehari yang tidak lagi mencapai kedua tempat.",
+ "rail_cols": [
+  "Stasiun",
+  "Hari pilihan Toei",
+  "Perjalanan yang gagal pada hari itu",
+  "Paling sedikit gagal",
+  "Paling banyak gagal"
+ ],
+ "rail_better": "{s}: pada {d1}, penutupan ini menggagalkan {n1} perjalanan. Pada {d2}, jumlahnya akan menjadi {n2}, karena kebun binatang dan museum sains di dekatnya tutup setiap Senin.",
+ "rail_good": "{s}: {d1} adalah pilihan yang baik. Penutupan ini menggagalkan {n1} perjalanan. Pada {d2}, jumlahnya akan menjadi {n2}, karena {p} buka pada hari itu.",
+ "rail_zero": "Nol berarti ada rute lift lain di dekatnya, sehingga semua perjalanan yang kami hitung tetap bisa dilakukan.",
+ "rail_how": "Kami menghitung perjalanan ke dua dari {places} tempat kami, dari masing-masing {stations} stasiun kami, mulai pukul {start}, dengan penutupan di satu stasiun saja setiap kali. Ini kemungkinan perjalanan, bukan penumpang sebenarnya. Perusahaan kereta juga harus memikirkan petugas dan pekerjaannya sendiri.",
+ "el_h": "Lift yang mana, dan pintu masuk mana yang tersisa",
+ "el": "Alert GTFS-Realtime bisa menyebut stasiun, tetapi tidak bisa menyebut lift. Jadi kami menerbitkan file kedua dengan ID alert yang sama. Untuk setiap penutupan, file ini memuat:",
+ "el_l": [
+  "nomor lift dari Toei, jika ada di daftar",
+  "apakah lift itu ada di rute resmi tanpa tangga di stasiun: ya, tidak, atau tidak diketahui",
+  "ID pathway lift itu di GTFS-Pathways Toei, dan seberapa pasti kecocokannya",
+  "pintu masuk yang punya jalan tanpa tangga sebelum dan selama penutupan"
+ ],
+ "el_cover": "{n} dari {of} penutupan punya ID pathway, karena Toei hanya menerbitkan rute di dalam stasiun untuk 12 stasiun. Untuk yang lain, hal itu disebutkan di file.",
+ "el_ver": "ID ini untuk versi {v} dari GTFS dengan Pathways milik Toei. Toei menyediakan file itu selama masa kontes, jadi ID pathway mungkin tidak bertahan. ID stasiun juga bisa dipakai dengan GTFS biasa dari Toei.",
+ "el_btn": "File lift (JSON)",
+ "feed_static": "Feed ini berupa file, bukan layanan real-time. Kami membuatnya ulang saat ada tanggal baru. Feed ini memakai kolom waktu yang ditambahkan ke GTFS-Realtime pada Juni 2026, dan tetap memuat kolom lama untuk aplikasi yang belum mengenalnya.",
+ "ai_ja": "Beberapa kalimat bahasa Jepang lebih baru daripada pemeriksaan itu, yang dilakukan pada 1 Januari 2027.",
+ "city_h": "Dicoba dengan kota lain",
+ "city": "Subway kota Yokohama menerbitkan hari pemeriksaan liftnya sebagai kalender PDF. Dengan metode yang sama, kami membaca Januari 2027: {n} jadwal pemeriksaan di {s} stasiun. Kalender itu tidak menyebutkan lift yang mana, atau apakah masih ada jalan lain tanpa tangga. Jadi, tanggal-tanggal ini tidak ada di rencana kami maupun di feed kami. Satu kolom tambahan akan membuatnya mungkin.",
+ "city_src": "Kalender pemeriksaan Yokohama (dalam bahasa Jepang)",
+ "who_n": "Pada {mo}, ada {n} penutupan lift di siang hari yang direncanakan di subway Toei."
+}

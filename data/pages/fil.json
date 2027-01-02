@@ -1,0 +1,50 @@
+{
+ "why_2": "Noong 2026, sumakay kami ng metro para manood ng palabas, at walang elevator ang istasyon. Kinailangan namin siyang buhatin paakyat sa escalator. Ayaw niyang buhatin siya. Para sa kaniya, nasira ang araw na iyon.",
+ "test": "Wala pang gumagamit ng wheelchair na sumubok sa site na ito para sa amin. Sinubukan ito ng isang taong may kapansanan sa Japan at sinabi sa amin na masyadong maliit ang pinakakapaki-pakinabang na window, kaya pinalaki namin ito nang husto. Kung gumagamit kayo ng wheelchair, pakisabi po sa amin kung ano ang mali.",
+ "count": "Sa {days} araw sa Enero na may saradong elevator ang isa sa {stations} istasyon namin, mga 1 sa bawat {of} posibleng biyaheng pang-isang araw ang makakatagpo nito.",
+ "day_h": "Araw-araw na bilang",
+ "day_cols": [
+  "Araw",
+  "Mga biyaheng makakatagpo ng saradong elevator",
+  "Mga biyaheng nakakarating pa rin sa dalawang lugar"
+ ],
+ "day_worst": "Hindi lahat ng araw ay maisasalba. Sa {d}, {kept} sa {hit} biyahe ang nakakarating pa rin sa dalawang lugar sa araw ding iyon. Para sa iba, nag-aalok ang planner ng ibang araw o ibang lugar.",
+ "need_h": "Bakit ito kailangan ng mga tao",
+ "need_route": "Sa {mo}, may plano ang Toei na {n} pagsasara ng elevator sa araw (hindi sa gabi). {route} sa mga ito ang nasa opisyal na rutang walang hagdan ng istasyon.",
+ "need_toei": "Noong may mahabang trabaho sa elevator sa isang istasyon ng Linyang Oedo noong 2026, hiniling ng Toei sa mga pasahero na gumamit ng kalapit na istasyon kung posible. Lampas sa limitasyon ng sasakyang umaakyat sa hagdan ang ilang de-motor na wheelchair, kaya hindi nila ito nagamit.",
+ "need_toei_src": "Paunawa ng Toei, Disyembre 2025 (PDF, sa Japanese)",
+ "need_mlit": "Sinasabi ng pambansang gabay ng Japan para sa mga istasyon na dapat pag-isipan nang maaga ang ibang daan, at na kailangang malaman ng mga tao ang tungkol sa mga inspeksiyon bago ang mga ito.",
+ "need_mlit_src": "Ministry of Land, Infrastructure, Transport and Tourism, Setyembre 2025, pahina 20 (PDF, sa Japanese)",
+ "need_parents": "Sa isang pambansang survey ng mga magulang, 56.7% ang nagsabing minsan ay hindi magamit ang elevator ng istasyon kung kailan nila gusto. Kasama rito ang lahat ng dahilan, gaya ng mahabang pila.",
+ "need_parents_src": "Survey ng ministry, Nobyembre 2025 (PDF, sa Japanese)",
+ "rail_h": "Bago kayo pumili ng araw ng pagsasara",
+ "rail": "Ang parehong pagsasara ay puwedeng makasira ng maraming biyahe sa isang araw at kaunti lang sa iba. Inilagay namin ang pagsasara ng bawat istasyon sa {mo} sa bawat araw mula Lunes hanggang Biyernes, mula {a} hanggang {b}, at binilang ang mga biyaheng pang-isang araw na hindi na makakarating sa dalawang lugar.",
+ "rail_cols": [
+  "Istasyon",
+  "Araw na pinili ng Toei",
+  "Mga biyaheng nawala sa araw na iyon",
+  "Pinakakaunting nawala",
+  "Pinakamaraming nawala"
+ ],
+ "rail_better": "{s}: sa {d1}, {n1} biyahe ang nasisira ng pagsasara. Sa {d2}, {n2} ang masisira, dahil sarado tuwing Lunes ang zoo at ang museo ng agham na malapit dito.",
+ "rail_good": "{s}: magandang piliin ang {d1}. {n1} biyahe ang nasisira. Sa {d2}, {n2} ang masisira, dahil bukas ang {p} sa araw na iyon.",
+ "rail_zero": "Ang ibig sabihin ng zero ay may ibang daang may elevator sa malapit, kaya tuloy ang lahat ng biyaheng binilang namin.",
+ "rail_how": "Binilang namin ang mga biyahe papunta sa dalawa sa {places} lugar namin, mula sa bawat isa sa {stations} istasyon namin, simula nang {start}, na isang istasyon lang ang may pagsasara sa bawat bilang. Mga posibleng biyahe ito, hindi mga totoong pasahero. Kailangan ding isipin ng kompanya ng tren ang sarili nitong staff at trabaho.",
+ "el_h": "Aling elevator, at aling pasukan ang natitira",
+ "el": "Kayang tukuyin ng isang alert ng GTFS-Realtime ang istasyon, pero hindi ang elevator. Kaya naglalabas kami ng pangalawang file na may parehong mga ID ng alert. Para sa bawat pagsasara, ibinibigay nito ang:",
+ "el_l": [
+  "numero ng Toei para sa elevator, kung mayroon nito sa listahan",
+  "kung nasa opisyal na rutang walang hagdan ng istasyon ang elevator: oo, hindi o hindi alam",
+  "mga pathway ID ng elevator sa GTFS-Pathways ng Toei, at kung gaano katiyak ang pagtutugma",
+  "mga pasukang may daang walang hagdan bago ang pagsasara at habang sarado"
+ ],
+ "el_cover": "{n} sa {of} pagsasara ang may mga pathway ID, dahil para sa 12 istasyon lang inilalabas ng Toei ang mga daan sa istasyon. Para sa iba, nakasaad iyon sa file.",
+ "el_ver": "Para sa bersiyong {v} ng GTFS na may Pathways ng Toei ang mga ID. Iniaalok ng Toei ang file na iyon para sa panahon ng paligsahan, kaya baka hindi magtagal ang mga pathway ID. Gumagana rin ang mga ID ng istasyon sa karaniwang GTFS ng Toei.",
+ "el_btn": "File ng mga elevator (JSON)",
+ "feed_static": "File ang feed, hindi live na serbisyo. Binubuo namin ito ulit kapag may lumabas na mga bagong petsa. Ginagamit nito ang mga field ng oras na idinagdag sa GTFS-Realtime noong Hunyo 2026, at pinananatili ang mas luma para sa mga program na hindi pa nakakakilala sa mga ito.",
+ "ai_ja": "May ilang pangungusap sa Japanese na mas bago kaysa sa pagsusuring iyon, na ginawa noong Enero 1, 2027.",
+ "city_h": "Sinubukan sa ibang lungsod",
+ "city": "Inilalabas ng subway ng lungsod ng Yokohama ang mga araw ng inspeksyon ng mga elevator nito bilang kalendaryong PDF. Sa parehong paraan, binasa namin ang Enero 2027: {n} nakaplanong oras ng inspeksyon sa {s} istasyon. Hindi sinasabi ng kalendaryo kung aling elevator iyon, o kung may natitira pang ibang daan na walang baitang. Kaya wala ang mga petsang ito sa mga plano namin o sa feed namin. Magiging posible iyon kung may isa pang column.",
+ "city_src": "Kalendaryo ng inspeksyon ng Yokohama (sa Japanese)",
+ "who_n": "Sa {mo}, {n} pagsasara ng elevator sa araw (hindi sa gabi) ang nakaplano sa Toei subway."
+}

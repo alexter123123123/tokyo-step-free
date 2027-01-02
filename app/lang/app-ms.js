@@ -27,15 +27,15 @@ export const T = {
     day_h: ({ d }) => `Rancangan anda, ${d}`,
     sum: ({ n, a, b }) => `${n} tempat, bertolak ${a}, kembali ${b}`,
     facts: ({ n, m }) => `${n} kali naik lif, ${dist(m)} di jalan`,
-    try_day: ({ d }) => `Bagaimana jika ada lif ditutup? Lihat ${d}`, back_day: ({ d }) => `Kembali ke ${d}`, day_before: "Lihat hari sebelumnya",
+    try_day: ({ d }) => `Bagaimana jika ada lif ditutup? Lihat ${d}`, back_day: ({ d }) => `Kembali ke ${d}`, day_before: "Lihat hari sebelumnya", sw: { ok: "Tiada penutupan di laluan", shut: "Lif ditutup" },
     sample: "Ini contoh kami. Semua bahagiannya boleh diubah.",
 
     // ── the setup window ──
     who: "Untuk pengguna kerusi roda serta ibu bapa dengan kereta sorong bayi. Jawab 3 soalan ringkas dan dapatkan rancangan sehari yang hanya menggunakan lif di stesen bawah tanah.",
     ask: {
-      plan: "Rancang hari saya", example: "Tunjukkan contoh", wait: "Sebentar", up: "Tempat seterusnya", down: "Tempat sebelumnya", cant: ({ d }) => `Tidak boleh dipilih untuk ${d}`, steps: { day: "Hari anda", see: "Tempat yang mahu dilihat", stay: "Tempat penginapan" },
+      plan: "Rancang hari saya", example: "Lihat penutupan mengubah rancangan", wait: "Sebentar", up: "Tempat seterusnya", down: "Tempat sebelumnya", cant: ({ d }) => `Tidak boleh dipilih untuk ${d}`, steps: { day: "Hari anda", see: "Tempat yang mahu dilihat", stay: "Tempat penginapan" },
       n: ({ n, of }) => `Soalan ${n} daripada ${of}`, back: "Kembali", next: "Seterusnya", show: "Tunjukkan rancangan", close: "Tutup tetingkap ini",
-      day_h: "Hari apa anda akan pergi?", day_tip: ({ a, b }) => `Anda boleh merancang untuk mana-mana hari dari ${a} hingga ${b}.`, cal: { prev: "Bulan sebelumnya", next: "Bulan berikutnya", month: "Bulan" },
+      day_h: "Hari apa anda akan pergi?", day_tip: ({ a, b }) => `Anda boleh merancang untuk mana-mana hari dari ${a} hingga ${b}.`, cal: { key: "Hari dengan penutupan lif yang dirancang", prev: "Bulan sebelumnya", next: "Bulan berikutnya", month: "Bulan" },
       unknown: ({ mo }) => `Syarikat kereta api bawah tanah belum menyatakan lif mana yang akan ditutup pada ${mo}. Anda boleh merancang sekarang, tetapi semak semula apabila perjalanan sudah dekat.`,
       see_h: "Apa yang anda mahu lihat?", see_tip: "Ketik 1 hingga 5 tempat. Kami susun mengikut turutan terbaik.", pick_me: "Pilihkan untuk saya", picked: ({ p }) => `Dipilih untuk anda: ${p}. Ketik Seterusnya, atau ubah pilihan.`, pick_none: "Tiada rancangan sedia ada yang sesuai pada tarikh itu. Sila ketik sendiri tempat yang anda mahu.",
       count0: "Belum ada pilihan. Pilih 1 hingga 5.", count: ({ n, places }) => `${n} dipilih, paling banyak 5: ${list(places)}`, full: "Sudah 5, had untuk satu hari. Buang satu pilihan dahulu.",
@@ -302,7 +302,7 @@ export const X = {
   depth: { closed: "Tiada lif", lunch: "Rehat makan", start_at: "Mula", back: "Kembali", lift: "Lif", ride: (m) => `Tren, ${m} min`, till: (a, b) => `${a} hingga ${b}`, start: ({ t, s }) => `${t}, sebelum anda bertolak dari ${s}`, eat: ({ t, p }) => `${t}, makan tengah hari dekat ${p}`, past: ({ s }) => `, melepasi ${s}, tempat lifnya ditutup`,
     stop: ({ i, a, b, p }) => `${i}. ${p}, ${a} hingga ${b}`, shut: ({ s, a, b }) => `Stesen ${s}, lif ditutup ${a} hingga ${b}. Tren anda melepasi stesen ini.`, group: "Rancangan anda, di atas dan di bawah tanah" },
   // the picture on the welcome window, very short labels
-  hero: { street: "Jalan", platform: "Platform", shut: "Ditutup", open: "Dibuka", day: "Rancangan anda", good: "Rancangan baharu berjaya", a: "Tokyo Tower", b: "Taman Shinjuku Gyoen", alt: "Lukisan: laluan dari jalan ke platform terputus di lif yang ditutup, jadi turutan hari itu berubah: Taman Shinjuku Gyoen dahulu, kemudian Tokyo Tower. Kini lif sudah dibuka semasa anda tiba, dan anda sampai ke tren.",
+  hero: { net: "penutupan lif dirancang", street: "Jalan", platform: "Platform", shut: "Ditutup", open: "Dibuka", day: "Rancangan anda", good: "Rancangan baharu berjaya", a: "Tokyo Tower", b: "Taman Shinjuku Gyoen", alt: "Lukisan: laluan dari jalan ke platform terputus di lif yang ditutup, jadi turutan hari itu berubah: Taman Shinjuku Gyoen dahulu, kemudian Tokyo Tower. Kini lif sudah dibuka semasa anda tiba, dan anda sampai ke tren.",
     places: ["Apabila lif ditutup", "Dek Tokyo City View", "Taman Hamarikyu", "Kuil Zojoji", "Kolam Shinobazu di Taman Ueno"] },
   // live trains
   live: {

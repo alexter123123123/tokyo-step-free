@@ -27,15 +27,15 @@ export const T = {
     day_h: ({ d }) => `Gününüz, ${d}`,
     sum: ({ n, a, b }) => `${n} yer, çıkış ${a}, dönüş ${b}`,
     facts: ({ n, m }) => `${n} asansör yolculuğu, sokakta ${distTr(m)}`,
-    try_day: ({ d }) => `Ya bir asansör kapalıysa? Görün: ${d}`, back_day: ({ d }) => `Geri dön: ${d}`, day_before: "Bir önceki günü gör",
+    try_day: ({ d }) => `Ya bir asansör kapalıysa? Görün: ${d}`, back_day: ({ d }) => `Geri dön: ${d}`, day_before: "Bir önceki günü gör", sw: { ok: "Yol üzerinde kapatma yok", shut: "Asansör kapalı" },
     sample: "Bu bizim örneğimiz. Her bölümünü değiştirebilirsiniz.",
 
     // ── the setup window ──
     who: "Tekerlekli sandalye kullananlar ve bebek arabalı ebeveynler için. 3 kısa soruyu yanıtlayın, metroda yalnızca asansör kullanılan bir gün planı alın.",
     ask: {
-      plan: "Günümü planla", example: "Bana bir örnek göster", wait: "Bir saniye", up: "Sonraki yer", down: "Önceki yer", cant: ({ d }) => `${d} için seçilemez`, steps: { day: "Gününüz", see: "Görmek istedikleriniz", stay: "Kaldığınız yer" },
+      plan: "Günümü planla", example: "Kapatmanın günü nasıl değiştirdiğini gör", wait: "Bir saniye", up: "Sonraki yer", down: "Önceki yer", cant: ({ d }) => `${d} için seçilemez`, steps: { day: "Gününüz", see: "Görmek istedikleriniz", stay: "Kaldığınız yer" },
       n: ({ n, of }) => `Soru ${n}/${of}`, back: "Geri", next: "İleri", show: "Günümü göster", close: "Bu pencereyi kapat",
-      day_h: "Hangi gün gidiyorsunuz?", day_tip: ({ a, b }) => `Şu tarihler arasındaki her günü planlayabilirsiniz: ${a} ile ${b}.`, cal: { prev: "Önceki ay", next: "Sonraki ay", month: "Ay" },
+      day_h: "Hangi gün gidiyorsunuz?", day_tip: ({ a, b }) => `Şu tarihler arasındaki her günü planlayabilirsiniz: ${a} ile ${b}.`, cal: { key: "Asansör kapatması planlanan günler", prev: "Önceki ay", next: "Sonraki ay", month: "Ay" },
       unknown: ({ mo }) => `Metro işletmesi, ${mo} için hangi asansörleri kapatacağını henüz açıklamadı. Şimdi plan yapabilirsiniz, ama gezinize yakın bir tarihte yeniden bakın.`,
       see_h: "Nereleri görmek istiyorsunuz?", see_tip: "1 ile 5 arasında yer seçin. En uygun sıraya biz koyarız.", pick_me: "Benim için seç", picked: ({ p }) => `Sizin için seçtik: ${p}. "İleri" düğmesine dokunun ya da seçimi değiştirin.`, pick_none: "Hazır günlerden hiçbiri o tarihe uygun değil. Lütfen yerleri kendiniz seçin.",
       count0: "Henüz bir şey seçmediniz. 1 ile 5 arasında yer seçin.", count: ({ n, places }) => `${n} yer seçildi, en fazla 5: ${list(places)}`, full: "5 yer seçtiniz, bir gün için en fazlası bu. Önce birini kaldırın.",
@@ -300,7 +300,7 @@ export const X = {
   depth: { closed: "Asansör kapalı", lunch: "Öğle yemeği", start_at: "Başlangıç", back: "Dönüş", lift: "Asansör", ride: (m) => `Tren, ${m} dk`, till: (a, b) => `${a}-${b}`, start: ({ t, s }) => `${t}, ${s} istasyonundan çıkmadan önce`, eat: ({ t, p }) => `${t}, öğle yemeği, ${p} yakınında`, past: ({ s }) => `, asansörleri kapalı olan ${s} istasyonunda inmeden`,
     stop: ({ i, a, b, p }) => `${i}. ${p}, ${a} ile ${b} arası`, shut: ({ s, a, b }) => `${s} istasyonu, asansörler ${a} ile ${b} arasında kapalı. Treniniz buradan geçip gider.`, group: "Gününüz, yerin üstünde ve altında" },
   // the picture on the welcome window, very short labels; "a" and "b" are places
-  hero: { street: "Sokak", platform: "Peron", shut: "Kapalı", open: "Açık", day: "Gününüz", good: "Yeni gününüz uygun", a: "Tokyo Kulesi", b: "Shinjuku Gyoen", alt: "Çizim: sokaktan perona giden yol kapalı bir asansörde kesiliyor, bu yüzden günün sırası değişiyor: önce Shinjuku Gyoen bahçesi, sonra Tokyo Kulesi. Artık siz vardığınızda asansör açık ve trene ulaşıyorsunuz.",
+  hero: { net: "planlanan asansör kapatması", street: "Sokak", platform: "Peron", shut: "Kapalı", open: "Açık", day: "Gününüz", good: "Yeni gününüz uygun", a: "Tokyo Kulesi", b: "Shinjuku Gyoen", alt: "Çizim: sokaktan perona giden yol kapalı bir asansörde kesiliyor, bu yüzden günün sırası değişiyor: önce Shinjuku Gyoen bahçesi, sonra Tokyo Kulesi. Artık siz vardığınızda asansör açık ve trene ulaşıyorsunuz.",
     places: ["Bir asansör kapandığında", "Tokyo City View seyir katı", "Hamarikyu Bahçeleri", "Zojoji Tapınağı", "Ueno Parkı'ndaki Shinobazu Göleti"] },
   // live trains
   live: {

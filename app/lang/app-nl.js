@@ -27,15 +27,15 @@ export const T = {
     day_h: ({ d }) => `Je dag, ${d}`,
     sum: ({ n, a, b }) => `${plekken(n)}, vertrek om ${a}, terug om ${b}`,
     facts: ({ n, m }) => `${n} keer met de lift, ${afstand(m)} over straat`,
-    try_day: ({ d }) => `En als een lift buiten gebruik is? Bekijk ${d}`, back_day: ({ d }) => `Terug naar ${d}`, day_before: "Bekijk de dag ervoor",
+    try_day: ({ d }) => `En als een lift buiten gebruik is? Bekijk ${d}`, back_day: ({ d }) => `Terug naar ${d}`, day_before: "Bekijk de dag ervoor", sw: { ok: "Alle liften onderweg open", shut: "Lift buiten gebruik" },
     sample: "Dit is ons voorbeeld. Je kunt alles aanpassen.",
 
     // ── the setup window ──
     who: "Voor mensen in een rolstoel en ouders met een kinderwagen. Beantwoord 3 korte vragen en krijg een dag waarop je in de metro alleen liften gebruikt.",
     ask: {
-      plan: "Plan mijn dag", example: "Toon een voorbeeld", wait: "Een moment", up: "Volgende plek", down: "Vorige plek", cant: ({ d }) => `Niet te kiezen voor ${d}`, steps: { day: "Je dag", see: "Wat je wilt zien", stay: "Waar je verblijft" },
+      plan: "Plan mijn dag", example: "Zie hoe een dichte lift de dag verandert", wait: "Een moment", up: "Volgende plek", down: "Vorige plek", cant: ({ d }) => `Niet te kiezen voor ${d}`, steps: { day: "Je dag", see: "Wat je wilt zien", stay: "Waar je verblijft" },
       n: ({ n, of }) => `Vraag ${n} van ${of}`, back: "Terug", next: "Verder", show: "Toon mijn dag", close: "Sluit dit venster",
-      day_h: "Op welke dag ga je?", day_tip: ({ a, b }) => `Je kunt elke dag plannen van ${a} tot en met ${b}.`, cal: { prev: "Vorige maand", next: "Volgende maand", month: "Maand" },
+      day_h: "Op welke dag ga je?", day_tip: ({ a, b }) => `Je kunt elke dag plannen van ${a} tot en met ${b}.`, cal: { key: "Dagen waarop liften volgens de planning buiten gebruik zijn", prev: "Vorige maand", next: "Volgende maand", month: "Maand" },
       unknown: ({ mo }) => `Het metrobedrijf heeft nog niet gezegd welke liften in ${mo} buiten gebruik zijn. Je kunt nu al plannen, maar kijk kort voor je reis nog een keer.`,
       see_h: "Wat wil je zien?", see_tip: "Tik op 1 tot 5 plekken. Wij zetten ze in de beste volgorde.", pick_me: "Kies voor mij", picked: ({ p }) => `Voor jou gekozen: ${p}. Tik op Verder of pas het aan.`, pick_none: "Geen van onze kant-en-klare dagen kan op die datum. Tik zelf de plekken aan.",
       count0: "Nog niets gekozen. Kies er 1 tot 5.", count: ({ n, places }) => `${n} gekozen, maximaal 5: ${lijst(places)}`, full: "Dat zijn er 5, het maximum voor één dag. Tik er eerst een weg.",
@@ -302,7 +302,7 @@ export const X = {
   depth: { closed: "Geen lift", lunch: "Lunch", start_at: "Begin", back: "Terug", lift: "Lift", ride: (m) => `Trein, ${m} min`, till: (a, b) => `${a} tot ${b}`, start: ({ t, s }) => `${t}, voordat je vertrekt vanaf ${s}`, eat: ({ t, p }) => `${t}, lunch bij ${p}`, past: ({ s }) => `, voorbij ${s}, waar de liften buiten gebruik zijn`,
     stop: ({ i, a, b, p }) => `${i}. ${p}, ${a} tot ${b}`, shut: ({ s, a, b }) => `Station ${s}, liften buiten gebruik van ${a} tot ${b}. Je rijdt er met de trein voorbij.`, group: "Je dag, boven en onder de grond" },
   // the picture on the welcome window, very short labels; "a" and "b" are places
-  hero: { street: "Straat", platform: "Perron", shut: "Buiten gebruik", open: "Werkt weer", day: "Je dag", good: "Je nieuwe dag lukt", a: "Tokyo Tower", b: "Shinjuku Gyoen", alt: "Tekening: de route van de straat naar het perron stopt bij een lift die buiten gebruik is. Daarom verandert de volgorde van de dag: eerst de tuin Shinjuku Gyoen, dan Tokyo Tower. Nu werkt de lift als je aankomt en haal je de trein.",
+  hero: { net: "keer lift buiten gebruik gepland", street: "Straat", platform: "Perron", shut: "Buiten gebruik", open: "Werkt weer", day: "Je dag", good: "Je nieuwe dag lukt", a: "Tokyo Tower", b: "Shinjuku Gyoen", alt: "Tekening: de route van de straat naar het perron stopt bij een lift die buiten gebruik is. Daarom verandert de volgorde van de dag: eerst de tuin Shinjuku Gyoen, dan Tokyo Tower. Nu werkt de lift als je aankomt en haal je de trein.",
     places: ["Als een lift buiten gebruik is", "Uitkijkpunt Tokyo City View", "Hamarikyu-tuinen", "Zojoji-tempel", "Shinobazu-vijver in Ueno Park"] },
   // live trains
   live: {

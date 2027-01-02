@@ -7,13 +7,13 @@ set -eu
 cd "$(dirname "$0")/.."
 to="${1:?folder of the public repository}"; mode="${2:-}"
 skip='^data/lifts/pdf/|^data/inside\.json$'
-[ "$mode" != --no-pathways ] || skip="$skip|^app/data/(stations|shapes|escalators)\.json$"
+[ "$mode" != --no-pathways ] || skip="$skip|^app/data/(stations|shapes|escalators)\.json$|^app/feed/elevators\.json$"
 git ls-files | grep -Ev "$skip" | tar -cf - -T - | tar -xf - -C "$to"
 python3 - "$to" "$mode" <<'P'
 import csv, io, json, sys
 from pathlib import Path
 to, bare = Path(sys.argv[1]), sys.argv[2] == "--no-pathways"
-for f in ["data/inside.json"] + (["app/data/stations.json", "app/data/shapes.json", "app/data/escalators.json"] if bare else []):
+for f in ["data/inside.json"] + (["app/data/stations.json", "app/data/shapes.json", "app/data/escalators.json", "app/feed/elevators.json"] if bare else []):
     (to / f).unlink(missing_ok=True)
 if bare:  # our matching stays, the coordinates from the path file go
     for f in ("data/lift-matching.csv", "app/developers/elevator-matching.csv"):

@@ -1,0 +1,50 @@
+{
+ "why_2": "2026'da bir gösteriye gitmek için metroya bindik ve istasyonda asansör yoktu. Onu yürüyen merdivenden yukarı taşımak zorunda kaldık. O taşınmak istemiyordu. Onun için o gün mahvoldu.",
+ "test": "Tekerlekli sandalye kullanan hiç kimse bu siteyi henüz bizim için denemedi. Japonya'da engelli bir kişi denedi ve en yararlı pencerenin çok küçük olduğunu söyledi, biz de onu çok daha büyük yaptık. Tekerlekli sandalye kullanıyorsanız lütfen neyin yanlış olduğunu bize yazın.",
+ "count": "Ocak ayında, {stations} istasyonumuzdan birinde asansörün kapalı olduğu {days} günde, olası her {of} günübirlik geziden yaklaşık 1 tanesi kapalı bir asansöre denk gelirdi.",
+ "day_h": "Gün gün",
+ "day_cols": [
+  "Gün",
+  "Kapalı bir asansöre denk gelecek geziler",
+  "Yine iki yere de ulaşan geziler"
+ ],
+ "day_worst": "Her gün kurtarılamıyor. {d} günü, {hit} geziden {kept} tanesi aynı gün içinde yine iki yere de ulaşıyor. Diğerleri için planlayıcı başka bir gün ya da başka bir yer öneriyor.",
+ "need_h": "İnsanların buna neden ihtiyacı var",
+ "need_route": "{mo} için Toei toplam {n} gündüz asansör kapatması planlıyor. Bunların {route} tanesi, istasyonun resmî basamaksız yolu üzerinde.",
+ "need_toei": "2026'da bir Oedo Hattı istasyonundaki uzun asansör çalışması sırasında Toei, yolculardan mümkünse komşu bir istasyonu kullanmalarını istedi. Bazı akülü tekerlekli sandalyeler, merdiven çıkan aracın sınırlarını aşıyordu ve bu aracı kullanamadı.",
+ "need_toei_src": "Toei duyurusu, Aralık 2025 (PDF, Japonca)",
+ "need_mlit": "Japonya'nın istasyonlar için ulusal kılavuzu, başka bir yolun önceden düşünülmesi gerektiğini ve insanların bakımları önceden duymaya ihtiyacı olduğunu söylüyor.",
+ "need_mlit_src": "Arazi, Altyapı, Ulaştırma ve Turizm Bakanlığı, Eylül 2025, sayfa 20 (PDF, Japonca)",
+ "need_parents": "Ebeveynlerle yapılan ulusal bir ankette %56,7, istasyondaki asansörü bazen istedikleri anda kullanamadıklarını söyledi. Uzun kuyruklar gibi her neden buna dahil.",
+ "need_parents_src": "Bakanlık anketi, Kasım 2025 (PDF, Japonca)",
+ "rail_h": "Kapatma gününü seçmeden önce",
+ "rail": "Aynı kapatma bir gün birçok geziyi, başka bir gün ise az sayıda geziyi bozabilir. Her istasyonun {mo} kapatmasını şu iki tarih arasındaki her hafta içi güne koyduk: {a} ve {b}. Sonra artık iki yere de ulaşamayacak günübirlik gezileri saydık.",
+ "rail_cols": [
+  "İstasyon",
+  "Toei'nin seçtiği gün",
+  "O gün kaybedilen geziler",
+  "En az kayıp",
+  "En çok kayıp"
+ ],
+ "rail_better": "{s}: {d1} günü kapatma {n1} geziyi bozuyor. {d2} günü olsaydı {n2} geziyi bozardı, çünkü yakındaki hayvanat bahçesi ve bilim müzesi pazartesi günleri kapalı.",
+ "rail_good": "{s}: {d1} iyi bir seçim. Kapatma {n1} geziyi bozuyor. {d2} günü olsaydı {n2} geziyi bozardı, çünkü o gün şu yer açık: {p}.",
+ "rail_zero": "Sıfır, yakındaki başka bir asansörlü yolun saydığımız tüm gezileri koruduğu anlamına gelir.",
+ "rail_how": "{places} yerimizden ikisine, {stations} istasyonumuzun her birinden, saat {start} çıkışlı gezileri saydık. Her seferinde yalnızca bir istasyonda kapatma olduğunu varsaydık. Bunlar olası gezilerdir, gerçek yolcular değildir. Bir demiryolu şirketi kendi personelini ve işlerini de düşünmek zorundadır.",
+ "el_h": "Hangi asansör ve hangi giriş kalıyor",
+ "el": "Bir GTFS-Realtime uyarısı istasyonu belirtebilir, ama asansörü belirtemez. Bu yüzden aynı uyarı kimliklerini taşıyan ikinci bir dosya yayımlıyoruz. Bu dosya her kapatma için şunları verir:",
+ "el_l": [
+  "listede varsa, asansörün Toei'deki numarası",
+  "asansörün, istasyonun resmî basamaksız yolu üzerinde olup olmadığı: evet, hayır ya da bilinmiyor",
+  "asansörün Toei'nin GTFS-Pathways verisindeki yol kimlikleri ve eşleşmenin ne kadar kesin olduğu",
+  "kapatmadan önce ve kapatma sırasında basamaksız yolu olan girişler"
+ ],
+ "el_cover": "Toplam {of} kapatmadan {n} tanesinin yol kimliği var, çünkü Toei istasyon yollarını yalnızca 12 istasyon için yayımlıyor. Diğerleri için dosyada bu durum belirtiliyor.",
+ "el_ver": "Kimlikler, Toei'nin Pathways içeren GTFS verisinin şu sürümüne aittir: {v}. Toei bu dosyayı yarışma süresi için sunuyor, bu yüzden yol kimlikleri kalıcı olmayabilir. İstasyon kimlikleri Toei'nin normal GTFS verisiyle de çalışır.",
+ "el_btn": "Asansör dosyası (JSON)",
+ "feed_static": "Akış bir dosyadır, canlı bir hizmet değildir. Yeni tarihler yayımlandığında onu yeniden oluşturuyoruz. GTFS-Realtime'a Haziran 2026'da eklenen zaman alanlarını kullanıyor, bunları henüz tanımayan uygulamalar için eski alanı da koruyor.",
+ "ai_ja": "Bazı Japonca cümleler, 1 Ocak 2027'de yapılan bu kontrolden daha yeni.",
+ "city_h": "Başka bir şehirle denendi",
+ "city": "Yokohama'nın belediye metrosu, asansör bakım günlerini PDF takvim olarak yayımlıyor. Aynı yöntemle Ocak 2027'yi okuduk: {s} istasyonda {n} planlı bakım saati. Takvim, hangi asansör olduğunu ya da basamaksız başka bir yol kalıp kalmadığını söylemiyor. Bu yüzden bu tarihler planlarımızda ve akışımızda yok. Bir sütun daha olsa bu mümkün olurdu.",
+ "city_src": "Yokohama'nın bakım takvimi (Japonca)",
+ "who_n": "{mo} için Toei metrosunda {n} gündüz asansör kapatması planlanıyor."
+}

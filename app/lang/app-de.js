@@ -27,15 +27,15 @@ export const T = {
     day_h: ({ d }) => `Ihr Tag, ${d}`,
     sum: ({ n, a, b }) => `${ziele(n)}, los um ${a}, zurück um ${b}`,
     facts: ({ n, m }) => `${s_(n, "Aufzugfahrt", "Aufzugfahrten")}, ${distDe(m)} auf der Straße`,
-    try_day: ({ d }) => `Was, wenn ein Aufzug gesperrt ist? Beispiel: ${d}`, back_day: ({ d }) => `Zurück zu ${d}`, day_before: "Den Tag davor ansehen",
+    try_day: ({ d }) => `Was, wenn ein Aufzug gesperrt ist? Beispiel: ${d}`, back_day: ({ d }) => `Zurück zu ${d}`, day_before: "Den Tag davor ansehen", sw: { ok: "Keine Sperrung unterwegs", shut: "Aufzug gesperrt" },
     sample: "Das ist unser Beispiel. Sie können alles daran ändern.",
 
     // ── the setup window ──
     who: "Für Menschen im Rollstuhl und Eltern mit Kinderwagen. Beantworten Sie 3 kurze Fragen und Sie bekommen einen Tag, der in der U-Bahn nur Aufzüge nutzt.",
     ask: {
-      plan: "Meinen Tag planen", example: "Beispiel ansehen", wait: "Einen Moment", up: "Nächstes Ziel", down: "Voriges Ziel", cant: ({ d }) => `Nicht wählbar für ${d}`, steps: { day: "Ihr Tag", see: "Was Sie sehen möchten", stay: "Wo Sie übernachten" },
+      plan: "Meinen Tag planen", example: "Sehen, wie eine Sperrung den Tag ändert", wait: "Einen Moment", up: "Nächstes Ziel", down: "Voriges Ziel", cant: ({ d }) => `Nicht wählbar für ${d}`, steps: { day: "Ihr Tag", see: "Was Sie sehen möchten", stay: "Wo Sie übernachten" },
       n: ({ n, of }) => `Frage ${n} von ${of}`, back: "Zurück", next: "Weiter", show: "Meinen Tag zeigen", close: "Fenster schließen",
-      day_h: "An welchem Tag sind Sie unterwegs?", day_tip: ({ a, b }) => `Sie können jeden Tag von ${a} bis ${b} planen.`, cal: { prev: "Voriger Monat", next: "Nächster Monat", month: "Monat" },
+      day_h: "An welchem Tag sind Sie unterwegs?", day_tip: ({ a, b }) => `Sie können jeden Tag von ${a} bis ${b} planen.`, cal: { key: "Tage mit geplanten Aufzugsperrungen", prev: "Voriger Monat", next: "Nächster Monat", month: "Monat" },
       unknown: ({ mo }) => `Die U-Bahn-Gesellschaft hat noch nicht mitgeteilt, welche Aufzüge sie im ${mo} sperrt. Sie können jetzt planen, aber prüfen Sie den Plan kurz vor dem Ausflug noch einmal.`,
       see_h: "Was möchten Sie sehen?", see_tip: "Tippen Sie auf 1 bis 5 Ziele. Wir bringen sie in die beste Reihenfolge.", pick_me: "Für mich wählen", picked: ({ p }) => `Für Sie gewählt: ${p}. Tippen Sie auf „Weiter“ oder ändern Sie die Auswahl.`, pick_none: "Keiner unserer fertigen Tagespläne passt zu diesem Datum. Bitte wählen Sie die Ziele selbst.",
       count0: "Noch nichts gewählt. Wählen Sie 1 bis 5 Ziele.", count: ({ n, places }) => `${n} gewählt, höchstens 5: ${list(places)}`, full: "Das sind 5, mehr passen nicht in einen Tag. Tippen Sie zuerst ein gewähltes Ziel an, um es abzuwählen.",
@@ -294,7 +294,7 @@ export const X = {
     times: (n) => s_(n, "Tag", "Tage"), elevators: aufzuege, open: "Keine Sperrung in der Liste", notIn: (o) => `nicht in der Toei-Liste, Betreiber der ${o.what === "elevators" ? "Aufzüge" : "Station"}: ${o.en}`, nd: "Termine nicht veröffentlicht", week: ["M", "D", "M", "D", "F", "S", "S"], notMap: "Schema, nicht maßstäblich. Keine offizielle Karte. Eine Station an zwei Linien zählt je Linie einmal, wie bei den Stationsnummern von Toei.", alt: "Schematische Karte der vier Toei-U-Bahn-Linien. ", unpub: "Termine noch nicht\nveröffentlicht" },
   depth: { closed: "Kein Aufzug", lunch: "Mittagessen", start_at: "Start", back: "Zurück", lift: "Aufzug", ride: (m) => `Zug, ${m} min`, till: (a, b) => `${a} bis ${b}`, start: ({ t, s }) => `${t}, vor dem Start an der Station ${s}`, eat: ({ t, p }) => `${t}, Mittagessen nahe ${p}`, past: ({ s }) => `, vorbei an ${s}, wo die Aufzüge gesperrt sind`,
     stop: ({ i, a, b, p }) => `${i}. ${p}, ${a} bis ${b}`, shut: ({ s, a, b }) => `Station ${s}, Aufzüge gesperrt ${a} bis ${b}. Ihr Zug fährt vorbei.`, group: "Ihr Tag, über und unter der Erde" },
-  hero: { street: "Straße", platform: "Bahnsteig", shut: "Gesperrt", open: "In Betrieb", day: "Ihr Tag", good: "Ihr neuer Tag klappt", a: "Tokyo Tower", b: "Shinjuku-Gyoen", alt: "Zeichnung: Der Weg von der Straße zum Bahnsteig endet an einem gesperrten Aufzug. Deshalb ändert sich die Reihenfolge des Tages: zuerst der Garten Shinjuku Gyoen, dann der Tokyo Tower. Jetzt ist der Aufzug in Betrieb, wenn Sie dort sind, und Sie erreichen den Zug.",
+  hero: { net: "geplante Aufzugsperrungen", street: "Straße", platform: "Bahnsteig", shut: "Gesperrt", open: "In Betrieb", day: "Ihr Tag", good: "Ihr neuer Tag klappt", a: "Tokyo Tower", b: "Shinjuku-Gyoen", alt: "Zeichnung: Der Weg von der Straße zum Bahnsteig endet an einem gesperrten Aufzug. Deshalb ändert sich die Reihenfolge des Tages: zuerst der Garten Shinjuku Gyoen, dann der Tokyo Tower. Jetzt ist der Aufzug in Betrieb, wenn Sie dort sind, und Sie erreichen den Zug.",
     places: ["Wenn ein Aufzug gesperrt ist", "Aussichtsdeck Tokyo City View", "Hamarikyu-Garten", "Zojoji-Tempel", "Shinobazu-Teich im Ueno-Park"] },
   live: {
     off: "Zugpositionen in Echtzeit sind gerade nicht verfügbar. Die Pläne nutzen den Fahrplan.", none: "Auf der Oedo-Linie fahren gerade keine Züge.",

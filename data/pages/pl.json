@@ -1,0 +1,50 @@
+{
+ "why_2": "W 2026 roku pojechaliśmy metrem na przedstawienie, a na stacji nie było windy. Musieliśmy wnieść go po schodach ruchomych. Nie chciał być niesiony. Dla niego ten dzień był zepsuty.",
+ "test": "Nikt, kto porusza się na wózku, nie przetestował jeszcze dla nas tej strony. Osoba z niepełnosprawnością w Japonii wypróbowała ją i powiedziała nam, że najbardziej przydatne okno było za małe, więc bardzo je powiększyliśmy. Jeśli poruszasz się na wózku, napisz nam, co było nie tak.",
+ "count": "W te dni stycznia, w które na jednej z naszych {stations} stacji jest nieczynna winda (liczba dni: {days}), trafiłaby na nią około 1 na {of} możliwych wycieczek.",
+ "day_h": "Dzień po dniu",
+ "day_cols": [
+  "Dzień",
+  "Wycieczki, które trafiłyby na nieczynną windę",
+  "Wycieczki, które i tak docierają do obu miejsc"
+ ],
+ "day_worst": "Nie każdy dzień da się uratować. Przykład: {d}. Tego dnia do obu miejsc i tak dociera {kept} z {hit} wycieczek. Dla pozostałych planer proponuje inny dzień lub inne miejsce.",
+ "need_h": "Dlaczego to potrzebne",
+ "need_route": "Plan Toei na {mo}, wyłączenia wind w ciągu dnia: {n}. Z tego na oficjalnej trasie bez schodów na stacji: {route}.",
+ "need_toei": "Podczas długich prac przy windach na jednej ze stacji linii Oedo w 2026 roku Toei poprosiło pasażerów, żeby w miarę możliwości korzystali z sąsiedniej stacji. Niektóre wózki elektryczne przekraczały limity schodołazu i nie mogły z niego korzystać.",
+ "need_toei_src": "Komunikat Toei, grudzień 2025 (PDF, po japońsku)",
+ "need_mlit": "Krajowe wytyczne Japonii dla stacji mówią, żeby z góry pomyśleć o innej drodze i że ludzie muszą wcześniej wiedzieć o przeglądach.",
+ "need_mlit_src": "Ministerstwo Ziemi, Infrastruktury, Transportu i Turystyki, wrzesień 2025, strona 20 (PDF, po japońsku)",
+ "need_parents": "W ogólnokrajowej ankiecie wśród rodziców 56,7% odpowiedziało, że czasem nie mogą skorzystać z windy na stacji, kiedy chcą. Liczą się tu wszystkie powody, na przykład długie kolejki.",
+ "need_parents_src": "Ankieta ministerstwa, listopad 2025 (PDF, po japońsku)",
+ "rail_h": "Zanim wybierzesz dzień wyłączenia",
+ "rail": "To samo wyłączenie może jednego dnia uniemożliwić wiele wycieczek, a innego niewiele. Wyłączenie zaplanowane na {mo} na każdej stacji przenieśliśmy na każdy dzień roboczy (od: {a}, do: {b}) i policzyliśmy wycieczki, które nie dotarłyby już do obu miejsc.",
+ "rail_cols": [
+  "Stacja",
+  "Dzień według Toei",
+  "Stracone wycieczki tego dnia",
+  "Najmniej straconych",
+  "Najwięcej straconych"
+ ],
+ "rail_better": "{s}, {d1}: stracone wycieczki z powodu wyłączenia: {n1}. Gdyby to był inny dzień, {d2}, byłoby ich {n2}, bo pobliskie zoo i muzeum nauki są zamknięte w poniedziałki.",
+ "rail_good": "{s}: {d1} to dobry wybór. Stracone wycieczki: {n1}. Gdyby to był inny dzień, {d2}, byłoby ich {n2}, bo tego dnia jest otwarte to miejsce: {p}.",
+ "rail_zero": "Zero oznacza, że dzięki innej drodze windami w pobliżu możliwe są nadal wszystkie policzone wycieczki.",
+ "rail_how": "Policzyliśmy wycieczki do dwóch z naszych {places} miejsc, z każdej z naszych {stations} stacji, start o {start}, z wyłączeniem na jednej stacji naraz. To możliwe wycieczki, a nie prawdziwi pasażerowie. Przewoźnik musi też myśleć o swoich pracownikach i pracach.",
+ "el_h": "Która winda i które wejście zostaje",
+ "el": "Alert GTFS-Realtime może wskazać stację, ale nie windę. Dlatego publikujemy drugi plik z tymi samymi ID alertów. Dla każdego wyłączenia podaje:",
+ "el_l": [
+  "numer windy nadany przez Toei, jeśli jest na liście",
+  "czy winda jest na oficjalnej trasie bez schodów na tej stacji: tak, nie lub nie wiadomo",
+  "ID pathway windy w danych GTFS-Pathways od Toei i to, jak pewne jest dopasowanie",
+  "wejścia z drogą bez schodów przed wyłączeniem i w jego trakcie"
+ ],
+ "el_cover": "ID pathway ma {n} z {of} wyłączeń, bo Toei publikuje drogi tylko dla 12 stacji. Przy pozostałych plik o tym informuje.",
+ "el_ver": "ID pochodzą z wersji {v} danych GTFS z Pathways od Toei. Toei udostępnia ten plik na czas konkursu, więc ID pathway mogą nie być trwałe. ID stacji działają też ze zwykłymi danymi GTFS od Toei.",
+ "el_btn": "Plik z windami (JSON)",
+ "feed_static": "Feed to plik, a nie usługa na żywo. Tworzymy go od nowa, gdy pojawiają się nowe daty. Używa pól czasu, które dodano do GTFS-Realtime w czerwcu 2026, i zachowuje starsze pole dla programów, które jeszcze ich nie znają.",
+ "ai_ja": "Niektóre japońskie zdania są nowsze niż to sprawdzenie z 1 stycznia 2027.",
+ "city_h": "Próba z innym miastem",
+ "city": "Metro miejskie w Jokohamie publikuje dni przeglądów wind jako kalendarz PDF. Tą samą metodą odczytaliśmy styczeń 2027. Planowane terminy przeglądów: {n}, liczba stacji: {s}. Kalendarz nie podaje, o którą windę chodzi ani czy zostaje inna droga bez stopni. Dlatego tych dat nie ma w naszych planach ani w naszym feedzie. Wystarczyłaby jedna kolumna więcej.",
+ "city_src": "Kalendarz przeglądów w Jokohamie (po japońsku)",
+ "who_n": "Planowane wyłączenia wind w ciągu dnia w metrze Toei, {mo}: {n}."
+}

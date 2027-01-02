@@ -26,15 +26,15 @@ export const T = {
     day_h: ({ d }) => `Rencana Anda, ${d}`,
     sum: ({ n, a, b }) => `${nn(n, "tempat")}, berangkat ${a}, kembali ${b}`,
     facts: ({ n, m }) => `${nn(n, "kali naik lift")}, ${distId(m)} di jalan`,
-    try_day: ({ d }) => `Bagaimana jika ada lift ditutup? Lihat ${d}`, back_day: ({ d }) => `Kembali ke ${d}`, day_before: "Lihat hari sebelumnya",
+    try_day: ({ d }) => `Bagaimana jika ada lift ditutup? Lihat ${d}`, back_day: ({ d }) => `Kembali ke ${d}`, day_before: "Lihat hari sebelumnya", sw: { ok: "Tidak ada penutupan di rute", shut: "Lift ditutup" },
     sample: "Ini contoh dari kami. Semua bagiannya bisa diubah.",
 
     // ── the setup window ──
     who: "Untuk pengguna kursi roda dan orang tua dengan stroller. Jawab 3 pertanyaan singkat dan dapatkan rencana sehari yang hanya memakai lift di subway.",
     ask: {
-      plan: "Buat rencana saya", example: "Lihat contoh", wait: "Sebentar", up: "Tempat berikutnya", down: "Tempat sebelumnya", cant: ({ d }) => `Tidak bisa dipilih untuk ${d}`, steps: { day: "Tanggal Anda", see: "Yang ingin Anda lihat", stay: "Tempat Anda menginap" },
+      plan: "Buat rencana saya", example: "Lihat penutupan mengubah rencana", wait: "Sebentar", up: "Tempat berikutnya", down: "Tempat sebelumnya", cant: ({ d }) => `Tidak bisa dipilih untuk ${d}`, steps: { day: "Tanggal Anda", see: "Yang ingin Anda lihat", stay: "Tempat Anda menginap" },
       n: ({ n, of }) => `Pertanyaan ${n} dari ${of}`, back: "Kembali", next: "Lanjut", show: "Lihat rencana saya", close: "Tutup jendela ini",
-      day_h: "Tanggal berapa Anda pergi?", day_tip: ({ a, b }) => `Anda bisa memilih tanggal dari ${a} sampai ${b}.`, cal: { prev: "Bulan sebelumnya", next: "Bulan berikutnya", month: "Bulan" },
+      day_h: "Tanggal berapa Anda pergi?", day_tip: ({ a, b }) => `Anda bisa memilih tanggal dari ${a} sampai ${b}.`, cal: { key: "Hari dengan penutupan lift yang direncanakan", prev: "Bulan sebelumnya", next: "Bulan berikutnya", month: "Bulan" },
       unknown: ({ mo }) => `Operator subway belum mengumumkan lift mana yang akan ditutup pada ${mo}. Anda bisa membuat rencana sekarang, tetapi cek lagi menjelang perjalanan.`,
       see_h: "Apa yang ingin Anda lihat?", see_tip: "Ketuk 1 sampai 5 tempat. Kami susun urutan terbaiknya.", pick_me: "Pilihkan untuk saya", picked: ({ p }) => `Pilihan kami untuk Anda: ${p}. Ketuk Lanjut, atau ubah.`, pick_none: "Tidak ada rencana siap pakai yang semua tempatnya buka pada tanggal itu. Silakan ketuk sendiri tempatnya.",
       count0: "Belum ada yang dipilih. Pilih 1 sampai 5.", count: ({ n, places }) => `${n} dipilih, paling banyak 5: ${list(places)}`, full: "Sudah 5, jumlah terbanyak untuk satu hari. Batalkan satu pilihan dulu.",
@@ -295,7 +295,7 @@ export const X = {
     times: n => `${n} hari`, elevators: n => `${n} lift`, open: "Tidak ada penutupan tercatat", notIn: (o) => o.what === "elevators" ? `tidak ada di daftar Toei, liftnya dikelola ${o.en}` : `tidak ada di daftar Toei, stasiunnya dikelola ${o.en}`, nd: "Tanggal belum diumumkan", week: ["S", "S", "R", "K", "J", "S", "M"], notMap: "Skema, tidak sesuai skala. Bukan peta resmi. Stasiun di dua jalur dihitung sekali per jalur, seperti pada nomor stasiun Toei.", alt: "Peta skema empat jalur subway Toei. ", unpub: "Tanggal belum\ndiumumkan" },
   depth: { closed: "Lift ditutup", lunch: "Makan siang", start_at: "Mulai", back: "Kembali", lift: "Lift", ride: (m) => `Kereta, ${m} menit`, till: (a, b) => `${a} sampai ${b}`, start: ({ t, s }) => `${t}, sebelum Anda berangkat dari ${s}`, eat: ({ t, p }) => `${t}, makan siang di dekat ${p}`, past: ({ s }) => `, melewati ${s}, yang liftnya ditutup`,
     stop: ({ i, a, b, p }) => `${i}. ${p}, ${a} sampai ${b}`, shut: ({ s, a, b }) => `Stasiun ${s}, lift ditutup ${a} sampai ${b}. Kereta Anda hanya lewat.`, group: "Rencana Anda, di atas dan di bawah tanah" },
-  hero: { street: "Jalan", platform: "Peron", shut: "Ditutup", open: "Beroperasi", day: "Rencana Anda", good: "Rencana baru cocok", a: "Tokyo Tower", b: "Taman Gyoen", alt: "Gambar: rute dari jalan ke peron terputus di lift yang ditutup, jadi urutan rencana berubah: taman Shinjuku Gyoen dulu, lalu Tokyo Tower. Kini lift sudah beroperasi saat Anda tiba, dan Anda bisa sampai ke kereta.",
+  hero: { net: "penutupan lift direncanakan", street: "Jalan", platform: "Peron", shut: "Ditutup", open: "Beroperasi", day: "Rencana Anda", good: "Rencana baru cocok", a: "Tokyo Tower", b: "Taman Gyoen", alt: "Gambar: rute dari jalan ke peron terputus di lift yang ditutup, jadi urutan rencana berubah: taman Shinjuku Gyoen dulu, lalu Tokyo Tower. Kini lift sudah beroperasi saat Anda tiba, dan Anda bisa sampai ke kereta.",
     places: ["Saat lift ditutup", "Dek Tokyo City View", "Taman Hamarikyu", "Kuil Zojoji", "Kolam Shinobazu di Taman Ueno"] },
   live: {
     off: "Posisi kereta real-time tidak tersedia saat ini. Rencana memakai jadwal.", none: "Saat ini tidak ada kereta Jalur Oedo yang beroperasi.",

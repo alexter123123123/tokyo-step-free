@@ -42,15 +42,15 @@ export const T = {
     day_h: ({ d }) => `Votre journée, ${d}`,
     sum: ({ n, a, b }) => `${s_(n, "lieu", "lieux")}, départ à ${a}, retour à ${b}`,
     facts: ({ n, m }) => `${s_(n, "trajet")} en ascenseur, ${dist(m)} dans la rue`,
-    try_day: ({ d }) => `Et si un ascenseur est fermé ? Voir le ${d}`, back_day: ({ d }) => `Revenir au ${d}`, day_before: "Voir la veille",
+    try_day: ({ d }) => `Et si un ascenseur est fermé ? Voir le ${d}`, back_day: ({ d }) => `Revenir au ${d}`, day_before: "Voir la veille", sw: { ok: "Aucune fermeture sur le trajet", shut: "Ascenseur fermé" },
     sample: "Ceci est notre exemple. Vous pouvez tout y changer.",
 
     // ── the setup window ──
     who: "Pour les personnes en fauteuil roulant et les parents avec une poussette. Répondez à 3 questions rapides et obtenez une journée qui n’utilise que des ascenseurs dans le métro.",
     ask: {
-      plan: "Préparer ma journée", example: "Voir un exemple", wait: "Un instant", up: "Lieu suivant", down: "Lieu précédent", cant: ({ d }) => `Impossible à choisir pour le ${d}`, steps: { day: "Votre date", see: "Ce que vous voulez voir", stay: "Où vous logez" },
+      plan: "Préparer ma journée", example: "Voir une fermeture changer la journée", wait: "Un instant", up: "Lieu suivant", down: "Lieu précédent", cant: ({ d }) => `Impossible à choisir pour le ${d}`, steps: { day: "Votre date", see: "Ce que vous voulez voir", stay: "Où vous logez" },
       n: ({ n, of }) => `Question ${n} sur ${of}`, back: "Retour", next: "Suivant", show: "Voir ma journée", close: "Fermer cette fenêtre",
-      day_h: "Quel jour visitez-vous Tokyo ?", day_tip: ({ a, b }) => `Vous pouvez choisir n’importe quel jour, du ${a} au ${pt(b)}`, cal: { prev: "Mois précédent", next: "Mois suivant", month: "Mois" },
+      day_h: "Quel jour visitez-vous Tokyo ?", day_tip: ({ a, b }) => `Vous pouvez choisir n’importe quel jour, du ${a} au ${pt(b)}`, cal: { key: "Jours avec des fermetures d’ascenseur prévues", prev: "Mois précédent", next: "Mois suivant", month: "Mois" },
       unknown: ({ mo }) => `La compagnie de métro n’a pas encore dit quels ascenseurs elle fermera en ${mo}. Vous pouvez préparer votre journée maintenant, mais vérifiez de nouveau peu avant de partir.`,
       see_h: "Que voulez-vous voir ?", see_tip: "Touchez de 1 à 5 lieux. Nous les mettons dans le meilleur ordre.", pick_me: "Choisir pour moi", picked: ({ p }) => `Choisi pour vous : ${p}. Touchez Suivant, ou changez.`, pick_none: "Aucune journée toute prête n’est possible à cette date. Touchez vous-même les lieux.",
       count0: "Rien de choisi pour l’instant. Choisissez de 1 à 5 lieux.", count: ({ n, places }) => `${n} sur 5 au maximum : ${list(places)}`, full: "Vous en avez 5, le maximum pour une journée. Retirez-en un d’abord.",
@@ -310,7 +310,7 @@ export const X = {
     times: n => s_(n, "jour"), elevators: n => s_(n, "ascenseur"), open: "Aucune fermeture annoncée", notIn: (o) => o.what === "elevators" ? `pas dans la liste de Toei, ${o.en} exploite les ascenseurs` : `pas dans la liste de Toei, ${o.en} exploite la station`, nd: "Dates pas publiées", week: ["L", "M", "M", "J", "V", "S", "D"], notMap: "Schéma, pas à l’échelle. Ce n’est pas un plan officiel. Une station sur deux lignes compte une fois par ligne, comme dans les numéros de station de Toei.", alt: "Schéma des quatre lignes de métro Toei. ", unpub: "Dates pas\nencore publiées" },
   depth: { closed: "Pas d’ascenseur", lunch: "Déjeuner", start_at: "Départ", back: "Retour", lift: "Ascenseur", ride: (m) => `Train, ${m} min`, till: (a, b) => `${a} à ${b}`, start: ({ t, s }) => `${t}, avant votre départ ${du(s)}`, eat: ({ t, p }) => `${t}, déjeuner à proximité : ${p}`, past: ({ s }) => `, en passant par ${s}, où les ascenseurs sont fermés`,
     stop: ({ i, a, b, p }) => `${i}. ${p}, de ${a} à ${b}`, shut: ({ s, a, b }) => `Station ${s}, ascenseurs fermés de ${a} à ${b}. Vous n’y descendez pas, votre train continue.`, group: "Votre journée, au-dessus et au-dessous du sol" },
-  hero: { street: "Rue", platform: "Quai", shut: "Fermé", open: "Ouvert", day: "Votre journée", good: "Ce nouvel ordre marche", a: "Tour de Tokyo", b: "Jardin Gyoen", alt: "Dessin : le chemin de la rue au quai est coupé par un ascenseur fermé, la journée change donc d’ordre : d’abord le jardin Shinjuku Gyoen, puis la tour de Tokyo. L’ascenseur est maintenant ouvert quand vous arrivez, et vous rejoignez le train.",
+  hero: { net: "fermetures d’ascenseur prévues", street: "Rue", platform: "Quai", shut: "Fermé", open: "Ouvert", day: "Votre journée", good: "Ce nouvel ordre marche", a: "Tour de Tokyo", b: "Jardin Gyoen", alt: "Dessin : le chemin de la rue au quai est coupé par un ascenseur fermé, la journée change donc d’ordre : d’abord le jardin Shinjuku Gyoen, puis la tour de Tokyo. L’ascenseur est maintenant ouvert quand vous arrivez, et vous rejoignez le train.",
     places: ["Quand un ascenseur ferme", "Terrasse Tokyo City View", "Jardins Hamarikyu", "Temple Zojoji", "Étang Shinobazu, parc d’Ueno"] },
   live: {
     off: "Les positions des trains en direct ne sont pas disponibles en ce moment. Les parcours utilisent les horaires prévus.", none: "Aucun train de la ligne Oedo ne circule en ce moment.",

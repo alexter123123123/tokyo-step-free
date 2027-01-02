@@ -1,0 +1,50 @@
+{
+ "why_2": "En 2026 fuimos en metro a ver un espectáculo y la estación no tenía ascensor. Tuvimos que subirlo en brazos por la escalera mecánica. Él no quería que lo llevaran en brazos. Para él, el día se arruinó.",
+ "test": "Ningún usuario de silla de ruedas ha probado todavía este sitio para nosotros. Una persona con discapacidad en Japón lo probó y nos dijo que la ventana más útil era demasiado pequeña, así que la hicimos mucho más grande. Si usas silla de ruedas, cuéntanos qué estaba mal.",
+ "count": "En los {days} días de enero en que una de nuestras {stations} estaciones tiene un ascensor cerrado, cerca de 1 de cada {of} viajes posibles se lo encontraría.",
+ "day_h": "Día a día",
+ "day_cols": [
+  "Día",
+  "Viajes que encontrarían un ascensor cerrado",
+  "Viajes que aún llegan a los dos lugares"
+ ],
+ "day_worst": "No todos los días se pueden salvar. El {d}, {kept} de {hit} viajes aún llegan a los dos lugares ese mismo día. Para los demás, el planificador ofrece otro día u otro lugar.",
+ "need_h": "Por qué hace falta",
+ "need_route": "En {mo}, Toei prevé {n} cierres diurnos de ascensores. De ellos, {route} están en la ruta oficial sin escalones de una estación.",
+ "need_toei": "Durante unas obras largas de ascensores en una estación de la línea Oedo en 2026, Toei pidió a los pasajeros que usaran una estación vecina si era posible. Algunas sillas de ruedas eléctricas superaban los límites del vehículo salvaescaleras y no podían usarlo.",
+ "need_toei_src": "Aviso de Toei, diciembre de 2025 (PDF, en japonés)",
+ "need_mlit": "La guía nacional de Japón para estaciones dice que hay que pensar con antelación en otro camino y que la gente necesita saber de las revisiones antes de que ocurran.",
+ "need_mlit_src": "Ministerio de Tierra, Infraestructura, Transporte y Turismo, septiembre de 2025, página 20 (PDF, en japonés)",
+ "need_parents": "En una encuesta nacional a madres y padres, el 56,7 % dijo que a veces no puede usar el ascensor de una estación cuando quiere. Esto cuenta todos los motivos, como las colas largas.",
+ "need_parents_src": "Encuesta del ministerio, noviembre de 2025 (PDF, en japonés)",
+ "rail_h": "Antes de elegir el día de un cierre",
+ "rail": "El mismo cierre puede impedir muchos viajes un día y pocos otro. Pusimos el cierre de {mo} de cada estación en cada día laborable, del {a} al {b}, y contamos los viajes que ya no llegarían a los dos lugares.",
+ "rail_cols": [
+  "Estación",
+  "Día de Toei",
+  "Viajes perdidos ese día",
+  "Mínimo de viajes perdidos",
+  "Máximo de viajes perdidos"
+ ],
+ "rail_better": "{s}: el {d1}, el cierre impide {n1} viajes. El {d2} impediría {n2}, porque el zoo y el museo de ciencia cercanos cierran los lunes.",
+ "rail_good": "{s}: el {d1} es una buena elección. El cierre impide {n1} viajes. El {d2} impediría {n2}, porque ese día abre {p}.",
+ "rail_zero": "Un cero significa que otro camino en ascensor cercano mantiene todos los viajes que contamos.",
+ "rail_how": "Contamos viajes a dos de nuestros {places} lugares, desde cada una de nuestras {stations} estaciones, con salida a las {start} y con el cierre de una sola estación cada vez. Son viajes posibles, no pasajeros reales. Una empresa ferroviaria también tiene que pensar en su personal y su trabajo.",
+ "el_h": "Qué ascensor cierra y qué entrada queda",
+ "el": "Una alerta GTFS-Realtime puede nombrar una estación, pero no un ascensor. Por eso publicamos un segundo archivo con los mismos ID de alerta. Para cada cierre indica:",
+ "el_l": [
+  "el número que Toei da al ascensor, si la lista lo tiene",
+  "si el ascensor está en la ruta oficial sin escalones de la estación: sí, no o no se sabe",
+  "los ID de pathway del ascensor en los datos GTFS-Pathways de Toei, y qué seguridad hay en la correspondencia",
+  "las entradas con un camino sin escalones antes y durante el cierre"
+ ],
+ "el_cover": "{n} de {of} cierres tienen ID de pathway, porque Toei publica los recorridos de solo 12 estaciones. En los demás, el archivo lo indica.",
+ "el_ver": "Los ID pertenecen a la versión {v} del GTFS con Pathways de Toei. Toei ofrece ese archivo durante el concurso, así que los ID de pathway pueden no durar. Los ID de estación también funcionan con el GTFS normal de Toei.",
+ "el_btn": "Archivo de ascensores (JSON)",
+ "feed_static": "El feed es un archivo, no un servicio en vivo. Lo generamos de nuevo cuando salen fechas nuevas. Usa los campos de tiempo que GTFS-Realtime añadió en junio de 2026 y conserva el antiguo para los programas que aún no los conocen.",
+ "ai_ja": "Algunas frases en japonés son posteriores a esa revisión, que fue el 1 de enero de 2027.",
+ "city_h": "Probado con otra ciudad",
+ "city": "El metro municipal de Yokohama publica los días de revisión de sus ascensores en un calendario en PDF. Con el mismo método leímos enero de 2027: {n} horarios de revisión previstos en {s} estaciones. El calendario no dice de qué ascensor se trata ni si queda otro camino sin escalones. Por eso esas fechas no están en nuestros planes ni en nuestro feed. Con una columna más sería posible.",
+ "city_src": "Calendario de revisiones de Yokohama (en japonés)",
+ "who_n": "En {mo} hay {n} cierres diurnos de ascensores previstos en el metro Toei."
+}

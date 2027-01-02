@@ -83,7 +83,7 @@ ${head}${all.map((x) => `<script type="application/ld+json">${JSON.stringify({ "
 <nav aria-label="${esc(t.nav)}"><ul>${links}</ul></nav>
 <label class="lng"><i class="fl" data-f="${lang}"></i><span>${LANGS[lang].name}</span><svg class="down" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9 9 9-9"/></svg><select aria-label="${esc(t.lang_label)}" data-x="${esc(WORDS[lang].ask.close)}">${Object.entries(LANGS).map(([l, x]) => `<option value="${pre(l)}${at}" data-l="${l}" lang="${l}"${l === lang ? " selected" : ""}>${x.name}</option>`).join("")}</select></label>
 <details class="menu"><summary>${esc(t.pg.menu)}</summary><nav aria-label="${esc(t.nav)}"><ul>${links}</ul></nav></details>
-</div>${lang === "en" ? "" : p(t.mt, "mt")}
+</div>${lang === "en" || lang === "ja" ? "" : p(t.mt, "mt")}
 </header>
 <main id="main" tabindex="-1">
 ${body}
@@ -94,7 +94,7 @@ ${body}
 ${languages(at)}
 <p>${esc(t.foot)}</p>
 <p>${esc(t.unofficial)} ${esc(t.fetched({ d: longDay(lang, cl.meta.fetched) }))}${lang === "ja" ? "" : glue(lang).full} ${a("https://www.openstreetmap.org/copyright", "© OpenStreetMap")}</p>
-<p>${mail()}</p>
+<p>${mail()}</p>${lang === "ja" ? p(t.mt) : ""}
 </div>
 </footer>
 <p id="say" class="sr" role="status"></p>
@@ -203,6 +203,35 @@ function closures(lang, picture) {
   return page(lang, "/closures/", { kind: "closures", title: t.seo.closures.title({ mo }), desc: t.seo.closures.desc({ mo }), share: t.seo.closures.share({ ...count, mo }), body, head, data: { pages: [...SLUGS, ...LISTED.map(slugOf)] } });
 }
 
+// ---------- texts that only these built pages need: data/pages/<lang>.json ----------
+const X = Object.fromEntries(Object.keys(LANGS).map((l) => [l, JSON.parse(read(new URL(`data/pages/${l}.json`, TOKYO), "utf8"))])), num = (lang, v) => v.toLocaleString(kanji(lang) || lang === "en" ? "en-US" : loc(lang));
+const say = (lang, k, o = {}) => X[lang][k].replace(/\{(\w+)\}/g, (_, n) => { if (o[n] == null) throw Error(`${lang} ${k}: nothing for {${n}}`); return typeof o[n] === "number" ? num(lang, o[n]) : o[n]; });
+const IMPACT = JSON.parse(read(new URL("data/impact.json", TOKYO), "utf8")), DAYS = JSON.parse(read(new URL("data/closure-days.json", TOKYO), "utf8")), LIFTS = existsSync(new URL("feed/elevators.json", APP)) ? JSON.parse(read(new URL("feed/elevators.json", APP), "utf8")) : null;
+const NEED = { toei: "https://www.kotsu.metro.tokyo.jp/pickup_information/news/pdf/2025/sub_i_2025120512305_h_01.pdf", mlit: "https://www.mlit.go.jp/sogoseisaku/barrierfree/content/002028273.pdf", parents: "https://www.mlit.go.jp/sogoseisaku/barrierfree/content/001973659.pdf" };
+/** Why it is needed: our own count of the month, then what others have published. Only with a source beside it. */
+function need(lang) {
+  const c = CLOSURES.filter((x) => x.month === LAST), li = (k) => `<li><p>${esc(say(lang, `need_${k}`))}</p><p class="small">${a(NEED[k], say(lang, `need_${k}_src`))}</p></li>`;
+  return `<section class="wide" id="need" aria-labelledby="need-h"><h2 id="need-h">${esc(say(lang, "need_h"))}</h2><p class="big1">${esc(say(lang, "need_route", { mo: month(lang, LAST), n: c.length, route: c.filter((x) => x.route).length }))}</p><ul class="need">${["toei", "mlit", "parents"].map(li).join("")}</ul></section>`;
+}
+/** For a railway: what the same closure would cost on another weekday (tools/closure_days.mjs). */
+function rail(lang) {
+  const nm = (h) => st.paths[h][F(lang)], at = (h, d) => DAYS.days.find((x) => x.date === d).lost[h], hs = Object.keys(DAYS.listed).sort((x, y) => DAYS.listed[x][0].localeCompare(DAYS.listed[y][0])), all = (h) => DAYS.days.map((x) => x.lost[h]), d = (x) => day(lang, x);
+  const rows = hs.map((h) => { const x = DAYS.listed[h][0], l = all(h); return `<tr><th scope="row">${esc(nm(h))}</th><td>${esc(d(x))}</td><td class="n">${num(lang, at(h, x))}</td><td class="n">${num(lang, Math.min(...l))}</td><td class="n">${num(lang, Math.max(...l))}</td></tr>`; });
+  const jan = DAYS.month === "2027-01", ex = (k, h, a_, b, o = {}) => `<li>${esc(say(lang, k, { s: nm(h), d1: d(a_), n1: at(h, a_), d2: d(b), n2: at(h, b), ...o }))}</li>`;  // the two reasons were looked up by hand for this month
+  return `<section class="wide" id="days" aria-labelledby="rail-h"><h2 id="rail-h">${esc(say(lang, "rail_h"))}</h2>${p(say(lang, "rail", { mo: month(lang, DAYS.month), a: d(DAYS.days[0].date), b: d(DAYS.days.at(-1).date) }))}
+${jan ? `<ul class="big2">${ex("rail_better", "ueno-okachimachi", "2027-01-19", "2027-01-18")}${ex("rail_good", "kokuritsu-kyogijo", "2027-01-22", "2027-01-20", { p: photoName(lang, "national-stadium-sora-no-mori") })}</ul>` : ""}
+<div class="scroll" tabindex="0" role="region" aria-label="${esc(say(lang, "rail_h"))}">${table(X[lang].rail_cols, rows)}</div>${p(`${say(lang, "rail_zero")}${glue(lang).sp}${say(lang, "rail_how", { places: DAYS.places, stations: DAYS.stations, start: DAYS.start })}`, "small")}</section>`;
+}
+/** The elevator file: what an alert can't say. */
+function elevatorFile(lang) {
+  if (!LIFTS) return ""; const c = LIFTS.closures;
+  return `<section class="wide" id="elevators" aria-labelledby="el-h"><h2 id="el-h">${esc(say(lang, "el_h"))}</h2>${p(say(lang, "el"))}<ul>${X[lang].el_l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${p(say(lang, "el_cover", { n: c.filter((x) => x.pathway_ids).length, of: c.length }))}
+<pre tabindex="0" role="region" aria-label="${esc(say(lang, "el_h"))}"><code>${esc(JSON.stringify(c.find((x) => x.step_free_entrances?.during.length) ?? c[0], null, 1))}</code></pre><p class="go">${a("/feed/elevators.json", say(lang, "el_btn"), ' class="btn line"')}</p>${p(say(lang, "el_ver", { v: LIFTS.gtfs.feed_version }), "small")}${p(say(lang, "feed_static"), "small")}</section>`;
+}
+
+/** The second city: only what its calendar says, counted from data/second-city. */
+const YOKO = (() => { const f = new URL("data/second-city/yokohama-2027-01.csv", TOKYO); if (!existsSync(f)) return null; const [h, ...r] = read(f, "utf8").replace(/^\ufeff/, "").trim().split(/\r?\n/).map((x) => x.split(",")), k = h.indexOf("駅コード"); return { n: r.length, s: new Set(r.map((x) => x[k])).size }; })();
+
 // ---------- open data ----------
 function matching() {  // our own table, with one more column: which wording of an elevator is open data and which came from a PDF
   const parse = (text) => { const rows = [[""]]; let q = false; for (const c of text.replace(/^\ufeff/, "")) { const r = rows.at(-1); if (c === '"') q = !q; else if (c === "," && !q) r.push(""); else if (c === "\n" && !q) rows.push([""]); else if (c !== "\r") r[r.length - 1] += c; } return rows.filter((r) => r.length > 1); };
@@ -215,11 +244,11 @@ function developers(lang, rows) {
   const slug = FIRST[0], sp = st.paths[slug], one = ent.find((x) => x.alert.informed_entity.some((i) => i.stop_id === sp.gtfs)), al = one?.alert, d = one && when(one), c = one && CLOSURES.find((x) => x.code === sp.code && x.date === d), ref = one && sp.lifts.find((l) => l.official.includes(CLOSURES.find((x) => x.code === sp.code && x.date === d && al.description_text.translation.some((y) => y.text.includes(x.where))).key)).ref;
   const l = lang === "ja" ? 1 : 0, hl = (s) => `<mark>${esc(s)}</mark>`, built = today(feed.header.timestamp * 1000), lastMo = month(lang, ent.map(when).sort().at(-1) ?? NOW), count = { n: ent.length, s: new Set(ent.map((x) => x.id.slice(0, 4))).size, days: new Set(ent.map(when)).size, mo: lastMo };
   const at = !one ? "" : glue(lang).to(c.from, c.to), cut = !one ? "" : [[360, "narrow"], [560, "wide"]].map(([w, k]) => `<div class="${k}">${cutaway(shapes.stations[slug], { lang, width: w, closedRefs: [ref], hours: at, id: `d${w}` })}</div>`).join("");
-  const alert = !one ? "" : `"active_period":
-  { "start": ${hl(`"${al.active_period[0].start}"`)},
-    "end": ${hl(`"${al.active_period[0].end}"`)} }
+  const alert = !one ? "" : `"impact_period":
+  { "start": ${hl(`"${al.impact_period[0].start}"`)},
+    "end": ${hl(`"${al.impact_period[0].end}"`)} }
 "informed_entity":
-  { "route_id": "${al.informed_entity[0].route_id}", "stop_id": ${hl(`"${sp.gtfs}"`)} }
+  { "stop_id": ${hl(`"${sp.gtfs}"`)} }
 "effect": ${hl(`"${al.effect}"`)}
 "header_text":
   ${hl(`"${al.header_text.translation[l].text}"`)}`;
@@ -242,6 +271,7 @@ ${try60(lang)}
 ${mixed(lang)}
 <section class="wide" aria-labelledby="try-h"><h2 id="try-h">${esc(t.dev_try)}</h2><div class="codes">${code("js", "JavaScript", js, g.dev_code_note({ s: sp[F(lang)] }))}${code("py", "Python", py, g.dev_code_note2)}</div>
 <h3>${esc(g.api_h)}</h3>${p(g.api)}<p class="go">${a("/developers/openapi.json", g.api_open, ' class="btn line"')}${a("/developers/postman.json", g.api_post, ' class="btn line" download')}</p>${p(g.feed_tr, "small")}</section>
+${elevatorFile(lang)}
 <section class="wide two"><div><h2>${esc(g.dev_val_h)}</h2><p class="score"><span class="tile ok">${ICON.lift}</span><strong>${esc(g.dev_val)}</strong></p>${p(g.dev_val_why({ d: longDay(lang, VALID.date) }))}<p>${a("/developers/validator-result.json", g.dev_val_raw)}</p></div>
 <div><h2>${esc(g.dev_lim_h)}</h2>${p(t.dev_limits)}${p(uncovered(lang))}${p(t.net_scope)}</div></section>
 <section class="wide" aria-labelledby="found-h"><h2 id="found-h">${esc(g.found_h)}</h2>${p(g.found)}<ul>${Object.entries(g.found_l).filter(([k]) => k !== "e27" || st.paths.shinjuku).map(([, x]) => `<li>${esc(x)}</li>`).join("")}</ul><p>${a(`${pre(lang)}/operators/`, g.op_link)}</p></section>
@@ -260,9 +290,11 @@ function operators(lang) {
   const t = T[lang], g = t.pg, head = ["駅コード", "エレベータID", "停止階", "設置場所", "点検日", "点検開始時間", "点検終了時間", "バリアフリー1ルート用"], m = Object.keys(SOURCES).filter((x) => SOURCES[x] === "open" && existsSync(new URL(`data/lifts/${x}.csv`, TOKYO))).sort().at(-1);
   const raw = read(new URL(`data/lifts/${m}.csv`, TOKYO), "utf8").replace(/^\ufeff/, "").split(/\r?\n/).map((r) => r.split(",")), at = head.map((h) => raw[0].indexOf(h)), row = raw.slice(1).find((r) => r[raw[0].indexOf("駅コード")] === "A-02"), ex = at.map((i) => row[i]), name = lang === "ja" ? row[raw[0].indexOf("駅名_日本語")] : tr(row[raw[0].indexOf("駅名_英語")]), why = Object.values(g.op_rows);
   const body = `<div class="night"><div class="in"><h1>${esc(g.op_h1)}</h1>${p(g.op_lead)}</div></div>
+${rail(lang)}
 <section class="wide" aria-labelledby="col-h"><h2 id="col-h">${esc(g.op_cols_h)}</h2><div class="scroll" tabindex="0" role="region" aria-label="${esc(g.op_cols_h)}">${table(g.op_cols, head.map((h, i) => `<tr><th scope="row" lang="ja">${esc(h)}</th><td lang="ja">${esc(ex[i])}</td><td>${esc(why[i])}</td></tr>`))}</div>
 <h3>${esc(g.op_row_h)}</h3>${p(g.op_row({ s: lang === "ja" ? `${name}駅` : name, d: longDay(lang, ex[4].replaceAll("/", "-")) }))}<pre tabindex="0" role="region" aria-label="${esc(g.op_row_h)}"><code>${esc(head.join(","))}\n${esc(ex.join(","))}</code></pre><p>${a("https://ckan.odpt.org/dataset/train-toei", lang === "ja" ? "都営地下鉄のオープンデータ" : tr("Toei's open data"))} ${a(CC[lang], "CC BY 4.0")}</p></section>
 <section class="wide two"><div><h2>${esc(g.op_rule_h)}</h2><ol class="rule">${Object.values(g.op_rule).slice(0, 3).map((x) => `<li>${esc(x)}</li>`).join("")}</ol>${p(g.op_rule.four)}</div><div><h2>${esc(g.op_tip_h)}</h2><ul>${Object.values(g.op_tip).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></section>
+${YOKO ? `<section class="wide" id="city"><h2>${esc(say(lang, "city_h"))}</h2>${p(say(lang, "city", YOKO))}<p>${a("https://www.city.yokohama.lg.jp/kotsu/sub/kouji/ev_esc.html", say(lang, "city_src"))}</p></section>` : ""}
 <section class="wide"><h2>${esc(t.dev_code)}</h2>${p(g.op_free)}<p>${a(REPO, REPO.replace("https://", ""))}</p><p>${mail()}</p><p>${a(`${pre(lang)}/developers/`, t.nav_dev)}</p></section>`;
   return page(lang, "/operators/", { kind: "operators", title: `${g.op_h1} | ${t.brand}`, desc: g.op_lead, share: g.op_lead, body });
 }
@@ -274,9 +306,10 @@ function api() {
   const spec = { openapi: "3.1.0", info: { title: "Tokyo Step-Free: Toei elevator closures", version: feed.header.gtfs_realtime_version, description: "Planned daytime elevator closures on the Toei subway. No key, no sign-up. Texts are in English and Japanese; the English is translated by us. Not an official Toei service.\n都営地下鉄のエレベーター停止予定。キーも登録も不要です。英語はこのサイトによる翻訳です。都営交通の公式サービスではありません。", contact: { email: MAIL, url: `${SITE}/developers/` } }, servers: [{ url: SITE }],
     paths: { "/feed/lift-alerts.json": get("getAlertsJson", "All alerts as JSON / 停止予定の一覧（JSON）", "application/json", { schema: { $ref: "#/components/schemas/Feed" }, examples: { ja: { summary: "日本語の応答例（1件に省略）", value: { ...one, entity: one.entity.map((e) => ({ ...e, alert: { ...e.alert, header_text: { translation: e.alert.header_text.translation.filter((x) => x.language === "ja") }, description_text: { translation: e.alert.description_text.translation.filter((x) => x.language === "ja") } } })) } }, both: { summary: "One alert as it is sent, in both languages", value: one } } }),
       "/feed/lift-alerts.pb": get("getAlerts", "All alerts as GTFS-Realtime / 停止予定の一覧（GTFS-Realtime）", "application/x-protobuf", { schema: { type: "string", format: "binary" } }),
+      ...(LIFTS && { "/feed/elevators.json": get("getElevators", "Which elevator each alert is about, and which entrances are left / 停止するエレベーターと残る出入口", "application/json", { schema: { type: "object", properties: { gtfs: { type: "object", properties: { url: { type: "string" }, feed_version: { type: "string" }, sha256: { type: "string" } } }, closures: { type: "array", items: { type: "object", required: ["alert_id", "stop_id", "start", "end", "match"], properties: { alert_id: { type: "string", description: "id of the alert in /feed/lift-alerts" }, elevator_id: { type: ["string", "null"], description: "Toei's elevator number" }, stop_id: { type: "string" }, floors: { type: "string" }, start: { type: "string", format: "date-time" }, end: { type: "string", format: "date-time" }, on_step_free_route: { type: ["boolean", "null"], description: "null: the list does not say" }, match: { type: "string", enum: ["exact", "either", "none"] }, pathway_ids: { type: ["array", "null"], items: { type: "string" } }, step_free_entrances: { type: ["object", "null"], description: "stop_ids of entrances with a way to a platform without stairs. null: not known", properties: { before: { type: "array", items: { type: "string" } }, during: { type: "array", items: { type: "string" } } } }, source: { type: "string", enum: ["open", "pdf"], description: "open: Toei's open data table, CC BY 4.0. pdf: read from Toei's published schedule" } } } } } }, examples: { one: { summary: "One closure", value: { gtfs: LIFTS.gtfs, closures: [LIFTS.closures.find((x) => x.step_free_entrances?.during.length) ?? LIFTS.closures[0]] } } } }) }),
       "/developers/elevator-matching.csv": get("getMatching", "Which elevator in Toei's list is which in the station path file / 対応表", "text/csv", { schema: { type: "string" }, example: [Object.keys(rows[0]), Object.values(rows[0])].map((r) => r.map(csv).join(",")).join("\n") }) },
-    components: { schemas: { Feed: { type: "object", required: ["header", "entity"], properties: { header: { type: "object", properties: { gtfs_realtime_version: { type: "string" }, incrementality: { type: "string" }, timestamp: { type: "string", description: "Unix time" } } }, entity: { type: "array", items: { type: "object", required: ["id", "alert"], properties: { id: { type: "string" }, alert: { type: "object", properties: { active_period: { type: "array", items: { type: "object", properties: { start: { type: "string", description: "Unix time" }, end: { type: "string", description: "Unix time" } } } }, informed_entity: { type: "array", items: { type: "object", properties: { agency_id: { type: "string" }, route_id: { type: "string" }, stop_id: { type: "string", description: "stop_id of Toei's GTFS" } } } }, cause: { type: "string" }, effect: { type: "string" }, url: tr, header_text: tr, description_text: tr } } } } } } } } } };
-  const items = Object.entries(spec.paths).map(([path, x]) => ({ name: x.get.summary, request: { method: "GET", header: [], url: `{{base}}${path}` }, response: path.endsWith(".json") ? [{ name: "日本語の応答例", originalRequest: { method: "GET", header: [], url: `{{base}}${path}` }, status: "OK", code: 200, _postman_previewlanguage: "json", header: [{ key: "Content-Type", value: "application/json" }], body: JSON.stringify(x.get.responses[200].content["application/json"].examples.ja.value, null, 2) }] : [] }));
+    components: { schemas: { Feed: { type: "object", required: ["header", "entity"], properties: { header: { type: "object", properties: { gtfs_realtime_version: { type: "string" }, feed_version: { type: "string", description: "Version of Toei's static GTFS that the stop_ids belong to" }, incrementality: { type: "string" }, timestamp: { type: "string", description: "Unix time" } } }, entity: { type: "array", items: { type: "object", required: ["id", "alert"], properties: { id: { type: "string" }, alert: { type: "object", properties: { impact_period: { type: "array", description: "When the elevator is closed", items: { type: "object", properties: { start: { type: "string" }, end: { type: "string" } } } }, communication_period: { type: "array", description: "When to tell people", items: { type: "object", properties: { start: { type: "string" }, end: { type: "string" } } } }, active_period: { type: "array", items: { type: "object", properties: { start: { type: "string", description: "Unix time" }, end: { type: "string", description: "Unix time" } } } }, informed_entity: { type: "array", items: { type: "object", properties: { stop_id: { type: "string", description: "stop_id of Toei's GTFS" } } } }, cause: { type: "string" }, effect: { type: "string" }, url: tr, header_text: tr, description_text: tr } } } } } } } } } };
+  const items = Object.entries(spec.paths).map(([path, x]) => ({ name: x.get.summary, request: { method: "GET", header: [], url: `{{base}}${path}` }, response: path.endsWith(".json") ? [{ name: "日本語の応答例", originalRequest: { method: "GET", header: [], url: `{{base}}${path}` }, status: "OK", code: 200, _postman_previewlanguage: "json", header: [{ key: "Content-Type", value: "application/json" }], body: JSON.stringify(Object.values(x.get.responses[200].content["application/json"].examples)[0].value, null, 2) }] : [] }));
   put("developers/openapi.json", `${JSON.stringify(spec, null, 2)}\n`); put("developers/postman.json", `${JSON.stringify({ info: { name: spec.info.title, description: spec.info.description, schema: "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" }, variable: [{ key: "base", value: SITE }], item: items }, null, 2)}\n`);
 }
 /** Install as an app: names in both languages, one icon. */
@@ -296,7 +329,9 @@ function listed(lang, x) {
 
 // ---------- about ----------
 /** The count of tools/impact.mjs, rounded in words and given in full below them. */
-const matters = (lang) => { const t = T[lang], x = JSON.parse(read(new URL("data/impact.json", TOKYO), "utf8")), n = (v) => v.toLocaleString(kanji(lang) || lang === "en" ? "en-US" : loc(lang)); return `<section class="wide matters" aria-labelledby="im-h"><h2 id="im-h">${esc(t.im_h)}</h2><p class="big1">${esc(t.im({ of: Math.round(x.trips / x.hit) }))}</p><p class="big1 ok">${esc(t.im_kept({ n: Math.round(x.kept / x.hit * 10) }))}</p>${p(t.im_how({ trips: n(x.trips), hit: n(x.hit), kept: n(x.kept), places: x.places, stations: x.stations, days: x.days.length, start: x.start }), "small")}</section>`; };
+const matters = (lang) => { const t = T[lang], x = IMPACT, n = (v) => num(lang, v), low = [...x.days].sort((u, v) => u.kept / u.hit - v.kept / v.hit)[0];
+  return `<section class="wide matters" aria-labelledby="im-h"><h2 id="im-h">${esc(t.im_h)}</h2><p class="big1">${esc(say(lang, "count", { days: x.days.length, stations: x.stations, of: Math.round(x.trips / x.hit) }))}</p><p class="big1 ok">${esc(t.im_kept({ n: Math.round(x.kept / x.hit * 10) }))}</p>${p(say(lang, "day_worst", { d: day(lang, low.date), kept: low.kept, hit: low.hit }))}
+<h3>${esc(say(lang, "day_h"))}</h3><div class="scroll" tabindex="0" role="region" aria-label="${esc(say(lang, "day_h"))}">${table(X[lang].day_cols, x.days.map((d) => `<tr><th scope="row">${esc(day(lang, d.date))}</th><td class="n">${n(d.hit)}</td><td class="n">${n(d.kept)}</td></tr>`))}</div>${p(t.im_how({ trips: n(x.trips), hit: n(x.hit), kept: n(x.kept), places: x.places, stations: x.stations, days: x.days.length, start: x.start }), "small")}</section>`; };
 /** The four answers as four small shafts: whole, crossed out, dotted, missing. */
 const SHAFT = (() => {
   const ground = '<path class="g" d="M0 30h160v90H0z"/><path class="e" d="M0 30h160"/><path class="r" d="M40 98h80v10H40z"/>', cab = (y) => `<path class="cab" d="M66 ${y}h28v28H66z"/><path class="ar" d="M75.5 ${y + 6}l5 7h-10zM84.500 ${y + 22}l-5-7h10z"/>`;
@@ -312,10 +347,11 @@ function about(lang) {
   else if (lang === "en") [src.network, src.height] = walks.meta.credits.slice(1);  // word for word as the owners ask
   const body = `<div class="night ab"><div class="in"><h1>${esc(t.ab_h)}</h1>${p(t.ab_lead)}
 <h2 class="sr">${esc(t.ab_states_h)}</h2><ul class="four">${["ok", "closed", "not-published", "uncovered", "no-path"].map((k) => `<li><figure class="shaft">${SHAFT[k]}</figure><h3>${esc(t.state[k])}</h3>${p(t.state_more[k])}</li>`).join("")}</ul></div></div>
-<section class="wide mine" id="why"><h2>${esc(t.ab_why_h)}</h2>${t.ab_why.map((x) => p(x)).join("")}<p class="by">${esc(t.ab_why_by)}</p></section>
+<section class="wide mine" id="why"><h2>${esc(t.ab_why_h)}</h2>${t.ab_why.map((x, i) => p(i === 2 ? say(lang, "why_2") : x)).join("")}<p class="by">${esc(t.ab_why_by)}</p></section>
+${need(lang)}
 ${matters(lang)}
 ${try60(lang)}
-<section class="wide two"><div><h2>${esc(t.ab_who_h)}</h2>${p(t.ab_who)}${p(t.ab_test)}<h2>${esc(t.ab_ai_h)}</h2>${p(t.ab_ai)}</div><div><h2>${esc(t.ab_no_h)}</h2><ul>${Object.values(t.ab_no).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${p(t.ab_safe)}</div></section>
+<section class="wide two"><div><h2>${esc(t.ab_who_h)}</h2>${p(t.ab_who)}${p(say(lang, "test"))}<h2>${esc(t.ab_ai_h)}</h2>${p(lang === "ja" ? t.ab_ai : `${t.ab_ai}${glue(lang).sp}${say(lang, "ai_ja")}`)}</div><div><h2>${esc(t.ab_no_h)}</h2><ul>${Object.values(t.ab_no).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${p(t.ab_safe)}</div></section>
 <section class="wide" id="help"><h2>${esc(t.ab_help_h)}</h2><ul>${Object.values(t.ab_help).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>
 <section class="wide" id="sources" aria-labelledby="src-h"><h2 id="src-h">${esc(t.ab_src_h)}</h2><ul class="src">${Object.entries(src).map(([k, x]) => `<li>${esc(x)}${(L[k] ?? []).map(([s, u]) => ` ${a(u, s)}`).join("")}</li>`).join("")}${walks ? (CREDIT[lang] ?? CREDIT.en).map((x) => `<li>${esc(x)}</li>`).join("") : ""}</ul>${origin(lang, [...new Set(SOON.map((c) => c.month))])}</section>
 ${Object.keys(PHOTOS).length ? `<section class="wide" id="photos"><h2>${esc(t.ab_photo_h)}</h2>${p(t.ab_photo)}<ul class="src">${Object.entries(PHOTOS).map(([id, x]) => `<li>${esc(photoName(lang, id))}: ${a(x.page, x.by)}, ${a(x.url, x.lic)}</li>`).join("")}</ul></section>` : ""}
@@ -330,17 +366,18 @@ const moved = (to) => `<!doctype html><html lang="en"><head><meta charset="utf-8
 
 /** <language>/index.html = app/index.html with the language, the base address, the head and every sentence that text.js knows in that language. */
 const NAMES = new Set([...Object.values(LANGS).map((x) => x.name), MAIL]);
+const whoN = (h, lang) => h.replace(/(<span data-t="who_n">)[^<]*/, (_, x) => x + esc(say(lang, "who_n", { mo: month(lang, LAST), n: CLOSURES.filter((c) => c.month === LAST).length })));  // the month's number, on the first screen
 function index_(lang) {
   let h = read(new URL("index.html", APP), "utf8"); const en = T.en, ja = T[lang], at_ = `${pre(lang)}/`, dict = new Map(), walk = (x, y) => { for (const k of Object.keys(x)) if (typeof x[k] === "object") walk(x[k], y[k]); else if (typeof x[k] === "string" && !dict.has(x[k])) dict.set(x[k], y[k]); }; walk(en, ja);
   const plain = (s) => s.replaceAll("&amp;", "&").replaceAll("&#39;", "'").replaceAll("&quot;", '"').replace(/\s+/g, " ").trim(), at = (o, k) => k.split(".").reduce((x, i) => x?.[i], o), left = [];
-  h = h.replace(/<html\b[^>]*>/, (x) => x.replace(/\blang="[^"]*"/, `lang="${lang}"${rtl(lang) ? ' dir="rtl"' : ""}`));
+  h = whoN(h, lang); h = h.replace(/<html\b[^>]*>/, (x) => x.replace(/\blang="[^"]*"/, `lang="${lang}"${rtl(lang) ? ' dir="rtl"' : ""}`));
   h = h.replace('href="/app.webmanifest"', `href="${at_}app.webmanifest"`); h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(ja.seo.home.title)}</title>`).replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(ja.seo.home.desc)}">`);
   h = h.replace(/\s*<(?:link rel="(?:canonical|alternate)"|meta (?:property="og:|name="twitter:))[^>]*>/g, "");
   h = h.replace("</head>", `<link rel="canonical" href="${SITE}${at_}">\n${altern("/")}\n${social(lang, "/", ja.seo.home.title, ja.seo.home.share)}\n</head>`);
   h = h.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (_, x, y, z) => { const o = JSON.parse(y), go = (v) => (typeof v === "string" ? dict.get(v) ?? (v === "en" ? lang : v === `${SITE}/` ? `${SITE}${at_}` : v) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, w]) => [k, go(w)])) : v); return x + JSON.stringify(Array.isArray(o) ? o.map(go) : go(o)) + z; });
   const known = Object.values(st.paths).filter((x) => Object.keys(x.ways).length), last = CLOSURES.filter((c) => c.month === LAST), say = { n: known.length, mo: month(lang, LAST), a: last.map((c) => c.from).sort()[0], b: last.map((c) => c.to).sort().at(-1) }, one = { n: known.filter((x) => Object.keys(x.ways).length === 1).length, of: known.length };
   h = h.replace(/(<p data-q="(\w+)">)[^<]*/g, (x, tag, k) => (ja.qa[k] ? tag + esc(typeof ja.qa[k].a === "function" ? ja.qa[k].a(k === "where" ? one : say) : ja.qa[k].a) : x));
-  h = h.replace(/<noscript>[\s\S]*?<\/noscript>/, `<noscript><p>${esc(ja.noscript)}</p><p><a href="closures/">${esc(ja.nav_closures)}</a></p></noscript>`).replace(/(<p id="(?:ask-)?mt"[^>]*?) hidden>/g, "$1>");
+  h = h.replace(/<noscript>[\s\S]*?<\/noscript>/, `<noscript><p>${esc(ja.noscript)}</p><p><a href="closures/">${esc(ja.nav_closures)}</a></p></noscript>`).replace(/(<p id="mt-foot"[^>]*?) hidden>/g, "$1>");
   h = h.replace(/<([a-z0-9]+)([^>]*\bdata-t="([^"]+)"[^>]*)>[^<]*<\/\1>/g, (x, tag, attrs, k) => (typeof at(ja, k) === "string" ? `<${tag}${attrs}>${esc(at(ja, k))}</${tag}>` : x));
   const [head, body] = h.split(/(?=<body)/), parts = body.split(/(<(?:script|style)\b[\s\S]*?<\/(?:script|style)>)/);
   h = head + parts.map((x, i) => i % 2 ? x : x.replace(/(aria-label|title|alt|placeholder|aria-roledescription)="([^"]+)"/g, (y, k, v) => (dict.has(plain(v)) ? `${k}="${esc(dict.get(plain(v)))}"` : (/[a-z]{3}/i.test(v) && !/[ぁ-ん]/.test(v) && left.push(v), y)))
@@ -371,7 +408,7 @@ for (const slug of SLUGS) {
 if ("share" in arg || !existsSync(new URL("share.jpg", APP))) await share(chrome, { page: arg.share, st, cl, places, oedo, walks });
 for (const x of [st, cl, net, places, toilets, shapes]) dress(x);
 for (const lang of [...DO.slice(1), "en"]) {
-  await learnPages(lang); use(lang); const dir = `${pre(lang)}/`.slice(1); if (lang !== "en") put(`${dir}index.html`, index_(lang));
+  await learnPages(lang); use(lang); const dir = `${pre(lang)}/`.slice(1); if (lang !== "en") put(`${dir}index.html`, index_(lang)); else writeFileSync(new URL("index.html", APP), whoN(read(new URL("index.html", APP), "utf8"), "en"));
   for (const slug of SLUGS) put(`${dir}station/${slug}/index.html`, station(lang, slug));
   for (const x of LISTED) put(`${dir}station/${slugOf(x)}/index.html`, listed(lang, x)); put(`${dir}operators/index.html`, operators(lang)); put(`${dir}app.webmanifest`, manifest(lang));
   put(`${dir}closures/index.html`, closures(lang, await closuresHtml(chrome, { lang, date: SOON[0]?.date ?? NOW, data: { net, closures: cl, stations: st } })));
