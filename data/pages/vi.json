@@ -48,5 +48,6 @@
  "city_src": "Lịch kiểm tra bảo dưỡng của Yokohama (tiếng Nhật)",
  "who_n": "Trong {mo}, có {n} đợt ngừng thang máy ban ngày theo kế hoạch trên tàu điện ngầm Toei.",
  "el_assume": "Khi có hai thang máy khớp với một mục trong danh sách, chúng tôi coi cả hai đều ngừng. Khi đó tệp ghi \"assumed\": true.",
- "rail_more": "Nếu một ga có nhiều ngày ngừng thang máy, chúng tôi dùng ngày còn ít lối vào hơn. Ở ga {s}, hai thang máy khớp với mục của Toei nên chúng tôi tính cả hai đều ngừng. Phần trăm là tỷ lệ trong số chuyến đi có thể có ngày hôm đó."
+ "rail_more": "Nếu một ga có nhiều ngày ngừng thang máy, chúng tôi dùng ngày còn ít lối vào hơn. Ở ga {s}, hai thang máy khớp với mục của Toei nên chúng tôi tính cả hai đều ngừng. Phần trăm là tỷ lệ trong số chuyến đi có thể có ngày hôm đó.",
+ "count_more": "Trong {all} địa điểm có một số nơi chỉ không có bậc thang ở một phần. Nếu chỉ tính {n} địa điểm hoàn toàn không có bậc thang, {hit} chuyến đi sẽ gặp thang máy ngừng, và {kept} chuyến trong số đó vẫn đến được cả hai nơi. Vào {d1} và {d2}, hai thang máy khớp với một mục trong danh sách của Toei nên chúng tôi tính cả hai đều ngừng."
 }

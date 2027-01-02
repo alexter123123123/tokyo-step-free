@@ -48,5 +48,6 @@
  "city_src": "Controlekalender van Yokohama (in het Japans)",
  "who_n": "In {mo} gaan in de Toei-metro overdag {n} keer liften buiten gebruik, volgens de planning.",
  "el_assume": "Passen er twee liften bij één regel in de lijst, dan rekenen we beide als buiten gebruik. In het bestand staat dan \"assumed\": true.",
- "rail_more": "Heeft een station meer dan één dag met een lift buiten gebruik, dan namen we de dag waarop minder ingangen overblijven. Op {s} passen twee liften bij de regel van Toei, dus telden we beide als buiten gebruik. Het percentage is het deel van de mogelijke ritten op die dag."
+ "rail_more": "Heeft een station meer dan één dag met een lift buiten gebruik, dan namen we de dag waarop minder ingangen overblijven. Op {s} passen twee liften bij de regel van Toei, dus telden we beide als buiten gebruik. Het percentage is het deel van de mogelijke ritten op die dag.",
+ "count_more": "Van de {all} plekken zijn sommige maar deels zonder trappen. Tellen we alleen de {n} plekken die helemaal zonder trappen zijn, dan komen {hit} ritten een lift buiten gebruik tegen, en {kept} daarvan bereiken toch beide plekken. Op {d1} en {d2} passen twee liften bij één regel in de lijst van Toei, dus telden we beide als buiten gebruik."
 }

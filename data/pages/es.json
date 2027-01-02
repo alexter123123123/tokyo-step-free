@@ -48,5 +48,6 @@
  "city_src": "Calendario de revisiones de Yokohama (en japonés)",
  "who_n": "En {mo} hay {n} cierres diurnos de ascensores previstos en el metro Toei.",
  "el_assume": "Cuando dos ascensores encajan con una entrada de la lista, tratamos los dos como cerrados. El archivo dice entonces \"assumed\": true.",
- "rail_more": "Si una estación tiene más de un día de cierre, usamos el que deja menos entradas. En {s}, dos ascensores encajan con la entrada de Toei, así que contamos los dos como cerrados. El porcentaje es la parte de los viajes posibles de ese día."
+ "rail_more": "Si una estación tiene más de un día de cierre, usamos el que deja menos entradas. En {s}, dos ascensores encajan con la entrada de Toei, así que contamos los dos como cerrados. El porcentaje es la parte de los viajes posibles de ese día.",
+ "count_more": "Entre los {all} lugares hay algunos accesibles sin escalones solo en parte. Contando solo los {n} lugares sin escalones en todo el recorrido, {hit} viajes encontrarían un ascensor cerrado, y {kept} de ellos llegan igualmente a los dos lugares. En estas fechas, dos ascensores encajan con una entrada de la lista de Toei, así que contamos los dos como cerrados: {d1}, {d2}."
 }

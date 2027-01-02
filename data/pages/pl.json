@@ -48,5 +48,6 @@
  "city_src": "Kalendarz przeglądów w Jokohamie (po japońsku)",
  "who_n": "Planowane wyłączenia wind w ciągu dnia w metrze Toei, {mo}: {n}.",
  "el_assume": "Gdy do jednego wpisu na liście pasują dwie windy, traktujemy obie jako nieczynne. W pliku jest wtedy \"assumed\": true.",
- "rail_more": "Jeśli na stacji jest więcej dni z wyłączeniem, wzięliśmy ten, w którym zostaje mniej wejść. Na stacji {s} do wpisu Toei pasują dwie windy, więc obie liczymy jako nieczynne. Procent to część możliwych podróży tego dnia."
+ "rail_more": "Jeśli na stacji jest więcej dni z wyłączeniem, wzięliśmy ten, w którym zostaje mniej wejść. Na stacji {s} do wpisu Toei pasują dwie windy, więc obie liczymy jako nieczynne. Procent to część możliwych podróży tego dnia.",
+ "count_more": "Wśród {all} miejsc są też takie, które są tylko częściowo bez schodów. Licząc tylko {n} miejsc całkowicie bez schodów, {hit} podróży trafiłoby na nieczynną windę, a {kept} z nich i tak obejmuje oba miejsca. W te dni do jednego wpisu na liście Toei pasują dwie windy, więc obie liczymy jako nieczynne: {d1}, {d2}."
 }

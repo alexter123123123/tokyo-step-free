@@ -48,5 +48,6 @@
  "city_src": "Calendario delle ispezioni di Yokohama (in giapponese)",
  "who_n": "Per {mo} sono previste {n} chiusure diurne di ascensori nella metropolitana Toei.",
  "el_assume": "Quando due ascensori corrispondono a una voce dell’elenco, li consideriamo entrambi fuori servizio. Il file riporta allora \"assumed\": true.",
- "rail_more": "Se una stazione ha più giorni di chiusura, abbiamo usato quello che lascia meno ingressi. A {s} due ascensori corrispondono alla voce di Toei, quindi li abbiamo contati entrambi fuori servizio. La percentuale è la quota dei viaggi possibili quel giorno."
+ "rail_more": "Se una stazione ha più giorni di chiusura, abbiamo usato quello che lascia meno ingressi. A {s} due ascensori corrispondono alla voce di Toei, quindi li abbiamo contati entrambi fuori servizio. La percentuale è la quota dei viaggi possibili quel giorno.",
+ "count_more": "Tra i {all} luoghi ce ne sono alcuni senza gradini solo in parte. Contando solo i {n} luoghi del tutto senza gradini, {hit} viaggi troverebbero un ascensore fuori servizio, e {kept} di questi raggiungono comunque entrambi i luoghi. In queste date due ascensori corrispondono a una voce dell’elenco di Toei, quindi li abbiamo contati entrambi fuori servizio: {d1}, {d2}."
 }

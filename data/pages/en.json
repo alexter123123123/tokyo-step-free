@@ -48,5 +48,6 @@
  "city_src": "Yokohama's inspection calendar (in Japanese)",
  "who_n": "In {mo}, {n} daytime elevator closures are planned on the Toei subway.",
  "el_assume": "Where two elevators fit an entry in the list, we treat both as closed. The file then says \"assumed\": true.",
- "rail_more": "If a station has more than one closure day, we used the one that leaves fewer entrances. At {s}, two elevators fit Toei's entry, so we counted both as closed. The percentage is the share of the possible trips that day."
+ "rail_more": "If a station has more than one closure day, we used the one that leaves fewer entrances. At {s}, two elevators fit Toei's entry, so we counted both as closed. The percentage is the share of the possible trips that day.",
+ "count_more": "The {all} places include some that are only partly step-free. With only the {n} places that are step-free all the way, {hit} trips would meet a closed elevator, and {kept} of them still reach both places. On {d1} and {d2}, two elevators fit an entry in Toei's list, so we counted both as closed."
 }

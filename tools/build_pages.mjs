@@ -328,9 +328,10 @@ function listed(lang, x) {
 }
 
 // ---------- about ----------
+const EITHER = [...new Set(LIFTS?.closures.filter((c) => c.match === "either").map((c) => c.start.slice(0, 10)) ?? [])].sort();  // days on which a closure could be one of two elevators
 /** The count of tools/impact.mjs, rounded in words and given in full below them. */
 const matters = (lang) => { const t = T[lang], x = IMPACT, n = (v) => num(lang, v), low = [...x.days].sort((u, v) => u.kept / u.hit - v.kept / v.hit)[0];
-  return `<section class="wide matters" aria-labelledby="im-h"><h2 id="im-h">${esc(t.im_h)}</h2><p class="big1">${esc(say(lang, "count", { days: x.days.length, stations: x.stations, of: Math.round(x.trips / x.hit) }))}</p><p class="big1 ok">${esc(t.im_kept({ n: Math.round(x.kept / x.hit * 10) }))}</p>${p(say(lang, "day_worst", { d: day(lang, low.date), kept: low.kept, hit: low.hit }))}
+  return `<section class="wide matters" aria-labelledby="im-h"><h2 id="im-h">${esc(t.im_h)}</h2><p class="big1">${esc(say(lang, "count", { days: x.days.length, stations: x.stations, of: Math.round(x.trips / x.hit) }))}</p><p class="big1 ok">${esc(t.im_kept({ n: Math.round(x.kept / x.hit * 10) }))}</p>${p(say(lang, "day_worst", { d: day(lang, low.date), kept: low.kept, hit: low.hit }))}${p(say(lang, "count_more", { all: x.places, n: x.sure_places, hit: num(lang, x.sure_hit), kept: num(lang, x.sure_kept), d1: EITHER.slice(0, -1).map((d) => day(lang, d)).join(glue(lang).sep), d2: day(lang, EITHER.at(-1)) }), "small")}
 <h3>${esc(say(lang, "day_h"))}</h3><div class="scroll" tabindex="0" role="region" aria-label="${esc(say(lang, "day_h"))}">${table(X[lang].day_cols, x.days.map((d) => `<tr><th scope="row">${esc(day(lang, d.date))}</th><td class="n">${n(d.hit)}</td><td class="n">${n(d.kept)}</td></tr>`))}</div>${p(t.im_how({ trips: n(x.trips), hit: n(x.hit), kept: n(x.kept), places: x.places, stations: x.stations, days: x.days.length, start: x.start }), "small")}</section>`; };
 /** The four answers as four small shafts: whole, crossed out, dotted, missing. */
 const SHAFT = (() => {

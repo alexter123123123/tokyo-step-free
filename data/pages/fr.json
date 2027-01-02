@@ -48,5 +48,6 @@
  "city_src": "Calendrier des inspections de Yokohama (en japonais)",
  "who_n": "En {mo}, {n} fermetures d’ascenseur sont prévues en journée dans le métro Toei.",
  "el_assume": "Quand deux ascenseurs correspondent à une ligne de la liste, nous considérons les deux comme fermés. Le fichier indique alors \"assumed\": true.",
- "rail_more": "Si une station a plusieurs jours de fermeture, nous avons pris celui qui laisse le moins d’entrées. À {s}, deux ascenseurs correspondent à la ligne de Toei : nous avons compté les deux comme fermés. Le pourcentage est la part des trajets possibles ce jour-là."
+ "rail_more": "Si une station a plusieurs jours de fermeture, nous avons pris celui qui laisse le moins d’entrées. À {s}, deux ascenseurs correspondent à la ligne de Toei : nous avons compté les deux comme fermés. Le pourcentage est la part des trajets possibles ce jour-là.",
+ "count_more": "Parmi les {all} lieux, certains ne sont que partiellement sans marches. Avec seulement les {n} lieux entièrement sans marches, {hit} trajets rencontreraient un ascenseur fermé, et {kept} d’entre eux permettent quand même de voir les deux lieux. À ces dates, deux ascenseurs correspondent à une ligne de la liste de Toei : nous avons compté les deux comme fermés ({d1}, {d2})."
 }

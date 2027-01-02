@@ -48,5 +48,6 @@
  "city_src": "Wartungskalender von Yokohama (auf Japanisch)",
  "who_n": "Im {mo} sind in der Toei-U-Bahn tagsüber {n} Aufzugsperrungen geplant.",
  "el_assume": "Wenn zwei Aufzüge zu einem Eintrag der Liste passen, gelten beide als gesperrt. In der Datei steht dann \"assumed\": true.",
- "rail_more": "Hat ein Bahnhof mehrere Sperrtage, haben wir den genommen, an dem weniger Eingänge bleiben. An {s} passen zwei Aufzüge zum Eintrag von Toei, deshalb haben wir beide als gesperrt gezählt. Der Prozentwert ist der Anteil an den möglichen Fahrten dieses Tages."
+ "rail_more": "Hat ein Bahnhof mehrere Sperrtage, haben wir den genommen, an dem weniger Eingänge bleiben. An {s} passen zwei Aufzüge zum Eintrag von Toei, deshalb haben wir beide als gesperrt gezählt. Der Prozentwert ist der Anteil an den möglichen Fahrten dieses Tages.",
+ "count_more": "Unter den {all} Orten sind auch solche, die nur teilweise stufenfrei sind. Nur mit den {n} ganz stufenfreien Orten würden {hit} Fahrten auf einen gesperrten Aufzug treffen, und {kept} davon erreichen trotzdem beide Orte. Am {d1} und am {d2} passen zwei Aufzüge zu einem Eintrag der Toei-Liste, deshalb haben wir beide als gesperrt gezählt."
 }

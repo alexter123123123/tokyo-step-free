@@ -48,5 +48,6 @@
  "city_src": "Kalendaryo ng inspeksyon ng Yokohama (sa Japanese)",
  "who_n": "Sa {mo}, {n} pagsasara ng elevator sa araw (hindi sa gabi) ang nakaplano sa Toei subway.",
  "el_assume": "Kapag dalawang elevator ang tugma sa isang tala sa listahan, itinuturing naming sarado ang dalawa. Nakasulat sa file ang \"assumed\": true.",
- "rail_more": "Kung higit sa isa ang araw ng pagsasara ng istasyon, ginamit namin ang araw na mas kaunti ang natitirang pasukan. Sa {s}, dalawang elevator ang tugma sa tala ng Toei, kaya binilang naming sarado ang dalawa. Ang porsiyento ay bahagi ng mga posibleng biyahe sa araw na iyon."
+ "rail_more": "Kung higit sa isa ang araw ng pagsasara ng istasyon, ginamit namin ang araw na mas kaunti ang natitirang pasukan. Sa {s}, dalawang elevator ang tugma sa tala ng Toei, kaya binilang naming sarado ang dalawa. Ang porsiyento ay bahagi ng mga posibleng biyahe sa araw na iyon.",
+ "count_more": "Kasama sa {all} lugar ang ilang bahagi lang ang walang hagdan. Kung ang {n} lugar lang na walang hagdan sa buong daan ang bibilangin, {hit} biyahe ang tatapat sa saradong elevator, at {kept} sa mga iyon ang nakakarating pa rin sa dalawang lugar. Sa {d1} at {d2}, dalawang elevator ang tugma sa isang tala ng Toei, kaya binilang naming sarado ang dalawa."
 }

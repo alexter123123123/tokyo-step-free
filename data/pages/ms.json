@@ -48,5 +48,6 @@
  "city_src": "Kalendar pemeriksaan Yokohama (dalam bahasa Jepun)",
  "who_n": "Pada {mo}, {n} penutupan lif pada siang hari dirancang di stesen kereta api bawah tanah Toei.",
  "el_assume": "Jika dua lif sepadan dengan satu entri dalam senarai, kami menganggap kedua-duanya ditutup. Fail itu kemudian menulis \"assumed\": true.",
- "rail_more": "Jika sebuah stesen mempunyai lebih daripada satu hari penutupan, kami menggunakan hari yang meninggalkan lebih sedikit pintu masuk. Di {s}, dua lif sepadan dengan entri Toei, jadi kami mengira kedua-duanya ditutup. Peratusan ialah bahagian daripada perjalanan yang mungkin pada hari itu."
+ "rail_more": "Jika sebuah stesen mempunyai lebih daripada satu hari penutupan, kami menggunakan hari yang meninggalkan lebih sedikit pintu masuk. Di {s}, dua lif sepadan dengan entri Toei, jadi kami mengira kedua-duanya ditutup. Peratusan ialah bahagian daripada perjalanan yang mungkin pada hari itu.",
+ "count_more": "Antara {all} tempat itu, ada yang hanya sebahagiannya bebas tangga. Jika hanya mengira {n} tempat yang bebas tangga sepenuhnya, {hit} perjalanan akan bertemu lif yang ditutup, dan {kept} daripadanya masih sampai ke kedua-dua tempat. Pada {d1} dan {d2}, dua lif sepadan dengan satu entri dalam senarai Toei, jadi kami mengira kedua-duanya ditutup."
 }

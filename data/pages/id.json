@@ -48,5 +48,6 @@
  "city_src": "Kalender pemeriksaan Yokohama (dalam bahasa Jepang)",
  "who_n": "Pada {mo}, ada {n} penutupan lift di siang hari yang direncanakan di subway Toei.",
  "el_assume": "Jika dua lift cocok dengan satu entri di daftar, kami menganggap keduanya ditutup. Berkas itu lalu menulis \"assumed\": true.",
- "rail_more": "Jika sebuah stasiun punya lebih dari satu hari penutupan, kami memakai hari yang menyisakan lebih sedikit pintu masuk. Di {s}, dua lift cocok dengan entri Toei, jadi kami menghitung keduanya ditutup. Persentase adalah bagian dari perjalanan yang mungkin pada hari itu."
+ "rail_more": "Jika sebuah stasiun punya lebih dari satu hari penutupan, kami memakai hari yang menyisakan lebih sedikit pintu masuk. Di {s}, dua lift cocok dengan entri Toei, jadi kami menghitung keduanya ditutup. Persentase adalah bagian dari perjalanan yang mungkin pada hari itu.",
+ "count_more": "Di antara {all} tempat itu ada yang hanya sebagian bebas tangga. Jika hanya menghitung {n} tempat yang sepenuhnya bebas tangga, {hit} perjalanan akan bertemu lift yang ditutup, dan {kept} di antaranya tetap mencapai kedua tempat. Pada {d1} dan {d2}, dua lift cocok dengan satu entri di daftar Toei, jadi kami menghitung keduanya ditutup."
 }

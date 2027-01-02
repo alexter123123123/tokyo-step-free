@@ -48,5 +48,6 @@
  "city_src": "Calendário de inspeções de Yokohama (em japonês)",
  "who_n": "Em {mo}, estão planejadas {n} interrupções de elevador durante o dia no metrô da Toei.",
  "el_assume": "Quando dois elevadores combinam com um item da lista, consideramos os dois parados. O arquivo traz então \"assumed\": true.",
- "rail_more": "Se uma estação tem mais de um dia de interrupção, usamos o que deixa menos entradas. Em {s}, dois elevadores combinam com o item da Toei, então contamos os dois como parados. A porcentagem é a parte das viagens possíveis naquele dia."
+ "rail_more": "Se uma estação tem mais de um dia de interrupção, usamos o que deixa menos entradas. Em {s}, dois elevadores combinam com o item da Toei, então contamos os dois como parados. A porcentagem é a parte das viagens possíveis naquele dia.",
+ "count_more": "Entre os {all} lugares, alguns são apenas parcialmente sem degraus. Contando só os {n} lugares totalmente sem degraus, {hit} viagens encontrariam um elevador parado, e {kept} delas ainda chegam aos dois lugares. Nestas datas, dois elevadores combinam com um item da lista da Toei, então contamos os dois como parados: {d1}, {d2}."
 }
